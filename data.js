@@ -79,7 +79,7 @@ window.WQ_DATA = {
           "subtitle": "360° Sunset Viewpoint",
           "category": "Scenic View",
           "points": 150,
-          "image": "https://images.unsplash.com/photo-1767362667517-1a3a6dc3d983?auto=format&fit=crop&w=800&q=80",
+          "image": "https://images.unsplash.com/photo-1788979570708-45fc9c75f415?auto=format&fit=crop&w=800&q=80",
           "lat": 41.4193,
           "lng": 2.1916
         },
@@ -439,7 +439,7 @@ window.WQ_DATA = {
           "subtitle": "Secret Annex & Living History",
           "category": "Historic Memorial",
           "points": 125,
-          "image": "https://images.unsplash.com/photo-1539185839926-760b10928767?auto=format&fit=crop&w=800&q=80",
+          "image": "https://images.unsplash.com/photo-1666802947014-cb12a014f352?auto=format&fit=crop&w=800&q=80",
           "lat": 52.3752,
           "lng": 4.884
         },
