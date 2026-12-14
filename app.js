@@ -286,18 +286,23 @@
       </optgroup>`).join("");
   }
 
-  function travelLinks(a, b) {
+  function travelLinks(a, b, date) {
     const slug = c => c.name.toLowerCase();
     const enc = encodeURIComponent;
+    const yymmdd = date ? date.slice(2).replace(/-/g, "") : "";
     return [
-      { title: "Compare every way to go", note: "Trains, buses and flights side by side", site: "Rome2Rio",
-        href: `https://www.rome2rio.com/s/${enc(a.name)}/${enc(b.name)}`, icon: "compare" },
-      { title: "Trains", note: "Times and tickets", site: "Trainline",
-        href: `https://www.thetrainline.com/en/train-times/${enc(slug(a))}-to-${enc(slug(b))}`, icon: "train" },
+      { title: "Flights", note: date ? "Opens on your date. Tap “Cheapest” to sort by price." : "Tap “Cheapest” to sort by price.", site: "Google Flights",
+        href: `https://www.google.com/travel/flights?q=${enc(`Flights from ${a.name} to ${b.name}${date ? ` on ${date}` : ""} one way`)}&curr=EUR`, icon: "plane" },
+      { title: "Flights", note: date ? `${a.airport} to ${b.airport} on your date` : `${a.airport} to ${b.airport}`, site: "Skyscanner",
+        href: date
+          ? `https://www.skyscanner.net/transport/flights/${a.airport.toLowerCase()}/${b.airport.toLowerCase()}/${yymmdd}/?adultsv2=1&cabinclass=economy&rtn=0`
+          : `https://www.skyscanner.net/routes/${a.airport.toLowerCase()}/${b.airport.toLowerCase()}/${enc(slug(a))}-to-${enc(slug(b))}.html`, icon: "plane" },
       { title: "Trains and buses", note: "Often the cheapest seats", site: "Omio",
         href: `https://www.omio.com/trains/${enc(slug(a))}/${enc(slug(b))}`, icon: "bus" },
-      { title: "Flights", note: `${a.airport} to ${b.airport}`, site: "Skyscanner",
-        href: `https://www.skyscanner.net/routes/${a.airport.toLowerCase()}/${b.airport.toLowerCase()}/${enc(slug(a))}-to-${enc(slug(b))}.html`, icon: "plane" }
+      { title: "Trains", note: "Times and tickets", site: "Trainline",
+        href: `https://www.thetrainline.com/en/train-times/${enc(slug(a))}-to-${enc(slug(b))}`, icon: "train" },
+      { title: "Every way to go", note: "Trains, buses and flights side by side", site: "Rome2Rio",
+        href: `https://www.rome2rio.com/s/${enc(a.name)}/${enc(b.name)}`, icon: "compare" }
     ];
   }
 
@@ -308,6 +313,9 @@
     plane: '<path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>'
   };
 
+  const isoDay = n => { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+  let travelDate = "";
+
   function viewTravel(toId) {
     setTab("travel");
     document.title = "Travel · WanderQuest";
@@ -317,7 +325,7 @@
     main.innerHTML = `
       <header class="page-head">
         <h1>Getting there</h1>
-        <p>Pick where you're leaving from and where you're going. We'll open the booking sites with your trip filled in.</p>
+        <p>Pick where you're leaving from and where you're going. We'll open trusted booking sites with your trip filled in.</p>
       </header>
       <div class="route-form">
         <label class="field"><span>From</span>
@@ -346,15 +354,25 @@
       }
       out.innerHTML = `
         <h2 class="route-title">${a.flag} ${esc(a.name)} <span>to</span> ${b.flag} ${esc(b.name)}</h2>
-        <ul class="travel-links">${travelLinks(a, b).map(l => `
+        <div class="prices">
+          <label class="field"><span>Date (optional)</span>
+            <input type="date" id="t-date" value="${travelDate}" min="${isoDay(0)}">
+          </label>
+        </div>
+        <ul class="travel-links" id="t-links"></ul>
+        <p class="fineprint">Each site compares prices from many airlines, rail and bus companies. Sort by price there to see the cheapest first. Links open in a new tab.</p>
+        <div class="data-tools"><a class="btn line" href="#/city/${b.id}">See ${esc(b.name)} landmarks</a></div>`;
+      const list = $("#t-links", out), dateIn = $("#t-date", out);
+      const paint = () => {
+        list.innerHTML = travelLinks(a, b, dateIn.value).map(l => `
           <li><a href="${l.href}" target="_blank" rel="noopener">
             <span class="t-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${TRAVEL_ICON[l.icon]}</svg></span>
             <span class="t-text"><strong>${esc(l.title)}</strong><small>${esc(l.note)}</small></span>
             <span class="t-site">${esc(l.site)}</span>
-          </a></li>`).join("")}
-        </ul>
-        <p class="fineprint">Prices and times are on each booking site. These links open in a new tab.</p>
-        <div class="data-tools"><a class="btn line" href="#/city/${b.id}">See ${esc(b.name)} landmarks</a></div>`;
+          </a></li>`).join("");
+      };
+      dateIn.onchange = () => { travelDate = dateIn.value; paint(); };
+      paint();
     }
     fromSel.onchange = render;
     toSel.onchange = render;
