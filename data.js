@@ -171,7 +171,7 @@ window.WQ_DATA = {
           "subtitle": "Giant Thames Observation Wheel",
           "category": "Modern Landmark",
           "points": 75,
-          "image": "https://images.unsplash.com/photo-1506501189170-7247b3920539?auto=format&fit=crop&w=800&q=80",
+          "image": "https://images.unsplash.com/photo-1545853332-147d5073187e?auto=format&fit=crop&w=800&q=80",
           "lat": 51.5033,
           "lng": -0.1195
         },
@@ -243,7 +243,7 @@ window.WQ_DATA = {
           "subtitle": "Heart of the Vatican",
           "category": "World Heritage",
           "points": 150,
-          "image": "https://images.unsplash.com/photo-1568684333877-4d39f2c871c9?auto=format&fit=crop&w=800&q=80",
+          "image": "https://images.unsplash.com/photo-1575057584359-7e7464d0913e?auto=format&fit=crop&w=800&q=80",
           "lat": 41.9022,
           "lng": 12.4539
         },
@@ -253,7 +253,7 @@ window.WQ_DATA = {
           "subtitle": "Piazza di Spagna Staircase",
           "category": "Historic Plaza",
           "points": 75,
-          "image": "https://images.unsplash.com/photo-1566993188562-b9e38db0222f?auto=format&fit=crop&w=800&q=80",
+          "image": "https://images.unsplash.com/photo-1534016493773-9cdaf3eb86c0?auto=format&fit=crop&w=800&q=80",
           "lat": 41.906,
           "lng": 12.4828
         },
@@ -295,7 +295,7 @@ window.WQ_DATA = {
           "subtitle": "Boating Lake & Glass Pavilion",
           "category": "World Heritage Park",
           "points": 100,
-          "image": "https://images.unsplash.com/photo-1570698453471-9e4436213224?auto=format&fit=crop&w=800&q=80",
+          "image": "https://images.unsplash.com/photo-1594547290750-aac228651d21?auto=format&fit=crop&w=800&q=80",
           "lat": 40.4153,
           "lng": -3.6844
         },
@@ -429,7 +429,7 @@ window.WQ_DATA = {
           "subtitle": "Dutch Golden Age & Rembrandt",
           "category": "National Museum",
           "points": 100,
-          "image": "https://images.unsplash.com/photo-1583295125721-766a0088cb3b?auto=format&fit=crop&w=800&q=80",
+          "image": "https://images.unsplash.com/photo-1753810808526-03ff166cf55b?auto=format&fit=crop&w=800&q=80",
           "lat": 52.36,
           "lng": 4.8852
         },
