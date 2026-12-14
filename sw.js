@@ -1,5 +1,5 @@
 // Keeps the app working with a weak or missing connection.
-const CACHE = "wanderquest-v3-2";
+const CACHE = "wanderquest-v3-3";
 const SHELL = ["./", "index.html", "styles.css", "app.js", "data.js", "manifest.json", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", e => {
@@ -14,7 +14,8 @@ self.addEventListener("fetch", e => {
   const url = new URL(req.url);
   if (url.origin === location.origin) {
     // App files: use the network when online so updates show up, fall back to cache offline.
-    e.respondWith(fetch(req).then(res => {
+    // "no-cache" asks GitHub whether the file changed, so updates show up on the next visit.
+    e.respondWith(fetch(req, { cache: "no-cache" }).then(res => {
       const copy = res.clone();
       caches.open(CACHE).then(c => c.put(req, copy));
       return res;
