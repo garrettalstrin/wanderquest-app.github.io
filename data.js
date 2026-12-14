@@ -79,7 +79,7 @@ window.WQ_DATA = {
           "subtitle": "360° Sunset Viewpoint",
           "category": "Scenic View",
           "points": 150,
-          "image": "https://images.unsplash.com/photo-1564221710304-0b37c8b9d729?auto=format&fit=crop&w=800&q=80",
+          "image": "https://images.unsplash.com/photo-1767362667517-1a3a6dc3d983?auto=format&fit=crop&w=800&q=80",
           "lat": 41.4193,
           "lng": 2.1916
         },
@@ -89,7 +89,7 @@ window.WQ_DATA = {
           "subtitle": "Gateway to Ciutadella",
           "category": "Monument",
           "points": 75,
-          "image": "https://images.unsplash.com/photo-1539037116277-4db20889f2d4?auto=format&fit=crop&w=800&q=80",
+          "image": "https://images.unsplash.com/photo-1583395838144-09c70d270bda?auto=format&fit=crop&w=800&q=80",
           "lat": 41.391,
           "lng": 2.1806
         },
@@ -99,7 +99,7 @@ window.WQ_DATA = {
           "subtitle": "Mosaic Wonderland",
           "category": "World Heritage",
           "points": 100,
-          "image": "https://images.unsplash.com/photo-1511527661048-7fe73d85e9a4?auto=format&fit=crop&w=800&q=80",
+          "image": "https://images.unsplash.com/photo-1654684784883-3423612c0629?auto=format&fit=crop&w=800&q=80",
           "lat": 41.4145,
           "lng": 2.1527
         },
@@ -109,7 +109,7 @@ window.WQ_DATA = {
           "subtitle": "Hill of History & Views",
           "category": "Cultural District",
           "points": 125,
-          "image": "https://images.unsplash.com/photo-1579282240050-352db0a14c21?auto=format&fit=crop&w=800&q=80",
+          "image": "https://images.unsplash.com/photo-1791550993546-7868a32f9e9a?auto=format&fit=crop&w=800&q=80",
           "lat": 41.3634,
           "lng": 2.1664
         },
@@ -119,7 +119,7 @@ window.WQ_DATA = {
           "subtitle": "Heart of the Gothic Quarter",
           "category": "Historic Architecture",
           "points": 75,
-          "image": "https://images.unsplash.com/photo-1568084680786-a84f91d1153c?auto=format&fit=crop&w=800&q=80",
+          "image": "https://images.unsplash.com/photo-1764692866498-a20b602b57e8?auto=format&fit=crop&w=800&q=80",
           "lat": 41.384,
           "lng": 2.1762
         }
@@ -133,7 +133,7 @@ window.WQ_DATA = {
       "lat": 51.5074,
       "lng": -0.1278,
       "station": "London St Pancras",
-      "airport": "LON",
+      "airport": "LHR",
       "spots": [
         {
           "id": "big-ben",
@@ -151,7 +151,7 @@ window.WQ_DATA = {
           "subtitle": "Victorian Suspension Masterpiece",
           "category": "Engineering Wonder",
           "points": 100,
-          "image": "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=800&q=80",
+          "image": "https://images.unsplash.com/photo-1533929736458-ca588d08c8be?auto=format&fit=crop&w=800&q=80",
           "lat": 51.5055,
           "lng": -0.0754
         },
@@ -161,7 +161,7 @@ window.WQ_DATA = {
           "subtitle": "Royal Residence & Guard",
           "category": "Royal Heritage",
           "points": 125,
-          "image": "https://images.unsplash.com/photo-1587974928442-77dc3e0dba72?auto=format&fit=crop&w=800&q=80",
+          "image": "https://images.unsplash.com/photo-1775120061140-f48517f21196?auto=format&fit=crop&w=800&q=80",
           "lat": 51.5014,
           "lng": -0.1419
         },
@@ -181,7 +181,7 @@ window.WQ_DATA = {
           "subtitle": "Ancient History & Glass Dome",
           "category": "Cultural Treasury",
           "points": 75,
-          "image": "https://images.unsplash.com/photo-1574958269340-fa927503f3dd?auto=format&fit=crop&w=800&q=80",
+          "image": "https://images.unsplash.com/photo-1765969933751-87ce26489579?auto=format&fit=crop&w=800&q=80",
           "lat": 51.5194,
           "lng": -0.127
         },
@@ -191,7 +191,7 @@ window.WQ_DATA = {
           "subtitle": "Lions, Fountains & National Gallery",
           "category": "Public Plaza",
           "points": 75,
-          "image": "https://images.unsplash.com/photo-1533929736458-ca588d08c8be?auto=format&fit=crop&w=800&q=80",
+          "image": "https://images.unsplash.com/photo-1668860707686-b51826f68e69?auto=format&fit=crop&w=800&q=80",
           "lat": 51.508,
           "lng": -0.1281
         }
@@ -233,7 +233,7 @@ window.WQ_DATA = {
           "subtitle": "2,000-Year-Old Concrete Dome",
           "category": "Ancient Architecture",
           "points": 100,
-          "image": "https://images.unsplash.com/photo-1542820229-081e0c12af0b?auto=format&fit=crop&w=800&q=80",
+          "image": "https://images.unsplash.com/photo-1614354987493-a010f414d0d1?auto=format&fit=crop&w=800&q=80",
           "lat": 41.8986,
           "lng": 12.4769
         },
@@ -263,7 +263,7 @@ window.WQ_DATA = {
           "subtitle": "Cradle of the Roman Empire",
           "category": "Archaeological Park",
           "points": 100,
-          "image": "https://images.unsplash.com/photo-1515542622106-78bda8ba0e5b?auto=format&fit=crop&w=800&q=80",
+          "image": "https://images.unsplash.com/photo-1787935114027-848b4ba74930?auto=format&fit=crop&w=800&q=80",
           "lat": 41.8925,
           "lng": 12.4853
         }
@@ -305,7 +305,7 @@ window.WQ_DATA = {
           "subtitle": "Arcaded Heart of Hapsburg Madrid",
           "category": "Historic Plaza",
           "points": 75,
-          "image": "https://images.unsplash.com/photo-1543783207-ec64e4d95325?auto=format&fit=crop&w=800&q=80",
+          "image": "https://images.unsplash.com/photo-1604506341132-5b3f43009c3e?auto=format&fit=crop&w=800&q=80",
           "lat": 40.4154,
           "lng": -3.7074
         },
@@ -315,7 +315,7 @@ window.WQ_DATA = {
           "subtitle": "Velázquez, Goya & Spanish Masters",
           "category": "Fine Arts",
           "points": 100,
-          "image": "https://images.unsplash.com/photo-1583037189850-1921ae7c6c22?auto=format&fit=crop&w=800&q=80",
+          "image": "https://images.unsplash.com/photo-1651902519299-9eaf6548b364?auto=format&fit=crop&w=800&q=80",
           "lat": 40.4138,
           "lng": -3.6921
         },
@@ -325,7 +325,7 @@ window.WQ_DATA = {
           "subtitle": "Triumphal Gate of the Capital",
           "category": "Monument",
           "points": 75,
-          "image": "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80",
+          "image": "https://images.unsplash.com/photo-1625415111994-c5cde8763159?auto=format&fit=crop&w=800&q=80",
           "lat": 40.42,
           "lng": -3.6887
         },
@@ -335,7 +335,7 @@ window.WQ_DATA = {
           "subtitle": "Ancient Egyptian Sunset Overlook",
           "category": "Ancient Antiquity",
           "points": 125,
-          "image": "https://images.unsplash.com/photo-1509824227185-9c5a01ceba0d?auto=format&fit=crop&w=800&q=80",
+          "image": "https://images.unsplash.com/photo-1668089419686-747e094e8d71?auto=format&fit=crop&w=800&q=80",
           "lat": 40.424,
           "lng": -3.7178
         }
@@ -377,7 +377,7 @@ window.WQ_DATA = {
           "subtitle": "Monument of the Champs-Élysées",
           "category": "National Monument",
           "points": 100,
-          "image": "https://images.unsplash.com/photo-1509114397022-ed747cca3f65?auto=format&fit=crop&w=800&q=80",
+          "image": "https://images.unsplash.com/photo-1472387259309-05275df25574?auto=format&fit=crop&w=800&q=80",
           "lat": 48.8738,
           "lng": 2.295
         },
@@ -407,7 +407,7 @@ window.WQ_DATA = {
           "subtitle": "Mausoleum of French Legends",
           "category": "Neoclassical Heritage",
           "points": 75,
-          "image": "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&q=80",
+          "image": "https://images.unsplash.com/photo-1565200380227-ede88b62b5a0?auto=format&fit=crop&w=800&q=80",
           "lat": 48.8462,
           "lng": 2.3464
         }
@@ -439,7 +439,7 @@ window.WQ_DATA = {
           "subtitle": "Secret Annex & Living History",
           "category": "Historic Memorial",
           "points": 125,
-          "image": "https://images.unsplash.com/photo-1512470876302-972faa2aa9a4?auto=format&fit=crop&w=800&q=80",
+          "image": "https://images.unsplash.com/photo-1539185839926-760b10928767?auto=format&fit=crop&w=800&q=80",
           "lat": 52.3752,
           "lng": 4.884
         },
@@ -459,7 +459,7 @@ window.WQ_DATA = {
           "subtitle": "The Historical Center",
           "category": "Historic Plaza",
           "points": 75,
-          "image": "https://images.unsplash.com/photo-1576495199011-eb94736d05d6?auto=format&fit=crop&w=800&q=80",
+          "image": "https://images.unsplash.com/photo-1685450127900-968eabfa3cc9?auto=format&fit=crop&w=800&q=80",
           "lat": 52.3731,
           "lng": 4.8936
         },
@@ -469,7 +469,7 @@ window.WQ_DATA = {
           "subtitle": "Amsterdam's Vibrant Green Heart",
           "category": "Urban Park",
           "points": 75,
-          "image": "https://images.unsplash.com/photo-1584003564911-a7a321c84e1c?auto=format&fit=crop&w=800&q=80",
+          "image": "https://images.unsplash.com/photo-1746720828779-ac7ce59be31b?auto=format&fit=crop&w=800&q=80",
           "lat": 52.358,
           "lng": 4.8686
         }
@@ -491,7 +491,7 @@ window.WQ_DATA = {
           "subtitle": "Brunelleschi's Marvelous Dome",
           "category": "Renaissance Wonder",
           "points": 150,
-          "image": "https://images.unsplash.com/photo-1543429776-2782fc8e1acd?auto=format&fit=crop&w=800&q=80",
+          "image": "https://images.unsplash.com/photo-1541370976299-4d24ebbc9077?auto=format&fit=crop&w=800&q=80",
           "lat": 43.7731,
           "lng": 11.256
         },
@@ -511,7 +511,7 @@ window.WQ_DATA = {
           "subtitle": "Sunset Over the Tuscan Skyline",
           "category": "Scenic Panorama",
           "points": 125,
-          "image": "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=80",
+          "image": "https://images.unsplash.com/photo-1693211064686-df121f6528ce?auto=format&fit=crop&w=800&q=80",
           "lat": 43.7629,
           "lng": 11.265
         },
@@ -521,7 +521,7 @@ window.WQ_DATA = {
           "subtitle": "Birthplace of the Italian Renaissance",
           "category": "Fine Arts",
           "points": 100,
-          "image": "https://images.unsplash.com/photo-1541370976299-4d24ebbc9077?auto=format&fit=crop&w=800&q=80",
+          "image": "https://images.unsplash.com/photo-1579748048451-365c9c9bfbc1?auto=format&fit=crop&w=800&q=80",
           "lat": 43.7678,
           "lng": 11.2553
         }
@@ -543,7 +543,7 @@ window.WQ_DATA = {
           "subtitle": "Gothic Statues on the Vltava",
           "category": "Historic Monument",
           "points": 125,
-          "image": "https://images.unsplash.com/photo-1541849546-216549ae216d?auto=format&fit=crop&w=800&q=80",
+          "image": "https://images.unsplash.com/photo-1592906209472-a36b1f3782ef?auto=format&fit=crop&w=800&q=80",
           "lat": 50.0865,
           "lng": 14.4114
         },
@@ -553,7 +553,7 @@ window.WQ_DATA = {
           "subtitle": "Ancient Royal Citadel",
           "category": "World Heritage Complex",
           "points": 150,
-          "image": "https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=800&q=80",
+          "image": "https://images.unsplash.com/photo-1763274939541-04068c68c803?auto=format&fit=crop&w=800&q=80",
           "lat": 50.091,
           "lng": 14.4016
         },
@@ -563,7 +563,7 @@ window.WQ_DATA = {
           "subtitle": "Medieval Mechanical Wonder",
           "category": "Historic Wonder",
           "points": 100,
-          "image": "https://images.unsplash.com/photo-1563298723-dcfebaa392e3?auto=format&fit=crop&w=800&q=80",
+          "image": "https://images.unsplash.com/photo-1715386193883-c0120023ebff?auto=format&fit=crop&w=800&q=80",
           "lat": 50.0875,
           "lng": 14.4213
         },
@@ -573,7 +573,7 @@ window.WQ_DATA = {
           "subtitle": "Prague's Mini Eiffel Tower",
           "category": "Panoramic Viewpoint",
           "points": 75,
-          "image": "https://images.unsplash.com/photo-1592906209472-a36b1f3782ef?auto=format&fit=crop&w=800&q=80",
+          "image": "https://images.unsplash.com/photo-1785420712044-e40a9618da23?auto=format&fit=crop&w=800&q=80",
           "lat": 50.0835,
           "lng": 14.3951
         }

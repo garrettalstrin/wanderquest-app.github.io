@@ -15,14 +15,14 @@
   /* ---------------- State ---------------- */
   // plan: [spotId], visits: { spotId: { ts, verified, distance, points, memoryId } },
   // memories: [{ id, ts, title, place, cityId, spotId, caption, photoId, verified }]
-  let state = { plan: [], visits: {}, memories: [] };
+  let state = { plan: [], visits: {}, memories: [], travelFrom: "" };
 
   function load() {
     try {
       const raw = localStorage.getItem(STORE_KEY);
       if (raw) {
         const s = JSON.parse(raw);
-        state = { plan: s.plan || [], visits: s.visits || {}, memories: s.memories || [] };
+        state = { plan: s.plan || [], visits: s.visits || {}, memories: s.memories || [], travelFrom: s.travelFrom || "" };
       }
     } catch (e) { /* storage unavailable: start empty */ }
   }
@@ -254,12 +254,9 @@
     document.title = `${c.name} · WanderQuest`;
     const hero = c.spots[0] && c.spots[0].image;
     const q = encodeURIComponent;
-    const links = [
-      ["Trains", `https://www.thetrainline.com/en/train-times/${q(c.name.toLowerCase())}`],
-      ["Trains & buses", `https://www.omio.com/search?destination=${q(c.name)}`],
-      ["Flights", `https://www.skyscanner.net/transport/flights-to/${(c.airport || "").toLowerCase()}/`],
-      ["Map", `https://www.google.com/maps/search/?api=1&query=${q(c.name + ", " + c.country)}`]
-    ].map(([label, href]) => `<a class="chip" href="${href}" target="_blank" rel="noopener">${label}</a>`).join("");
+    const links = `
+      <a class="chip chip-strong" href="#/travel/${c.id}">Getting to ${esc(c.name)}</a>
+      <a class="chip" href="https://www.google.com/maps/search/?api=1&query=${q(c.name + ", " + c.country)}" target="_blank" rel="noopener">Map</a>`;
 
     const spots = c.spots.map(s => `
       <li class="spot">
@@ -277,9 +274,92 @@
         <h1>${esc(c.name)}</h1>
         <p>${c.flag} ${esc(c.country)}${seen ? ` — ${seen} of ${c.spots.length} visited` : ""}</p>
       </div>
-      <div class="links" aria-label="Getting there">${links}</div>
+      <div class="links">${links}</div>
       <h2 class="section-title">Landmarks <span class="count">${c.spots.length}</span></h2>
       <ul class="spots">${spots}</ul>`;
+  }
+
+  function cityOptions(selected, placeholder) {
+    return `<option value="" ${selected ? "" : "selected"}>${placeholder}</option>` + DATA.countries.map(country => `
+      <optgroup label="${country.flag} ${esc(country.name)}">
+        ${country.cities.map(cid => `<option value="${cid}" ${cid === selected ? "selected" : ""}>${esc(CITIES[cid].name)}</option>`).join("")}
+      </optgroup>`).join("");
+  }
+
+  function travelLinks(a, b) {
+    const slug = c => c.name.toLowerCase();
+    const enc = encodeURIComponent;
+    return [
+      { title: "Compare every way to go", note: "Trains, buses and flights side by side", site: "Rome2Rio",
+        href: `https://www.rome2rio.com/s/${enc(a.name)}/${enc(b.name)}`, icon: "compare" },
+      { title: "Trains", note: "Times and tickets", site: "Trainline",
+        href: `https://www.thetrainline.com/en/train-times/${enc(slug(a))}-to-${enc(slug(b))}`, icon: "train" },
+      { title: "Trains and buses", note: "Often the cheapest seats", site: "Omio",
+        href: `https://www.omio.com/trains/${enc(slug(a))}/${enc(slug(b))}`, icon: "bus" },
+      { title: "Flights", note: `${a.airport} to ${b.airport}`, site: "Skyscanner",
+        href: `https://www.skyscanner.net/routes/${a.airport.toLowerCase()}/${b.airport.toLowerCase()}/${enc(slug(a))}-to-${enc(slug(b))}.html`, icon: "plane" }
+    ];
+  }
+
+  const TRAVEL_ICON = {
+    compare: '<path d="M4 8h13l-3-3M20 16H7l3 3"/>',
+    train: '<rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 11h12M9 17l-2 4M15 17l2 4"/>',
+    bus: '<rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 11h16M7 17v3M17 17v3"/>',
+    plane: '<path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>'
+  };
+
+  function viewTravel(toId) {
+    setTab("travel");
+    document.title = "Travel · WanderQuest";
+    const to = CITIES[toId] ? toId : "";
+    let from = state.travelFrom && state.travelFrom !== to ? state.travelFrom : "";
+
+    main.innerHTML = `
+      <header class="page-head">
+        <h1>Getting there</h1>
+        <p>Pick where you're leaving from and where you're going. We'll open the booking sites with your trip filled in.</p>
+      </header>
+      <div class="route-form">
+        <label class="field"><span>From</span>
+          <div class="select-wrap"><select id="t-from">${cityOptions(from, "Choose a city")}</select></div>
+        </label>
+        <button class="swap" id="t-swap" type="button" aria-label="Swap From and To">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16M8 4L4 8M8 4l4 4M16 20V4M16 20l-4-4M16 20l4-4"/></svg>
+        </button>
+        <label class="field"><span>To</span>
+          <div class="select-wrap"><select id="t-to">${cityOptions(to, "Choose a city")}</select></div>
+        </label>
+      </div>
+      <div id="t-results"></div>`;
+
+    const fromSel = $("#t-from"), toSel = $("#t-to"), out = $("#t-results");
+    function render() {
+      const a = CITIES[fromSel.value], b = CITIES[toSel.value];
+      if (a) { state.travelFrom = a.id; save(); }
+      if (!a || !b) {
+        out.innerHTML = `<p class="fineprint" style="padding-top:18px">${!a && !b ? "Choose both cities to see your options." : !a ? "Now choose where you're leaving from." : "Now choose where you're going."}</p>`;
+        return;
+      }
+      if (a.id === b.id) {
+        out.innerHTML = `<p class="fineprint" style="padding-top:18px">From and To are the same city. Choose a different destination.</p>`;
+        return;
+      }
+      out.innerHTML = `
+        <h2 class="route-title">${a.flag} ${esc(a.name)} <span>to</span> ${b.flag} ${esc(b.name)}</h2>
+        <ul class="travel-links">${travelLinks(a, b).map(l => `
+          <li><a href="${l.href}" target="_blank" rel="noopener">
+            <span class="t-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${TRAVEL_ICON[l.icon]}</svg></span>
+            <span class="t-text"><strong>${esc(l.title)}</strong><small>${esc(l.note)}</small></span>
+            <span class="t-site">${esc(l.site)}</span>
+          </a></li>`).join("")}
+        </ul>
+        <p class="fineprint">Prices and times are on each booking site. These links open in a new tab.</p>
+        <div class="data-tools"><a class="btn line" href="#/city/${b.id}">See ${esc(b.name)} landmarks</a></div>`;
+    }
+    fromSel.onchange = render;
+    toSel.onchange = render;
+    $("#t-swap").onclick = () => { const f = fromSel.value; fromSel.value = toSel.value; toSel.value = f; render(); };
+    render();
   }
 
   function viewPlan() {
@@ -656,7 +736,7 @@
         const blob = await (await fetch(url)).blob();
         await putPhoto(id, blob);
       }
-      state = { plan: data.state.plan || [], visits: data.state.visits || {}, memories: data.state.memories || [] };
+      state = { plan: data.state.plan || [], visits: data.state.visits || {}, memories: data.state.memories || [], travelFrom: data.state.travelFrom || "" };
       urlCache.clear();
       save(); rerender();
       toast("Backup restored");
@@ -684,6 +764,7 @@
     document.body.classList.remove("on-photo");
     if (page === "city") viewCity(arg);
     else if (page === "plan") viewPlan();
+    else if (page === "travel") viewTravel(arg);
     else if (page === "journal") viewJournal();
     else viewExplore();
     if (changed) { window.scrollTo(0, 0); }
