@@ -178,35 +178,73 @@
     });
   }
 
+  /* Rotating city photos behind the Explore screen */
+  let slideTimer = null;
+  function stopSlides() { if (slideTimer) { clearInterval(slideTimer); slideTimer = null; } }
+  const bigPhoto = url => url.replace(/w=\d+/, "w=1600");
+
   function viewExplore() {
     setTab("explore");
-    document.title = "Explore · WanderQuest";
-    const countries = DATA.countries.map(country => {
-      const rows = country.cities.map(cid => {
-        const c = CITIES[cid];
-        const dots = c.spots.map(s => {
-          const cls = state.visits[s.id] ? "visited" : state.plan.includes(s.id) ? "planned" : "";
-          return `<i class="${cls}"></i>`;
-        }).join("");
-        const seen = c.spots.filter(s => state.visits[s.id]).length;
-        return `
-          <a class="city-row" href="#/city/${c.id}">
-            <div>
-              <div class="name">${esc(c.name)}</div>
-              <div class="meta">${seen ? `${seen} of ${c.spots.length} landmarks visited` : `${c.spots.length} landmarks`}</div>
-            </div>
-            <div class="progress-dots" aria-hidden="true">${dots}</div>
-          </a>`;
-      }).join("");
-      return `<div class="country"><div class="country-name">${country.flag} ${esc(country.name)}</div>${rows}</div>`;
-    }).join("");
+    document.title = "WanderQuest";
+    const slides = DATA.countries.flatMap(co => co.cities.map(cid => CITIES[cid]));
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    const groups = DATA.countries.map(country => `
+      <optgroup label="${country.flag} ${esc(country.name)}">
+        ${country.cities.map(cid => {
+          const c = CITIES[cid];
+          const seen = c.spots.filter(s => state.visits[s.id]).length;
+          return `<option value="${c.id}">${esc(c.name)}${seen ? ` — ${seen} of ${c.spots.length} visited` : ""}</option>`;
+        }).join("")}
+      </optgroup>`).join("");
+
+    document.body.classList.add("on-photo");
     main.innerHTML = `
-      <header class="page-head">
-        <h1>Where to next?</h1>
-        <p>Pick a city to see its landmarks. Add the ones you want to see to your plan.</p>
-      </header>
-      ${countries}`;
+      <section class="explore">
+        <div class="slides" aria-hidden="true">
+          <div class="slide is-on"></div><div class="slide"></div>
+        </div>
+        <div class="explore-inner">
+          <p class="brand">WanderQuest</p>
+          <h1>Where to next?</h1>
+          <p class="explore-lede">Choose a city to see its landmarks, plan your visits and collect stamps.</p>
+          <label class="picker">
+            <span class="visually-hidden">City</span>
+            <select id="city-pick">
+              <option value="" disabled selected>Choose a city</option>
+              ${groups}
+            </select>
+          </label>
+          <button class="btn go-city block" id="go-city" disabled>See landmarks</button>
+        </div>
+        <a class="slide-caption" id="slide-caption" href="#/explore"></a>
+      </section>`;
+
+    const layers = main.querySelectorAll(".slide");
+    const caption = $("#slide-caption");
+    let i = Math.floor(Math.random() * slides.length), front = 0;
+    function show(n, instant) {
+      const c = slides[n];
+      const next = layers[instant ? front : 1 - front];
+      next.style.backgroundImage = `url('${bigPhoto(c.spots[0].image)}')`;
+      if (!instant) { layers[front].classList.remove("is-on"); next.classList.add("is-on"); front = 1 - front; }
+      caption.textContent = `${c.flag} ${c.name}, ${c.country}`;
+      caption.href = `#/city/${c.id}`;
+      caption.setAttribute("aria-label", `Photo: ${c.name}. Open ${c.name}`);
+      // warm up the next photo so the fade never shows a blank
+      const after = slides[(n + 1) % slides.length];
+      new Image().src = bigPhoto(after.spots[0].image);
+    }
+    show(i, true);
+    stopSlides();
+    if (!reduceMotion) slideTimer = setInterval(() => { i = (i + 1) % slides.length; show(i); }, 6000);
+
+    const pick = $("#city-pick"), goBtn = $("#go-city");
+    pick.onchange = () => {
+      goBtn.disabled = !pick.value;
+      if (pick.value) goBtn.textContent = `See ${CITIES[pick.value].name}`;
+    };
+    goBtn.onclick = () => pick.value && go(`#/city/${pick.value}`);
   }
 
   function viewCity(id) {
@@ -642,6 +680,8 @@
     const [, page, arg] = h.split("/");
     const changed = h !== lastRoute;
     lastRoute = h;
+    stopSlides();
+    document.body.classList.remove("on-photo");
     if (page === "city") viewCity(arg);
     else if (page === "plan") viewPlan();
     else if (page === "journal") viewJournal();
