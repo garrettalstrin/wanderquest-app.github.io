@@ -1,7 +1,7 @@
 # WanderQuest
 
 A travel journal web app for students studying abroad in Europe, and for older adults
-who want to document and collage their trips. Users plan landmarks, check in when they
+who want to document and collage their trips. Users plan landmarks, mark them visited ("I'm here") when they
 get there, collect city stamps, keep a photo journal, and find trains, buses and flights.
 
 Live site: https://zalstrin-cell.github.io/wanderquest/
@@ -12,7 +12,7 @@ Repo: https://github.com/zalstrin-cell/wanderquest (public, GitHub Pages from `m
 Plain HTML, CSS and JavaScript. No framework, no build step, no backend.
 
 - `index.html` – shell: tab bar (Home, Plan, Travel, Passport), bottom sheet, toast
-- `app.js` – everything else: hash router, views, sheets, check-ins, journal, backup
+- `app.js` – everything else: hash router, views, sheets, visits, journal, backup
 - `data.js` – `window.WQ_DATA`: 10 countries, 12 cities, 63 landmarks (coords, points, photo).
   Each city also has `code`, `accent`, `tz`, `lang`, `phrases`, `money`, `plugs`, `sos`.
 - `styles.css` – all styling; design tokens at the top of the file
@@ -26,7 +26,7 @@ Routes: `#/welcome` (onboarding; `#/welcome/edit` to edit), `#/login`, `#/home` 
 First run: with no profile saved, every route goes to `#/welcome`, a 4-step onboarding
 (sign up → studying abroad or traveling → city: search box or country dropdown that then lists its cities, a one-city country picks it; trip dates for travelers → wishlist; no term question) with a passport
 card that fills in as you type. It ends on `#/home`, the city hub: same sections for every
-city with the city header (name, trip dates or "Studying abroad"; no clock) and the wishlist: places in the home city as photo tiles, then other cities with "Plan trip". No countdown, no check-in buttons on Home.
+city with the city header (name, trip dates or "Studying abroad"; no clock) and the wishlist: places in the home city as photo tiles, then other cities with "Plan trip". No countdown, no "I'm here" buttons on Home. Below the wishlist, "Your countries": visited cities (filled pills) and wishlist cities (dashed pills) grouped by country with a progress bar.
 The approved design is the Claude design canvas "WanderQuest onboarding".
 
 Data lives on the device and, when logged in, in the user's Supabase account:
@@ -54,8 +54,9 @@ Data lives on the device and, when logged in, in the user's Supabase account:
     SMTP sender (e.g. Resend or Brevo) in Supabase → Auth → Emails, then add a reset flow.
   - Free projects pause after a week with no activity; restore from the dashboard.
 
+- **Wording:** never say "check in" in the app. The button is "I'm here"; everywhere else say "visited".
 - **Nothing fake.** The old Antigravity version faked landmark recognition, weather and
-  ticket prices. Don't reintroduce made-up data. Check-ins are verified by real GPS
+  ticket prices. Don't reintroduce made-up data. Visits ("I'm here") are verified by real GPS
   (within 300 m, see `CHECKIN_RADIUS_M`); unverified visits are logged with no points.
 - **No in-app prices.** We decided against scraping booking sites or using paid price
   APIs. The Travel page links out to Google Flights, Skyscanner, Omio, Trainline and
@@ -63,7 +64,10 @@ Data lives on the device and, when logged in, in the user's Supabase account:
 - **Accessible for older users.** Base text is 18px, buttons at least 48–56px tall,
   high contrast, plain-language labels, `prefers-reduced-motion` respected.
 - **Design:** clean and minimal, Bricolage Grotesque, navy ink (`--ink #172033`),
-  route blue, stamp green. The Explore screen has rotating full-screen city photos
+  route blue, stamp green. Pages sit on a tinted background (`--tint #eef1f6`) with white
+  cards; the current tab has a dark pill. City colors (`accent` in `data.js`) are jewel tones;
+  no browns, oranges or mustard. Stamps use the city's accent. Travel is a dark "boarding
+  pass"; Passport has a dark cover; city pages show landmarks as a photo grid. The Explore screen has rotating full-screen city photos
   behind a single city dropdown grouped by country.
 - **Photos:** Unsplash only (free licence, no credit needed). Every landmark photo was
   checked by eye to show the right place. If you change one, look at it first.
@@ -80,7 +84,7 @@ Data lives on the device and, when logged in, in the user's Supabase account:
 5. Check the live site, not just a local copy.
 
 To preview locally: `python3 -m http.server 8000` in this folder, then open
-http://localhost:8000. Location check-ins need HTTPS or localhost.
+http://localhost:8000. Location checks need HTTPS or localhost.
 
 ## Known gaps / ideas
 

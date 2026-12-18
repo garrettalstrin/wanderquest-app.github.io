@@ -1,4 +1,4 @@
-/* WanderQuest: plan landmarks, check in when you're there, keep a journal. */
+/* WanderQuest: plan landmarks, mark them visited when you're there, keep a journal. */
 (function () {
   "use strict";
 
@@ -9,8 +9,7 @@
 
   const CHECKIN_RADIUS_M = 300;
   const STORE_KEY = "wanderquest.v3";
-  const INKS = ["#2f5bea", "#17845b", "#9b2c2c", "#6b3fa0", "#a85a14", "#0f6e7a", "#b0306a", "#172033"];
-  const cityInk = id => INKS[Object.keys(CITIES).indexOf(id) % INKS.length];
+  const cityInk = id => (CITIES[id] && CITIES[id].accent) || "#172033"; // stamps use each city's own color
 
   /* ---------------- State ---------------- */
   // plan: [spotId], visits: { spotId: { ts, verified, distance, points, memoryId } },
@@ -284,29 +283,39 @@
     document.title = `${c.name} · WanderQuest`;
     const hero = c.spots[0] && c.spots[0].image;
     const q = encodeURIComponent;
-    const links = `
-      <a class="chip chip-strong" href="#/travel/${c.id}">Getting to ${esc(c.name)}</a>
-      <a class="chip" href="https://www.google.com/maps/search/?api=1&query=${q(c.name + ", " + c.country)}" target="_blank" rel="noopener">Map</a>`;
-
-    const spots = c.spots.map(s => `
-      <li class="spot">
-        <a class="spot-link" href="#/city/${c.id}" data-spot="${s.id}">
-          <img src="${esc(s.image)}" alt="" loading="lazy">
-          <div><h3>${esc(s.name)}</h3><div class="sub">${esc(s.subtitle)}</div></div>
-          ${visitStatus(s.id)}
-        </a>
-      </li>`).join("");
     const seen = c.spots.filter(s => state.visits[s.id]).length;
+    const pct = Math.round(seen / c.spots.length * 100);
+    const tiles = c.spots.map(s => {
+      const v = state.visits[s.id];
+      const chip = v ? `<span class="ctile-chip is-done">Visited</span>` : state.plan.includes(s.id) ? `<span class="ctile-chip">Planned</span>` : "";
+      const pts = v ? (v.points ? `${v.points} pts earned` : "Visited, no points") : `${s.points} pts`;
+      return `<button class="ctile" data-spot="${s.id}">
+          <img src="${esc(s.image)}" alt="" loading="lazy">${chip}
+          <span class="ctile-text"><strong>${esc(s.name)}</strong><small>${pts}</small></span>
+        </button>`;
+    }).join("");
 
     main.innerHTML = `
-      <div class="city-hero" style="background-image:url('${esc(hero)}')">
-        <a class="back" href="#/explore" aria-label="Back to all cities">${ICON.back}</a>
-        <h1>${esc(c.name)}</h1>
-        <p>${c.flag} ${esc(c.country)}${seen ? ` — ${seen} of ${c.spots.length} visited` : ""}</p>
-      </div>
-      <div class="links">${links}</div>
-      <h2 class="section-title">Landmarks <span class="count">${c.spots.length}</span></h2>
-      <ul class="spots">${spots}</ul>`;
+      <div class="cpage" style="--acc:${c.accent}">
+        <div class="chero">
+          ${hero ? `<img src="${esc(bigPhoto(hero))}" alt="" aria-hidden="true">` : ""}
+          <a class="back" href="#/explore" aria-label="Back to all cities">${ICON.back}</a>
+          <div class="chero-text">
+            <span>${esc(c.country)}</span>
+            <h1>${esc(c.name)}</h1>
+            <div class="chero-prog"><span class="pbar pbar-light" aria-hidden="true"><i style="width:${pct}%"></i></span><b>${seen} of ${c.spots.length} visited</b></div>
+          </div>
+        </div>
+        <div class="cactions">
+          <a class="cbtn cbtn-dark" href="#/travel/${c.id}"><svg viewBox="0 0 24 24" aria-hidden="true">${TRAVEL_ICON.train}</svg>Getting here</a>
+          <a class="cbtn" href="https://www.google.com/maps/search/?api=1&query=${q(c.name + ", " + c.country)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Map</a>
+        </div>
+        <div class="cfacts"><span>${esc(c.money)}</span><span>Plugs: ${esc(c.plugs.replace(/^Type /, ""))}</span><span>Emergency ${esc(c.sos)}</span></div>
+        <section class="ccard">
+          <h2>Landmarks <span>${c.spots.length}</span></h2>
+          <div class="cgrid">${tiles}</div>
+        </section>
+      </div>`;
   }
 
   function cityOptions(selected, placeholder) {
@@ -351,154 +360,70 @@
     document.title = "Travel · WanderQuest";
     const to = CITIES[toId] ? toId : "";
     let from = state.travelFrom && state.travelFrom !== to ? state.travelFrom : "";
+    const swapIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>';
 
     main.innerHTML = `
-      <header class="page-head">
-        <h1>Getting there</h1>
-        <p>Pick where you're leaving from and where you're going. We'll open trusted booking sites with your trip filled in.</p>
-      </header>
-      <div class="route-form">
-        <label class="field"><span>From</span>
-          <div class="select-wrap"><select id="t-from">${cityOptions(from, "Choose a city")}</select></div>
-        </label>
-        <button class="swap" id="t-swap" type="button" aria-label="Swap From and To">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16M8 4L4 8M8 4l4 4M16 20V4M16 20l-4-4M16 20l4-4"/></svg>
-        </button>
-        <label class="field"><span>To</span>
-          <div class="select-wrap"><select id="t-to">${cityOptions(to, "Choose a city")}</select></div>
-        </label>
-      </div>
-      <div id="t-results"></div>`;
+      <div class="tpage">
+        <h1 class="tpage-h1">Getting there</h1>
+        <section class="pass" aria-label="Your route">
+          <div class="pass-top">
+            <label class="pass-end">
+              <span class="pass-label">From</span>
+              <b class="pass-code" id="p-from"></b>
+              <span class="pass-sel"><select id="t-from" aria-label="Leaving from">${cityOptions(from, "Choose a city")}</select></span>
+            </label>
+            <button class="pass-swap" id="t-swap" type="button" aria-label="Swap From and To">${swapIcon}</button>
+            <label class="pass-end pass-to">
+              <span class="pass-label">To</span>
+              <b class="pass-code" id="p-to"></b>
+              <span class="pass-sel"><select id="t-to" aria-label="Going to">${cityOptions(to, "Choose a city")}</select></span>
+            </label>
+          </div>
+          <div class="pass-tear" aria-hidden="true"></div>
+          <label class="pass-date"><span class="pass-label">Date (optional)</span>
+            <input type="date" id="t-date" value="${travelDate}" min="${isoDay(0)}"></label>
+        </section>
+        <div id="t-results"></div>
+      </div>`;
 
-    const fromSel = $("#t-from"), toSel = $("#t-to"), out = $("#t-results");
+    const fromSel = $("#t-from"), toSel = $("#t-to"), dateIn = $("#t-date"), out = $("#t-results");
+    const code = (el, c) => { el.textContent = c ? c.code : "—"; el.style.color = c ? `color-mix(in srgb, ${c.accent} 45%, #fff)` : ""; };
     function render() {
       const a = CITIES[fromSel.value], b = CITIES[toSel.value];
+      code($("#p-from"), a); code($("#p-to"), b);
       if (a) { state.travelFrom = a.id; save(); }
-      if (!a || !b) {
-        out.innerHTML = `<p class="fineprint" style="padding-top:18px">${!a && !b ? "Choose both cities to see your options." : !a ? "Now choose where you're leaving from." : "Now choose where you're going."}</p>`;
+      if (!a || !b || a.id === b.id) {
+        out.innerHTML = `<p class="tnote">${a && b ? "From and To are the same city. Choose a different destination." : !a && !b ? "Choose both cities to see your options." : !a ? "Now choose where you're leaving from." : "Now choose where you're going."}</p>`;
         return;
       }
-      if (a.id === b.id) {
-        out.innerHTML = `<p class="fineprint" style="padding-top:18px">From and To are the same city. Choose a different destination.</p>`;
-        return;
-      }
+      const L = travelLinks(a, b, dateIn.value);
+      const tile = l => `<a class="ttile" href="${l.href}" target="_blank" rel="noopener"><strong>${esc(l.site)}</strong><small>${esc(l.note)}</small></a>`;
+      const group = (title, icon, tint, items) => `
+        <section class="tgroup">
+          <h2><span class="tgroup-ic" style="background:${tint}"><svg viewBox="0 0 24 24" aria-hidden="true">${TRAVEL_ICON[icon]}</svg></span>${title}</h2>
+          <div class="tgrid">${items.map(tile).join("")}</div>
+        </section>`;
       out.innerHTML = `
-        <h2 class="route-title">${a.flag} ${esc(a.name)} <span>to</span> ${b.flag} ${esc(b.name)}</h2>
-        <div class="prices">
-          <label class="field"><span>Date (optional)</span>
-            <input type="date" id="t-date" value="${travelDate}" min="${isoDay(0)}">
-          </label>
+        ${group("Fly", "plane", "#e6edff", L.filter(l => l.icon === "plane"))}
+        ${group("Train and bus", "train", "#e3f2ea", L.filter(l => l.icon === "train" || l.icon === "bus"))}
+        ${group("Compare every way", "compare", "#f1ebfd", L.filter(l => l.icon === "compare"))}
+        <div class="ttip">
+          <span class="ttip-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 1112 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg></span>
+          <p><b>Not ready to book?</b> Turn on <i>Track prices</i> in Google Flights or <i>Get price alerts</i> in Skyscanner, and they'll email you when the price changes.</p>
         </div>
-        <ul class="travel-links" id="t-links"></ul>
-        <p class="fineprint">Each site compares prices from many airlines, rail and bus companies. Sort by price there to see the cheapest first. Links open in a new tab.</p>
-        <section class="tip-card">
-          <h3>Not ready to book? Watch the price</h3>
-          <p>Google Flights and Skyscanner can email you when the price of this trip changes. It's free; you sign in with their account.</p>
-          <ul>
-            <li><b>Google Flights:</b> turn on <i>Track prices</i> above the results.</li>
-            <li><b>Skyscanner:</b> tap <i>Get price alerts</i> on the results page.</li>
-          </ul>
-        </section>
-        <div class="data-tools"><a class="btn line" href="#/city/${b.id}">See ${esc(b.name)} landmarks</a></div>`;
-      const list = $("#t-links", out), dateIn = $("#t-date", out);
-      const paint = () => {
-        list.innerHTML = travelLinks(a, b, dateIn.value).map(l => `
-          <li><a href="${l.href}" target="_blank" rel="noopener">
-            <span class="t-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${TRAVEL_ICON[l.icon]}</svg></span>
-            <span class="t-text"><strong>${esc(l.title)}</strong><small>${esc(l.note)}</small></span>
-            <span class="t-site">${esc(l.site)}</span>
-          </a></li>`).join("");
-      };
-      dateIn.onchange = () => { travelDate = dateIn.value; paint(); };
-      paint();
+        <a class="tmore" href="#/city/${b.id}">See ${esc(b.name)} landmarks</a>`;
     }
     fromSel.onchange = render;
     toSel.onchange = render;
+    dateIn.onchange = () => { travelDate = dateIn.value; render(); };
     $("#t-swap").onclick = () => { const f = fromSel.value; fromSel.value = toSel.value; toSel.value = f; render(); };
     render();
-  }
-
-  function viewPlan() {
-    setTab("plan");
-    document.title = "Plan · WanderQuest";
-    const home = state.profile && CITIES[state.profile.city] ? state.profile.city : null;
-    const planned = state.plan.map(id => SPOTS[id]).filter(Boolean);
-    // Home city first, then wishlist cities, then any other city with planned places.
-    const order = [...new Set([home, ...state.wishCities, ...planned.map(s => s.cityId)].filter(id => id && CITIES[id]))];
-    const visitedCount = planned.filter(s => state.visits[s.id]).length;
-    const pct = planned.length ? Math.round(visitedCount / planned.length * 100) : 0;
-
-    const cards = order.map(cid => {
-      const c = CITIES[cid];
-      const mine = planned.filter(s => s.cityId === cid);
-      const done = mine.filter(s => state.visits[s.id]).length;
-      const more = c.spots.filter(s => !state.plan.includes(s.id));
-      const cpct = mine.length ? Math.round(done / mine.length * 100) : 0;
-      const banner = more[0] || c.spots[0]; // a photo that isn't already one of the tiles
-      return `
-        <section class="pcity" style="--acc:${c.accent}">
-          <a class="pcity-banner" href="#/city/${c.id}">
-            ${banner ? `<img src="${esc(banner.image)}" alt="" loading="lazy">` : ""}
-            <span class="pcity-text">
-              <small>${cid === home ? "Your city" : `${c.flag} ${esc(c.country)}`}</small>
-              <strong>${esc(c.name)}</strong>
-              <span>${mine.length ? `${done} of ${mine.length} visited` : "Nothing planned yet"}</span>
-            </span>
-            <span class="pbar pbar-light" aria-hidden="true"><i style="width:${cpct}%"></i></span>
-          </a>
-          ${mine.length ? `<div class="hplaces pgrid">${mine.map(sp => `
-            <button class="hplace" data-spot="${sp.id}">
-              <img src="${esc(sp.image)}" alt="" loading="lazy">
-              <span>${esc(sp.name)}</span>
-              ${state.visits[sp.id] ? `<i class="hplace-done">${ICON.check}<b class="visually-hidden">Visited</b></i>` : ""}
-            </button>`).join("")}</div>` : ""}
-          ${more.length || (cid !== home && home) ? `
-            <div class="psub-row">
-              <h3 class="psub">${more.length ? `${mine.length ? "More" : "Ideas"} in ${esc(c.name)}` : ""}</h3>
-              ${cid !== home && home ? `<a class="hplan" href="#/travel/${c.id}" data-from="${home}">Plan trip</a>` : ""}
-            </div>` : ""}
-          ${more.length ? `
-            <div class="psugg">${more.map(sp => `
-              <button class="psugg-item" data-add="${sp.id}" aria-label="Add ${esc(sp.name)} to your plan">
-                <img src="${esc(sp.image)}" alt="" loading="lazy">
-                <span>${esc(sp.name)}</span>
-                <b class="psugg-add">${ICON.plus} Add</b>
-              </button>`).join("")}</div>` : ""}
-        </section>`;
-    }).join("");
-
-    main.innerHTML = `
-      <div class="plan">
-        <header class="plan-head">
-          <h1>Your plan</h1>
-          <div class="plan-stats">
-            <div><b>${planned.length}</b><span>${planned.length === 1 ? "place" : "places"}</span></div>
-            <div><b>${order.length}</b><span>${order.length === 1 ? "city" : "cities"}</span></div>
-            <div><b>${visitedCount}</b><span>visited</span></div>
-          </div>
-          ${planned.length ? `<div class="pbar" role="img" aria-label="${pct}% of planned places visited"><i style="width:${pct}%"></i></div>` : ""}
-        </header>
-        ${cards}
-        <a class="padd-city" href="#/explore"><span class="hplace-plus">${ICON.plus}</span>Add another city</a>
-      </div>`;
-
-    main.querySelectorAll("[data-add]").forEach(b => b.onclick = () => {
-      const id = b.dataset.add;
-      if (!state.plan.includes(id)) state.plan.push(id);
-      save(); viewPlan();
-      toast(`${SPOTS[id].name} added to your plan`);
-    });
-    main.querySelectorAll("[data-from]").forEach(a => a.addEventListener("click", () => { state.travelFrom = a.dataset.from; save(); }));
   }
 
   function viewJournal() {
     setTab("journal");
     document.title = "Passport · WanderQuest";
     const t = totals();
-    const stamps = Object.values(CITIES).map(c => {
-      const inked = t.cities.has(c.id);
-      return `<a class="stamp ${inked ? "" : "empty-stamp"}" href="#/city/${c.id}" aria-label="${esc(c.name)}${inked ? ", visited" : ", not visited yet"}">${stampSVG(c, inked)}</a>`;
-    }).join("");
 
     const mems = [...state.memories].sort((a, b) => b.ts - a.ts);
     const tiles = mems.map((m, i) => {
@@ -511,27 +436,37 @@
         : `<button class="tile no-photo ${size}" data-memory="${m.id}">${tick}${cap}</button>`;
     }).join("");
 
+    const p = state.profile || {};
+    const collected = Object.values(CITIES).filter(c => t.cities.has(c.id));
+    const missing = Object.values(CITIES).filter(c => !t.cities.has(c.id));
     main.innerHTML = `
-      <header class="page-head">
-        <h1>Passport</h1>
-        <p>Your stamps, photos and notes from the road.</p>
+      <div class="ppage">
+      <header class="pcover">
+        <svg class="pcover-rings" viewBox="0 0 260 260" aria-hidden="true"><circle cx="130" cy="130" r="120"/><circle cx="130" cy="130" r="92"/><circle cx="130" cy="130" r="64"/><path d="M10 130h240M130 10v240M45 45l170 170M215 45L45 215"/></svg>
+        <div class="pcover-who">
+          <span class="pcover-av" aria-hidden="true">${esc(((p.first || "?")[0] + ((p.last || "")[0] || "")).toUpperCase())}</span>
+          <div><span>Passport of</span><h1>${esc([p.first, p.last].filter(Boolean).join(" ") || "Traveler")}</h1></div>
+        </div>
+        <div class="pcover-stats">
+          <div><b>${t.cities.size}</b><span>${t.cities.size === 1 ? "city" : "cities"}</span></div>
+          <div><b>${t.verified}</b><span>verified visits</span></div>
+          <div class="is-gold"><b>${t.points}</b><span>points</span></div>
+        </div>
       </header>
-      <div class="tally">
-        <div><b>${t.cities.size}</b><span>${t.cities.size === 1 ? "city" : "cities"}</span></div>
-        <div><b>${t.verified}</b><span>verified visits</span></div>
-        <div><b>${t.points}</b><span>points</span></div>
-      </div>
-      <h2 class="section-title">Stamps</h2>
-      <div class="stamps">${stamps}</div>
-      <h2 class="section-title">Journal <span class="count">${mems.length || ""}</span></h2>
-      <div class="head-actions" style="padding-top:0;padding-bottom:12px">
-        <button class="btn primary block" id="add-memory">${ICON.plus.replace('aria-hidden="true"', 'aria-hidden="true" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round"')} Add a memory</button>
-      </div>
-      ${mems.length ? `<div class="collage">${tiles}</div>` : `
-        <div class="empty" style="margin-top:4px">
-          <strong>Your journal is empty</strong>
-          Add a memory from anywhere — a café, a view, a train ride. Checking in at a landmark adds one too.
-        </div>`}
+      <section class="ppcard">
+        <div class="ppcard-h"><h2>Stamps</h2><span>${collected.length} of ${Object.keys(CITIES).length}</span></div>
+        ${collected.length ? `<div class="pstamps">${collected.map(c => `<a class="stamp" href="#/city/${c.id}" aria-label="${esc(c.name)}, visited">${stampSVG(c, true)}</a>`).join("")}</div>`
+          : `<p class="ppcard-note">Visit a landmark and tap “I'm here” to earn your first stamp.</p>`}
+        ${missing.length ? `<span class="psmall">Still to collect</span>
+        <div class="pmissing">${missing.map(c => `<a href="#/city/${c.id}" aria-label="${esc(c.name)}, not visited yet">${c.code}</a>`).join("")}</div>` : ""}
+      </section>
+      <section class="ppcard">
+        <div class="ppcard-h"><h2>Journal${mems.length ? ` <span>${mems.length}</span>` : ""}</h2>
+          <button class="pill-btn" id="add-memory">${ICON.plus} Add</button></div>
+        ${mems.length ? `<div class="collage">${tiles}</div>` : `
+          <p class="ppcard-note">Add a memory from anywhere — a café, a view, a train ride. Marking a landmark as visited adds one too.</p>`}
+      </section>
+      <section class="ppcard">
       <h2 class="section-title">Your account</h2>
       ${user ? `
         <p class="fineprint">Logged in as <b>${esc(user.email)}</b>. Your journal and photos are saved to your account, so you can log in on another phone.</p>
@@ -550,6 +485,8 @@
       <div class="data-tools">
         <button class="btn line" id="export">Save backup</button>
         <label class="btn line" style="position:relative">Restore backup<input type="file" accept="application/json,.json" id="import" class="visually-hidden"></label>
+      </div>
+      </section>
       </div>`;
 
     hydratePhotos(main);
@@ -995,7 +932,7 @@
     main.innerHTML = `
       <div class="onb">
         <div class="onb-head">${head}<div class="onb-bars" aria-hidden="true">${bars}</div><span class="onb-step">Step ${onbStep + 1} of 4</span></div>
-        <div class="pcard" id="pcard">${passportCard()}</div>
+        <div class="ppcard" id="pcard">${passportCard()}</div>
         <div class="onb-body">${body}</div>
         <div class="onb-foot"><button class="btn primary block" id="onb-next" ${draftValid(onbStep) ? "" : "disabled"}>${nextLabel}</button></div>
       </div>`;
@@ -1113,7 +1050,14 @@
     const placeCount = id => otherPlaces.filter(sp => sp.cityId === id).length;
     const looseCities = [...new Set(otherPlaces.map(sp => sp.cityId))].filter(id => !state.wishCities.includes(id)).map(id => CITIES[id]);
     const cityRows = [...wishes, ...looseCities];
-    const empty = !homePlaces.length && !cityRows.length;
+    const empty = !homePlaces.length;
+    // Your countries: cities you've visited (any visit or memory) plus wishlist cities, grouped by country.
+    const visitedIds = totals().cities;
+    const listed = new Set([...visitedIds, ...cityRows.map(w => w.id)]);
+    const countries = DATA.countries.map(co => {
+      const list = co.cities.filter(id => listed.has(id)).map(id => ({ c: CITIES[id], visited: visitedIds.has(id) }));
+      return { name: co.name, list, done: list.filter(x => x.visited).length };
+    }).filter(co => co.list.length).sort((x, y) => y.done - x.done || y.list.length - x.list.length);
 
     main.innerHTML = `
       <div class="hub" style="--acc:${c.accent}">
@@ -1144,12 +1088,23 @@
                 </button>`).join("")}
               <a class="hplace hplace-add" href="#/city/${c.id}"><span class="hplace-plus">${ICON.plus}</span><span>Add places</span></a>
             </div>
-            <h3 class="hsub">Cities to visit</h3>
-            ${cityRows.map(w => { const n = placeCount(w.id); return `
-              <div class="hwish">
-                <a class="hwish-name" href="#/city/${w.id}"><b class="hcode" style="background:${w.accent}">${w.code}</b><span>${esc(w.name)}<small>${esc(w.country)}${n ? ` · ${n} place${n === 1 ? "" : "s"}` : ""}</small></span></a>
-                <a class="hplan" href="#/travel/${w.id}" data-from="${c.id}">Plan trip</a>
-              </div>`; }).join("") || `<p class="hmuted">No other cities yet.</p>`}
+          </section>
+          <section class="hcard">
+            <div class="hcard-h"><h2>Your countries</h2>${countries.length ? `<span class="hcount">${countries.length} ${countries.length === 1 ? "country" : "countries"}</span>` : ""}</div>
+            ${countries.length ? `
+              <div class="hlegend" aria-hidden="true"><span><i class="hl-dot"></i>Visited</span><span><i class="hl-ring"></i>Want to go</span></div>
+              ${countries.map(co => `
+                <div class="hcountry">
+                  <div class="hcountry-top">
+                    <strong>${esc(co.name)}</strong>
+                    <span class="pbar" aria-hidden="true"><i style="width:${Math.round(co.done / co.list.length * 100)}%"></i></span>
+                    <span class="hcountry-n">${co.done} of ${co.list.length}</span>
+                  </div>
+                  <div class="hpills">${co.list.map(x => x.visited
+                    ? `<a class="hpill is-done" href="#/city/${x.c.id}" style="--acc:${x.c.accent}">${ICON.check}<span>${esc(x.c.name)}</span><b class="visually-hidden"> (visited)</b></a>`
+                    : `<a class="hpill" href="#/city/${x.c.id}" style="--acc:${x.c.accent}"><i aria-hidden="true"></i><span>${esc(x.c.name)}</span><b class="visually-hidden"> (want to go)</b></a>`).join("")}</div>
+                </div>`).join("")}`
+              : `<p class="hmuted">Cities you visit or add to your wishlist show up here, grouped by country.</p>`}
             <a class="hlink" href="#/explore">Explore cities</a>
           </section>
         </div>
@@ -1200,7 +1155,7 @@
       <div class="facts"><span>${esc(s.category)}</span><span>${s.points} points for a verified visit</span></div>
       ${visitLine}
       <div class="stack">
-        <button class="btn go block" id="checkin">${ICON.pin} ${v ? "Check in again" : "I'm here — check in"}</button>
+        <button class="btn go block" id="checkin">${ICON.pin} ${v ? "I'm here again" : "I'm here"}</button>
         <div class="btn-row">
           <button class="btn line" id="toggle-plan">${planned ? "Remove from plan" : "Add to plan"}</button>
           <a class="btn line" href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}" target="_blank" rel="noopener">Directions</a>
@@ -1220,7 +1175,7 @@
   function startCheckin(spotId) {
     const s = SPOTS[spotId];
     sheetBody.innerHTML = `
-      <h2 id="sheet-title">Checking in at ${esc(s.name)}</h2>
+      <h2 id="sheet-title">Confirming you're at ${esc(s.name)}</h2>
       <div class="locating"><div class="spinner" aria-hidden="true"></div><p>Finding your location…</p></div>`;
 
     if (!("geolocation" in navigator)) return checkinResult(spotId, { error: "This browser can't share your location." });

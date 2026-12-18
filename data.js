@@ -187,7 +187,7 @@ window.WQ_DATA = {
       "lng": -0.1278,
       "station": "London St Pancras",
       "airport": "LHR",
-      "accent": "#5b3a99",
+      "accent": "#3730a3",
       "tz": "Europe/London",
       "lang": "British English",
       "phrases": [
@@ -280,7 +280,7 @@ window.WQ_DATA = {
       "lng": 12.4964,
       "station": "Roma Termini",
       "airport": "FCO",
-      "accent": "#a0520f",
+      "accent": "#6d28d9",
       "tz": "Europe/Rome",
       "lang": "Italian",
       "phrases": [
@@ -373,7 +373,7 @@ window.WQ_DATA = {
       "lng": -3.7038,
       "station": "Madrid Atocha",
       "airport": "MAD",
-      "accent": "#9b2c2c",
+      "accent": "#9f1239",
       "tz": "Europe/Madrid",
       "lang": "Spanish",
       "phrases": [
@@ -559,7 +559,7 @@ window.WQ_DATA = {
       "lng": 4.9041,
       "station": "Amsterdam Centraal",
       "airport": "AMS",
-      "accent": "#b54708",
+      "accent": "#0369a1",
       "tz": "Europe/Amsterdam",
       "lang": "Dutch",
       "phrases": [
@@ -642,7 +642,7 @@ window.WQ_DATA = {
       "lng": 11.2558,
       "station": "Firenze Santa Maria Novella",
       "airport": "FLR",
-      "accent": "#a8295f",
+      "accent": "#be185d",
       "tz": "Europe/Rome",
       "lang": "Italian",
       "phrases": [
@@ -788,7 +788,7 @@ window.WQ_DATA = {
       "lng": -9.1393,
       "station": "Lisboa Santa Apolónia",
       "airport": "LIS",
-      "accent": "#8a6100",
+      "accent": "#1e3a8a",
       "tz": "Europe/Lisbon",
       "lang": "Portuguese",
       "phrases": [
@@ -1037,7 +1037,7 @@ window.WQ_DATA = {
       "lng": 16.3738,
       "station": "Wien Hauptbahnhof",
       "airport": "VIE",
-      "accent": "#7a3b2e",
+      "accent": "#86198f",
       "tz": "Europe/Vienna",
       "lang": "German",
       "phrases": [
