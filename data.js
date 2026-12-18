@@ -62,6 +62,27 @@ window.WQ_DATA = {
       "lng": 2.1734,
       "station": "Barcelona Sants",
       "airport": "BCN",
+      "accent": "#0f6e7a",
+      "tz": "Europe/Madrid",
+      "lang": "Spanish & Catalan",
+      "phrases": [
+        [
+          "Hello",
+          "Hola"
+        ],
+        [
+          "Thank you",
+          "Gràcies · Gracias"
+        ],
+        [
+          "Excuse me",
+          "Perdó · Perdón"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C and F",
+      "sos": "112",
+      "code": "BCN",
       "spots": [
         {
           "id": "sagrada-familia",
@@ -134,6 +155,27 @@ window.WQ_DATA = {
       "lng": -0.1278,
       "station": "London St Pancras",
       "airport": "LHR",
+      "accent": "#5b3a99",
+      "tz": "Europe/London",
+      "lang": "British English",
+      "phrases": [
+        [
+          "Thank you",
+          "Cheers"
+        ],
+        [
+          "Line up",
+          "Queue"
+        ],
+        [
+          "Subway",
+          "The Tube"
+        ]
+      ],
+      "money": "Pound (£)",
+      "plugs": "Type G",
+      "sos": "999 or 112",
+      "code": "LON",
       "spots": [
         {
           "id": "big-ben",
@@ -206,6 +248,27 @@ window.WQ_DATA = {
       "lng": 12.4964,
       "station": "Roma Termini",
       "airport": "FCO",
+      "accent": "#a0520f",
+      "tz": "Europe/Rome",
+      "lang": "Italian",
+      "phrases": [
+        [
+          "Hello",
+          "Buongiorno"
+        ],
+        [
+          "Thank you",
+          "Grazie"
+        ],
+        [
+          "Excuse me",
+          "Mi scusi"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C, F and L",
+      "sos": "112",
+      "code": "ROM",
       "spots": [
         {
           "id": "colosseum",
@@ -278,6 +341,27 @@ window.WQ_DATA = {
       "lng": -3.7038,
       "station": "Madrid Atocha",
       "airport": "MAD",
+      "accent": "#9b2c2c",
+      "tz": "Europe/Madrid",
+      "lang": "Spanish",
+      "phrases": [
+        [
+          "Hello",
+          "Hola"
+        ],
+        [
+          "Thank you",
+          "Gracias"
+        ],
+        [
+          "Excuse me",
+          "Perdón"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C and F",
+      "sos": "112",
+      "code": "MAD",
       "spots": [
         {
           "id": "palacio-real-madrid",
@@ -350,6 +434,27 @@ window.WQ_DATA = {
       "lng": 2.3522,
       "station": "Paris Gare de Lyon",
       "airport": "CDG",
+      "accent": "#2f5bea",
+      "tz": "Europe/Paris",
+      "lang": "French",
+      "phrases": [
+        [
+          "Hello",
+          "Bonjour"
+        ],
+        [
+          "Thank you",
+          "Merci"
+        ],
+        [
+          "Excuse me",
+          "Excusez-moi"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C and E",
+      "sos": "112",
+      "code": "PAR",
       "spots": [
         {
           "id": "eiffel-tower",
@@ -422,6 +527,27 @@ window.WQ_DATA = {
       "lng": 4.9041,
       "station": "Amsterdam Centraal",
       "airport": "AMS",
+      "accent": "#b54708",
+      "tz": "Europe/Amsterdam",
+      "lang": "Dutch",
+      "phrases": [
+        [
+          "Hello",
+          "Hallo"
+        ],
+        [
+          "Thank you",
+          "Dank je wel"
+        ],
+        [
+          "Excuse me",
+          "Pardon"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C and F",
+      "sos": "112",
+      "code": "AMS",
       "spots": [
         {
           "id": "rijksmuseum",
@@ -484,6 +610,27 @@ window.WQ_DATA = {
       "lng": 11.2558,
       "station": "Firenze Santa Maria Novella",
       "airport": "FLR",
+      "accent": "#a8295f",
+      "tz": "Europe/Rome",
+      "lang": "Italian",
+      "phrases": [
+        [
+          "Hello",
+          "Buongiorno"
+        ],
+        [
+          "Thank you",
+          "Grazie"
+        ],
+        [
+          "Excuse me",
+          "Mi scusi"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C, F and L",
+      "sos": "112",
+      "code": "FLR",
       "spots": [
         {
           "id": "florence-duomo",
@@ -536,6 +683,27 @@ window.WQ_DATA = {
       "lng": 14.4378,
       "station": "Praha Hlavní Nádraží",
       "airport": "PRG",
+      "accent": "#17845b",
+      "tz": "Europe/Prague",
+      "lang": "Czech",
+      "phrases": [
+        [
+          "Hello",
+          "Dobrý den"
+        ],
+        [
+          "Thank you",
+          "Děkuji"
+        ],
+        [
+          "Excuse me",
+          "Promiňte"
+        ]
+      ],
+      "money": "Czech koruna (Kč)",
+      "plugs": "Type C and E",
+      "sos": "112",
+      "code": "PRG",
       "spots": [
         {
           "id": "charles-bridge",

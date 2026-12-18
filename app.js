@@ -15,14 +15,14 @@
   /* ---------------- State ---------------- */
   // plan: [spotId], visits: { spotId: { ts, verified, distance, points, memoryId } },
   // memories: [{ id, ts, title, place, cityId, spotId, caption, photoId, verified }]
-  let state = { plan: [], visits: {}, memories: [], travelFrom: "" };
+  let state = { plan: [], visits: {}, memories: [], travelFrom: "", profile: null, wishCities: [], todo: {} };
 
   function load() {
     try {
       const raw = localStorage.getItem(STORE_KEY);
       if (raw) {
         const s = JSON.parse(raw);
-        state = { plan: s.plan || [], visits: s.visits || {}, memories: s.memories || [], travelFrom: s.travelFrom || "" };
+        state = { plan: s.plan || [], visits: s.visits || {}, memories: s.memories || [], travelFrom: s.travelFrom || "", profile: s.profile || null, wishCities: s.wishCities || [], todo: s.todo || {} };
       }
     } catch (e) { /* storage unavailable: start empty */ }
   }
@@ -184,7 +184,7 @@
   const bigPhoto = url => url.replace(/w=\d+/, "w=1600");
 
   function viewExplore() {
-    setTab("explore");
+    setTab("home");
     document.title = "WanderQuest";
     const slides = DATA.countries.flatMap(co => co.cities.map(cid => CITIES[cid]));
     const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -250,7 +250,7 @@
   function viewCity(id) {
     const c = CITIES[id];
     if (!c) return go("#/explore");
-    setTab("explore");
+    setTab("home");
     document.title = `${c.name} · WanderQuest`;
     const hero = c.spots[0] && c.spots[0].image;
     const q = encodeURIComponent;
@@ -477,6 +477,290 @@
     $("#add-memory").onclick = () => openMemoryEditor();
     $("#export").onclick = exportBackup;
     $("#import").onchange = e => e.target.files[0] && importBackup(e.target.files[0]);
+  }
+
+
+  /* ---------------- Onboarding ---------------- */
+  // A profile lives on this device only. The password is kept as a salted hash, never as text.
+  const ONB_STEPS = ["signup", "type", "destination", "wishlist"];
+  let draft = null;
+  let onbStep = 0;
+  const CITY_LIST = DATA.countries.flatMap(co => co.cities.map(id => CITIES[id]));
+
+  async function hashPassword(pw) {
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const data = new TextEncoder().encode(Array.from(salt).join(",") + ":" + pw);
+    const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", data));
+    const hex = a => Array.from(a, b => b.toString(16).padStart(2, "0")).join("");
+    return { salt: hex(salt), hash: hex(digest) };
+  }
+
+  function startOnboarding(editing) {
+    const p = state.profile;
+    draft = p ? { ...p, pw: "", editing: !!editing, wishCities: [...state.wishCities], places: [...state.plan] }
+              : { first: "", last: "", email: "", pw: "", age: "", mode: null, city: null, term: null, tripFrom: "", tripTo: "", editing: false, wishCities: [], places: [], query: "" };
+    draft.query = "";
+    onbStep = 0;
+  }
+
+  function draftValid(i) {
+    const d = draft;
+    if (i === 0) {
+      const age = parseInt(d.age, 10);
+      const pwOk = d.editing && !d.pw ? true : d.pw.length >= 8;
+      return !!(d.first.trim() && d.last.trim() && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim()) && pwOk && age >= 13 && age <= 110);
+    }
+    if (i === 1) return !!d.mode;
+    if (i === 2) return !!d.city && (d.mode !== "study" || !!d.term);
+    return true;
+  }
+
+  function passportCard() {
+    const d = draft;
+    const name = [d.first.trim(), d.last.trim()].filter(Boolean).join(" ");
+    const initials = ((d.first.trim()[0] || "") + (d.last.trim()[0] || "")).toUpperCase() || "WQ";
+    const age = parseInt(d.age, 10);
+    const bits = [];
+    if (age >= 13 && age <= 110) bits.push("Age " + age);
+    if (d.mode) bits.push(d.mode === "study" ? "Student abroad" : "Traveler");
+    if (d.city) bits.push(CITIES[d.city].name);
+    return `
+      <svg class="pcard-rings" viewBox="0 0 260 260" aria-hidden="true"><circle cx="130" cy="130" r="120"/><circle cx="130" cy="130" r="92"/><circle cx="130" cy="130" r="64"/><path d="M10 130h240M130 10v240M45 45l170 170M215 45L45 215"/></svg>
+      <div class="pcard-top">WANDERQUEST PASSPORT</div>
+      <div class="pcard-row">
+        <div class="pcard-initials">${esc(initials)}</div>
+        <div class="pcard-text">
+          <div class="pcard-name${name ? "" : " is-empty"}">${esc(name || "Your name")}</div>
+          <div class="pcard-meta">${esc(bits.join("  ·  "))}</div>
+        </div>
+      </div>`;
+  }
+  function refreshCard() {
+    const card = $("#pcard"); if (card) card.innerHTML = passportCard();
+    const btn = $("#onb-next"); if (btn) btn.disabled = !draftValid(onbStep);
+  }
+
+  function viewOnboarding() {
+    if (!draft) startOnboarding(false);
+    document.body.classList.add("onboarding");
+    document.title = "Welcome · WanderQuest";
+    const d = draft, step = ONB_STEPS[onbStep];
+    const bars = ONB_STEPS.map((_, i) => `<span class="${i <= onbStep ? "on" : ""}"></span>`).join("");
+    const head = onbStep > 0
+      ? `<button class="onb-back" id="onb-back" aria-label="Back">${ICON.back}</button>`
+      : (d.editing ? `<button class="onb-back" id="onb-cancel" aria-label="Cancel editing">${ICON.back}</button>` : `<span class="onb-brand">WanderQuest</span>`);
+    let body = "";
+
+    if (step === "signup") {
+      body = `
+        <h1>${d.editing ? "Your passport" : "Create your passport"}</h1>
+        <div class="onb-grid2">
+          <label class="ofield">First name<input id="f-first" autocomplete="given-name" value="${esc(d.first)}"></label>
+          <label class="ofield">Last name<input id="f-last" autocomplete="family-name" value="${esc(d.last)}"></label>
+        </div>
+        <label class="ofield">Email<input id="f-email" type="email" inputmode="email" autocomplete="email" value="${esc(d.email)}"></label>
+        <div class="ofield">
+          <label for="f-pw">Password</label>
+          <div class="pw-wrap">
+            <input id="f-pw" type="password" autocomplete="new-password" value="${esc(d.pw)}" ${d.editing ? 'placeholder="Leave blank to keep"' : ""}>
+            <button type="button" id="f-pw-show">Show</button>
+          </div>
+          <span class="ohint" id="f-pw-hint">8+ characters</span>
+        </div>
+        <label class="ofield ofield-age">Age<input id="f-age" type="number" inputmode="numeric" min="13" max="110" value="${esc(d.age)}"></label>
+        <p class="onb-note">Your passport is saved on this phone.</p>`;
+    } else if (step === "type") {
+      const opt = (id, title, text, icon) => `
+        <button class="onb-choice${d.mode === id ? " is-on" : ""}" data-mode="${id}" aria-pressed="${d.mode === id}">
+          <span class="oc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icon}"/></svg></span>
+          <span class="oc-text"><strong>${title}</strong><span>${text}</span></span>
+          <span class="oc-tick">${ICON.check}</span>
+        </button>`;
+      body = `<h1>Studying or traveling?</h1>
+        ${opt("study", "Studying abroad", "A semester or year abroad", "M2 9l10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6")}
+        ${opt("travel", "Traveling", "A trip or getaway", "M4 8h16v11H4zM9 8V5h6v3M4 13h16")}`;
+    } else if (step === "destination") {
+      const q = (d.query || "").trim().toLowerCase();
+      const list = CITY_LIST.filter(c => !q || (c.name + " " + c.country).toLowerCase().includes(q));
+      body = `<h1>${d.mode === "travel" ? "Where to?" : "Where are you studying?"}</h1>
+        <label class="osearch"><span class="visually-hidden">Search cities</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="f-q" value="${esc(d.query || "")}" placeholder="Search cities"></label>
+        <div class="ocities" id="ocities">
+          ${list.map(c => `<button class="ocity${d.city === c.id ? " is-on" : ""}" data-city="${c.id}" aria-pressed="${d.city === c.id}" style="--acc:${c.accent}">
+            <span class="ocode">${c.code}</span><span class="otext"><strong>${esc(c.name)}</strong><span>${esc(c.country)}</span></span></button>`).join("") || `<p class="onb-note">No matches.</p>`}
+        </div>
+        ${d.city && d.mode === "study" ? `<div class="ofield"><span>Term</span><div class="ochips">${["Fall", "Spring", "Summer", "Full year"].map(t => `<button class="ochip${d.term === t ? " is-on" : ""}" data-term="${t}" aria-pressed="${d.term === t}">${t}</button>`).join("")}</div></div>` : ""}
+        ${d.city && d.mode === "travel" ? `<div class="onb-grid2"><label class="ofield">Arriving<input id="f-from" type="date" value="${esc(d.tripFrom)}"></label><label class="ofield">Leaving<input id="f-to" type="date" value="${esc(d.tripTo)}"></label></div>` : ""}`;
+    } else {
+      const c = CITIES[d.city];
+      body = `<h1>Your wishlist</h1>
+        <h2>In ${esc(c.name)}</h2>
+        <div class="ochips">${c.spots.map(sp => { const on = d.places.includes(sp.id); return `<button class="ochip${on ? " is-on" : ""}" data-place="${sp.id}" aria-pressed="${on}">${on ? ICON.check : ICON.plus}${esc(sp.name)}</button>`; }).join("")}</div>
+        <h2>Other cities</h2>
+        <div class="otiles">${CITY_LIST.filter(x => x.id !== c.id).map(x => { const on = d.wishCities.includes(x.id); return `<button class="otile${on ? " is-on" : ""}" data-wish="${x.id}" aria-pressed="${on}" style="--acc:${x.accent}"><span class="ot-ring">${ICON.check}</span><strong>${esc(x.name)}</strong><span>${esc(x.country)}</span></button>`; }).join("")}</div>`;
+    }
+
+    const nextLabel = step === "signup" ? (d.editing ? "Continue" : "Create account") : step === "wishlist" ? (d.wishCities.length || d.places.length ? "Done" : "Skip for now") : "Continue";
+    main.innerHTML = `
+      <div class="onb">
+        <div class="onb-head">${head}<div class="onb-bars" aria-hidden="true">${bars}</div><span class="onb-step">Step ${onbStep + 1} of 4</span></div>
+        <div class="pcard" id="pcard">${passportCard()}</div>
+        <div class="onb-body">${body}</div>
+        <div class="onb-foot"><button class="btn primary block" id="onb-next" ${draftValid(onbStep) ? "" : "disabled"}>${nextLabel}</button></div>
+      </div>`;
+    bindOnboarding();
+  }
+
+  function bindOnboarding() {
+    const d = draft;
+    const on = (id, ev, fn) => { const el = $("#" + id); if (el) el.addEventListener(ev, fn); };
+    on("onb-back", "click", () => { onbStep--; viewOnboarding(); });
+    on("onb-cancel", "click", () => { draft = null; go("#/home"); });
+    [["f-first", "first"], ["f-last", "last"], ["f-email", "email"], ["f-age", "age"], ["f-from", "tripFrom"], ["f-to", "tripTo"]]
+      .forEach(([id, key]) => on(id, "input", e => { d[key] = e.target.value; refreshCard(); }));
+    on("f-pw", "input", e => {
+      d.pw = e.target.value; refreshCard();
+      const hint = $("#f-pw-hint"); const ok = d.pw.length >= 8;
+      hint.textContent = ok ? "Looks good" : "8+ characters"; hint.classList.toggle("ok", ok);
+    });
+    on("f-pw-show", "click", e => { const i = $("#f-pw"); const show = i.type === "password"; i.type = show ? "text" : "password"; e.target.textContent = show ? "Hide" : "Show"; });
+    on("f-q", "input", e => {
+      d.query = e.target.value; const pos = e.target.selectionStart;
+      viewOnboarding(); const q = $("#f-q"); q.focus(); q.setSelectionRange(pos, pos);
+    });
+    main.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => { d.mode = b.dataset.mode; if (d.mode !== "study") d.term = null; viewOnboarding(); });
+    main.querySelectorAll("[data-city]").forEach(b => b.onclick = () => {
+      if (d.city !== b.dataset.city) { d.places = d.places.filter(id => SPOTS[id] && SPOTS[id].cityId === b.dataset.city); }
+      d.city = b.dataset.city; d.wishCities = d.wishCities.filter(x => x !== d.city); viewOnboarding();
+    });
+    main.querySelectorAll("[data-term]").forEach(b => b.onclick = () => { d.term = b.dataset.term; viewOnboarding(); });
+    main.querySelectorAll("[data-place]").forEach(b => b.onclick = () => { const id = b.dataset.place; d.places = d.places.includes(id) ? d.places.filter(x => x !== id) : [...d.places, id]; viewOnboarding(); });
+    main.querySelectorAll("[data-wish]").forEach(b => b.onclick = () => { const id = b.dataset.wish; d.wishCities = d.wishCities.includes(id) ? d.wishCities.filter(x => x !== id) : [...d.wishCities, id]; viewOnboarding(); });
+    on("onb-next", "click", async () => {
+      if (!draftValid(onbStep)) return;
+      if (onbStep < ONB_STEPS.length - 1) { onbStep++; viewOnboarding(); window.scrollTo(0, 0); return; }
+      await finishOnboarding();
+    });
+  }
+
+  async function finishOnboarding() {
+    const d = draft;
+    const prev = state.profile || {};
+    let pass = prev.pass || null;
+    if (d.pw) { try { pass = await hashPassword(d.pw); } catch (e) { pass = null; } }
+    state.profile = {
+      first: d.first.trim(), last: d.last.trim(), email: d.email.trim(), age: parseInt(d.age, 10),
+      mode: d.mode, city: d.city, term: d.mode === "study" ? d.term : null,
+      tripFrom: d.mode === "travel" ? d.tripFrom : "", tripTo: d.mode === "travel" ? d.tripTo : "",
+      pass, createdAt: prev.createdAt || Date.now()
+    };
+    state.wishCities = d.wishCities;
+    // places picked here join the plan; keep anything planned elsewhere
+    const otherCityPlans = state.plan.filter(id => SPOTS[id] && SPOTS[id].cityId !== d.city);
+    state.plan = [...new Set([...otherCityPlans, ...d.places])];
+    if (!state.travelFrom) state.travelFrom = d.city;
+    save();
+    const editing = d.editing;
+    draft = null;
+    document.body.classList.remove("onboarding");
+    go("#/home");
+    toast(editing ? "Saved" : `Welcome to WanderQuest, ${state.profile.first}`);
+  }
+
+  /* ---------------- City hub (Home) ---------------- */
+  const STUDY_TODO = ["Local SIM or eSIM", "Student discount card", "Campus emergency contact", "Route to campus"];
+  const TRAVEL_TODO = ["Passport valid", "Offline maps", "First night booked", "Hotel address saved"];
+  let clockTimer = null;
+  const localTime = c => new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: c.tz }).format(new Date());
+  const shortDay = iso => new Date(iso + "T12:00").toLocaleDateString(undefined, { month: "short", day: "numeric" });
+
+  function viewHome() {
+    const p = state.profile;
+    if (!p || !CITIES[p.city]) return go("#/welcome");
+    setTab("home");
+    const c = CITIES[p.city];
+    document.title = `${c.name} · WanderQuest`;
+    const initials = ((p.first[0] || "") + (p.last[0] || "")).toUpperCase();
+    const modeTag = p.mode === "study" ? (p.term ? p.term + " semester" : "Studying abroad")
+      : (p.tripFrom ? shortDay(p.tripFrom) + (p.tripTo ? " – " + shortDay(p.tripTo) : "") : "Traveling");
+    let countdown = "";
+    if (p.mode === "travel" && p.tripFrom) {
+      const days = Math.ceil((new Date(p.tripFrom + "T00:00") - new Date()) / 86400000);
+      if (days > 0) countdown = days === 1 ? "Tomorrow" : days + " days";
+    }
+    const visited = c.spots.filter(sp => state.visits[sp.id]).length;
+    const todoKey = p.mode === "study" ? "study" : "travel";
+    const done = state.todo[todoKey] || [];
+    const planned = state.plan.map(id => SPOTS[id]).filter(Boolean);
+    const wishes = state.wishCities.map(id => CITIES[id]).filter(Boolean);
+
+    main.innerHTML = `
+      <div class="hub" style="--acc:${c.accent}">
+        <header class="hub-head">
+          <svg class="hub-rings" viewBox="0 0 260 260" aria-hidden="true"><circle cx="130" cy="130" r="120"/><circle cx="130" cy="130" r="92"/><circle cx="130" cy="130" r="64"/><path d="M10 130h240M130 10v240"/></svg>
+          <div class="hub-top">
+            <a class="hub-edit" href="#/welcome/edit">Edit setup</a>
+            <span class="hub-avatar" aria-hidden="true">${esc(initials)}</span>
+          </div>
+          <p class="hub-hi">Hi ${esc(p.first)}</p>
+          <h1>${esc(c.name)}</h1>
+          <div class="hub-tags">
+            <span>${esc(modeTag)}</span>
+            <span id="hub-clock" aria-label="Local time in ${esc(c.name)}">${localTime(c)}</span>
+            ${countdown ? `<span class="solid">${esc(countdown)}</span>` : ""}
+          </div>
+        </header>
+        <div class="hub-cards">
+          <section class="hcard">
+            <div class="hcard-h"><h2>Check in</h2><span>${visited} of ${c.spots.length}</span></div>
+            ${c.spots.slice(0, 4).map(sp => { const v = state.visits[sp.id]; return `
+              <div class="hrow">
+                <span class="hrow-name"><i style="background:${v ? "#17845b" : state.plan.includes(sp.id) ? "#a0520f" : "#dde2ea"}"></i>${esc(sp.name)}</span>
+                <button class="hbtn${v ? " is-done" : ""}" data-spot="${sp.id}">${v ? "Checked in" : "Check in"}</button>
+              </div>`; }).join("")}
+            <a class="hlink" href="#/city/${c.id}">All ${c.spots.length} landmarks</a>
+          </section>
+          <section class="hcard">
+            <div class="hcard-h"><h2>Wishlist</h2></div>
+            ${wishes.length || planned.length ? "" : `<p class="hmuted">Nothing yet.</p>`}
+            ${wishes.map(w => `
+              <div class="hwish">
+                <span><b class="hcode" style="background:${w.accent}">${w.code}</b>${esc(w.name)}</span>
+                <a class="hplan" href="#/travel/${w.id}" data-from="${c.id}">Plan</a>
+              </div>`).join("")}
+            ${planned.length ? `<div class="hchips">${planned.map(sp => `<button class="hchip" data-spot="${sp.id}">${esc(sp.name)}</button>`).join("")}</div>` : ""}
+            <a class="hlink" href="#/explore">Explore cities</a>
+          </section>
+          <section class="hcard">
+            <div class="hcard-h"><h2>${p.mode === "study" ? "Semester checklist" : "Trip checklist"}</h2></div>
+            ${(p.mode === "study" ? STUDY_TODO : TRAVEL_TODO).map((label, i) => { const on = done.includes(i); return `
+              <button class="htodo${on ? " is-done" : ""}" data-todo="${i}" aria-pressed="${on}"><span class="hbox">${ICON.check}</span>${esc(label)}</button>`; }).join("")}
+          </section>
+          <section class="hcard">
+            <div class="hcard-h"><h2>Phrases · ${esc(c.lang)}</h2></div>
+            ${c.phrases.map(([en, local]) => `<div class="hphrase"><span>${esc(en)}</span><strong>${esc(local)}</strong></div>`).join("")}
+          </section>
+          <section class="hcard">
+            <div class="hcard-h"><h2>Good to know</h2></div>
+            <div class="hfacts">
+              <div><span>Money</span><strong>${esc(c.money)}</strong></div>
+              <div><span>Plugs</span><strong>${esc(c.plugs)}</strong></div>
+              <div><span>Emergency</span><strong>${esc(c.sos)}</strong></div>
+              <div><span>Time zone</span><strong>${c.tz === "Europe/London" ? "GMT" : "CET"}</strong></div>
+            </div>
+          </section>
+        </div>
+      </div>`;
+
+    main.querySelectorAll("[data-todo]").forEach(b => b.onclick = () => {
+      const i = +b.dataset.todo; const list = state.todo[todoKey] || [];
+      state.todo[todoKey] = list.includes(i) ? list.filter(x => x !== i) : [...list, i];
+      save(); viewHome();
+    });
+    main.querySelectorAll("[data-from]").forEach(a => a.addEventListener("click", () => { state.travelFrom = a.dataset.from; save(); }));
+    clearInterval(clockTimer);
+    clockTimer = setInterval(() => { const el = $("#hub-clock"); if (el) el.textContent = localTime(c); }, 30000);
   }
 
   /* ---------------- Sheets ---------------- */
@@ -754,7 +1038,7 @@
         const blob = await (await fetch(url)).blob();
         await putPhoto(id, blob);
       }
-      state = { plan: data.state.plan || [], visits: data.state.visits || {}, memories: data.state.memories || [], travelFrom: data.state.travelFrom || "" };
+      state = Object.assign({ plan: [], visits: {}, memories: [], travelFrom: "", profile: null, wishCities: [], todo: {} }, data.state);
       urlCache.clear();
       save(); rerender();
       toast("Backup restored");
@@ -774,17 +1058,26 @@
   function go(hash) { if (location.hash !== hash) location.hash = hash; else route(); }
   let lastRoute = "";
   function route() {
-    const h = location.hash || "#/explore";
+    const h = location.hash || (state.profile ? "#/home" : "#/welcome");
     const [, page, arg] = h.split("/");
     const changed = h !== lastRoute;
     lastRoute = h;
     stopSlides();
+    clearInterval(clockTimer);
     document.body.classList.remove("on-photo");
-    if (page === "city") viewCity(arg);
+    if (page !== "welcome") { document.body.classList.remove("onboarding"); draft = null; }
+    if (!state.profile && page !== "welcome") return go("#/welcome");
+    if (page === "welcome") {
+      if (!draft || (arg === "edit" && !draft.editing)) startOnboarding(arg === "edit" && !!state.profile);
+      viewOnboarding();
+    }
+    else if (page === "home") viewHome();
+    else if (page === "explore") viewExplore();
+    else if (page === "city") viewCity(arg);
     else if (page === "plan") viewPlan();
     else if (page === "travel") viewTravel(arg);
     else if (page === "journal") viewJournal();
-    else viewExplore();
+    else viewHome();
     if (changed) { window.scrollTo(0, 0); }
   }
   window.addEventListener("hashchange", () => { if (!sheet.hidden) closeSheet(); route(); main.focus({ preventScroll: true }); });

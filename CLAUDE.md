@@ -11,21 +11,34 @@ Repo: https://github.com/zalstrin-cell/wanderquest (public, GitHub Pages from `m
 
 Plain HTML, CSS and JavaScript. No framework, no build step, no backend.
 
-- `index.html` – shell: tab bar (Explore, Plan, Travel, Passport), bottom sheet, toast
+- `index.html` – shell: tab bar (Home, Plan, Travel, Passport), bottom sheet, toast
 - `app.js` – everything else: hash router, views, sheets, check-ins, journal, backup
-- `data.js` – `window.WQ_DATA`: 6 countries, 8 cities, 43 landmarks (coords, points, photo)
+- `data.js` – `window.WQ_DATA`: 6 countries, 8 cities, 43 landmarks (coords, points, photo).
+  Each city also has `code`, `accent`, `tz`, `lang`, `phrases`, `money`, `plugs`, `sos`.
 - `styles.css` – all styling; design tokens at the top of the file
 - `sw.js` – service worker for offline use
 - `manifest.json`, `icons/` – install to home screen
 
-Routes: `#/explore`, `#/city/<id>`, `#/plan`, `#/travel[/<toCityId>]`, `#/journal`.
+Routes: `#/welcome` (onboarding; `#/welcome/edit` to edit), `#/home` (city hub),
+`#/explore`, `#/city/<id>`, `#/plan`, `#/travel[/<toCityId>]`, `#/journal`.
+
+First run: with no profile saved, every route goes to `#/welcome`, a 4-step onboarding
+(sign up → studying abroad or traveling → city + term or dates → wishlist) with a passport
+card that fills in as you type. It ends on `#/home`, the city hub: same sections for every
+city (check in, wishlist, checklist, phrases, good to know), styled and filled per city.
+The approved design is the Claude design canvas "WanderQuest onboarding".
 
 Data lives on the user's device only:
-- `localStorage["wanderquest.v3"]` – `{ plan, visits, memories, travelFrom }`
+- `localStorage["wanderquest.v3"]` – `{ profile, wishCities, todo, plan, visits, memories, travelFrom }`.
+  Wishlist places from onboarding go into `plan`.
 - IndexedDB `wanderquest-photos` – photo blobs (downscaled to 1600px JPEG)
 - "Save backup" / "Restore backup" on the Passport screen export/import a JSON file
 
 ## Rules we've settled on
+
+- **Accounts are on-device for now.** Sign-up saves a profile on the phone only; the
+  password is stored as a salted SHA-256 hash, never as text. Real log-ins across
+  devices would need a sign-in service (e.g. Supabase or Firebase) – not set up yet.
 
 - **Nothing fake.** The old Antigravity version faked landmark recognition, weather and
   ticket prices. Don't reintroduce made-up data. Check-ins are verified by real GPS
