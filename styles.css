@@ -751,3 +751,18 @@ main:has(.hub) { max-width: none; background: #f4f6f9; }
 .acct-form { display: flex; flex-direction: column; gap: 14px; }
 .sync-line { padding-top: 0; }
 .data-tools a.btn { display: inline-flex; align-items: center; text-decoration: none; color: inherit; }
+
+/* City photo behind the home header */
+.hub-head.has-photo { padding-top: calc(env(safe-area-inset-top, 0px) + 18px); min-height: 300px; display: flex; flex-direction: column; }
+.hub-head.has-photo .hub-hi { margin-top: auto !important; padding-top: 70px; }
+.hub-photo { position: absolute !important; inset: 0; width: 100%; height: 100%; object-fit: cover; max-width: none !important; margin: 0 !important; }
+.hub-shade { position: absolute !important; inset: 0; max-width: none !important; margin: 0 !important;
+  background: linear-gradient(180deg, rgba(10,14,24,.45) 0%, rgba(10,14,24,.15) 30%, color-mix(in srgb, var(--acc) 80%, #000 20%) 82%, var(--acc) 100%); }
+.hub-head.has-photo .hub-rings { display: none; }
+.hub-head.has-photo h1, .hub-head.has-photo .hub-hi { text-shadow: 0 1px 12px rgba(0,0,0,.35); }
+
+/* Price-watch tip on the Travel page */
+.tip-card { margin: 14px var(--gutter) 6px; padding: 16px 18px; border-radius: 16px; background: #eef3ff; border: 1.5px solid #d4e0ff; }
+.tip-card h3 { font-size: var(--step-0); font-weight: 750; margin-bottom: 6px; }
+.tip-card p { font-size: var(--step--1); color: var(--ink); }
+.tip-card ul { margin: 10px 0 0; padding-left: 20px; font-size: var(--step--1); display: grid; gap: 6px; }

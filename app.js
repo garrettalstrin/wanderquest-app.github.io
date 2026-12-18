@@ -391,6 +391,14 @@
         </div>
         <ul class="travel-links" id="t-links"></ul>
         <p class="fineprint">Each site compares prices from many airlines, rail and bus companies. Sort by price there to see the cheapest first. Links open in a new tab.</p>
+        <section class="tip-card">
+          <h3>Not ready to book? Watch the price</h3>
+          <p>Google Flights and Skyscanner can email you when the price of this trip changes. It's free; you sign in with their account.</p>
+          <ul>
+            <li><b>Google Flights:</b> turn on <i>Track prices</i> above the results.</li>
+            <li><b>Skyscanner:</b> tap <i>Get price alerts</i> on the results page.</li>
+          </ul>
+        </section>
         <div class="data-tools"><a class="btn line" href="#/city/${b.id}">See ${esc(b.name)} landmarks</a></div>`;
       const list = $("#t-links", out), dateIn = $("#t-date", out);
       const paint = () => {
@@ -1065,7 +1073,8 @@
 
     main.innerHTML = `
       <div class="hub" style="--acc:${c.accent}">
-        <header class="hub-head">
+        <header class="hub-head${c.spots[0] ? " has-photo" : ""}">
+          ${c.spots[0] ? `<img class="hub-photo" src="${esc(bigPhoto(c.spots[0].image))}" alt="" aria-hidden="true"><span class="hub-shade" aria-hidden="true"></span>` : ""}
           <svg class="hub-rings" viewBox="0 0 260 260" aria-hidden="true"><circle cx="130" cy="130" r="120"/><circle cx="130" cy="130" r="92"/><circle cx="130" cy="130" r="64"/><path d="M10 130h240M130 10v240"/></svg>
           <div class="hub-top">
             <a class="hub-edit" href="#/welcome/edit">Edit setup</a>
