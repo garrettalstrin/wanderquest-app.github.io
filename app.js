@@ -1043,8 +1043,6 @@
   }
 
   /* ---------------- City hub (Home) ---------------- */
-  const STUDY_TODO = ["Local SIM or eSIM", "Student discount card", "Campus emergency contact", "Route to campus"];
-  const TRAVEL_TODO = ["Passport valid", "Offline maps", "First night booked", "Hotel address saved"];
   let clockTimer = null;
   const localTime = c => new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: c.tz }).format(new Date());
   const shortDay = iso => new Date(iso + "T12:00").toLocaleDateString(undefined, { month: "short", day: "numeric" });
@@ -1058,16 +1056,13 @@
     const initials = ((p.first[0] || "") + (p.last[0] || "")).toUpperCase();
     const modeTag = p.mode === "study" ? "Studying abroad"
       : (p.tripFrom ? shortDay(p.tripFrom) + (p.tripTo ? " – " + shortDay(p.tripTo) : "") : "Traveling");
-    let countdown = "";
-    if (p.mode === "travel" && p.tripFrom) {
-      const days = Math.ceil((new Date(p.tripFrom + "T00:00") - new Date()) / 86400000);
-      if (days > 0) countdown = days === 1 ? "Tomorrow" : days + " days";
-    }
-    const visited = c.spots.filter(sp => state.visits[sp.id]).length;
-    const todoKey = p.mode === "study" ? "study" : "travel";
-    const done = state.todo[todoKey] || [];
-    const planned = state.plan.map(id => SPOTS[id]).filter(Boolean);
+    const homePlaces = state.plan.map(id => SPOTS[id]).filter(sp => sp && sp.cityId === c.id);
+    const otherPlaces = state.plan.map(id => SPOTS[id]).filter(sp => sp && sp.cityId !== c.id);
     const wishes = state.wishCities.map(id => CITIES[id]).filter(Boolean);
+    const placeCount = id => otherPlaces.filter(sp => sp.cityId === id).length;
+    const looseCities = [...new Set(otherPlaces.map(sp => sp.cityId))].filter(id => !state.wishCities.includes(id)).map(id => CITIES[id]);
+    const cityRows = [...wishes, ...looseCities];
+    const empty = !homePlaces.length && !cityRows.length;
 
     main.innerHTML = `
       <div class="hub" style="--acc:${c.accent}">
@@ -1083,56 +1078,33 @@
           <div class="hub-tags">
             <span>${esc(modeTag)}</span>
             <span id="hub-clock" aria-label="Local time in ${esc(c.name)}">${localTime(c)}</span>
-            ${countdown ? `<span class="solid">${esc(countdown)}</span>` : ""}
           </div>
         </header>
         <div class="hub-cards">
           <section class="hcard">
-            <div class="hcard-h"><h2>Check in</h2><span>${visited} of ${c.spots.length}</span></div>
-            ${c.spots.slice(0, 4).map(sp => { const v = state.visits[sp.id]; return `
-              <div class="hrow">
-                <span class="hrow-name"><i style="background:${v ? "#17845b" : state.plan.includes(sp.id) ? "#a0520f" : "#dde2ea"}"></i>${esc(sp.name)}</span>
-                <button class="hbtn${v ? " is-done" : ""}" data-spot="${sp.id}">${v ? "Checked in" : "Check in"}</button>
-              </div>`; }).join("")}
-            <a class="hlink" href="#/city/${c.id}">All ${c.spots.length} landmarks</a>
-          </section>
-          <section class="hcard">
-            <div class="hcard-h"><h2>Wishlist</h2></div>
-            ${wishes.length || planned.length ? "" : `<p class="hmuted">Nothing yet.</p>`}
-            ${wishes.map(w => `
-              <div class="hwish">
-                <span><b class="hcode" style="background:${w.accent}">${w.code}</b>${esc(w.name)}</span>
-                <a class="hplan" href="#/travel/${w.id}" data-from="${c.id}">Plan</a>
-              </div>`).join("")}
-            ${planned.length ? `<div class="hchips">${planned.map(sp => `<button class="hchip" data-spot="${sp.id}">${esc(sp.name)}</button>`).join("")}</div>` : ""}
-            <a class="hlink" href="#/explore">Explore cities</a>
-          </section>
-          <section class="hcard">
-            <div class="hcard-h"><h2>${p.mode === "study" ? "Semester checklist" : "Trip checklist"}</h2></div>
-            ${(p.mode === "study" ? STUDY_TODO : TRAVEL_TODO).map((label, i) => { const on = done.includes(i); return `
-              <button class="htodo${on ? " is-done" : ""}" data-todo="${i}" aria-pressed="${on}"><span class="hbox">${ICON.check}</span>${esc(label)}</button>`; }).join("")}
-          </section>
-          <section class="hcard">
-            <div class="hcard-h"><h2>Phrases · ${esc(c.lang)}</h2></div>
-            ${c.phrases.map(([en, local]) => `<div class="hphrase"><span>${esc(en)}</span><strong>${esc(local)}</strong></div>`).join("")}
-          </section>
-          <section class="hcard">
-            <div class="hcard-h"><h2>Good to know</h2></div>
-            <div class="hfacts">
-              <div><span>Money</span><strong>${esc(c.money)}</strong></div>
-              <div><span>Plugs</span><strong>${esc(c.plugs)}</strong></div>
-              <div><span>Emergency</span><strong>${esc(c.sos)}</strong></div>
-              <div><span>Time zone</span><strong>${["Europe/London", "Europe/Dublin", "Europe/Lisbon"].includes(c.tz) ? "GMT" : "CET"}</strong></div>
+            <div class="hcard-h"><h2>Your wishlist</h2></div>
+            ${empty ? `<p class="hmuted">Pick the places you want to see. They'll show up here.</p>` : ""}
+            <h3 class="hsub">In ${esc(c.name)}</h3>
+            <div class="hplaces">
+              ${homePlaces.map(sp => `
+                <button class="hplace" data-spot="${sp.id}">
+                  <img src="${esc(sp.image)}" alt="" loading="lazy">
+                  <span>${esc(sp.name)}</span>
+                  ${state.visits[sp.id] ? `<i class="hplace-done">${ICON.check}<b class="visually-hidden">Visited</b></i>` : ""}
+                </button>`).join("")}
+              <a class="hplace hplace-add" href="#/city/${c.id}"><span class="hplace-plus">${ICON.plus}</span><span>Add places</span></a>
             </div>
+            <h3 class="hsub">Cities to visit</h3>
+            ${cityRows.map(w => { const n = placeCount(w.id); return `
+              <div class="hwish">
+                <a class="hwish-name" href="#/city/${w.id}"><b class="hcode" style="background:${w.accent}">${w.code}</b><span>${esc(w.name)}<small>${esc(w.country)}${n ? ` · ${n} place${n === 1 ? "" : "s"}` : ""}</small></span></a>
+                <a class="hplan" href="#/travel/${w.id}" data-from="${c.id}">Plan trip</a>
+              </div>`; }).join("") || `<p class="hmuted">No other cities yet.</p>`}
+            <a class="hlink" href="#/explore">Explore cities</a>
           </section>
         </div>
       </div>`;
 
-    main.querySelectorAll("[data-todo]").forEach(b => b.onclick = () => {
-      const i = +b.dataset.todo; const list = state.todo[todoKey] || [];
-      state.todo[todoKey] = list.includes(i) ? list.filter(x => x !== i) : [...list, i];
-      save(); viewHome();
-    });
     main.querySelectorAll("[data-from]").forEach(a => a.addEventListener("click", () => { state.travelFrom = a.dataset.from; save(); }));
     clearInterval(clockTimer);
     clockTimer = setInterval(() => { const el = $("#hub-clock"); if (el) el.textContent = localTime(c); }, 30000);
