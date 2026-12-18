@@ -427,13 +427,16 @@
 
     const mems = [...state.memories].sort((a, b) => b.ts - a.ts);
     const tiles = mems.map((m, i) => {
-      const size = i % 5 === 0 ? "wide" : i % 3 === 1 ? "tall" : "";
+      let size = i % 5 === 0 ? "wide" : i % 3 === 1 ? "tall" : "";
+      if (!m.photoId) size = m.caption ? "tall" : ""; // text-only: tall when there is a note to show
       const where = [m.place, m.cityId && CITIES[m.cityId] ? CITIES[m.cityId].name : ""].filter(Boolean).join(", ");
       const cap = `<span class="cap">${esc(m.title)}<small>${esc(fmtDate(m.ts))}${where && where !== m.title ? " — " + esc(where) : ""}</small></span>`;
       const tick = m.verified ? `<span class="tick" aria-label="Verified visit">${ICON.check}</span>` : "";
       return m.photoId
         ? `<button class="tile ${size}" data-memory="${m.id}"><img data-photo="${m.photoId}" alt="">${tick}${cap}</button>`
-        : `<button class="tile no-photo ${size}" data-memory="${m.id}">${tick}${cap}</button>`;
+        : `<button class="tile no-photo ${size}" data-memory="${m.id}" style="--acc:${m.cityId && CITIES[m.cityId] ? CITIES[m.cityId].accent : "#172033"}">
+            <span class="tile-quote" aria-hidden="true">“</span>
+            ${m.caption ? `<span class="tile-note">${esc(m.caption)}</span>` : ""}${tick}${cap}</button>`;
     }).join("");
 
     const p = state.profile || {};

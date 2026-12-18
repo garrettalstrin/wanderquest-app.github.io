@@ -437,10 +437,17 @@ main {
 }
 .tile .cap small { display: block; font-weight: 500; opacity: .85; }
 .tile.no-photo {
-  background: var(--ink); display: flex; flex-direction: column; justify-content: flex-end;
+  background: color-mix(in srgb, var(--acc, #172033) 11%, #fff);
+  border: 1.5px solid color-mix(in srgb, var(--acc, #172033) 28%, #fff);
+  color: var(--ink); display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
   padding: 12px;
 }
-.tile.no-photo .cap { position: static; background: none; padding: 0; }
+.tile.no-photo .cap { position: static; background: none; padding: 0; color: var(--ink); }
+.tile.no-photo .cap small { color: var(--slate); opacity: 1; }
+.tile-quote { flex: none; height: 22px; font-size: 3rem; line-height: 1; font-weight: 800; color: var(--acc, #172033); }
+.tile-note { flex: none; font-size: var(--step--1); line-height: 1.35; color: var(--ink); overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.tile.tall .tile-note { -webkit-line-clamp: 4; }
+.tile.no-photo .cap { margin-top: auto; }
 .tile .tick {
   position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; border-radius: 50%;
   background: var(--stamp); display: grid; place-items: center;
