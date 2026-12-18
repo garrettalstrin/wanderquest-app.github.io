@@ -24,7 +24,7 @@ Routes: `#/welcome` (onboarding; `#/welcome/edit` to edit), `#/login`, `#/home` 
 `#/explore`, `#/city/<id>`, `#/plan`, `#/travel[/<toCityId>]`, `#/journal`.
 
 First run: with no profile saved, every route goes to `#/welcome`, a 4-step onboarding
-(sign up → studying abroad or traveling → city + term or dates → wishlist) with a passport
+(sign up → studying abroad or traveling → city, plus trip dates for travelers → wishlist; no term question) with a passport
 card that fills in as you type. It ends on `#/home`, the city hub: same sections for every
 city (check in, wishlist, checklist, phrases, good to know), styled and filled per city.
 The approved design is the Claude design canvas "WanderQuest onboarding".

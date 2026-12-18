@@ -843,7 +843,7 @@
     const p = state.profile;
     const meta = (user && user.user_metadata) || {};
     draft = p ? { ...p, pw: "", editing: !!editing, wishCities: [...state.wishCities], places: [...state.plan] }
-              : { first: meta.first || "", last: meta.last || "", email: user ? user.email : "", pw: "", age: meta.age ? String(meta.age) : "", mode: null, city: null, term: null, tripFrom: "", tripTo: "", editing: false, wishCities: [], places: [], query: "" };
+              : { first: meta.first || "", last: meta.last || "", email: user ? user.email : "", pw: "", age: meta.age ? String(meta.age) : "", mode: null, city: null, tripFrom: "", tripTo: "", editing: false, wishCities: [], places: [], query: "" };
     draft.query = "";
     onbStep = 0;
   }
@@ -857,7 +857,7 @@
       return !!(d.first.trim() && d.last.trim() && emailOk && pwOk && age >= 13 && age <= 110);
     }
     if (i === 1) return !!d.mode;
-    if (i === 2) return !!d.city && (d.mode !== "study" || !!d.term);
+    if (i === 2) return !!d.city;
     return true;
   }
 
@@ -939,7 +939,6 @@
           ${list.map(c => `<button class="ocity${d.city === c.id ? " is-on" : ""}" data-city="${c.id}" aria-pressed="${d.city === c.id}" style="--acc:${c.accent}">
             <span class="ocode">${c.code}</span><span class="otext"><strong>${esc(c.name)}</strong><span>${esc(c.country)}</span></span></button>`).join("") || `<p class="onb-note">No matches.</p>`}
         </div>
-        ${d.city && d.mode === "study" ? `<div class="ofield"><span>Term</span><div class="ochips">${["Fall", "Spring", "Summer", "Full year"].map(t => `<button class="ochip${d.term === t ? " is-on" : ""}" data-term="${t}" aria-pressed="${d.term === t}">${t}</button>`).join("")}</div></div>` : ""}
         ${d.city && d.mode === "travel" ? `<div class="onb-grid2"><label class="ofield">Arriving<input id="f-from" type="date" value="${esc(d.tripFrom)}"></label><label class="ofield">Leaving<input id="f-to" type="date" value="${esc(d.tripTo)}"></label></div>` : ""}`;
     } else {
       const c = CITIES[d.city];
@@ -978,12 +977,11 @@
       d.query = e.target.value; const pos = e.target.selectionStart;
       viewOnboarding(); const q = $("#f-q"); q.focus(); q.setSelectionRange(pos, pos);
     });
-    main.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => { d.mode = b.dataset.mode; if (d.mode !== "study") d.term = null; viewOnboarding(); });
+    main.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => { d.mode = b.dataset.mode; viewOnboarding(); });
     main.querySelectorAll("[data-city]").forEach(b => b.onclick = () => {
       if (d.city !== b.dataset.city) { d.places = d.places.filter(id => SPOTS[id] && SPOTS[id].cityId === b.dataset.city); }
       d.city = b.dataset.city; d.wishCities = d.wishCities.filter(x => x !== d.city); viewOnboarding();
     });
-    main.querySelectorAll("[data-term]").forEach(b => b.onclick = () => { d.term = b.dataset.term; viewOnboarding(); });
     main.querySelectorAll("[data-place]").forEach(b => b.onclick = () => { const id = b.dataset.place; d.places = d.places.includes(id) ? d.places.filter(x => x !== id) : [...d.places, id]; viewOnboarding(); });
     main.querySelectorAll("[data-wish]").forEach(b => b.onclick = () => { const id = b.dataset.wish; d.wishCities = d.wishCities.includes(id) ? d.wishCities.filter(x => x !== id) : [...d.wishCities, id]; viewOnboarding(); });
     on("onb-next", "click", async e => {
@@ -1027,7 +1025,7 @@
     const prev = state.profile || {};
     state.profile = {
       first: d.first.trim(), last: d.last.trim(), email: user ? user.email : d.email.trim(), age: parseInt(d.age, 10),
-      mode: d.mode, city: d.city, term: d.mode === "study" ? d.term : null,
+      mode: d.mode, city: d.city,
       tripFrom: d.mode === "travel" ? d.tripFrom : "", tripTo: d.mode === "travel" ? d.tripTo : "",
       createdAt: prev.createdAt || Date.now()
     };
@@ -1058,7 +1056,7 @@
     const c = CITIES[p.city];
     document.title = `${c.name} · WanderQuest`;
     const initials = ((p.first[0] || "") + (p.last[0] || "")).toUpperCase();
-    const modeTag = p.mode === "study" ? (p.term ? p.term + " semester" : "Studying abroad")
+    const modeTag = p.mode === "study" ? "Studying abroad"
       : (p.tripFrom ? shortDay(p.tripFrom) + (p.tripTo ? " – " + shortDay(p.tripTo) : "") : "Traveling");
     let countdown = "";
     if (p.mode === "travel" && p.tripFrom) {
