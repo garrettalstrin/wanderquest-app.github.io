@@ -784,3 +784,8 @@ main:has(.hub) { max-width: none; background: #f4f6f9; }
 .hwish-name { display: flex; align-items: center; gap: 10px; font-weight: 700; color: inherit; text-decoration: none; min-width: 0; }
 .hwish-name > span { display: flex; flex-direction: column; }
 .hwish-name small { font-weight: 500; color: var(--slate); font-size: var(--step--1); }
+
+/* Country dropdown on the city step */
+.oselect { -webkit-appearance: none; appearance: none; width: 100%; min-height: 54px; padding: 0 44px 0 14px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--paper); color: var(--ink); font: inherit; font-size: var(--step-0); font-weight: 600; cursor: pointer; }
+.oselect:focus { border-color: var(--ink); outline: none; }
+.osearch input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; }

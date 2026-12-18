@@ -24,9 +24,9 @@ Routes: `#/welcome` (onboarding; `#/welcome/edit` to edit), `#/login`, `#/home` 
 `#/explore`, `#/city/<id>`, `#/plan`, `#/travel[/<toCityId>]`, `#/journal`.
 
 First run: with no profile saved, every route goes to `#/welcome`, a 4-step onboarding
-(sign up → studying abroad or traveling → city, plus trip dates for travelers → wishlist; no term question) with a passport
+(sign up → studying abroad or traveling → city: search box or country dropdown that then lists its cities, a one-city country picks it; trip dates for travelers → wishlist; no term question) with a passport
 card that fills in as you type. It ends on `#/home`, the city hub: same sections for every
-city with the city header (name, trip dates or "Studying abroad", local time) and the wishlist: places in the home city as photo tiles, then other cities with "Plan trip". No countdown, no check-in buttons on Home.
+city with the city header (name, trip dates or "Studying abroad"; no clock) and the wishlist: places in the home city as photo tiles, then other cities with "Plan trip". No countdown, no check-in buttons on Home.
 The approved design is the Claude design canvas "WanderQuest onboarding".
 
 Data lives on the device and, when logged in, in the user's Supabase account:

@@ -836,6 +836,7 @@
   let draft = null;
   let onbStep = 0;
   const CITY_LIST = DATA.countries.flatMap(co => co.cities.map(id => CITIES[id]));
+  const countryOf = cityId => DATA.countries.find(co => co.cities.includes(cityId));
   // A new account is made at step 1 unless someone is already logged in or is editing an older on-device journal.
   const needsAccount = () => !user && !draft.editing;
 
@@ -930,14 +931,27 @@
         ${opt("travel", "Traveling", "A trip or getaway", "M4 8h16v11H4zM9 8V5h6v3M4 13h16")}`;
     } else if (step === "destination") {
       const q = (d.query || "").trim().toLowerCase();
-      const list = CITY_LIST.filter(c => !q || (c.name + " " + c.country).toLowerCase().includes(q));
+      if (!d.country && d.city) d.country = countryOf(d.city).id;
+      const country = DATA.countries.find(co => co.id === d.country);
+      const list = q ? CITY_LIST.filter(c => (c.name + " " + c.country).toLowerCase().includes(q))
+                     : country ? country.cities.map(id => CITIES[id]) : [];
+      const listTitle = q ? (list.length ? "Matching cities" : "") : country ? `Cities in ${country.name}` : "";
       body = `<h1>${d.mode === "travel" ? "Where to?" : "Where are you studying?"}</h1>
         <label class="osearch"><span class="visually-hidden">Search cities</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-          <input id="f-q" value="${esc(d.query || "")}" placeholder="Search cities"></label>
+          <input id="f-q" type="search" value="${esc(d.query || "")}" placeholder="Search cities" autocomplete="off"></label>
+        <div class="ofield">
+          <label for="f-country">Or choose a country</label>
+          <div class="select-wrap"><select id="f-country" class="oselect">
+            <option value="">Choose a country</option>
+            ${DATA.countries.map(co => `<option value="${co.id}" ${d.country === co.id ? "selected" : ""}>${co.flag} ${esc(co.name)}</option>`).join("")}
+          </select></div>
+        </div>
+        ${listTitle ? `<h2>${esc(listTitle)}</h2>` : ""}
         <div class="ocities" id="ocities">
           ${list.map(c => `<button class="ocity${d.city === c.id ? " is-on" : ""}" data-city="${c.id}" aria-pressed="${d.city === c.id}" style="--acc:${c.accent}">
-            <span class="ocode">${c.code}</span><span class="otext"><strong>${esc(c.name)}</strong><span>${esc(c.country)}</span></span></button>`).join("") || `<p class="onb-note">No matches.</p>`}
+            <span class="ocode">${c.code}</span><span class="otext"><strong>${esc(c.name)}</strong><span>${esc(c.country)}</span></span></button>`).join("")
+            || (q ? `<p class="onb-note">No cities match “${esc(d.query.trim())}”. Try another spelling, or choose a country.</p>` : "")}
         </div>
         ${d.city && d.mode === "travel" ? `<div class="onb-grid2"><label class="ofield">Arriving<input id="f-from" type="date" value="${esc(d.tripFrom)}"></label><label class="ofield">Leaving<input id="f-to" type="date" value="${esc(d.tripTo)}"></label></div>` : ""}`;
     } else {
@@ -978,9 +992,20 @@
       viewOnboarding(); const q = $("#f-q"); q.focus(); q.setSelectionRange(pos, pos);
     });
     main.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => { d.mode = b.dataset.mode; viewOnboarding(); });
-    main.querySelectorAll("[data-city]").forEach(b => b.onclick = () => {
-      if (d.city !== b.dataset.city) { d.places = d.places.filter(id => SPOTS[id] && SPOTS[id].cityId === b.dataset.city); }
-      d.city = b.dataset.city; d.wishCities = d.wishCities.filter(x => x !== d.city); viewOnboarding();
+    const pickCity = id => {
+      if (d.city !== id) { d.places = d.places.filter(p => SPOTS[p] && SPOTS[p].cityId === id); }
+      d.city = id; d.country = countryOf(id).id; d.query = "";
+      d.wishCities = d.wishCities.filter(x => x !== d.city);
+      viewOnboarding();
+    };
+    main.querySelectorAll("[data-city]").forEach(b => b.onclick = () => pickCity(b.dataset.city));
+    on("f-country", "change", e => {
+      d.country = e.target.value || null; d.query = "";
+      const co = DATA.countries.find(x => x.id === d.country);
+      if (co && co.cities.length === 1) return pickCity(co.cities[0]); // only one city: choose it
+      if (d.city && (!co || !co.cities.includes(d.city))) d.city = null;
+      viewOnboarding();
+      const sel = $("#f-country"); if (sel) sel.focus();
     });
     main.querySelectorAll("[data-place]").forEach(b => b.onclick = () => { const id = b.dataset.place; d.places = d.places.includes(id) ? d.places.filter(x => x !== id) : [...d.places, id]; viewOnboarding(); });
     main.querySelectorAll("[data-wish]").forEach(b => b.onclick = () => { const id = b.dataset.wish; d.wishCities = d.wishCities.includes(id) ? d.wishCities.filter(x => x !== id) : [...d.wishCities, id]; viewOnboarding(); });
@@ -1043,8 +1068,6 @@
   }
 
   /* ---------------- City hub (Home) ---------------- */
-  let clockTimer = null;
-  const localTime = c => new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: c.tz }).format(new Date());
   const shortDay = iso => new Date(iso + "T12:00").toLocaleDateString(undefined, { month: "short", day: "numeric" });
 
   function viewHome() {
@@ -1077,7 +1100,6 @@
           <h1>${esc(c.name)}</h1>
           <div class="hub-tags">
             <span>${esc(modeTag)}</span>
-            <span id="hub-clock" aria-label="Local time in ${esc(c.name)}">${localTime(c)}</span>
           </div>
         </header>
         <div class="hub-cards">
@@ -1106,8 +1128,6 @@
       </div>`;
 
     main.querySelectorAll("[data-from]").forEach(a => a.addEventListener("click", () => { state.travelFrom = a.dataset.from; save(); }));
-    clearInterval(clockTimer);
-    clockTimer = setInterval(() => { const el = $("#hub-clock"); if (el) el.textContent = localTime(c); }, 30000);
   }
 
   /* ---------------- Sheets ---------------- */
@@ -1411,7 +1431,6 @@
     const changed = h !== lastRoute;
     lastRoute = h;
     stopSlides();
-    clearInterval(clockTimer);
     document.body.classList.remove("on-photo");
     if (page !== "welcome") { document.body.classList.remove("onboarding"); draft = null; }
     if (page === "login") return state.profile && user ? go("#/home") : viewLogin();
