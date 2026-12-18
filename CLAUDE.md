@@ -13,7 +13,7 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no backend.
 
 - `index.html` – shell: tab bar (Home, Plan, Travel, Passport), bottom sheet, toast
 - `app.js` – everything else: hash router, views, sheets, check-ins, journal, backup
-- `data.js` – `window.WQ_DATA`: 6 countries, 8 cities, 43 landmarks (coords, points, photo).
+- `data.js` – `window.WQ_DATA`: 10 countries, 12 cities, 63 landmarks (coords, points, photo).
   Each city also has `code`, `accent`, `tz`, `lang`, `phrases`, `money`, `plugs`, `sos`.
 - `styles.css` – all styling; design tokens at the top of the file
 - `sw.js` – service worker for offline use
@@ -84,7 +84,7 @@ http://localhost:8000. Location check-ins need HTTPS or localhost.
 
 ## Known gaps / ideas
 
-- Only 8 cities. Adding one means a new entry in `data.js` (with an airport code and
+- 12 cities (added Lisbon, Dublin, Berlin, Vienna). Adding one means a new entry in `data.js` (with an airport code and
   checked photos) and adding it to its country's `cities` list.
 - The Stride running-club CRM is a separate project still in Antigravity's folder
   (`~/.gemini/antigravity/scratch/stride-running-crm`); it will be moved over later.

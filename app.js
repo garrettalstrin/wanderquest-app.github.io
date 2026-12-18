@@ -1124,7 +1124,7 @@
               <div><span>Money</span><strong>${esc(c.money)}</strong></div>
               <div><span>Plugs</span><strong>${esc(c.plugs)}</strong></div>
               <div><span>Emergency</span><strong>${esc(c.sos)}</strong></div>
-              <div><span>Time zone</span><strong>${c.tz === "Europe/London" ? "GMT" : "CET"}</strong></div>
+              <div><span>Time zone</span><strong>${["Europe/London", "Europe/Dublin", "Europe/Lisbon"].includes(c.tz) ? "GMT" : "CET"}</strong></div>
             </div>
           </section>
         </div>

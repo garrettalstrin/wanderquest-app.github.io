@@ -753,6 +753,7 @@ main:has(.hub) { max-width: none; background: #f4f6f9; }
 .data-tools a.btn { display: inline-flex; align-items: center; text-decoration: none; color: inherit; }
 
 /* City photo behind the home header */
+.hub-head.has-photo > *:not(.hub-photo):not(.hub-shade):not(.hub-rings) { width: 100%; }
 .hub-head.has-photo { padding-top: calc(env(safe-area-inset-top, 0px) + 18px); min-height: 300px; display: flex; flex-direction: column; }
 .hub-head.has-photo .hub-hi { margin-top: auto !important; padding-top: 70px; }
 .hub-photo { position: absolute !important; inset: 0; width: 100%; height: 100%; object-fit: cover; max-width: none !important; margin: 0 !important; }

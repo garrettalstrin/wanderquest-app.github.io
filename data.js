@@ -50,6 +50,38 @@ window.WQ_DATA = {
       "cities": [
         "prague"
       ]
+    },
+    {
+      "id": "portugal",
+      "name": "Portugal",
+      "flag": "🇵🇹",
+      "cities": [
+        "lisbon"
+      ]
+    },
+    {
+      "id": "ireland",
+      "name": "Ireland",
+      "flag": "🇮🇪",
+      "cities": [
+        "dublin"
+      ]
+    },
+    {
+      "id": "germany",
+      "name": "Germany",
+      "flag": "🇩🇪",
+      "cities": [
+        "berlin"
+      ]
+    },
+    {
+      "id": "austria",
+      "name": "Austria",
+      "flag": "🇦🇹",
+      "cities": [
+        "vienna"
+      ]
     }
   ],
   "cities": {
@@ -744,6 +776,338 @@ window.WQ_DATA = {
           "image": "https://images.unsplash.com/photo-1785420712044-e40a9618da23?auto=format&fit=crop&w=800&q=80",
           "lat": 50.0835,
           "lng": 14.3951
+        }
+      ]
+    },
+    "lisbon": {
+      "id": "lisbon",
+      "name": "Lisbon",
+      "country": "Portugal",
+      "flag": "🇵🇹",
+      "lat": 38.7223,
+      "lng": -9.1393,
+      "station": "Lisboa Santa Apolónia",
+      "airport": "LIS",
+      "accent": "#8a6100",
+      "tz": "Europe/Lisbon",
+      "lang": "Portuguese",
+      "phrases": [
+        [
+          "Hello",
+          "Olá"
+        ],
+        [
+          "Thank you",
+          "Obrigado · Obrigada"
+        ],
+        [
+          "Excuse me",
+          "Com licença"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C and F",
+      "sos": "112",
+      "code": "LIS",
+      "spots": [
+        {
+          "id": "belem-tower",
+          "name": "Belém Tower",
+          "subtitle": "Fortress on the Tagus",
+          "category": "World Heritage",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1580128845204-f1478685fa8b?auto=format&fit=crop&w=800&q=80",
+          "lat": 38.6916,
+          "lng": -9.216
+        },
+        {
+          "id": "jeronimos",
+          "name": "Jerónimos Monastery",
+          "subtitle": "Carved stone masterpiece",
+          "category": "World Heritage",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1680126800710-255188bbd1ac?auto=format&fit=crop&w=800&q=80",
+          "lat": 38.6979,
+          "lng": -9.2068
+        },
+        {
+          "id": "padrao-dos-descobrimentos",
+          "name": "Monument to the Discoveries",
+          "subtitle": "Explorers by the river",
+          "category": "Monument",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1713886500638-d142c4e73a48?auto=format&fit=crop&w=800&q=80",
+          "lat": 38.6936,
+          "lng": -9.2058
+        },
+        {
+          "id": "praca-do-comercio",
+          "name": "Praça do Comércio",
+          "subtitle": "Grand square on the water",
+          "category": "Historic Square",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1548707309-dcebeab9ea9b?auto=format&fit=crop&w=800&q=80",
+          "lat": 38.7075,
+          "lng": -9.1364
+        },
+        {
+          "id": "santa-justa",
+          "name": "Santa Justa Lift",
+          "subtitle": "Iron lift with a view",
+          "category": "Scenic View",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1556459539-9908d0809fe1?auto=format&fit=crop&w=800&q=80",
+          "lat": 38.7122,
+          "lng": -9.1394
+        }
+      ]
+    },
+    "dublin": {
+      "id": "dublin",
+      "name": "Dublin",
+      "country": "Ireland",
+      "flag": "🇮🇪",
+      "lat": 53.3498,
+      "lng": -6.2603,
+      "station": "Dublin Connolly",
+      "airport": "DUB",
+      "accent": "#2f6b2f",
+      "tz": "Europe/Dublin",
+      "lang": "English & Irish",
+      "phrases": [
+        [
+          "Hello",
+          "Dia duit"
+        ],
+        [
+          "Thank you",
+          "Go raibh maith agat"
+        ],
+        [
+          "Cheers",
+          "Sláinte"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type G",
+      "sos": "112 or 999",
+      "code": "DUB",
+      "spots": [
+        {
+          "id": "ha-penny-bridge",
+          "name": "Ha'penny Bridge",
+          "subtitle": "Iron footbridge over the Liffey",
+          "category": "Historic Landmark",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1663509851482-56ffbd1cf076?auto=format&fit=crop&w=800&q=80",
+          "lat": 53.3463,
+          "lng": -6.2631
+        },
+        {
+          "id": "trinity-college",
+          "name": "Trinity College",
+          "subtitle": "The Long Room library",
+          "category": "Historic Campus",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1509330336708-10b331f3ae6f?auto=format&fit=crop&w=800&q=80",
+          "lat": 53.3438,
+          "lng": -6.2546
+        },
+        {
+          "id": "temple-bar",
+          "name": "Temple Bar",
+          "subtitle": "Pubs and live music",
+          "category": "Cultural District",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1637092217801-65852b52a660?auto=format&fit=crop&w=800&q=80",
+          "lat": 53.3455,
+          "lng": -6.2643
+        },
+        {
+          "id": "guinness-storehouse",
+          "name": "Guinness Storehouse",
+          "subtitle": "Brewery and rooftop bar",
+          "category": "Museum",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1732596290322-821a15a6a208?auto=format&fit=crop&w=800&q=80",
+          "lat": 53.3419,
+          "lng": -6.2867
+        },
+        {
+          "id": "samuel-beckett-bridge",
+          "name": "Samuel Beckett Bridge",
+          "subtitle": "Harp-shaped bridge",
+          "category": "Modern Architecture",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1790768087451-d45f75e5594a?auto=format&fit=crop&w=800&q=80",
+          "lat": 53.347,
+          "lng": -6.2414
+        }
+      ]
+    },
+    "berlin": {
+      "id": "berlin",
+      "name": "Berlin",
+      "country": "Germany",
+      "flag": "🇩🇪",
+      "lat": 52.52,
+      "lng": 13.405,
+      "station": "Berlin Hauptbahnhof",
+      "airport": "BER",
+      "accent": "#3d4657",
+      "tz": "Europe/Berlin",
+      "lang": "German",
+      "phrases": [
+        [
+          "Hello",
+          "Hallo"
+        ],
+        [
+          "Thank you",
+          "Danke"
+        ],
+        [
+          "Excuse me",
+          "Entschuldigung"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C and F",
+      "sos": "112",
+      "code": "BER",
+      "spots": [
+        {
+          "id": "brandenburg-gate",
+          "name": "Brandenburg Gate",
+          "subtitle": "Symbol of a united Berlin",
+          "category": "Monument",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1587330979470-3595ac045ab0?auto=format&fit=crop&w=800&q=80",
+          "lat": 52.5163,
+          "lng": 13.3777
+        },
+        {
+          "id": "reichstag",
+          "name": "Reichstag",
+          "subtitle": "Parliament with a glass dome",
+          "category": "Historic Architecture",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1660587171812-7d6af364a322?auto=format&fit=crop&w=800&q=80",
+          "lat": 52.5186,
+          "lng": 13.3761
+        },
+        {
+          "id": "east-side-gallery",
+          "name": "East Side Gallery",
+          "subtitle": "Murals on the Berlin Wall",
+          "category": "Open-Air Gallery",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1642764984363-a1d85a10b834?auto=format&fit=crop&w=800&q=80",
+          "lat": 52.5054,
+          "lng": 13.4392
+        },
+        {
+          "id": "berliner-dom",
+          "name": "Berlin Cathedral",
+          "subtitle": "Domed church on Museum Island",
+          "category": "Historic Architecture",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1569404225992-9ac478f3c14e?auto=format&fit=crop&w=800&q=80",
+          "lat": 52.5191,
+          "lng": 13.401
+        },
+        {
+          "id": "fernsehturm",
+          "name": "TV Tower",
+          "subtitle": "Berlin's tallest view",
+          "category": "Scenic View",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1560930950-5cc20e80e392?auto=format&fit=crop&w=800&q=80",
+          "lat": 52.5208,
+          "lng": 13.4094
+        }
+      ]
+    },
+    "vienna": {
+      "id": "vienna",
+      "name": "Vienna",
+      "country": "Austria",
+      "flag": "🇦🇹",
+      "lat": 48.2082,
+      "lng": 16.3738,
+      "station": "Wien Hauptbahnhof",
+      "airport": "VIE",
+      "accent": "#7a3b2e",
+      "tz": "Europe/Vienna",
+      "lang": "German",
+      "phrases": [
+        [
+          "Hello",
+          "Grüß Gott · Servus"
+        ],
+        [
+          "Thank you",
+          "Danke"
+        ],
+        [
+          "Excuse me",
+          "Entschuldigung"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C and F",
+      "sos": "112",
+      "code": "VIE",
+      "spots": [
+        {
+          "id": "schonbrunn",
+          "name": "Schönbrunn Palace",
+          "subtitle": "Imperial summer palace",
+          "category": "World Heritage",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1709363143807-7968218c4d84?auto=format&fit=crop&w=800&q=80",
+          "lat": 48.1845,
+          "lng": 16.3122
+        },
+        {
+          "id": "stephansdom",
+          "name": "St. Stephen's Cathedral",
+          "subtitle": "Tiled roof in the old town",
+          "category": "Historic Architecture",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1565738590669-f80e4d0b8395?auto=format&fit=crop&w=800&q=80",
+          "lat": 48.2085,
+          "lng": 16.3731
+        },
+        {
+          "id": "belvedere",
+          "name": "Belvedere Palace",
+          "subtitle": "Baroque palace and gardens",
+          "category": "Museum",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1567597435927-80055c207c1c?auto=format&fit=crop&w=800&q=80",
+          "lat": 48.1915,
+          "lng": 16.3809
+        },
+        {
+          "id": "hofburg",
+          "name": "Hofburg",
+          "subtitle": "The emperors' city palace",
+          "category": "Historic Architecture",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1653384889067-7376de3b167d?auto=format&fit=crop&w=800&q=80",
+          "lat": 48.2081,
+          "lng": 16.367
+        },
+        {
+          "id": "riesenrad",
+          "name": "Giant Ferris Wheel",
+          "subtitle": "Classic wheel in the Prater",
+          "category": "Scenic View",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1582843782227-f2cf2b43a759?auto=format&fit=crop&w=800&q=80",
+          "lat": 48.2166,
+          "lng": 16.3958
         }
       ]
     }
