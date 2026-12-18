@@ -434,10 +434,11 @@
       const done = mine.filter(s => state.visits[s.id]).length;
       const more = c.spots.filter(s => !state.plan.includes(s.id));
       const cpct = mine.length ? Math.round(done / mine.length * 100) : 0;
+      const banner = more[0] || c.spots[0]; // a photo that isn't already one of the tiles
       return `
         <section class="pcity" style="--acc:${c.accent}">
           <a class="pcity-banner" href="#/city/${c.id}">
-            ${c.spots[0] ? `<img src="${esc(c.spots[0].image)}" alt="" loading="lazy">` : ""}
+            ${banner ? `<img src="${esc(banner.image)}" alt="" loading="lazy">` : ""}
             <span class="pcity-text">
               <small>${cid === home ? "Your city" : `${c.flag} ${esc(c.country)}`}</small>
               <strong>${esc(c.name)}</strong>
