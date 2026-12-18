@@ -421,46 +421,73 @@
   function viewPlan() {
     setTab("plan");
     document.title = "Plan · WanderQuest";
-    const byCity = {};
-    state.plan.forEach(id => { const s = SPOTS[id]; if (s) (byCity[s.cityId] = byCity[s.cityId] || []).push(s); });
-    const cityIds = Object.keys(byCity);
+    const home = state.profile && CITIES[state.profile.city] ? state.profile.city : null;
+    const planned = state.plan.map(id => SPOTS[id]).filter(Boolean);
+    // Home city first, then wishlist cities, then any other city with planned places.
+    const order = [...new Set([home, ...state.wishCities, ...planned.map(s => s.cityId)].filter(id => id && CITIES[id]))];
+    const visitedCount = planned.filter(s => state.visits[s.id]).length;
+    const pct = planned.length ? Math.round(visitedCount / planned.length * 100) : 0;
 
-    if (!cityIds.length) {
-      main.innerHTML = `
-        <header class="page-head"><h1>Your plan</h1></header>
-        <div class="empty">
-          <strong>Nothing planned yet</strong>
-          Open a city, tap a landmark, and choose “Add to plan”. Everything you add shows up here, grouped by city.
-          <a class="btn primary block" href="#/explore">Browse cities</a>
-        </div>`;
-      return;
-    }
-
-    const groups = cityIds.map(cid => {
+    const cards = order.map(cid => {
       const c = CITIES[cid];
-      const list = byCity[cid];
-      const done = list.filter(s => state.visits[s.id]).length;
+      const mine = planned.filter(s => s.cityId === cid);
+      const done = mine.filter(s => state.visits[s.id]).length;
+      const more = c.spots.filter(s => !state.plan.includes(s.id));
+      const cpct = mine.length ? Math.round(done / mine.length * 100) : 0;
       return `
-        <section class="plan-city">
-          <h2><a href="#/city/${c.id}">${c.flag} ${esc(c.name)}</a><small>${done} of ${list.length} done</small></h2>
-          <ul class="spots">${list.map(s => `
-            <li class="spot">
-              <a class="spot-link" href="#/plan" data-spot="${s.id}">
-                <img src="${esc(s.image)}" alt="" loading="lazy">
-                <div><h3>${esc(s.name)}</h3><div class="sub">${esc(s.subtitle)}</div></div>
-                ${visitStatus(s.id)}
-              </a>
-            </li>`).join("")}
-          </ul>
+        <section class="pcity" style="--acc:${c.accent}">
+          <a class="pcity-banner" href="#/city/${c.id}">
+            ${c.spots[0] ? `<img src="${esc(c.spots[0].image)}" alt="" loading="lazy">` : ""}
+            <span class="pcity-text">
+              <small>${cid === home ? "Your city" : `${c.flag} ${esc(c.country)}`}</small>
+              <strong>${esc(c.name)}</strong>
+              <span>${mine.length ? `${done} of ${mine.length} visited` : "Nothing planned yet"}</span>
+            </span>
+            <span class="pbar pbar-light" aria-hidden="true"><i style="width:${cpct}%"></i></span>
+          </a>
+          ${mine.length ? `<div class="hplaces pgrid">${mine.map(sp => `
+            <button class="hplace" data-spot="${sp.id}">
+              <img src="${esc(sp.image)}" alt="" loading="lazy">
+              <span>${esc(sp.name)}</span>
+              ${state.visits[sp.id] ? `<i class="hplace-done">${ICON.check}<b class="visually-hidden">Visited</b></i>` : ""}
+            </button>`).join("")}</div>` : ""}
+          ${more.length || (cid !== home && home) ? `
+            <div class="psub-row">
+              <h3 class="psub">${more.length ? `${mine.length ? "More" : "Ideas"} in ${esc(c.name)}` : ""}</h3>
+              ${cid !== home && home ? `<a class="hplan" href="#/travel/${c.id}" data-from="${home}">Plan trip</a>` : ""}
+            </div>` : ""}
+          ${more.length ? `
+            <div class="psugg">${more.map(sp => `
+              <button class="psugg-item" data-add="${sp.id}" aria-label="Add ${esc(sp.name)} to your plan">
+                <img src="${esc(sp.image)}" alt="" loading="lazy">
+                <span>${esc(sp.name)}</span>
+                <b class="psugg-add">${ICON.plus} Add</b>
+              </button>`).join("")}</div>` : ""}
         </section>`;
     }).join("");
 
     main.innerHTML = `
-      <header class="page-head">
-        <h1>Your plan</h1>
-        <p>${state.plan.length} ${state.plan.length === 1 ? "landmark" : "landmarks"} in ${cityIds.length} ${cityIds.length === 1 ? "city" : "cities"}. Tap one to check in when you get there.</p>
-      </header>
-      ${groups}`;
+      <div class="plan">
+        <header class="plan-head">
+          <h1>Your plan</h1>
+          <div class="plan-stats">
+            <div><b>${planned.length}</b><span>${planned.length === 1 ? "place" : "places"}</span></div>
+            <div><b>${order.length}</b><span>${order.length === 1 ? "city" : "cities"}</span></div>
+            <div><b>${visitedCount}</b><span>visited</span></div>
+          </div>
+          ${planned.length ? `<div class="pbar" role="img" aria-label="${pct}% of planned places visited"><i style="width:${pct}%"></i></div>` : ""}
+        </header>
+        ${cards}
+        <a class="padd-city" href="#/explore"><span class="hplace-plus">${ICON.plus}</span>Add another city</a>
+      </div>`;
+
+    main.querySelectorAll("[data-add]").forEach(b => b.onclick = () => {
+      const id = b.dataset.add;
+      if (!state.plan.includes(id)) state.plan.push(id);
+      save(); viewPlan();
+      toast(`${SPOTS[id].name} added to your plan`);
+    });
+    main.querySelectorAll("[data-from]").forEach(a => a.addEventListener("click", () => { state.travelFrom = a.dataset.from; save(); }));
   }
 
   function viewJournal() {

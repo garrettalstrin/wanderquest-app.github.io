@@ -789,3 +789,39 @@ main:has(.hub) { max-width: none; background: #f4f6f9; }
 .oselect { -webkit-appearance: none; appearance: none; width: 100%; min-height: 54px; padding: 0 44px 0 14px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--paper); color: var(--ink); font: inherit; font-size: var(--step-0); font-weight: 600; cursor: pointer; }
 .oselect:focus { border-color: var(--ink); outline: none; }
 .osearch input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; }
+
+/* Plan page */
+.plan { background: #f4f6f9; min-height: 100vh; padding: 0 14px 28px; display: flex; flex-direction: column; gap: 12px; }
+.plan > * { width: 100%; max-width: var(--max); margin-left: auto; margin-right: auto; box-sizing: border-box; }
+.plan-head { padding: calc(env(safe-area-inset-top, 0px) + 22px) 6px 4px; }
+.plan-head h1 { font-size: var(--step-3); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+.plan-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 14px 0 12px; }
+.plan-stats div { background: #fff; border-radius: 16px; padding: 10px 12px; }
+.plan-stats b { display: block; font-size: var(--step-2); font-weight: 800; line-height: 1.1; }
+.plan-stats span { font-size: var(--step--1); color: var(--slate); font-weight: 600; }
+.pbar { display: block; height: 8px; border-radius: 99px; background: #dde2ea; overflow: hidden; }
+.pbar i { display: block; height: 100%; border-radius: 99px; background: var(--stamp); }
+.pcity { background: #fff; border-radius: 20px; padding: 10px; display: flex; flex-direction: column; gap: 10px; }
+.pcity-banner { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 132px; padding: 14px; border-radius: 14px; overflow: hidden; background: var(--acc); color: #fff; text-decoration: none; }
+.pcity-banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pcity-banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,14,24,.1), color-mix(in srgb, var(--acc) 85%, #000 15%) 92%); }
+.pcity-text, .pcity-banner .pbar { position: relative; z-index: 1; }
+.pcity-text small { display: block; font-size: var(--step--1); font-weight: 700; opacity: .9; }
+.pcity-text strong { display: block; font-size: var(--step-2); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+.pcity-text > span { font-size: var(--step--1); font-weight: 700; }
+.pbar-light { margin-top: 10px; height: 6px; background: rgba(255,255,255,.35); }
+.pbar-light i { background: #fff; }
+.pgrid { padding: 0 2px; }
+.psub { font-size: var(--step--1); font-weight: 750; color: var(--slate); margin: 2px 4px -2px; }
+.psugg { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 4px; scroll-snap-type: x proximity; scrollbar-width: none; }
+.psugg::-webkit-scrollbar { display: none; }
+.psugg-item { flex: none; width: 140px; display: flex; flex-direction: column; gap: 6px; padding: 0 0 8px; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; overflow: hidden; text-align: left; font: inherit; color: var(--ink); cursor: pointer; scroll-snap-align: start; }
+.psugg-item img { width: 100%; height: 80px; object-fit: cover; background: #dde2ea; }
+.psugg-item > span { padding: 0 10px; font-size: var(--step--1); font-weight: 700; line-height: 1.2; min-height: 2.4em; }
+.psugg-add { display: inline-flex; align-items: center; gap: 4px; margin: 0 10px; min-height: 32px; padding: 0 10px; align-self: flex-start; border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 700; }
+.psugg-add svg { width: 14px; height: 14px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; }
+.padd-city { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 64px; border-radius: 20px; border: 1.5px dashed #c5ccd8; background: transparent; color: var(--ink); font-weight: 700; text-decoration: none; }
+.pgrid .hplace:last-child:nth-child(odd) { grid-column: span 2; min-height: 112px; }
+.psub-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 2px; }
+.psub-row .psub { margin: 0 2px; }
+.psub-row .hplan { min-height: 40px; padding: 0 14px; }

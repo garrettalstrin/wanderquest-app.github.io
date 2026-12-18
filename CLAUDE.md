@@ -21,7 +21,7 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no backend.
 - `manifest.json`, `icons/` – install to home screen
 
 Routes: `#/welcome` (onboarding; `#/welcome/edit` to edit), `#/login`, `#/home` (city hub),
-`#/explore`, `#/city/<id>`, `#/plan`, `#/travel[/<toCityId>]`, `#/journal`.
+`#/explore`, `#/city/<id>`, `#/plan` (city cards: photo banner + progress, planned places as tiles, "More in X" add-in-one-tap row; home city first, then wishlist cities), `#/travel[/<toCityId>]`, `#/journal`.
 
 First run: with no profile saved, every route goes to `#/welcome`, a 4-step onboarding
 (sign up → studying abroad or traveling → city: search box or country dropdown that then lists its cities, a one-city country picks it; trip dates for travelers → wishlist; no term question) with a passport
