@@ -251,67 +251,83 @@
 
   function viewTravel(toId) {
     setTab("travel");
-    document.title = "Travel · WanderQuest";
-    const to = CITIES[toId] ? toId : "";
-    let from = state.travelFrom && state.travelFrom !== to ? state.travelFrom : "";
+    const h = homeCity();
+    // Start filled in: from your last choice (or home) to the chosen, saved or closest city.
+    let fromC = CITIES[state.travelFrom] || h || CITIES.paris;
+    const pickTo = () => {
+      const others = Object.values(CITIES).filter(x => x.id !== fromC.id);
+      return others.find(x => state.wishCities.includes(x.id))
+        || others.sort((x, y) => kmBetween(fromC, x) - kmBetween(fromC, y))[0];
+    };
+    let toC = CITIES[toId] && toId !== fromC.id ? CITIES[toId] : pickTo();
+    document.title = `Getting to ${toC.name} · WanderQuest`;
     const swapIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>';
+    const tint = c => `color-mix(in srgb, ${c.accent} 45%, #fff)`;
+    const near = Object.values(CITIES).filter(x => x.id !== fromC.id && x.id !== toC.id)
+      .sort((x, y) => kmBetween(fromC, x) - kmBetween(fromC, y)).slice(0, 8);
 
     main.innerHTML = `
-      <div class="tpage">
-        <h1 class="tpage-h1">Getting there</h1>
-        <section class="pass" aria-label="Your route">
-          <div class="pass-top">
-            <label class="pass-end">
-              <span class="pass-label">From</span>
-              <b class="pass-code" id="p-from"></b>
-              <span class="pass-sel"><select id="t-from" aria-label="Leaving from">${cityOptions(from, "Choose a city")}</select></span>
-            </label>
-            <button class="pass-swap" id="t-swap" type="button" aria-label="Swap From and To">${swapIcon}</button>
-            <label class="pass-end pass-to">
-              <span class="pass-label">To</span>
-              <b class="pass-code" id="p-to"></b>
-              <span class="pass-sel"><select id="t-to" aria-label="Going to">${cityOptions(to, "Choose a city")}</select></span>
-            </label>
+      <div class="v2 tpage2" style="--acc:${toC.accent}">
+        <header class="hero hero-travel">
+          <img class="hero-img" src="${esc(bigPhoto(toC.spots[0].image))}" alt="">
+          <div class="hero-text">
+            <p class="hero-kicker">Getting to</p>
+            <h1>${esc(toC.name)}</h1>
+            <p class="hero-sub">from ${esc(fromC.name)} · ${kmBetween(fromC, toC)} km as the crow flies</p>
           </div>
-          <div class="pass-tear" aria-hidden="true"></div>
-          <label class="pass-date"><span class="pass-label">Date (optional)</span>
-            <input type="date" id="t-date" value="${travelDate}" min="${isoDay(0)}"></label>
+        </header>
+        <div class="t-wrap">
+          <section class="pass" aria-label="Your route">
+            <div class="pass-top">
+              <label class="pass-end">
+                <span class="pass-label">From</span>
+                <b class="pass-code" style="color:${tint(fromC)}">${fromC.code}</b>
+                <span class="pass-sel"><select id="t-from" aria-label="Leaving from">${cityOptions(fromC.id, "Choose a city")}</select></span>
+              </label>
+              <button class="pass-swap" id="t-swap" type="button" aria-label="Swap From and To">${swapIcon}</button>
+              <label class="pass-end pass-to">
+                <span class="pass-label">To</span>
+                <b class="pass-code" style="color:${tint(toC)}">${toC.code}</b>
+                <span class="pass-sel"><select id="t-to" aria-label="Going to">${cityOptions(toC.id, "Choose a city")}</select></span>
+              </label>
+            </div>
+            <div class="pass-tear" aria-hidden="true"></div>
+            <label class="pass-date"><span class="pass-label">Travel date (optional)</span>
+              <input type="date" id="t-date" value="${travelDate}" min="${isoDay(0)}"></label>
+          </section>
+          <div class="t-results" id="t-results"></div>
+        </div>
+        <section class="row">
+          <div class="row-h"><h2>More trips from ${esc(fromC.name)}</h2></div>
+          <div class="rail">${near.map(x => `
+            <div class="cc2" style="--acc:${x.accent}">
+              <a class="cc2-link" href="#/travel/${x.id}">
+                <img src="${esc(x.spots[0].image)}" alt="" loading="lazy">
+                <span class="cc2-text"><b>${esc(x.name)}</b><small>${kmBetween(fromC, x)} km away</small></span>
+              </a>
+            </div>`).join("")}</div>
         </section>
-        <div id="t-results"></div>
       </div>`;
 
-    const fromSel = $("#t-from"), toSel = $("#t-to"), dateIn = $("#t-date"), out = $("#t-results");
-    const code = (el, c) => { el.textContent = c ? c.code : "—"; el.style.color = c ? `color-mix(in srgb, ${c.accent} 45%, #fff)` : ""; };
-    function render() {
-      const a = CITIES[fromSel.value], b = CITIES[toSel.value];
-      code($("#p-from"), a); code($("#p-to"), b);
-      if (a) { state.travelFrom = a.id; save(); }
-      if (!a || !b || a.id === b.id) {
-        out.innerHTML = `<p class="tnote">${a && b ? "From and To are the same city. Choose a different destination." : !a && !b ? "Choose both cities to see your options." : !a ? "Now choose where you're leaving from." : "Now choose where you're going."}</p>`;
-        return;
-      }
-      const L = travelLinks(a, b, dateIn.value);
-      const tile = l => `<a class="ttile" href="${l.href}" target="_blank" rel="noopener"><strong>${esc(l.site)}</strong><small>${esc(l.note)}</small></a>`;
-      const group = (title, icon, tint, items) => `
-        <section class="tgroup">
-          <h2><span class="tgroup-ic" style="background:${tint}"><svg viewBox="0 0 24 24" aria-hidden="true">${TRAVEL_ICON[icon]}</svg></span>${title}</h2>
-          <div class="tgrid">${items.map(tile).join("")}</div>
-        </section>`;
+    const out = $("#t-results"), dateIn = $("#t-date");
+    const paint = () => {
+      const L = travelLinks(fromC, toC, dateIn.value);
+      const icon = k => `<span class="topt-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${TRAVEL_ICON[k]}</svg></span>`;
       out.innerHTML = `
-        ${group("Fly", "plane", "#e6edff", L.filter(l => l.icon === "plane"))}
-        ${group("Train and bus", "train", "#e3f2ea", L.filter(l => l.icon === "train" || l.icon === "bus"))}
-        ${group("Compare every way", "compare", "#f1ebfd", L.filter(l => l.icon === "compare"))}
-        <div class="ttip">
-          <span class="ttip-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 1112 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg></span>
-          <p><b>Not ready to book?</b> Turn on <i>Track prices</i> in Google Flights or <i>Get price alerts</i> in Skyscanner, and they'll email you when the price changes.</p>
-        </div>
-        <a class="tmore" href="#/city/${b.id}">See ${esc(b.name)} landmarks</a>`;
-    }
-    fromSel.onchange = render;
-    toSel.onchange = render;
-    dateIn.onchange = () => { travelDate = dateIn.value; render(); };
-    $("#t-swap").onclick = () => { const f = fromSel.value; fromSel.value = toSel.value; toSel.value = f; render(); };
-    render();
+        <h2 class="t-h">Compare and book</h2>
+        <div class="topts">${L.map(l => `
+          <a class="topt" href="${l.href}" target="_blank" rel="noopener">
+            ${icon(l.icon)}
+            <span class="topt-text"><b>${esc(l.site)}</b><small>${esc(l.title)} · ${esc(l.note)}</small></span>
+            <svg class="topt-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>`).join("")}</div>
+        <p class="t-tip"><b>Not ready to book?</b> Google Flights and Skyscanner can email you when this trip's price changes.</p>`;
+    };
+    dateIn.onchange = () => { travelDate = dateIn.value; paint(); };
+    $("#t-from").onchange = e => { state.travelFrom = e.target.value; save(); go(`#/travel/${toC.id === e.target.value ? "" : toC.id}`); };
+    $("#t-to").onchange = e => go(`#/travel/${e.target.value}`);
+    $("#t-swap").onclick = () => { state.travelFrom = toC.id; save(); go(`#/travel/${fromC.id}`); };
+    paint();
   }
 
   /* ---------------- Accounts & sync (Supabase) ---------------- */
@@ -747,7 +763,7 @@
     main.innerHTML = `
       <div class="onb">
         <div class="onb-head">${head}<div class="onb-bars" aria-hidden="true">${bars}</div><span class="onb-step">Step ${onbStep + 1} of 4</span></div>
-        <div class="ppcard" id="pcard">${passportCard()}</div>
+        <div class="pcard" id="pcard">${passportCard()}</div>
         <div class="onb-body">${body}</div>
         <div class="onb-foot"><button class="btn primary block" id="onb-next" ${draftValid(onbStep) ? "" : "disabled"}>${nextLabel}</button></div>
       </div>`;
@@ -888,6 +904,16 @@
     save();
     document.querySelectorAll(`[data-save="${id}"]`).forEach(b => b.setAttribute("aria-pressed", String(!on)));
     toast(on ? `${s.name} removed from saved places` : `${s.name} saved`);
+    if (/^#\/home/.test(location.hash) || !location.hash) { const y = window.scrollY; viewHome(); window.scrollTo(0, y); }
+  }
+
+  // Shown instead of an empty stamp list: a photo card pointing at the first stamp to collect.
+  function goalCard(c) {
+    return `<a class="goal" href="#/city/${c.id}" style="--acc:${c.accent}">
+        <img src="${esc(c.spots[1] ? c.spots[1].image : c.spots[0].image)}" alt="" loading="lazy">
+        <span class="goal-text"><small>Your first stamp</small><b>${esc(c.name)}</b>
+          <span>Go to any of its ${c.spots.length} landmarks and tap “I'm here”.</span></span>
+      </a>`;
   }
 
   /* ---------- Home ---------- */
@@ -923,7 +949,20 @@
           </div>
         </header>
 
+        ${saved.length ? "" : `
         <section class="row">
+          <div class="row-h"><h2>Start your list</h2></div>
+          <p class="row-note">Tap the bookmark on places you want to see in ${esc(c.name)}.</p>
+          <div class="rail">${c.spots.map(s => `
+            <div class="lm lm-rail">
+              <button class="lm-open" data-spot="${s.id}">
+                <img src="${esc(s.image)}" alt="" loading="lazy">
+                <span class="lm-text"><b>${esc(s.name)}</b><small>${esc(s.subtitle)}</small></span>
+              </button>
+              ${saveBtn(s)}
+            </div>`).join("")}</div>
+        </section>`}
+        <section class="row"${saved.length ? "" : " hidden"}>
           <div class="row-h"><h2>Saved places</h2>${saved.length ? `<span>${saved.length}</span>` : ""}</div>
           <div class="rail">
             ${saved.map(s => `
@@ -948,7 +987,7 @@
           ${been.length ? `
             <div class="rail rail-stamps">${been.map(x => `<a class="stamp" href="#/city/${x.id}" aria-label="${esc(x.name)}, visited">${stampSVG(x, true)}</a>`).join("")}</div>
             <ul class="journey">${byCountry.map(co => `<li><b>${esc(co.name)}</b>${esc(co.cities.join(", "))}</li>`).join("")}</ul>`
-          : `<p class="row-note">Tap “I'm here” at a landmark to collect your first stamp.</p>`}
+          : `<div class="rail">${goalCard(c)}</div>`}
         </section>
       </div>`;
     $("#open-settings").onclick = openSettings;
@@ -1062,16 +1101,17 @@
         <section class="row">
           <div class="row-h"><h2>Stamps</h2><span>${been.length} of ${Object.keys(CITIES).length}</span></div>
           ${been.length ? `<div class="rail rail-stamps">${been.map(c => `<a class="stamp" href="#/city/${c.id}" aria-label="${esc(c.name)}, visited">${stampSVG(c, true)}</a>`).join("")}</div>`
-            : `<p class="row-note">Tap “I'm here” at a landmark to earn your first stamp.</p>`}
+            : `<div class="rail">${goalCard(homeCity() || CITIES.paris)}</div>`}
         </section>
         <section class="row">
           <div class="row-h"><h2>Journal</h2><button class="pill-btn" id="add-memory">${ICON.plus} Add</button></div>
           ${mems.length ? `<div class="collage">${tiles}</div>`
-            : `<p class="row-note">Add a memory from anywhere — a café, a view, a train ride. Marking a landmark as visited adds one too.</p>`}
+            : `<button class="first-mem" id="first-memory"><span class="first-mem-ic">${ICON.camera}</span><b>Add your first memory</b><span>A photo and a few words — a café, a view, a train ride.</span></button>`}
         </section>
       </div>`;
     hydratePhotos(main);
     $("#add-memory").onclick = () => openMemoryEditor();
+    if ($("#first-memory")) $("#first-memory").onclick = () => openMemoryEditor();
     $("#open-settings").onclick = openSettings;
   }
 

@@ -1051,3 +1051,70 @@ body.on-photo .tabs a[aria-current="page"] svg { background: #fff; stroke: var(-
 .set-row b { font-weight: 700; }
 .set-row small { color: var(--slate); font-size: var(--step--1); }
 .set-row:hover { background: #f4f6f9; }
+
+/* ================= Fill the screen (v2.1) ================= */
+/* Content edge: 20px on phones, centred 1200px column on wide screens; photos still run edge to edge. */
+:root { --edge: max(20px, calc((100vw - 1200px) / 2)); }
+main:has(> .v2) { max-width: none; }
+.v2 .hero { padding-left: var(--edge); padding-right: var(--edge); }
+.v2 .hero-me, .v2 .hero-heart { right: var(--edge); }
+.v2 .hero-back { left: var(--edge); }
+.v2 .row-h, .v2 .row-note, .v2 .journey, .v2 .cline { padding-left: var(--edge); padding-right: var(--edge); }
+.v2 .rail { padding-left: var(--edge); padding-right: var(--edge); scroll-padding: 0 var(--edge); }
+.v2 .cta { margin-left: var(--edge); margin-right: var(--edge); }
+.v2 .lm-list { padding-left: var(--edge); padding-right: var(--edge); }
+.v2 .xhead { padding-left: var(--edge); padding-right: var(--edge); }
+.v2 .xhead .osearch { max-width: 560px; }
+.ppage .collage { padding-left: var(--edge); padding-right: var(--edge); }
+.v2 .pcover { padding-left: var(--edge); padding-right: var(--edge); }
+.v2 .pcover-stats { max-width: 640px; }
+
+/* rail cards on phones vs bigger screens */
+.lm.lm-rail { width: min(62vw, 250px); height: 300px; flex: none; }
+@media (min-width: 760px) {
+  .hero { height: min(70vh, 640px); }
+  .pc2, .lm.lm-rail { width: 280px; height: 340px; }
+  .cc2 { width: 320px; height: 260px; }
+  .cc2.is-tall { width: 340px; height: 440px; }
+  .lm-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+  .lm { height: 280px; }
+  .ppage .collage { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 160px; }
+  .rail-stamps .stamp { width: 140px; height: 140px; }
+}
+
+/* goal card (no stamps yet) */
+.goal { position: relative; flex: none; width: min(86vw, 520px); height: 220px; border-radius: 22px; overflow: hidden; background: var(--acc); color: #fff; text-decoration: none; display: flex; flex-direction: column; justify-content: flex-end; }
+.goal img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.goal::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 80%, rgba(10,14,24,.6)) 0%, rgba(10,14,24,.15) 75%); }
+.goal-text { position: relative; z-index: 1; padding: 18px; max-width: 330px; display: flex; flex-direction: column; gap: 2px; }
+.goal-text small { font-size: 0.875rem; font-weight: 700; opacity: .95; }
+.goal-text b { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+.goal-text span { font-size: var(--step--1); line-height: 1.35; margin-top: 4px; }
+
+/* first memory prompt */
+.first-mem { margin: 14px var(--edge) 0; width: calc(100% - 2 * var(--edge)); min-height: 170px; border-radius: 22px; border: 2px dashed #c5ccd8; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 20px; color: var(--ink); font: inherit; cursor: pointer; text-align: center; }
+.first-mem b { font-size: var(--step-1); }
+.first-mem > span:last-child { color: var(--slate); font-size: var(--step--1); max-width: 30ch; }
+.first-mem-ic { width: 56px; height: 56px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; margin-bottom: 4px; }
+.first-mem-ic svg { width: 26px; height: 26px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Travel (v2.1) */
+.hero-travel { height: min(48vh, 420px); min-height: 300px; padding-bottom: 64px; }
+.t-wrap { position: relative; z-index: 2; margin-top: -44px; padding: 0 var(--edge); display: grid; gap: 16px; }
+@media (min-width: 900px) { .t-wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: start; } }
+.t-wrap .pass { box-shadow: 0 18px 40px -20px rgba(10,14,24,.55); }
+.t-results { display: flex; flex-direction: column; gap: 10px; }
+@media (min-width: 900px) { .t-results { padding-top: 56px; } }
+.t-h { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; margin: 4px 2px 0; }
+.topts { display: flex; flex-direction: column; border-radius: 20px; overflow: hidden; background: #fff; }
+.topt { display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 10px 16px; border-bottom: 1px solid var(--tint); color: var(--ink); text-decoration: none; }
+.topt:last-child { border-bottom: 0; }
+.topt:hover { background: #f7f8fb; }
+.topt-ic { flex: none; width: 44px; height: 44px; border-radius: 12px; background: color-mix(in srgb, var(--acc) 14%, #fff); display: grid; place-items: center; }
+.topt-ic svg { width: 22px; height: 22px; fill: none; stroke: var(--acc); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.topt-text { flex: 1; display: flex; flex-direction: column; }
+.topt-text b { font-size: var(--step-0); font-weight: 750; }
+.topt-text small { font-size: 0.9375rem; color: var(--slate); }
+.topt-go { width: 20px; height: 20px; flex: none; fill: none; stroke: var(--slate); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.t-tip { padding: 12px 16px; border-radius: 16px; background: #e6edff; font-size: var(--step--1); line-height: 1.4; }
+.tpage2 .pass-tear::after { background: radial-gradient(circle at 11px 11px, var(--tint) 11px, transparent 11.5px), radial-gradient(circle at calc(100% - 11px) 11px, var(--tint) 11px, transparent 11.5px); }

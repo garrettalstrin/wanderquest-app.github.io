@@ -36,6 +36,14 @@ photo "rails" that scroll across the screen.
 - Passport: dark cover (initials open Settings), stamps rail, journal collage.
 - Settings sheet: edit setup, account (create/log in/change password/log out), backup.
   There is no separate Plan page; saving happens on photos.
+- Travel: destination photo hero, boarding pass overlapping it (starts filled in: from your
+  last choice or home city, to a saved or the closest city), "Compare and book" list, and a
+  "More trips from X" rail. Two columns on wide screens.
+- No empty sections: Home with nothing saved shows "Start your list" (home city landmarks with
+  bookmarks); no stamps shows a "Your first stamp" photo card; empty journal shows a big
+  "Add your first memory" button.
+- Wide screens: `main` is full width on v2 pages; content lines up on `--edge` (centred 1200px
+  column) while photos run edge to edge; landmarks become a grid.
 
 First run: with no profile saved, every route goes to `#/welcome`, a 4-step onboarding
 (sign up → studying abroad or traveling → city: search box or country dropdown that then lists its cities, a one-city country picks it; trip dates for travelers → wishlist; no term question) with a passport
