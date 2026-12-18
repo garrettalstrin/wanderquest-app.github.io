@@ -212,112 +212,6 @@
   function stopSlides() { if (slideTimer) { clearInterval(slideTimer); slideTimer = null; } }
   const bigPhoto = url => url.replace(/w=\d+/, "w=1600");
 
-  function viewExplore() {
-    setTab("home");
-    document.title = "WanderQuest";
-    const slides = DATA.countries.flatMap(co => co.cities.map(cid => CITIES[cid]));
-    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    const groups = DATA.countries.map(country => `
-      <optgroup label="${country.flag} ${esc(country.name)}">
-        ${country.cities.map(cid => {
-          const c = CITIES[cid];
-          const seen = c.spots.filter(s => state.visits[s.id]).length;
-          return `<option value="${c.id}">${esc(c.name)}${seen ? ` — ${seen} of ${c.spots.length} visited` : ""}</option>`;
-        }).join("")}
-      </optgroup>`).join("");
-
-    document.body.classList.add("on-photo");
-    main.innerHTML = `
-      <section class="explore">
-        <div class="slides" aria-hidden="true">
-          <div class="slide is-on"></div><div class="slide"></div>
-        </div>
-        <div class="explore-inner">
-          <p class="brand">WanderQuest</p>
-          <h1>Where to next?</h1>
-          <p class="explore-lede">Choose a city to see its landmarks, plan your visits and collect stamps.</p>
-          <label class="picker">
-            <span class="visually-hidden">City</span>
-            <select id="city-pick">
-              <option value="" disabled selected>Choose a city</option>
-              ${groups}
-            </select>
-          </label>
-          <button class="btn go-city block" id="go-city" disabled>See landmarks</button>
-        </div>
-        <a class="slide-caption" id="slide-caption" href="#/explore"></a>
-      </section>`;
-
-    const layers = main.querySelectorAll(".slide");
-    const caption = $("#slide-caption");
-    let i = Math.floor(Math.random() * slides.length), front = 0;
-    function show(n, instant) {
-      const c = slides[n];
-      const next = layers[instant ? front : 1 - front];
-      next.style.backgroundImage = `url('${bigPhoto(c.spots[0].image)}')`;
-      if (!instant) { layers[front].classList.remove("is-on"); next.classList.add("is-on"); front = 1 - front; }
-      caption.textContent = `${c.flag} ${c.name}, ${c.country}`;
-      caption.href = `#/city/${c.id}`;
-      caption.setAttribute("aria-label", `Photo: ${c.name}. Open ${c.name}`);
-      // warm up the next photo so the fade never shows a blank
-      const after = slides[(n + 1) % slides.length];
-      new Image().src = bigPhoto(after.spots[0].image);
-    }
-    show(i, true);
-    stopSlides();
-    if (!reduceMotion) slideTimer = setInterval(() => { i = (i + 1) % slides.length; show(i); }, 6000);
-
-    const pick = $("#city-pick"), goBtn = $("#go-city");
-    pick.onchange = () => {
-      goBtn.disabled = !pick.value;
-      if (pick.value) goBtn.textContent = `See ${CITIES[pick.value].name}`;
-    };
-    goBtn.onclick = () => pick.value && go(`#/city/${pick.value}`);
-  }
-
-  function viewCity(id) {
-    const c = CITIES[id];
-    if (!c) return go("#/explore");
-    setTab("home");
-    document.title = `${c.name} · WanderQuest`;
-    const hero = c.spots[0] && c.spots[0].image;
-    const q = encodeURIComponent;
-    const seen = c.spots.filter(s => state.visits[s.id]).length;
-    const pct = Math.round(seen / c.spots.length * 100);
-    const tiles = c.spots.map(s => {
-      const v = state.visits[s.id];
-      const chip = v ? `<span class="ctile-chip is-done">Visited</span>` : state.plan.includes(s.id) ? `<span class="ctile-chip">Planned</span>` : "";
-      const pts = v ? (v.points ? `${v.points} pts earned` : "Visited, no points") : `${s.points} pts`;
-      return `<button class="ctile" data-spot="${s.id}">
-          <img src="${esc(s.image)}" alt="" loading="lazy">${chip}
-          <span class="ctile-text"><strong>${esc(s.name)}</strong><small>${pts}</small></span>
-        </button>`;
-    }).join("");
-
-    main.innerHTML = `
-      <div class="cpage" style="--acc:${c.accent}">
-        <div class="chero">
-          ${hero ? `<img src="${esc(bigPhoto(hero))}" alt="" aria-hidden="true">` : ""}
-          <a class="back" href="#/explore" aria-label="Back to all cities">${ICON.back}</a>
-          <div class="chero-text">
-            <span>${esc(c.country)}</span>
-            <h1>${esc(c.name)}</h1>
-            <div class="chero-prog"><span class="pbar pbar-light" aria-hidden="true"><i style="width:${pct}%"></i></span><b>${seen} of ${c.spots.length} visited</b></div>
-          </div>
-        </div>
-        <div class="cactions">
-          <a class="cbtn cbtn-dark" href="#/travel/${c.id}"><svg viewBox="0 0 24 24" aria-hidden="true">${TRAVEL_ICON.train}</svg>Getting here</a>
-          <a class="cbtn" href="https://www.google.com/maps/search/?api=1&query=${q(c.name + ", " + c.country)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Map</a>
-        </div>
-        <div class="cfacts"><span>${esc(c.money)}</span><span>Plugs: ${esc(c.plugs.replace(/^Type /, ""))}</span><span>Emergency ${esc(c.sos)}</span></div>
-        <section class="ccard">
-          <h2>Landmarks <span>${c.spots.length}</span></h2>
-          <div class="cgrid">${tiles}</div>
-        </section>
-      </div>`;
-  }
-
   function cityOptions(selected, placeholder) {
     return `<option value="" ${selected ? "" : "selected"}>${placeholder}</option>` + DATA.countries.map(country => `
       <optgroup label="${country.flag} ${esc(country.name)}">
@@ -418,88 +312,6 @@
     dateIn.onchange = () => { travelDate = dateIn.value; render(); };
     $("#t-swap").onclick = () => { const f = fromSel.value; fromSel.value = toSel.value; toSel.value = f; render(); };
     render();
-  }
-
-  function viewJournal() {
-    setTab("journal");
-    document.title = "Passport · WanderQuest";
-    const t = totals();
-
-    const mems = [...state.memories].sort((a, b) => b.ts - a.ts);
-    const tiles = mems.map((m, i) => {
-      let size = i % 5 === 0 ? "wide" : i % 3 === 1 ? "tall" : "";
-      if (!m.photoId) size = m.caption ? "tall" : ""; // text-only: tall when there is a note to show
-      const where = [m.place, m.cityId && CITIES[m.cityId] ? CITIES[m.cityId].name : ""].filter(Boolean).join(", ");
-      const cap = `<span class="cap">${esc(m.title)}<small>${esc(fmtDate(m.ts))}${where && where !== m.title ? " — " + esc(where) : ""}</small></span>`;
-      const tick = m.verified ? `<span class="tick" aria-label="Verified visit">${ICON.check}</span>` : "";
-      return m.photoId
-        ? `<button class="tile ${size}" data-memory="${m.id}"><img data-photo="${m.photoId}" alt="">${tick}${cap}</button>`
-        : `<button class="tile no-photo ${size}" data-memory="${m.id}" style="--acc:${m.cityId && CITIES[m.cityId] ? CITIES[m.cityId].accent : "#172033"}">
-            <span class="tile-quote" aria-hidden="true">“</span>
-            ${m.caption ? `<span class="tile-note">${esc(m.caption)}</span>` : ""}${tick}${cap}</button>`;
-    }).join("");
-
-    const p = state.profile || {};
-    const collected = Object.values(CITIES).filter(c => t.cities.has(c.id));
-    const missing = Object.values(CITIES).filter(c => !t.cities.has(c.id));
-    main.innerHTML = `
-      <div class="ppage">
-      <header class="pcover">
-        <svg class="pcover-rings" viewBox="0 0 260 260" aria-hidden="true"><circle cx="130" cy="130" r="120"/><circle cx="130" cy="130" r="92"/><circle cx="130" cy="130" r="64"/><path d="M10 130h240M130 10v240M45 45l170 170M215 45L45 215"/></svg>
-        <div class="pcover-who">
-          <span class="pcover-av" aria-hidden="true">${esc(((p.first || "?")[0] + ((p.last || "")[0] || "")).toUpperCase())}</span>
-          <div><span>Passport of</span><h1>${esc([p.first, p.last].filter(Boolean).join(" ") || "Traveler")}</h1></div>
-        </div>
-        <div class="pcover-stats">
-          <div><b>${t.cities.size}</b><span>${t.cities.size === 1 ? "city" : "cities"}</span></div>
-          <div><b>${t.verified}</b><span>verified visits</span></div>
-          <div class="is-gold"><b>${t.points}</b><span>points</span></div>
-        </div>
-      </header>
-      <section class="ppcard">
-        <div class="ppcard-h"><h2>Stamps</h2><span>${collected.length} of ${Object.keys(CITIES).length}</span></div>
-        ${collected.length ? `<div class="pstamps">${collected.map(c => `<a class="stamp" href="#/city/${c.id}" aria-label="${esc(c.name)}, visited">${stampSVG(c, true)}</a>`).join("")}</div>`
-          : `<p class="ppcard-note">Visit a landmark and tap “I'm here” to earn your first stamp.</p>`}
-        ${missing.length ? `<span class="psmall">Still to collect</span>
-        <div class="pmissing">${missing.map(c => `<a href="#/city/${c.id}" aria-label="${esc(c.name)}, not visited yet">${c.code}</a>`).join("")}</div>` : ""}
-      </section>
-      <section class="ppcard">
-        <div class="ppcard-h"><h2>Journal${mems.length ? ` <span>${mems.length}</span>` : ""}</h2>
-          <button class="pill-btn" id="add-memory">${ICON.plus} Add</button></div>
-        ${mems.length ? `<div class="collage">${tiles}</div>` : `
-          <p class="ppcard-note">Add a memory from anywhere — a café, a view, a train ride. Marking a landmark as visited adds one too.</p>`}
-      </section>
-      <section class="ppcard">
-      <h2 class="section-title">Your account</h2>
-      ${user ? `
-        <p class="fineprint">Logged in as <b>${esc(user.email)}</b>. Your journal and photos are saved to your account, so you can log in on another phone.</p>
-        <p class="fineprint sync-line" id="sync-line">${syncText()}</p>
-        <div class="data-tools">
-          <button class="btn line" id="change-pw">Change password</button>
-          <button class="btn line" id="log-out">Log out</button>
-        </div>` : `
-        <p class="fineprint">Your journal is only on this phone. Create an account to keep it safe and use it on another phone.</p>
-        <div class="data-tools">
-          <button class="btn primary" id="make-account">Create account</button>
-          <a class="btn line" href="#/login">Log in</a>
-        </div>`}
-      <h2 class="section-title">Backup file</h2>
-      <p class="fineprint">Save a copy of your journal and photos as a file you keep.</p>
-      <div class="data-tools">
-        <button class="btn line" id="export">Save backup</button>
-        <label class="btn line" style="position:relative">Restore backup<input type="file" accept="application/json,.json" id="import" class="visually-hidden"></label>
-      </div>
-      </section>
-      </div>`;
-
-    hydratePhotos(main);
-    $("#add-memory").onclick = () => openMemoryEditor();
-    $("#export").onclick = exportBackup;
-    $("#import").onchange = e => e.target.files[0] && importBackup(e.target.files[0]);
-    const on = (id, fn) => { const el = $("#" + id); if (el) el.onclick = fn; };
-    on("change-pw", openChangePassword);
-    on("log-out", logOut);
-    on("make-account", openCreateAccount);
   }
 
   /* ---------------- Accounts & sync (Supabase) ---------------- */
@@ -1038,6 +850,47 @@
   /* ---------------- City hub (Home) ---------------- */
   const shortDay = iso => new Date(iso + "T12:00").toLocaleDateString(undefined, { month: "short", day: "numeric" });
 
+  /* ================= Overhaul (v2): photo-first screens ================= */
+  const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.6A4.3 4.3 0 0112 7.3a4.3 4.3 0 017.5 2.6c0 6-7.5 10.6-7.5 10.6z"/></svg>';
+  const kmBetween = (a, b) => Math.round(distanceM(a.lat, a.lng, b.lat, b.lng) / 1000);
+  const homeCity = () => state.profile && CITIES[state.profile.city] ? CITIES[state.profile.city] : null;
+
+  function heartBtn(c) {
+    const on = state.wishCities.includes(c.id);
+    return `<button class="heart" data-wish="${c.id}" aria-pressed="${on}" aria-label="Save ${esc(c.name)} to your list">${HEART}</button>`;
+  }
+  function saveBtn(s) {
+    const on = state.plan.includes(s.id);
+    return `<button class="save" data-save="${s.id}" aria-pressed="${on}" aria-label="Save ${esc(s.name)}">${ICON.bookmark}</button>`;
+  }
+  function cityCard(c, sub, size) {
+    const h = homeCity();
+    return `<div class="cc2 ${size || ""}" style="--acc:${c.accent}">
+        <a class="cc2-link" href="#/city/${c.id}">
+          <img src="${esc(c.spots[0].image)}" alt="" loading="lazy">
+          <span class="cc2-text"><b>${esc(c.name)}</b><small>${sub}</small></span>
+        </a>
+        ${h && h.id === c.id ? "" : heartBtn(c)}
+      </div>`;
+  }
+  function toggleWish(id) {
+    const c = CITIES[id]; if (!c) return;
+    const on = state.wishCities.includes(id);
+    state.wishCities = on ? state.wishCities.filter(x => x !== id) : [...state.wishCities, id];
+    save();
+    document.querySelectorAll(`[data-wish="${id}"]`).forEach(b => b.setAttribute("aria-pressed", String(!on)));
+    toast(on ? `${c.name} removed from your list` : `${c.name} saved to your list`);
+  }
+  function toggleSave(id) {
+    const s = SPOTS[id]; if (!s) return;
+    const on = state.plan.includes(id);
+    state.plan = on ? state.plan.filter(x => x !== id) : [...state.plan, id];
+    save();
+    document.querySelectorAll(`[data-save="${id}"]`).forEach(b => b.setAttribute("aria-pressed", String(!on)));
+    toast(on ? `${s.name} removed from saved places` : `${s.name} saved`);
+  }
+
+  /* ---------- Home ---------- */
   function viewHome() {
     const p = state.profile;
     if (!p || !CITIES[p.city]) return go("#/welcome");
@@ -1045,75 +898,208 @@
     const c = CITIES[p.city];
     document.title = `${c.name} · WanderQuest`;
     const initials = ((p.first[0] || "") + (p.last[0] || "")).toUpperCase();
-    const modeTag = p.mode === "study" ? "Studying abroad"
+    const when = p.mode === "study" ? "Studying abroad"
       : (p.tripFrom ? shortDay(p.tripFrom) + (p.tripTo ? " – " + shortDay(p.tripTo) : "") : "Traveling");
-    const homePlaces = state.plan.map(id => SPOTS[id]).filter(sp => sp && sp.cityId === c.id);
-    const otherPlaces = state.plan.map(id => SPOTS[id]).filter(sp => sp && sp.cityId !== c.id);
-    const wishes = state.wishCities.map(id => CITIES[id]).filter(Boolean);
-    const placeCount = id => otherPlaces.filter(sp => sp.cityId === id).length;
-    const looseCities = [...new Set(otherPlaces.map(sp => sp.cityId))].filter(id => !state.wishCities.includes(id)).map(id => CITIES[id]);
-    const cityRows = [...wishes, ...looseCities];
-    const empty = !homePlaces.length;
-    // Your countries: cities you've visited (any visit or memory) plus wishlist cities, grouped by country.
-    const visitedIds = totals().cities;
-    const listed = new Set([...visitedIds, ...cityRows.map(w => w.id)]);
-    const countries = DATA.countries.map(co => {
-      const list = co.cities.filter(id => listed.has(id)).map(id => ({ c: CITIES[id], visited: visitedIds.has(id) }));
-      return { name: co.name, list, done: list.filter(x => x.visited).length };
-    }).filter(co => co.list.length).sort((x, y) => y.done - x.done || y.list.length - x.list.length);
+    const saved = state.plan.map(id => SPOTS[id]).filter(Boolean)
+      .sort((a, b) => (b.cityId === c.id) - (a.cityId === c.id));
+    // Where next: cities on your list first, then the closest ones (straight-line distance).
+    const next = Object.values(CITIES).filter(x => x.id !== c.id)
+      .sort((x, y) => state.wishCities.includes(y.id) - state.wishCities.includes(x.id) || kmBetween(c, x) - kmBetween(c, y))
+      .slice(0, 8);
+    const t = totals();
+    const been = Object.values(CITIES).filter(x => t.cities.has(x.id));
+    const byCountry = DATA.countries.map(co => ({ name: co.name, cities: co.cities.filter(id => t.cities.has(id)).map(id => CITIES[id].name) }))
+      .filter(co => co.cities.length);
 
     main.innerHTML = `
-      <div class="hub" style="--acc:${c.accent}">
-        <header class="hub-head${c.spots[0] ? " has-photo" : ""}">
-          ${c.spots[0] ? `<img class="hub-photo" src="${esc(bigPhoto(c.spots[0].image))}" alt="" aria-hidden="true"><span class="hub-shade" aria-hidden="true"></span>` : ""}
-          <svg class="hub-rings" viewBox="0 0 260 260" aria-hidden="true"><circle cx="130" cy="130" r="120"/><circle cx="130" cy="130" r="92"/><circle cx="130" cy="130" r="64"/><path d="M10 130h240M130 10v240"/></svg>
-          <div class="hub-top">
-            <a class="hub-edit" href="#/welcome/edit">Edit setup</a>
-            <span class="hub-avatar" aria-hidden="true">${esc(initials)}</span>
-          </div>
-          <p class="hub-hi">Hi ${esc(p.first)}</p>
-          <h1>${esc(c.name)}</h1>
-          <div class="hub-tags">
-            <span>${esc(modeTag)}</span>
+      <div class="v2" style="--acc:${c.accent}">
+        <header class="hero">
+          <img class="hero-img" src="${esc(bigPhoto(c.spots[0].image))}" alt="">
+          <button class="hero-me" id="open-settings" aria-label="Your account and settings">${esc(initials)}</button>
+          <div class="hero-text">
+            <p class="hero-kicker">Hi ${esc(p.first)}</p>
+            <h1>${esc(c.name)}</h1>
+            <p class="hero-sub">${esc(c.country)} · ${esc(when)}</p>
           </div>
         </header>
-        <div class="hub-cards">
-          <section class="hcard">
-            <div class="hcard-h"><h2>Your wishlist</h2></div>
-            ${empty ? `<p class="hmuted">Pick the places you want to see. They'll show up here.</p>` : ""}
-            <h3 class="hsub">In ${esc(c.name)}</h3>
-            <div class="hplaces">
-              ${homePlaces.map(sp => `
-                <button class="hplace" data-spot="${sp.id}">
-                  <img src="${esc(sp.image)}" alt="" loading="lazy">
-                  <span>${esc(sp.name)}</span>
-                  ${state.visits[sp.id] ? `<i class="hplace-done">${ICON.check}<b class="visually-hidden">Visited</b></i>` : ""}
-                </button>`).join("")}
-              <a class="hplace hplace-add" href="#/city/${c.id}"><span class="hplace-plus">${ICON.plus}</span><span>Add places</span></a>
-            </div>
-          </section>
-          <section class="hcard">
-            <div class="hcard-h"><h2>Your countries</h2>${countries.length ? `<span class="hcount">${countries.length} ${countries.length === 1 ? "country" : "countries"}</span>` : ""}</div>
-            ${countries.length ? `
-              <div class="hlegend" aria-hidden="true"><span><i class="hl-dot"></i>Visited</span><span><i class="hl-ring"></i>Want to go</span></div>
-              ${countries.map(co => `
-                <div class="hcountry">
-                  <div class="hcountry-top">
-                    <strong>${esc(co.name)}</strong>
-                    <span class="pbar" aria-hidden="true"><i style="width:${Math.round(co.done / co.list.length * 100)}%"></i></span>
-                    <span class="hcountry-n">${co.done} of ${co.list.length}</span>
-                  </div>
-                  <div class="hpills">${co.list.map(x => x.visited
-                    ? `<a class="hpill is-done" href="#/city/${x.c.id}" style="--acc:${x.c.accent}">${ICON.check}<span>${esc(x.c.name)}</span><b class="visually-hidden"> (visited)</b></a>`
-                    : `<a class="hpill" href="#/city/${x.c.id}" style="--acc:${x.c.accent}"><i aria-hidden="true"></i><span>${esc(x.c.name)}</span><b class="visually-hidden"> (want to go)</b></a>`).join("")}</div>
-                </div>`).join("")}`
-              : `<p class="hmuted">Cities you visit or add to your wishlist show up here, grouped by country.</p>`}
-            <a class="hlink" href="#/explore">Explore cities</a>
-          </section>
-        </div>
-      </div>`;
 
-    main.querySelectorAll("[data-from]").forEach(a => a.addEventListener("click", () => { state.travelFrom = a.dataset.from; save(); }));
+        <section class="row">
+          <div class="row-h"><h2>Saved places</h2>${saved.length ? `<span>${saved.length}</span>` : ""}</div>
+          <div class="rail">
+            ${saved.map(s => `
+              <button class="pc2" data-spot="${s.id}">
+                <img src="${esc(s.image)}" alt="" loading="lazy">
+                ${state.visits[s.id] ? `<i class="pc2-done">${ICON.check}<b class="visually-hidden">Visited</b></i>` : ""}
+                <span class="pc2-text"><b>${esc(s.name)}</b><small>${esc(CITIES[s.cityId].name)}</small></span>
+              </button>`).join("")}
+            <a class="pc2 pc2-add" href="#/city/${c.id}"><span class="pc2-plus">${ICON.plus}</span><b>${saved.length ? "Save more places" : `Find places in ${esc(c.name)}`}</b></a>
+          </div>
+        </section>
+
+        <section class="row">
+          <div class="row-h"><h2>Where next</h2><a href="#/explore">All cities</a></div>
+          <div class="rail">
+            ${next.map(x => cityCard(x, `${state.wishCities.includes(x.id) ? "On your list · " : ""}${kmBetween(c, x)} km away`)).join("")}
+          </div>
+        </section>
+
+        <section class="row">
+          <div class="row-h"><h2>Your journey</h2>${been.length ? `<a href="#/journal">Passport</a>` : ""}</div>
+          ${been.length ? `
+            <div class="rail rail-stamps">${been.map(x => `<a class="stamp" href="#/city/${x.id}" aria-label="${esc(x.name)}, visited">${stampSVG(x, true)}</a>`).join("")}</div>
+            <ul class="journey">${byCountry.map(co => `<li><b>${esc(co.name)}</b>${esc(co.cities.join(", "))}</li>`).join("")}</ul>`
+          : `<p class="row-note">Tap “I'm here” at a landmark to collect your first stamp.</p>`}
+        </section>
+      </div>`;
+    $("#open-settings").onclick = openSettings;
+  }
+
+  /* ---------- Explore ---------- */
+  function viewExplore() {
+    setTab("explore");
+    document.title = "Explore · WanderQuest";
+    main.innerHTML = `
+      <div class="v2 xpage">
+        <header class="xhead">
+          <h1>Explore</h1>
+          <label class="osearch"><span class="visually-hidden">Search cities or countries</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input id="x-q" type="search" placeholder="Search cities or countries" autocomplete="off"></label>
+        </header>
+        <div id="x-list"></div>
+      </div>`;
+    const list = $("#x-list"), input = $("#x-q");
+    const paint = () => {
+      const q = input.value.trim().toLowerCase();
+      const rows = DATA.countries.map(co => ({ co, cities: co.cities.map(id => CITIES[id])
+        .filter(c => !q || (c.name + " " + co.name).toLowerCase().includes(q)) })).filter(r => r.cities.length);
+      list.innerHTML = rows.map(({ co, cities }) => `
+        <section class="row">
+          <div class="row-h"><h2>${esc(co.name)}</h2><span>${cities.length} ${cities.length === 1 ? "city" : "cities"}</span></div>
+          <div class="rail">${cities.map(c => {
+            const seen = c.spots.filter(s => state.visits[s.id]).length;
+            return cityCard(c, `${c.spots.length} landmarks${seen ? ` · ${seen} visited` : ""}`, "is-tall");
+          }).join("")}</div>
+        </section>`).join("") || `<p class="row-note">No cities match “${esc(input.value.trim())}”.</p>`;
+    };
+    input.addEventListener("input", paint);
+    paint();
+  }
+
+  /* ---------- City ---------- */
+  function viewCity(id) {
+    const c = CITIES[id];
+    if (!c) return go("#/explore");
+    setTab("explore");
+    document.title = `${c.name} · WanderQuest`;
+    const h = homeCity();
+    const seen = c.spots.filter(s => state.visits[s.id]).length;
+    main.innerHTML = `
+      <div class="v2" style="--acc:${c.accent}">
+        <header class="hero hero-city">
+          <img class="hero-img" src="${esc(bigPhoto(c.spots[0].image))}" alt="">
+          <a class="hero-back" href="#/explore" aria-label="Back to Explore">${ICON.back}</a>
+          ${h && h.id === c.id ? "" : heartBtn(c).replace('class="heart"', 'class="heart hero-heart"')}
+          <div class="hero-text">
+            <p class="hero-kicker">${esc(c.country)}</p>
+            <h1>${esc(c.name)}</h1>
+            <p class="hero-sub">${seen ? `${seen} of ${c.spots.length} landmarks visited` : `${c.spots.length} landmarks`}</p>
+          </div>
+        </header>
+        <p class="cline">${esc(c.money)} · Plugs ${esc(c.plugs.replace(/^Type /, ""))} · Emergency ${esc(c.sos)}</p>
+        ${h && h.id !== c.id ? `<a class="cta" href="#/travel/${c.id}" data-from="${h.id}">Getting to ${esc(c.name)}</a>` : ""}
+        <section class="lm-list">
+          ${c.spots.map(s => {
+            const v = state.visits[s.id];
+            return `<div class="lm">
+              <button class="lm-open" data-spot="${s.id}">
+                <img src="${esc(s.image)}" alt="" loading="lazy">
+                <span class="lm-tag${v ? " is-done" : ""}">${v ? "Visited" : `${s.points} pts`}</span>
+                <span class="lm-text"><b>${esc(s.name)}</b><small>${esc(s.subtitle)}</small></span>
+              </button>
+              ${saveBtn(s)}
+            </div>`;
+          }).join("")}
+        </section>
+      </div>`;
+  }
+
+  /* ---------- Passport ---------- */
+  function viewJournal() {
+    setTab("journal");
+    document.title = "Passport · WanderQuest";
+    const t = totals();
+    const mems = [...state.memories].sort((a, b) => b.ts - a.ts);
+    const tiles = mems.map((m, i) => {
+      let size = i % 5 === 0 ? "wide" : i % 3 === 1 ? "tall" : "";
+      if (!m.photoId) size = m.caption ? "tall" : "";
+      const where = [m.place, m.cityId && CITIES[m.cityId] ? CITIES[m.cityId].name : ""].filter(Boolean).join(", ");
+      const cap = `<span class="cap">${esc(m.title)}<small>${esc(fmtDate(m.ts))}${where && where !== m.title ? " — " + esc(where) : ""}</small></span>`;
+      const tick = m.verified ? `<span class="tick" aria-label="Verified visit">${ICON.check}</span>` : "";
+      return m.photoId
+        ? `<button class="tile ${size}" data-memory="${m.id}"><img data-photo="${m.photoId}" alt="">${tick}${cap}</button>`
+        : `<button class="tile no-photo ${size}" data-memory="${m.id}" style="--acc:${m.cityId && CITIES[m.cityId] ? CITIES[m.cityId].accent : "#172033"}">
+            <span class="tile-quote" aria-hidden="true">“</span>
+            ${m.caption ? `<span class="tile-note">${esc(m.caption)}</span>` : ""}${tick}${cap}</button>`;
+    }).join("");
+    const p = state.profile || {};
+    const been = Object.values(CITIES).filter(c => t.cities.has(c.id));
+
+    main.innerHTML = `
+      <div class="v2 ppage">
+        <header class="pcover">
+          <svg class="pcover-rings" viewBox="0 0 260 260" aria-hidden="true"><circle cx="130" cy="130" r="120"/><circle cx="130" cy="130" r="92"/><circle cx="130" cy="130" r="64"/><path d="M10 130h240M130 10v240M45 45l170 170M215 45L45 215"/></svg>
+          <div class="pcover-who">
+            <button class="pcover-av" id="open-settings" aria-label="Your account and settings">${esc(((p.first || "?")[0] + ((p.last || "")[0] || "")).toUpperCase())}</button>
+            <div><span>Passport of</span><h1>${esc([p.first, p.last].filter(Boolean).join(" ") || "Traveler")}</h1></div>
+          </div>
+          <div class="pcover-stats">
+            <div><b>${t.cities.size}</b><span>${t.cities.size === 1 ? "city" : "cities"}</span></div>
+            <div><b>${t.verified}</b><span>verified visits</span></div>
+            <div class="is-gold"><b>${t.points}</b><span>points</span></div>
+          </div>
+        </header>
+        <section class="row">
+          <div class="row-h"><h2>Stamps</h2><span>${been.length} of ${Object.keys(CITIES).length}</span></div>
+          ${been.length ? `<div class="rail rail-stamps">${been.map(c => `<a class="stamp" href="#/city/${c.id}" aria-label="${esc(c.name)}, visited">${stampSVG(c, true)}</a>`).join("")}</div>`
+            : `<p class="row-note">Tap “I'm here” at a landmark to earn your first stamp.</p>`}
+        </section>
+        <section class="row">
+          <div class="row-h"><h2>Journal</h2><button class="pill-btn" id="add-memory">${ICON.plus} Add</button></div>
+          ${mems.length ? `<div class="collage">${tiles}</div>`
+            : `<p class="row-note">Add a memory from anywhere — a café, a view, a train ride. Marking a landmark as visited adds one too.</p>`}
+        </section>
+      </div>`;
+    hydratePhotos(main);
+    $("#add-memory").onclick = () => openMemoryEditor();
+    $("#open-settings").onclick = openSettings;
+  }
+
+  /* ---------- Settings sheet: profile, account, backup ---------- */
+  function openSettings() {
+    const p = state.profile || {};
+    openSheet(`
+      <h2 id="sheet-title" tabindex="-1">${esc([p.first, p.last].filter(Boolean).join(" ") || "Settings")}</h2>
+      <p class="lede">${user ? `Logged in as ${esc(user.email)}` : "Saved on this phone only"}</p>
+      ${user ? `<p class="fineprint sync-line" id="sync-line" style="padding:0 0 10px">${syncText()}</p>` : ""}
+      <div class="set-list">
+        <a class="set-row" href="#/welcome/edit"><b>Edit your setup</b><small>Name, city, studying or traveling</small></a>
+        ${user ? `
+          <button class="set-row" id="s-pw"><b>Change password</b></button>
+          <button class="set-row" id="s-out"><b>Log out</b><small>Your journal stays in your account</small></button>`
+        : `
+          <button class="set-row" id="s-make"><b>Create an account</b><small>Keep your journal safe and use it on another phone</small></button>
+          <a class="set-row" href="#/login"><b>Log in</b></a>`}
+        <button class="set-row" id="s-export"><b>Save a backup file</b><small>Your journal and photos in one file</small></button>
+        <label class="set-row"><b>Restore from a backup file</b><input type="file" accept="application/json,.json" id="s-import" class="visually-hidden"></label>
+      </div>`, body => {
+      const on = (id, fn) => { const el = $("#" + id, body); if (el) el.onclick = fn; };
+      on("s-pw", openChangePassword);
+      on("s-out", logOut);
+      on("s-make", openCreateAccount);
+      on("s-export", exportBackup);
+      $("#s-import", body).onchange = e => { if (e.target.files[0]) { closeSheet(); importBackup(e.target.files[0]); } };
+    });
   }
 
   /* ---------------- Sheets ---------------- */
@@ -1160,7 +1146,7 @@
       <div class="stack">
         <button class="btn go block" id="checkin">${ICON.pin} ${v ? "I'm here again" : "I'm here"}</button>
         <div class="btn-row">
-          <button class="btn line" id="toggle-plan">${planned ? "Remove from plan" : "Add to plan"}</button>
+          <button class="btn line" id="toggle-plan">${planned ? "Remove from saved" : "Save place"}</button>
           <a class="btn line" href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}" target="_blank" rel="noopener">Directions</a>
         </div>
       </div>`, body => {
@@ -1168,7 +1154,7 @@
         if (planned) state.plan = state.plan.filter(x => x !== spotId);
         else state.plan.push(spotId);
         save(); rerender();
-        toast(planned ? "Removed from your plan" : "Added to your plan");
+        toast(planned ? "Removed from saved places" : "Saved");
         openSpot(spotId);
       };
       $("#checkin", body).onclick = () => startCheckin(spotId);
@@ -1428,7 +1414,7 @@
     else if (page === "home") viewHome();
     else if (page === "explore") viewExplore();
     else if (page === "city") viewCity(arg);
-    else if (page === "plan") viewPlan();
+    else if (page === "plan") return go("#/home"); // the Plan tab was folded into Home and city pages
     else if (page === "travel") viewTravel(arg);
     else if (page === "journal") viewJournal();
     else viewHome();
@@ -1437,6 +1423,12 @@
   window.addEventListener("hashchange", () => { if (!sheet.hidden) closeSheet(); route(); main.focus({ preventScroll: true }); });
 
   main.addEventListener("click", e => {
+    const wish = e.target.closest("[data-wish]");
+    if (wish) { e.preventDefault(); toggleWish(wish.dataset.wish); return; }
+    const sv = e.target.closest("[data-save]");
+    if (sv) { e.preventDefault(); toggleSave(sv.dataset.save); return; }
+    const from = e.target.closest("[data-from]");
+    if (from) { state.travelFrom = from.dataset.from; save(); }
     const spot = e.target.closest("[data-spot]");
     if (spot) { e.preventDefault(); openSpot(spot.dataset.spot); return; }
     const mem = e.target.closest("[data-memory]");

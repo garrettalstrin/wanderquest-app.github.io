@@ -11,7 +11,7 @@ Repo: https://github.com/zalstrin-cell/wanderquest (public, GitHub Pages from `m
 
 Plain HTML, CSS and JavaScript. No framework, no build step, no backend.
 
-- `index.html` – shell: tab bar (Home, Plan, Travel, Passport), bottom sheet, toast
+- `index.html` – shell: tab bar (Home, Explore, Travel, Passport), bottom sheet, toast
 - `app.js` – everything else: hash router, views, sheets, visits, journal, backup
 - `data.js` – `window.WQ_DATA`: 10 countries, 12 cities, 63 landmarks (coords, points, photo).
   Each city also has `code`, `accent`, `tz`, `lang`, `phrases`, `money`, `plugs`, `sos`.
@@ -20,13 +20,26 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no backend.
 - `vendor/supabase.js` – Supabase client library; `supabase/setup.sql` – database setup
 - `manifest.json`, `icons/` – install to home screen
 
-Routes: `#/welcome` (onboarding; `#/welcome/edit` to edit), `#/login`, `#/home` (city hub),
-`#/explore`, `#/city/<id>`, `#/plan` (city cards: photo banner + progress, planned places as tiles, "More in X" add-in-one-tap row; home city first, then wishlist cities), `#/travel[/<toCityId>]`, `#/journal`.
+Routes: `#/welcome` (onboarding; `#/welcome/edit` to edit), `#/login`, `#/home`, `#/explore`,
+`#/city/<id>`, `#/travel[/<toCityId>]`, `#/journal` (Passport). `#/plan` redirects to Home.
+
+Layout (Dec 2026 overhaul, photo-first, few buttons): full-bleed photo heroes and sideways
+photo "rails" that scroll across the screen.
+- Home: hero (city photo, "Hi name", city, dates or "Studying abroad"; initials button opens
+  the Settings sheet) → Saved places rail → Where next rail (saved cities first, then closest
+  by straight-line km) → Your journey (stamps rail + countries with their cities).
+- Explore: search + one rail of tall city cards per country. Heart on a city card = save city
+  (`wishCities`).
+- City: hero with back + heart, one line of facts, "Getting to X" button, landmarks as big
+  photo cards with a bookmark button (= saved places, `plan`). Tap a card for the sheet
+  ("I'm here", Save place, Directions).
+- Passport: dark cover (initials open Settings), stamps rail, journal collage.
+- Settings sheet: edit setup, account (create/log in/change password/log out), backup.
+  There is no separate Plan page; saving happens on photos.
 
 First run: with no profile saved, every route goes to `#/welcome`, a 4-step onboarding
 (sign up → studying abroad or traveling → city: search box or country dropdown that then lists its cities, a one-city country picks it; trip dates for travelers → wishlist; no term question) with a passport
-card that fills in as you type. It ends on `#/home`, the city hub: same sections for every
-city with the city header (name, trip dates or "Studying abroad"; no clock) and the wishlist: places in the home city as photo tiles, then other cities with "Plan trip". No countdown, no "I'm here" buttons on Home. Below the wishlist, "Your countries": visited cities (filled pills) and wishlist cities (dashed pills) grouped by country with a progress bar.
+card that fills in as you type. It ends on `#/home`.
 The approved design is the Claude design canvas "WanderQuest onboarding".
 
 Data lives on the device and, when logged in, in the user's Supabase account:
@@ -67,8 +80,7 @@ Data lives on the device and, when logged in, in the user's Supabase account:
   route blue, stamp green. Pages sit on a tinted background (`--tint #eef1f6`) with white
   cards; the current tab has a dark pill. City colors (`accent` in `data.js`) are jewel tones;
   no browns, oranges or mustard. Stamps use the city's accent. Travel is a dark "boarding
-  pass"; Passport has a dark cover; city pages show landmarks as a photo grid. The Explore screen has rotating full-screen city photos
-  behind a single city dropdown grouped by country.
+  pass"; Passport has a dark cover.
 - **Photos:** Unsplash only (free licence, no credit needed). Every landmark photo was
   checked by eye to show the right place. If you change one, look at it first.
 
