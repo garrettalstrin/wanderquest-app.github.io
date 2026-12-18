@@ -17,9 +17,10 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no backend.
   Each city also has `code`, `accent`, `tz`, `lang`, `phrases`, `money`, `plugs`, `sos`.
 - `styles.css` – all styling; design tokens at the top of the file
 - `sw.js` – service worker for offline use
+- `vendor/supabase.js` – Supabase client library; `supabase/setup.sql` – database setup
 - `manifest.json`, `icons/` – install to home screen
 
-Routes: `#/welcome` (onboarding; `#/welcome/edit` to edit), `#/home` (city hub),
+Routes: `#/welcome` (onboarding; `#/welcome/edit` to edit), `#/login`, `#/home` (city hub),
 `#/explore`, `#/city/<id>`, `#/plan`, `#/travel[/<toCityId>]`, `#/journal`.
 
 First run: with no profile saved, every route goes to `#/welcome`, a 4-step onboarding
@@ -28,17 +29,30 @@ card that fills in as you type. It ends on `#/home`, the city hub: same sections
 city (check in, wishlist, checklist, phrases, good to know), styled and filled per city.
 The approved design is the Claude design canvas "WanderQuest onboarding".
 
-Data lives on the user's device only:
-- `localStorage["wanderquest.v3"]` – `{ profile, wishCities, todo, plan, visits, memories, travelFrom }`.
+Data lives on the device and, when logged in, in the user's Supabase account:
+- `localStorage["wanderquest.v3"]` – `{ profile, wishCities, todo, plan, visits, memories, travelFrom, savedAt }`, copied to the account when logged in.
   Wishlist places from onboarding go into `plan`.
 - IndexedDB `wanderquest-photos` – photo blobs (downscaled to 1600px JPEG)
 - "Save backup" / "Restore backup" on the Passport screen export/import a JSON file
 
 ## Rules we've settled on
 
-- **Accounts are on-device for now.** Sign-up saves a profile on the phone only; the
-  password is stored as a salted SHA-256 hash, never as text. Real log-ins across
-  devices would need a sign-in service (e.g. Supabase or Firebase) – not set up yet.
+- **Accounts use Supabase** (project `wanderquest`, ref `faznmophcukohjnxdwgn`, region
+  Europe, free plan, org "WanderQuest"). The app uses only the *publishable* key (in
+  `app.js`); never put the secret key in the app. `vendor/supabase.js` is supabase-js
+  2.120.1, kept in the repo so it works offline. The database setup is in
+  `supabase/setup.sql`: table `user_data(user_id, data jsonb, updated_at)` and private
+  bucket `photos` (files at `<user id>/<photo id>.jpg`), both owner-only via RLS.
+  - Step 1 of onboarding calls `signUp`; `#/login` logs in. Passwords never touch
+    localStorage.
+  - The whole `state` is one JSON row per user. The device copy is shown first, then
+    synced: last writer wins by `state.savedAt`. Sync bookkeeping is in
+    `localStorage["wanderquest.sync"]` (`uid`, `pushedAt`, `uploaded` photo ids).
+  - Log out wipes the journal and photos from the device.
+  - **Email confirmation is OFF and there is no "Forgot password"**, because Supabase's
+    built-in email only sends to the org's own members. To turn these on, add a custom
+    SMTP sender (e.g. Resend or Brevo) in Supabase → Auth → Emails, then add a reset flow.
+  - Free projects pause after a week with no activity; restore from the dashboard.
 
 - **Nothing fake.** The old Antigravity version faked landmark recognition, weather and
   ticket prices. Don't reintroduce made-up data. Check-ins are verified by real GPS

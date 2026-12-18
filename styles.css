@@ -742,3 +742,12 @@ main:has(.hub) { max-width: none; background: #f4f6f9; }
 .hfacts div { padding: 12px; border-radius: 14px; background: #f4f6f9; display: flex; flex-direction: column; gap: 2px; }
 .hfacts span { font-size: 13px; font-weight: 700; color: var(--slate); }
 .hfacts strong { font-weight: 750; line-height: 1.25; }
+
+/* ---------------- Accounts ---------------- */
+.form-err { color: #b3261e; font-size: var(--step--1); font-weight: 600; min-height: 0; }
+.form-err:empty { display: none; }
+.form-err a, .onb-note a { color: var(--route); font-weight: 700; }
+.onb-form { flex: 1; display: flex; flex-direction: column; }
+.acct-form { display: flex; flex-direction: column; gap: 14px; }
+.sync-line { padding-top: 0; }
+.data-tools a.btn { display: inline-flex; align-items: center; text-decoration: none; color: inherit; }

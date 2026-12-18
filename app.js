@@ -15,20 +15,28 @@
   /* ---------------- State ---------------- */
   // plan: [spotId], visits: { spotId: { ts, verified, distance, points, memoryId } },
   // memories: [{ id, ts, title, place, cityId, spotId, caption, photoId, verified }]
-  let state = { plan: [], visits: {}, memories: [], travelFrom: "", profile: null, wishCities: [], todo: {} };
+  // savedAt: when this copy last changed, used to decide which copy is newer when syncing.
+  const emptyState = () => ({ plan: [], visits: {}, memories: [], travelFrom: "", profile: null, wishCities: [], todo: {}, savedAt: 0 });
+  let state = emptyState();
 
+  function normalize(s) {
+    s = s || {};
+    const profile = s.profile ? Object.assign({}, s.profile) : null;
+    if (profile) delete profile.pass; // old on-device password hash: accounts now live in Supabase
+    return { plan: s.plan || [], visits: s.visits || {}, memories: s.memories || [], travelFrom: s.travelFrom || "", profile, wishCities: s.wishCities || [], todo: s.todo || {}, savedAt: s.savedAt || 0 };
+  }
   function load() {
     try {
       const raw = localStorage.getItem(STORE_KEY);
-      if (raw) {
-        const s = JSON.parse(raw);
-        state = { plan: s.plan || [], visits: s.visits || {}, memories: s.memories || [], travelFrom: s.travelFrom || "", profile: s.profile || null, wishCities: s.wishCities || [], todo: s.todo || {} };
-      }
+      if (raw) state = normalize(JSON.parse(raw));
     } catch (e) { /* storage unavailable: start empty */ }
   }
-  function save() {
+  // Saves on this device, then (when logged in) to the account a moment later.
+  function save(fromCloud) {
+    if (!fromCloud) state.savedAt = Date.now();
     try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
     catch (e) { toast("Couldn't save on this device. Storage may be full."); }
+    if (!fromCloud) scheduleSync();
   }
 
   /* ---------------- Photo storage (IndexedDB) ---------------- */
@@ -44,7 +52,7 @@
     }
     return dbPromise;
   }
-  async function putPhoto(id, blob) {
+  async function putLocalPhoto(id, blob) {
     const d = await db();
     return new Promise((res, rej) => {
       const tx = d.transaction("photos", "readwrite");
@@ -52,20 +60,42 @@
       tx.oncomplete = res; tx.onerror = () => rej(tx.error);
     });
   }
-  async function getPhoto(id) {
+  async function getLocalPhoto(id) {
     const d = await db();
     return new Promise((res, rej) => {
       const r = d.transaction("photos").objectStore("photos").get(id);
       r.onsuccess = () => res(r.result || null); r.onerror = () => rej(r.error);
     });
   }
-  async function deletePhoto(id) {
+  async function deleteLocalPhoto(id) {
     const d = await db();
     return new Promise(res => {
       const tx = d.transaction("photos", "readwrite");
       tx.objectStore("photos").delete(id);
       tx.oncomplete = res; tx.onerror = res;
     });
+  }
+  async function clearLocalPhotos() {
+    const d = await db();
+    return new Promise(res => {
+      const tx = d.transaction("photos", "readwrite");
+      tx.objectStore("photos").clear();
+      tx.oncomplete = res; tx.onerror = res;
+    });
+  }
+  // Photos are kept on the device and, when logged in, copied to the account's private storage.
+  async function putPhoto(id, blob) {
+    await putLocalPhoto(id, blob);
+    uploadPhoto(id, blob);
+  }
+  async function getPhoto(id) {
+    const local = await getLocalPhoto(id).catch(() => null);
+    if (local) return local;
+    return downloadPhoto(id);
+  }
+  async function deletePhoto(id) {
+    await deleteLocalPhoto(id);
+    removeCloudPhoto(id);
   }
   const urlCache = new Map();
   async function photoURL(id) {
@@ -466,8 +496,21 @@
           <strong>Your journal is empty</strong>
           Add a memory from anywhere — a café, a view, a train ride. Checking in at a landmark adds one too.
         </div>`}
-      <h2 class="section-title">Your data</h2>
-      <p class="fineprint">Everything is saved on this device only. Save a backup file now and then so you don't lose your photos if you change phones.</p>
+      <h2 class="section-title">Your account</h2>
+      ${user ? `
+        <p class="fineprint">Logged in as <b>${esc(user.email)}</b>. Your journal and photos are saved to your account, so you can log in on another phone.</p>
+        <p class="fineprint sync-line" id="sync-line">${syncText()}</p>
+        <div class="data-tools">
+          <button class="btn line" id="change-pw">Change password</button>
+          <button class="btn line" id="log-out">Log out</button>
+        </div>` : `
+        <p class="fineprint">Your journal is only on this phone. Create an account to keep it safe and use it on another phone.</p>
+        <div class="data-tools">
+          <button class="btn primary" id="make-account">Create account</button>
+          <a class="btn line" href="#/login">Log in</a>
+        </div>`}
+      <h2 class="section-title">Backup file</h2>
+      <p class="fineprint">Save a copy of your journal and photos as a file you keep.</p>
       <div class="data-tools">
         <button class="btn line" id="export">Save backup</button>
         <label class="btn line" style="position:relative">Restore backup<input type="file" accept="application/json,.json" id="import" class="visually-hidden"></label>
@@ -477,28 +520,322 @@
     $("#add-memory").onclick = () => openMemoryEditor();
     $("#export").onclick = exportBackup;
     $("#import").onchange = e => e.target.files[0] && importBackup(e.target.files[0]);
+    const on = (id, fn) => { const el = $("#" + id); if (el) el.onclick = fn; };
+    on("change-pw", openChangePassword);
+    on("log-out", logOut);
+    on("make-account", openCreateAccount);
+  }
+
+  /* ---------------- Accounts & sync (Supabase) ---------------- */
+  // The publishable key is meant to be public. Row-level security in the database
+  // (supabase/setup.sql) lets each person read and write only their own journal and photos.
+  const SUPABASE_URL = "https://faznmophcukohjnxdwgn.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_oWewg_Oe25t3hulGGIQItA_WMsyMLMC";
+  const SYNC_KEY = "wanderquest.sync"; // { uid, pushedAt, uploaded: [photoId] }
+  const sbc = window.supabase && window.supabase.createClient
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: "wanderquest.auth" } })
+    : null;
+  let user = null;
+  let syncStatus = "idle"; // idle | saving | saved | offline
+  let syncMeta = { uid: null, pushedAt: 0, uploaded: [] };
+  try { syncMeta = Object.assign(syncMeta, JSON.parse(localStorage.getItem(SYNC_KEY) || "{}")); } catch (e) { /* keep defaults */ }
+  const saveSyncMeta = () => { try { localStorage.setItem(SYNC_KEY, JSON.stringify(syncMeta)); } catch (e) { /* ignore */ } };
+  const photoPath = id => `${user.id}/${id}.jpg`;
+  const unsynced = () => (syncMeta.pushedAt || 0) < (state.savedAt || 0);
+
+  function syncText() {
+    if (syncStatus === "saving") return "Saving to your account…";
+    if (syncStatus === "offline" || unsynced()) return "Not saved to your account yet. It will save when you're back online.";
+    return "Everything is saved to your account.";
+  }
+  function setSyncStatus(s) {
+    syncStatus = s;
+    const el = $("#sync-line"); if (el) el.textContent = syncText();
+  }
+
+  function authMessage(err) {
+    const m = String((err && err.message) || err || "").toLowerCase();
+    if (/already registered|already exists/.test(m)) return "There's already an account with this email. Log in instead.";
+    if (/invalid login|invalid credentials/.test(m)) return "That email and password don't match. Check them and try again.";
+    if (/password/.test(m) && /(weak|short|at least|characters)/.test(m)) return "Choose a longer password, at least 8 characters.";
+    if (/email/.test(m) && /invalid/.test(m)) return "Check the email address. It doesn't look right.";
+    if (/rate|too many/.test(m)) return "Too many tries. Wait a minute, then try again.";
+    if (!navigator.onLine || /fetch|network|failed to/.test(m)) return "Couldn't reach WanderQuest. Check your connection and try again.";
+    return "Something went wrong. Try again in a moment.";
+  }
+
+  let syncTimer = null, syncing = false, syncAgain = false;
+  function scheduleSync() {
+    if (!user || !sbc) return;
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(pushState, 1200);
+  }
+  async function pushState() {
+    if (!user || !sbc || !state.profile) return;
+    if (syncing) { syncAgain = true; return; }
+    syncing = true; setSyncStatus("saving");
+    const at = state.savedAt;
+    try {
+      const { error } = await sbc.from("user_data").upsert({ user_id: user.id, data: state, updated_at: new Date().toISOString() });
+      if (error) throw error;
+      syncMeta.pushedAt = at; saveSyncMeta();
+      setSyncStatus("saved");
+    } catch (e) { setSyncStatus("offline"); }
+    finally {
+      syncing = false;
+      if (syncAgain) { syncAgain = false; pushState(); }
+    }
+  }
+  async function pullRemote() {
+    const { data, error } = await sbc.from("user_data").select("data").eq("user_id", user.id).maybeSingle();
+    if (error) throw error;
+    return data && data.data && data.data.profile ? data.data : null;
+  }
+  function applyRemote(remote) {
+    state = normalize(remote);
+    urlCache.clear();
+    save(true);
+    syncMeta.pushedAt = state.savedAt; saveSyncMeta();
+  }
+  async function wipeLocal() {
+    state = emptyState();
+    try { localStorage.removeItem(STORE_KEY); } catch (e) { /* ignore */ }
+    await clearLocalPhotos().catch(() => {});
+    urlCache.forEach(u => URL.revokeObjectURL(u)); urlCache.clear();
+    syncMeta = { uid: null, pushedAt: 0, uploaded: [] }; saveSyncMeta();
+  }
+
+  async function uploadPhoto(id, blob) {
+    if (!user || !sbc || !blob) return false;
+    try {
+      const { error } = await sbc.storage.from("photos").upload(photoPath(id), blob, { upsert: true, contentType: blob.type || "image/jpeg" });
+      if (error) throw error;
+      if (!syncMeta.uploaded.includes(id)) { syncMeta.uploaded.push(id); saveSyncMeta(); }
+      return true;
+    } catch (e) { return false; }
+  }
+  async function downloadPhoto(id) {
+    if (!user || !sbc) return null;
+    try {
+      const { data, error } = await sbc.storage.from("photos").download(photoPath(id));
+      if (error || !data) return null;
+      await putLocalPhoto(id, data).catch(() => {});
+      if (!syncMeta.uploaded.includes(id)) { syncMeta.uploaded.push(id); saveSyncMeta(); }
+      return data;
+    } catch (e) { return null; }
+  }
+  function removeCloudPhoto(id) {
+    syncMeta.uploaded = syncMeta.uploaded.filter(x => x !== id); saveSyncMeta();
+    if (user && sbc) sbc.storage.from("photos").remove([photoPath(id)]).catch(() => {});
+  }
+  // Copies any photos that were taken offline or before the account existed.
+  let uploadingAll = null;
+  function uploadPendingPhotos() {
+    if (!user || !sbc) return Promise.resolve();
+    if (uploadingAll) return uploadingAll;
+    uploadingAll = (async () => {
+      for (const m of state.memories) {
+        if (!m.photoId || syncMeta.uploaded.includes(m.photoId)) continue;
+        const blob = await getLocalPhoto(m.photoId).catch(() => null);
+        if (blob) await uploadPhoto(m.photoId, blob);
+      }
+    })().finally(() => { uploadingAll = null; });
+    return uploadingAll;
+  }
+  const photosPending = () => state.memories.some(m => m.photoId && !syncMeta.uploaded.includes(m.photoId));
+
+  // After logging in or signing up: decide whose journal this device should show.
+  // Returns "home" when there's a journal to show, "onboard" when the account has none yet.
+  async function adoptAccount() {
+    const remote = await pullRemote();
+    if (syncMeta.uid && syncMeta.uid !== user.id) {
+      await wipeLocal(); // someone else's journal was on this device
+    } else if (!syncMeta.uid && state.profile && remote) {
+      if (!confirm("This phone has a journal that isn't in your account. Replace it with the journal saved in your account?")) {
+        await sbc.auth.signOut({ scope: "local" }).catch(() => {});
+        user = null;
+        return "cancel";
+      }
+      await wipeLocal();
+    }
+    syncMeta.uid = user.id; saveSyncMeta();
+    if (remote) { applyRemote(remote); return "home"; }
+    if (state.profile) { await pushState(); uploadPendingPhotos(); return "home"; }
+    return "onboard";
+  }
+
+  // On start: show this device's copy right away, then bring it up to date with the account.
+  async function startCloud() {
+    if (!sbc) return;
+    let session = null;
+    try { session = (await sbc.auth.getSession()).data.session; } catch (e) { /* offline */ }
+    if (!session) return;
+    user = session.user;
+    try {
+      if (syncMeta.uid !== user.id) {
+        const next = await adoptAccount();
+        if (next !== "cancel") go(next === "home" ? "#/home" : "#/welcome");
+        return;
+      }
+      const remote = await pullRemote();
+      if (remote && (remote.savedAt || 0) > (state.savedAt || 0)) {
+        const busy = !sheet.hidden || draft;
+        applyRemote(remote);
+        if (!busy) rerender();
+      } else if (state.profile && (unsynced() || !remote)) {
+        await pushState();
+      } else setSyncStatus("saved");
+      uploadPendingPhotos();
+    } catch (e) { setSyncStatus("offline"); }
+  }
+  window.addEventListener("online", () => { if (user) { if (unsynced()) pushState(); uploadPendingPhotos(); } });
+
+  async function logOut() {
+    if (unsynced()) await pushState();
+    if (photosPending()) { toast("Saving photos to your account…"); await uploadPendingPhotos(); }
+    const risky = unsynced() || photosPending();
+    const msg = risky
+      ? "Some changes haven't reached your account yet because you're offline. If you log out now, they'll be lost. Log out anyway?"
+      : "Log out? Your journal stays in your account. It will be removed from this phone until you log in again.";
+    if (!confirm(msg)) return;
+    await sbc.auth.signOut({ scope: "local" }).catch(() => {});
+    user = null;
+    await wipeLocal();
+    go("#/welcome");
+    toast("Logged out");
+  }
+
+  function passwordField(id, auto) {
+    return `<div class="pw-wrap"><input id="${id}" type="password" autocomplete="${auto}" minlength="8"><button type="button" data-show="${id}">Show</button></div>`;
+  }
+  function bindShowButtons(root) {
+    root.querySelectorAll("[data-show]").forEach(b => b.onclick = () => {
+      const i = $("#" + b.dataset.show, root); const show = i.type === "password";
+      i.type = show ? "text" : "password"; b.textContent = show ? "Hide" : "Show";
+    });
+  }
+
+  function openChangePassword() {
+    openSheet(`
+      <h2 id="sheet-title" tabindex="-1">Change password</h2>
+      <form class="acct-form" id="pw-form">
+        <div class="ofield"><label for="np">New password</label>${passwordField("np", "new-password")}<span class="ohint">8+ characters</span></div>
+        <p class="form-err" id="np-err" role="alert"></p>
+        <button class="btn primary block" type="submit">Save password</button>
+      </form>`, body => {
+      bindShowButtons(body);
+      $("#pw-form", body).onsubmit = async e => {
+        e.preventDefault();
+        const pw = $("#np", body).value, err = $("#np-err", body), btn = e.target.querySelector("button[type=submit]");
+        if (pw.length < 8) { err.textContent = "Use at least 8 characters."; return; }
+        btn.disabled = true; err.textContent = "";
+        const { error } = await sbc.auth.updateUser({ password: pw }).catch(x => ({ error: x }));
+        btn.disabled = false;
+        if (error) { err.textContent = /different from the old/i.test(error.message || "") ? "That's your current password. Choose a new one." : authMessage(error); return; }
+        closeSheet(); toast("Password changed");
+      };
+    });
+  }
+
+  // For journals made before accounts existed: create an account and copy the journal into it.
+  function openCreateAccount() {
+    const p = state.profile || {};
+    openSheet(`
+      <h2 id="sheet-title" tabindex="-1">Create account</h2>
+      <p class="lede" style="margin-bottom:16px">Your journal and photos will be copied to your account.</p>
+      <form class="acct-form" id="ca-form">
+        <label class="ofield">Email<input id="ca-email" type="email" inputmode="email" autocomplete="email" value="${esc(p.email || "")}"></label>
+        <div class="ofield"><label for="ca-pw">Password</label>${passwordField("ca-pw", "new-password")}<span class="ohint">8+ characters</span></div>
+        <p class="form-err" id="ca-err" role="alert"></p>
+        <button class="btn primary block" type="submit">Create account</button>
+      </form>`, body => {
+      bindShowButtons(body);
+      $("#ca-form", body).onsubmit = async e => {
+        e.preventDefault();
+        const email = $("#ca-email", body).value.trim(), pw = $("#ca-pw", body).value;
+        const err = $("#ca-err", body), btn = e.target.querySelector("button[type=submit]");
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = "Check the email address. It doesn't look right."; return; }
+        if (pw.length < 8) { err.textContent = "Use at least 8 characters for the password."; return; }
+        btn.disabled = true; btn.textContent = "Creating account…"; err.textContent = "";
+        try {
+          const { data, error } = await sbc.auth.signUp({ email, password: pw, options: { data: { first: p.first || "", last: p.last || "" } } });
+          if (error) throw error;
+          if (!data.session) throw new Error("no session");
+          user = data.user;
+          state.profile.email = email;
+          syncMeta.uid = user.id; syncMeta.uploaded = []; saveSyncMeta();
+          save();
+          await pushState(); uploadPendingPhotos();
+          closeSheet(); rerender(); toast("Account created. Your journal is saved.");
+        } catch (x) {
+          err.textContent = authMessage(x);
+          btn.disabled = false; btn.textContent = "Create account";
+        }
+      };
+    });
+  }
+
+  /* ---------------- Log in ---------------- */
+  function viewLogin() {
+    document.body.classList.add("onboarding");
+    document.title = "Log in · WanderQuest";
+    main.innerHTML = `
+      <div class="onb">
+        <div class="onb-head"><button class="onb-back" id="l-back" aria-label="Back">${ICON.back}</button></div>
+        <form class="onb-form" id="l-form" novalidate>
+          <div class="onb-body">
+            <h1>Log in</h1>
+            <label class="ofield">Email<input id="l-email" type="email" inputmode="email" autocomplete="email"></label>
+            <div class="ofield"><label for="l-pw">Password</label>${passwordField("l-pw", "current-password")}</div>
+            <p class="form-err" id="l-err" role="alert"></p>
+            <p class="onb-note">New to WanderQuest? <a href="#/welcome">Create your passport</a></p>
+          </div>
+          <div class="onb-foot"><button class="btn primary block" id="l-go" type="submit">Log in</button></div>
+        </form>
+      </div>`;
+    bindShowButtons(main);
+    $("#l-back").onclick = () => go(state.profile ? "#/journal" : "#/welcome");
+    $("#l-form").onsubmit = async e => {
+      e.preventDefault();
+      const email = $("#l-email").value.trim(), pw = $("#l-pw").value, err = $("#l-err"), btn = $("#l-go");
+      if (!email || !pw) { err.textContent = "Enter your email and password."; return; }
+      if (!sbc) { err.textContent = authMessage("network"); return; }
+      btn.disabled = true; btn.textContent = "Logging in…"; err.textContent = "";
+      try {
+        const { data, error } = await sbc.auth.signInWithPassword({ email, password: pw });
+        if (error) throw error;
+        user = data.user;
+        const next = await adoptAccount();
+        if (next === "cancel") { btn.disabled = false; btn.textContent = "Log in"; return; }
+        if (next === "home") { go("#/home"); toast(`Welcome back, ${state.profile.first}`); return; }
+        // Account exists but setup was never finished: continue from step 2.
+        const meta = user.user_metadata || {};
+        startOnboarding(false);
+        Object.assign(draft, { first: meta.first || "", last: meta.last || "", age: meta.age ? String(meta.age) : "", email: user.email });
+        onbStep = draftValid(0) ? 1 : 0;
+        go("#/welcome");
+      } catch (x) {
+        err.textContent = authMessage(x);
+        btn.disabled = false; btn.textContent = "Log in";
+      }
+    };
   }
 
 
   /* ---------------- Onboarding ---------------- */
-  // A profile lives on this device only. The password is kept as a salted hash, never as text.
+  // Step 1 creates the account in Supabase. The password goes only to Supabase, never into the app's storage.
   const ONB_STEPS = ["signup", "type", "destination", "wishlist"];
   let draft = null;
   let onbStep = 0;
   const CITY_LIST = DATA.countries.flatMap(co => co.cities.map(id => CITIES[id]));
-
-  async function hashPassword(pw) {
-    const salt = crypto.getRandomValues(new Uint8Array(16));
-    const data = new TextEncoder().encode(Array.from(salt).join(",") + ":" + pw);
-    const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", data));
-    const hex = a => Array.from(a, b => b.toString(16).padStart(2, "0")).join("");
-    return { salt: hex(salt), hash: hex(digest) };
-  }
+  // A new account is made at step 1 unless someone is already logged in or is editing an older on-device journal.
+  const needsAccount = () => !user && !draft.editing;
 
   function startOnboarding(editing) {
     const p = state.profile;
+    const meta = (user && user.user_metadata) || {};
     draft = p ? { ...p, pw: "", editing: !!editing, wishCities: [...state.wishCities], places: [...state.plan] }
-              : { first: "", last: "", email: "", pw: "", age: "", mode: null, city: null, term: null, tripFrom: "", tripTo: "", editing: false, wishCities: [], places: [], query: "" };
+              : { first: meta.first || "", last: meta.last || "", email: user ? user.email : "", pw: "", age: meta.age ? String(meta.age) : "", mode: null, city: null, term: null, tripFrom: "", tripTo: "", editing: false, wishCities: [], places: [], query: "" };
     draft.query = "";
     onbStep = 0;
   }
@@ -507,8 +844,9 @@
     const d = draft;
     if (i === 0) {
       const age = parseInt(d.age, 10);
-      const pwOk = d.editing && !d.pw ? true : d.pw.length >= 8;
-      return !!(d.first.trim() && d.last.trim() && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim()) && pwOk && age >= 13 && age <= 110);
+      const pwOk = needsAccount() ? d.pw.length >= 8 : true;
+      const emailOk = user ? true : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim());
+      return !!(d.first.trim() && d.last.trim() && emailOk && pwOk && age >= 13 && age <= 110);
     }
     if (i === 1) return !!d.mode;
     if (i === 2) return !!d.city && (d.mode !== "study" || !!d.term);
@@ -558,17 +896,20 @@
           <label class="ofield">First name<input id="f-first" autocomplete="given-name" value="${esc(d.first)}"></label>
           <label class="ofield">Last name<input id="f-last" autocomplete="family-name" value="${esc(d.last)}"></label>
         </div>
-        <label class="ofield">Email<input id="f-email" type="email" inputmode="email" autocomplete="email" value="${esc(d.email)}"></label>
+        ${user ? `<p class="onb-note">Logged in as <b>${esc(user.email)}</b></p>`
+          : `<label class="ofield">Email<input id="f-email" type="email" inputmode="email" autocomplete="email" value="${esc(d.email)}"></label>`}
+        ${needsAccount() ? `
         <div class="ofield">
           <label for="f-pw">Password</label>
           <div class="pw-wrap">
-            <input id="f-pw" type="password" autocomplete="new-password" value="${esc(d.pw)}" ${d.editing ? 'placeholder="Leave blank to keep"' : ""}>
+            <input id="f-pw" type="password" autocomplete="new-password" value="${esc(d.pw)}">
             <button type="button" id="f-pw-show">Show</button>
           </div>
-          <span class="ohint" id="f-pw-hint">8+ characters</span>
-        </div>
+          <span class="ohint${d.pw.length >= 8 ? " ok" : ""}" id="f-pw-hint">${d.pw.length >= 8 ? "Looks good" : "8+ characters"}</span>
+        </div>` : ""}
         <label class="ofield ofield-age">Age<input id="f-age" type="number" inputmode="numeric" min="13" max="110" value="${esc(d.age)}"></label>
-        <p class="onb-note">Your passport is saved on this phone.</p>`;
+        <p class="form-err" id="onb-err" role="alert"></p>
+        ${needsAccount() ? `<p class="onb-note">Already have an account? <a href="#/login">Log in</a></p>` : ""}`;
     } else if (step === "type") {
       const opt = (id, title, text, icon) => `
         <button class="onb-choice${d.mode === id ? " is-on" : ""}" data-mode="${id}" aria-pressed="${d.mode === id}">
@@ -601,7 +942,7 @@
         <div class="otiles">${CITY_LIST.filter(x => x.id !== c.id).map(x => { const on = d.wishCities.includes(x.id); return `<button class="otile${on ? " is-on" : ""}" data-wish="${x.id}" aria-pressed="${on}" style="--acc:${x.accent}"><span class="ot-ring">${ICON.check}</span><strong>${esc(x.name)}</strong><span>${esc(x.country)}</span></button>`; }).join("")}</div>`;
     }
 
-    const nextLabel = step === "signup" ? (d.editing ? "Continue" : "Create account") : step === "wishlist" ? (d.wishCities.length || d.places.length ? "Done" : "Skip for now") : "Continue";
+    const nextLabel = step === "signup" ? (needsAccount() ? "Create account" : "Continue") :step === "wishlist" ? (d.wishCities.length || d.places.length ? "Done" : "Skip for now") : "Continue";
     main.innerHTML = `
       <div class="onb">
         <div class="onb-head">${head}<div class="onb-bars" aria-hidden="true">${bars}</div><span class="onb-step">Step ${onbStep + 1} of 4</span></div>
@@ -637,23 +978,50 @@
     main.querySelectorAll("[data-term]").forEach(b => b.onclick = () => { d.term = b.dataset.term; viewOnboarding(); });
     main.querySelectorAll("[data-place]").forEach(b => b.onclick = () => { const id = b.dataset.place; d.places = d.places.includes(id) ? d.places.filter(x => x !== id) : [...d.places, id]; viewOnboarding(); });
     main.querySelectorAll("[data-wish]").forEach(b => b.onclick = () => { const id = b.dataset.wish; d.wishCities = d.wishCities.includes(id) ? d.wishCities.filter(x => x !== id) : [...d.wishCities, id]; viewOnboarding(); });
-    on("onb-next", "click", async () => {
+    on("onb-next", "click", async e => {
       if (!draftValid(onbStep)) return;
+      if (ONB_STEPS[onbStep] === "signup" && needsAccount()) {
+        const ok = await createAccount(e.currentTarget);
+        if (!ok) return;
+      }
       if (onbStep < ONB_STEPS.length - 1) { onbStep++; viewOnboarding(); window.scrollTo(0, 0); return; }
       await finishOnboarding();
     });
   }
 
+  async function createAccount(btn) {
+    const d = draft, err = $("#onb-err");
+    if (!sbc) { err.textContent = authMessage("network"); return false; }
+    btn.disabled = true; btn.textContent = "Creating account…"; err.textContent = "";
+    try {
+      const { data, error } = await sbc.auth.signUp({
+        email: d.email.trim(), password: d.pw,
+        options: { data: { first: d.first.trim(), last: d.last.trim(), age: parseInt(d.age, 10) } }
+      });
+      if (error) throw error;
+      if (!data.session) throw new Error("no session");
+      user = data.user;
+      d.pw = "";
+      // A fresh account: anything on this device from before is carried into it.
+      if (syncMeta.uid && syncMeta.uid !== user.id) await wipeLocal();
+      syncMeta.uid = user.id; syncMeta.uploaded = []; saveSyncMeta();
+      return true;
+    } catch (x) {
+      err.textContent = authMessage(x);
+      if (/already/.test(err.textContent)) err.innerHTML = `${esc(err.textContent.replace(" Log in instead.", ""))} <a href="#/login">Log in instead</a>`;
+      btn.disabled = false; btn.textContent = "Create account";
+      return false;
+    }
+  }
+
   async function finishOnboarding() {
     const d = draft;
     const prev = state.profile || {};
-    let pass = prev.pass || null;
-    if (d.pw) { try { pass = await hashPassword(d.pw); } catch (e) { pass = null; } }
     state.profile = {
-      first: d.first.trim(), last: d.last.trim(), email: d.email.trim(), age: parseInt(d.age, 10),
+      first: d.first.trim(), last: d.last.trim(), email: user ? user.email : d.email.trim(), age: parseInt(d.age, 10),
       mode: d.mode, city: d.city, term: d.mode === "study" ? d.term : null,
       tripFrom: d.mode === "travel" ? d.tripFrom : "", tripTo: d.mode === "travel" ? d.tripTo : "",
-      pass, createdAt: prev.createdAt || Date.now()
+      createdAt: prev.createdAt || Date.now()
     };
     state.wishCities = d.wishCities;
     // places picked here join the plan; keep anything planned elsewhere
@@ -1038,9 +1406,10 @@
         const blob = await (await fetch(url)).blob();
         await putPhoto(id, blob);
       }
-      state = Object.assign({ plan: [], visits: {}, memories: [], travelFrom: "", profile: null, wishCities: [], todo: {} }, data.state);
+      state = normalize(data.state);
       urlCache.clear();
       save(); rerender();
+      uploadPendingPhotos();
       toast("Backup restored");
     } catch (e) { toast("That file isn't a WanderQuest backup."); }
   }
@@ -1066,6 +1435,7 @@
     clearInterval(clockTimer);
     document.body.classList.remove("on-photo");
     if (page !== "welcome") { document.body.classList.remove("onboarding"); draft = null; }
+    if (page === "login") return state.profile && user ? go("#/home") : viewLogin();
     if (!state.profile && page !== "welcome") return go("#/welcome");
     if (page === "welcome") {
       if (!draft || (arg === "edit" && !draft.editing)) startOnboarding(arg === "edit" && !!state.profile);
@@ -1096,6 +1466,10 @@
 
   load();
   route();
+  startCloud().then(() => {
+    // Logged in but setup not finished: fill in the name from the account.
+    if (user && !state.profile && /^#\/welcome/.test(location.hash) && onbStep === 0) { draft = null; rerender(); }
+  });
 
   if ("serviceWorker" in navigator && window.isSecureContext) {
     navigator.serviceWorker.register("sw.js").catch(() => {});
