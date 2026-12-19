@@ -152,6 +152,7 @@
     camera: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
     plus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
     check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6"/></svg>',
     bookmark: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg>'
   };
 
@@ -165,12 +166,14 @@
   }
 
   function totals() {
-    const visits = Object.values(state.visits);
+    // Only count visits and memories that point at places and cities that exist (old or edited
+    // backups can hold ids we no longer have).
+    const visits = Object.keys(state.visits).filter(id => SPOTS[id]).map(id => state.visits[id]);
     const points = visits.reduce((n, v) => n + (v.points || 0), 0);
     const verified = visits.filter(v => v.verified).length;
     const cities = new Set();
     Object.keys(state.visits).forEach(id => SPOTS[id] && cities.add(SPOTS[id].cityId));
-    state.memories.forEach(m => m.cityId && cities.add(m.cityId));
+    state.memories.forEach(m => m.cityId && CITIES[m.cityId] && cities.add(m.cityId));
     return { points, verified, cities };
   }
   // Countries count as visited when you tick them off yourself (state.visitedCountries) or when
@@ -678,7 +681,9 @@
   const CITY_LIST = DATA.countries.flatMap(co => co.cities.map(id => CITIES[id]));
   const countryOf = cityId => DATA.countries.find(co => co.cities.includes(cityId));
   // A new account is made at step 1 unless someone is already logged in or is editing an older on-device journal.
-  const needsAccount = () => !user && !draft.editing;
+  const needsAccount = () => !user && !draft.editing && !draft.skip;
+  const offersAccount = () => !user && !draft.editing; // the email + password fields are shown
+  const coreValid = () => { const d = draft, age = parseInt(d.age, 10); return !!(d.first.trim() && age >= 13 && age <= 110); };
 
   function startOnboarding(editing) {
     const p = state.profile;
@@ -686,16 +691,18 @@
     draft = p ? { ...p, pw: "", editing: !!editing, wishCities: [...state.wishCities], places: [...state.plan] }
               : { first: meta.first || "", last: meta.last || "", email: user ? user.email : "", pw: "", age: meta.age ? String(meta.age) : "", mode: null, city: null, tripFrom: "", tripTo: "", editing: false, wishCities: [], places: [], query: "" };
     draft.query = "";
+    if (draft.city && !CITIES[draft.city]) { draft.city = null; draft.country = null; } // city no longer in the app
+    draft.wishCities = draft.wishCities.filter(id => CITIES[id]);
+    draft.places = draft.places.filter(id => SPOTS[id]);
     onbStep = 0;
   }
 
   function draftValid(i) {
     const d = draft;
     if (i === 0) {
-      const age = parseInt(d.age, 10);
-      const pwOk = needsAccount() ? d.pw.length >= 8 : true;
-      const emailOk = user ? true : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim());
-      return !!(d.first.trim() && d.last.trim() && emailOk && pwOk && age >= 13 && age <= 110);
+      if (!coreValid()) return false;
+      if (!needsAccount()) return true;
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim()) && d.pw.length >= 8;
     }
     if (i === 1) return !!d.mode;
     if (i === 2) return !!d.city;
@@ -724,18 +731,49 @@
   }
   function refreshCard() {
     const card = $("#pcard"); if (card) card.innerHTML = passportCard();
+    const d = draft, wasSkip = d.skip;
+    if (ONB_STEPS[onbStep] === "signup" && offersAccount()) d.skip = false; // "Create account" needs email + password
     const btn = $("#onb-next"); if (btn) btn.disabled = !draftValid(onbStep);
+    d.skip = wasSkip;
+    const skip = $("#onb-skip"); if (skip) skip.disabled = !coreValid();
+  }
+
+  // First screen for someone new: what WanderQuest is, before any form.
+  function viewIntro() {
+    const pics = ["florence", "paris", "barcelona"].map(id => CITIES[id]).filter(Boolean);
+    main.innerHTML = `
+      <div class="intro">
+        <div class="intro-pics" aria-hidden="true">${pics.map((c, i) => `
+          <figure class="intro-pic p${i}" style="--acc:${c.accent}"><img src="${esc(cityPhoto(c))}" alt=""><figcaption>${esc(c.name)}</figcaption></figure>`).join("")}
+        </div>
+        <div class="intro-body">
+          <p class="intro-brand">WanderQuest</p>
+          <h1>Your time abroad, one stamp at a time</h1>
+          <ul class="intro-points">
+            <li><span class="ip-ic">${ICON.pin}</span><span><b>Collect stamps</b>Tap “I'm here” at places in ${Object.keys(CITIES).length} European cities.</span></li>
+            <li><span class="ip-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${TRAVEL_ICON.train}</svg></span><span><b>Plan weekend trips</b>Compare trains, buses and flights from your city.</span></li>
+            <li><span class="ip-ic">${ICON.camera}</span><span><b>Keep a photo journal</b>Every visit and memory in one passport.</span></li>
+          </ul>
+        </div>
+        <div class="onb-foot intro-foot">
+          <button class="btn primary block" id="intro-go">Get started</button>
+          <a class="btn line block" href="#/login">I already have an account</a>
+        </div>
+      </div>`;
+    $("#intro-go").onclick = () => { draft.introDone = true; viewOnboarding(); window.scrollTo(0, 0); };
   }
 
   function viewOnboarding() {
     if (!draft) startOnboarding(false);
     document.body.classList.add("onboarding");
     document.title = "Welcome · WanderQuest";
+    if (onbStep === 0 && !draft.editing && !user && !draft.introDone) return viewIntro();
     const d = draft, step = ONB_STEPS[onbStep];
     const bars = ONB_STEPS.map((_, i) => `<span class="${i <= onbStep ? "on" : ""}"></span>`).join("");
     const head = onbStep > 0
       ? `<button class="onb-back" id="onb-back" aria-label="Back">${ICON.back}</button>`
-      : (d.editing ? `<button class="onb-back" id="onb-cancel" aria-label="Cancel editing">${ICON.back}</button>` : `<span class="onb-brand">WanderQuest</span>`);
+      : (d.editing ? `<button class="onb-back" id="onb-cancel" aria-label="Cancel editing">${ICON.back}</button>`
+        : d.introDone ? `<button class="onb-back" id="onb-intro" aria-label="Back">${ICON.back}</button>` : `<span class="onb-brand">WanderQuest</span>`);
     let body = "";
 
     if (step === "signup") {
@@ -743,22 +781,25 @@
         <h1>${d.editing ? "Your passport" : "Create your passport"}</h1>
         <div class="onb-grid2">
           <label class="ofield">First name<input id="f-first" autocomplete="given-name" value="${esc(d.first)}"></label>
-          <label class="ofield">Last name<input id="f-last" autocomplete="family-name" value="${esc(d.last)}"></label>
+          <label class="ofield">Last name<input id="f-last" autocomplete="family-name" placeholder="Optional" value="${esc(d.last)}"></label>
         </div>
-        ${user ? `<p class="onb-note">Logged in as <b>${esc(user.email)}</b></p>`
-          : `<label class="ofield">Email<input id="f-email" type="email" inputmode="email" autocomplete="email" value="${esc(d.email)}"></label>`}
-        ${needsAccount() ? `
-        <div class="ofield">
-          <label for="f-pw">Password</label>
-          <div class="pw-wrap">
-            <input id="f-pw" type="password" autocomplete="new-password" value="${esc(d.pw)}">
-            <button type="button" id="f-pw-show">Show</button>
-          </div>
-          <span class="ohint${d.pw.length >= 8 ? " ok" : ""}" id="f-pw-hint">${d.pw.length >= 8 ? "Looks good" : "8+ characters"}</span>
-        </div>` : ""}
         <label class="ofield ofield-age">Age<input id="f-age" type="number" inputmode="numeric" min="13" max="110" value="${esc(d.age)}"></label>
-        <p class="form-err" id="onb-err" role="alert"></p>
-        ${needsAccount() ? `<p class="onb-note">Already have an account? <a href="#/login">Log in</a></p>` : ""}`;
+        ${user ? `<p class="onb-note">Logged in as <b>${esc(user.email)}</b></p>` : ""}
+        ${offersAccount() ? `
+        <div class="acct-box" role="group" aria-labelledby="acct-h">
+          <p class="acct-h" id="acct-h">Save your passport to an account <small>Recommended</small></p>
+          <p class="onb-note">Keeps your stamps and photos safe if you lose your phone. You can also do this later in Settings. Already have one? <a href="#/login">Log in</a></p>
+          <label class="ofield">Email<input id="f-email" type="email" inputmode="email" autocomplete="email" value="${esc(d.email)}"></label>
+          <div class="ofield">
+            <label for="f-pw">Password</label>
+            <div class="pw-wrap">
+              <input id="f-pw" type="password" autocomplete="new-password" value="${esc(d.pw)}">
+              <button type="button" id="f-pw-show">Show</button>
+            </div>
+            <span class="ohint${d.pw.length >= 8 ? " ok" : ""}" id="f-pw-hint">${d.pw.length >= 8 ? "Looks good" : "8+ characters"}</span>
+          </div>
+        </div>` : ""}
+        <p class="form-err" id="onb-err" role="alert"></p>`;
     } else if (step === "type") {
       const opt = (id, title, text, icon) => `
         <button class="onb-choice${d.mode === id ? " is-on" : ""}" data-mode="${id}" aria-pressed="${d.mode === id}">
@@ -799,17 +840,21 @@
       body = `<h1>Your wishlist</h1>
         <h2>In ${esc(c.name)}</h2>
         <div class="ochips">${c.spots.map(sp => { const on = d.places.includes(sp.id); return `<button class="ochip${on ? " is-on" : ""}" data-place="${sp.id}" aria-pressed="${on}">${on ? ICON.check : ICON.plus}${esc(sp.name)}</button>`; }).join("")}</div>
-        <h2>Other cities</h2>
-        <div class="otiles">${CITY_LIST.filter(x => x.id !== c.id).map(x => { const on = d.wishCities.includes(x.id); return `<button class="otile${on ? " is-on" : ""}" data-wish="${x.id}" aria-pressed="${on}" style="--acc:${x.accent}"><span class="ot-ring">${ICON.check}</span><strong>${esc(x.name)}</strong><span>${esc(x.country)}</span></button>`; }).join("")}</div>`;
+        <h2>Weekend trips from ${esc(c.name)}</h2>
+        <p class="onb-note">Closest first. Pick a few you'd like to see.</p>
+        <div class="otiles">${CITY_LIST.filter(x => x.id !== c.id).sort((x, y) => kmBetween(c, x) - kmBetween(c, y)).map(x => { const on = d.wishCities.includes(x.id); return `<button class="otile${on ? " is-on" : ""}" data-wish="${x.id}" aria-pressed="${on}" style="--acc:${x.accent}"><span class="ot-ring">${ICON.check}</span><strong>${esc(x.name)}</strong><span>${x.flag} ${kmBetween(c, x)} km</span></button>`; }).join("")}</div>`;
     }
 
-    const nextLabel = step === "signup" ? (needsAccount() ? "Create account" : "Continue") :step === "wishlist" ? (d.wishCities.length || d.places.length ? "Done" : "Skip for now") : "Continue";
+    const nextLabel = step === "signup" ? (offersAccount() ? "Create account" : "Continue") :step === "wishlist" ? (d.wishCities.length || d.places.length ? "Done" : "Skip for now") : "Continue";
     main.innerHTML = `
       <div class="onb">
         <div class="onb-head">${head}<div class="onb-bars" aria-hidden="true">${bars}</div><span class="onb-step">Step ${onbStep + 1} of 4</span></div>
         <div class="pcard" id="pcard">${passportCard()}</div>
         <div class="onb-body">${body}</div>
-        <div class="onb-foot"><button class="btn primary block" id="onb-next" ${draftValid(onbStep) ? "" : "disabled"}>${nextLabel}</button></div>
+        <div class="onb-foot">
+          <button class="btn primary block" id="onb-next" ${draftValid(onbStep) ? "" : "disabled"}>${nextLabel}</button>
+          ${step === "signup" && offersAccount() ? `<button class="btn line block" id="onb-skip" ${coreValid() ? "" : "disabled"}>Continue without an account</button>` : ""}
+        </div>
       </div>`;
     bindOnboarding();
   }
@@ -819,6 +864,12 @@
     const on = (id, ev, fn) => { const el = $("#" + id); if (el) el.addEventListener(ev, fn); };
     on("onb-back", "click", () => { onbStep--; viewOnboarding(); });
     on("onb-cancel", "click", () => { draft = null; go("#/home"); });
+    on("onb-intro", "click", () => { d.introDone = false; viewOnboarding(); });
+    on("onb-skip", "click", () => {
+      if (!coreValid()) return;
+      d.skip = true; d.pw = "";
+      onbStep++; viewOnboarding(); window.scrollTo(0, 0);
+    });
     [["f-first", "first"], ["f-last", "last"], ["f-email", "email"], ["f-age", "age"], ["f-from", "tripFrom"], ["f-to", "tripTo"]]
       .forEach(([id, key]) => on(id, "input", e => { d[key] = e.target.value; refreshCard(); }));
     on("f-pw", "input", e => {
@@ -850,7 +901,12 @@
     main.querySelectorAll("[data-place]").forEach(b => b.onclick = () => { const id = b.dataset.place; d.places = d.places.includes(id) ? d.places.filter(x => x !== id) : [...d.places, id]; viewOnboarding(); });
     main.querySelectorAll("[data-wish]").forEach(b => b.onclick = () => { const id = b.dataset.wish; d.wishCities = d.wishCities.includes(id) ? d.wishCities.filter(x => x !== id) : [...d.wishCities, id]; viewOnboarding(); });
     on("onb-next", "click", async e => {
-      if (!draftValid(onbStep)) return;
+      if (ONB_STEPS[onbStep] === "signup" && offersAccount()) d.skip = false;
+      if (!draftValid(onbStep)) {
+        const err = $("#onb-err");
+        if (err && ONB_STEPS[onbStep] === "signup") err.textContent = !coreValid() ? "Add your first name and age." : "Add an email and a password of 8+ characters, or continue without an account.";
+        return;
+      }
       if (ONB_STEPS[onbStep] === "signup" && needsAccount()) {
         const ok = await createAccount(e.currentTarget);
         if (!ok) return;
@@ -880,6 +936,7 @@
     } catch (x) {
       err.textContent = authMessage(x);
       if (/already/.test(err.textContent)) err.innerHTML = `${esc(err.textContent.replace(" Log in instead.", ""))} <a href="#/login">Log in instead</a>`;
+      else err.textContent += " You can also continue without an account and add one later in Settings.";
       btn.disabled = false; btn.textContent = "Create account";
       return false;
     }
@@ -996,10 +1053,34 @@
       </article>`;
   }
 
+  // "Good to know": everyday phrases, emergency number, money, plugs (and local time for other
+  // cities). All of it is real data from data.js.
+  function goodToKnow(c, withTime) {
+    let time = "";
+    if (withTime && c.tz) { try { time = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit", timeZone: c.tz }).format(new Date()); } catch (e) { time = ""; } }
+    const sosNum = (String(c.sos).match(/\d+/) || ["112"])[0];
+    const card = (label, big, small, extra = "") => `<div class="gk ${extra}"><small>${label}</small><b>${big}</b>${small ? `<span>${small}</span>` : ""}</div>`;
+    return `
+      <section class="row gk-row" aria-label="Good to know in ${esc(c.name)}">
+        <div class="row-h"><h2>Good to know</h2><span>${esc(c.lang)}</span></div>
+        <div class="rail">
+          <a class="gk gk-sos" href="tel:${sosNum}"><small>Emergency</small><b>${esc(c.sos)}</b><span>Police, ambulance, fire. Tap to call.</span></a>
+          ${(c.phrases || []).map(([en, local]) => card(esc(en), esc(local), "", "gk-say")).join("")}
+          ${time ? card("Local time", esc(time), esc(c.tz.split("/").pop().replace(/_/g, " ")) + " time") : ""}
+          ${card("Money", esc(c.money.replace(/ \(.*\)$/, "")), esc((c.money.match(/\((.*)\)/) || ["", ""])[1]))}
+          ${card("Plugs", esc(c.plugs.replace(/^Type /, "Type ")), "Bring an adapter if yours differ")}
+        </div>
+      </section>`;
+  }
+
   /* ---------- Home ---------- */
   function viewHome() {
     const p = state.profile;
-    if (!p || !CITIES[p.city]) return go("#/welcome");
+    if (!p) return go("#/welcome");
+    if (!CITIES[p.city]) { // saved city isn't in the app (old backup): ask for it again, keep everything else
+      startOnboarding(true); onbStep = ONB_STEPS.indexOf("destination");
+      return go("#/welcome/edit");
+    }
     setTab("home");
     const c = CITIES[p.city];
     document.title = `${c.name} · WanderQuest`;
@@ -1010,6 +1091,9 @@
     // Saved places grouped by city: your city first, then the cities with the most saved places.
     const savedCities = [...new Set(saved.map(x => x.cityId))].map(id => ({ city: CITIES[id], list: saved.filter(x => x.cityId === id) }))
       .sort((x, y) => (y.city.id === c.id) - (x.city.id === c.id) || y.list.length - x.list.length);
+    const seenHere = c.spots.filter(s => state.visits[s.id]).length;
+    // Next up: the first saved place in your city you haven't visited yet.
+    const nextUp = saved.find(s => s.cityId === c.id && !state.visits[s.id]);
     // Your wishlist (hearted cities) gets its own row; Where next is the closest cities not on it.
     const wish = state.wishCities.map(id => CITIES[id]).filter(x => x && x.id !== c.id);
     const next = Object.values(CITIES).filter(x => x.id !== c.id && !state.wishCities.includes(x.id))
@@ -1025,8 +1109,26 @@
             <p class="hero-kicker">Hi ${esc(p.first)}</p>
             <h1>${esc(c.name)}</h1>
             <p class="hero-sub">${esc(c.country)} · ${esc(when)}</p>
+            <div class="hero-progress" aria-label="${seenHere} of ${c.spots.length} places in ${esc(c.name)} visited">
+              <span class="hp-bar"><i style="width:${Math.round(seenHere / c.spots.length * 100)}%"></i></span>
+              <span>${seenHere} of ${c.spots.length} places visited</span>
+            </div>
           </div>
         </header>
+        ${nextUp ? `
+        <section class="row">
+          <div class="row-h"><h2>Next up</h2></div>
+          <div class="nextup" style="--acc:${c.accent}">
+            <button class="nextup-main" data-spot="${nextUp.id}">
+              <span class="nextup-img">${spotImg(nextUp)}</span>
+              <span class="nextup-t"><small>On your list in ${esc(c.name)}</small><b>${esc(nextUp.name)}</b><span>${esc(nextUp.subtitle)}</span></span>
+            </button>
+            <div class="nextup-actions">
+              <button class="btn go" data-here="${nextUp.id}">${ICON.pin} I'm here</button>
+              <a class="btn line" href="https://www.google.com/maps/dir/?api=1&destination=${nextUp.lat},${nextUp.lng}" target="_blank" rel="noopener">Directions</a>
+            </div>
+          </div>
+        </section>` : ""}
 
         ${saved.length ? "" : `
         <section class="row">
@@ -1053,6 +1155,8 @@
           <div class="row-h"><h2>Saved places</h2><span>${saved.length} in ${savedCities.length} ${savedCities.length === 1 ? "city" : "cities"}</span></div>
           <div class="rail rail-saved">${savedCities.map(savedCityCard).join("")}</div>
         </section>` : ""}
+
+        ${goodToKnow(c, false)}
 
         <section class="row">
           <div class="row-h"><h2>Where next</h2><a href="#/explore">All cities</a></div>
@@ -1425,7 +1529,6 @@
             <p class="hero-sub">${seen ? `${seen} of ${c.spots.length} places visited` : `${c.spots.length} places`}</p>
           </div>
         </header>
-        <p class="cline">${esc(c.money)} · Plugs ${esc(c.plugs.replace(/^Type /, ""))} · Emergency ${esc(c.sos)}</p>
         ${h && h.id !== c.id ? `<a class="cta" href="#/travel/${c.id}" data-from="${h.id}">Getting to ${esc(c.name)}</a>` : ""}
         ${types.length > 1 ? `<div class="ftabs" role="group" aria-label="Show">
           <button class="ftab" data-filter="all" aria-pressed="true">All <span>${c.spots.length}</span></button>
@@ -1444,6 +1547,7 @@
             </div>`;
           }).join("")}
         </section>
+        ${goodToKnow(c, !h || h.id !== c.id)}
       </div>`;
     main.querySelectorAll(".ftab").forEach(b => b.onclick = () => {
       main.querySelectorAll(".ftab").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
@@ -1488,7 +1592,13 @@
             <div><b>${t.verified}</b><span>verified visits</span></div>
             <div class="is-gold"><b>${t.points}</b><span>points</span></div>
           </div>
+          ${t.cities.size || beenCo.size ? `<button class="pcover-share" id="share-pass">${ICON.share || ""}Share my passport</button>` : ""}
         </header>
+        ${!user && (Object.keys(state.visits).length || state.memories.length) ? `
+        <button class="safe-nudge" id="nudge-acct">
+          <b>Your passport is only on this phone</b>
+          <span>Create a free account so your stamps and photos are safe if you lose it.</span>
+        </button>` : ""}
         <section class="row">
           <div class="row-h"><h2>Stamps</h2><span>${been.length} of ${Object.keys(CITIES).length}</span></div>
           ${been.length ? `<div class="rail rail-stamps">${been.map(c => `<a class="stamp" href="#/city/${c.id}" aria-label="${esc(c.name)}, visited">${stampSVG(c, true)}</a>`).join("")}</div>`
@@ -1503,6 +1613,18 @@
       </div>`;
     hydratePhotos(main);
     $("#add-memory").onclick = () => openMemoryEditor();
+    const nudge = $("#nudge-acct"); if (nudge) nudge.onclick = openCreateAccount;
+    const share = $("#share-pass");
+    if (share) share.onclick = async () => {
+      const nCo = beenCo.size, nCi = t.cities.size;
+      const text = `My WanderQuest passport: ${nCi} ${nCi === 1 ? "city" : "cities"} and ${nCo} ${nCo === 1 ? "country" : "countries"} so far${t.points ? `, ${t.points} points` : ""}. ` +
+        (byCountry.length ? byCountry.map(co => `${co.flag} ${co.cities.length ? co.cities.join(", ") : co.name}`).join("  ") : "");
+      const url = location.origin + location.pathname;
+      try {
+        if (navigator.share) await navigator.share({ title: "My WanderQuest passport", text, url });
+        else { await navigator.clipboard.writeText(text + " " + url); toast("Copied. Paste it into a message."); }
+      } catch (e) { if (e && e.name !== "AbortError") toast("Couldn't share right now."); }
+    };
     if ($("#first-memory")) $("#first-memory").onclick = () => openMemoryEditor();
     $("#open-settings").onclick = openSettings;
   }
@@ -1542,7 +1664,7 @@
   function openSheet(html, after) {
     lastFocus = document.activeElement;
     sheetBody.innerHTML = html;
-    sheet.hidden = false; backdrop.hidden = false;
+    sheet.hidden = false; backdrop.hidden = false; document.body.classList.add("sheet-open");
     requestAnimationFrame(() => { sheet.classList.add("open"); backdrop.classList.add("open"); });
     sheet.scrollTop = 0;
     if (after) after(sheetBody);
@@ -1551,7 +1673,7 @@
   }
   function closeSheet() {
     if (sheet.hidden) return;
-    sheet.classList.remove("open"); backdrop.classList.remove("open");
+    sheet.classList.remove("open"); backdrop.classList.remove("open"); document.body.classList.remove("sheet-open");
     setTimeout(() => { sheet.hidden = true; backdrop.hidden = true; sheetBody.innerHTML = ""; }, 280);
     if (onSheetClose) { const f = onSheetClose; onSheetClose = null; f(); }
     if (lastFocus && lastFocus.focus) lastFocus.focus();
@@ -1615,56 +1737,68 @@
     );
   }
 
+  // Records the visit and its journal entry. A verified visit is saved the moment the location
+  // check passes, so closing the sheet can never lose it; the photo and note are added afterwards.
+  function recordVisit(spotId, verified, distance) {
+    const s = SPOTS[spotId];
+    const memoryId = uid();
+    const prev = state.visits[spotId];
+    const points = verified ? s.points : 0;
+    const best = prev && prev.verified && !verified ? prev : null;
+    state.visits[spotId] = best || { ts: Date.now(), verified, distance: distance != null ? Math.round(distance) : null, points, memoryId };
+    const mem = { id: memoryId, ts: Date.now(), title: s.name, place: "", cityId: s.cityId, spotId, caption: "", photoId: null, verified };
+    state.memories.push(mem);
+    save(); rerender();
+    return { mem, points };
+  }
+
   function checkinResult(spotId, r) {
     const s = SPOTS[spotId];
-    let banner;
-    if (r.error) banner = `<div class="result far"><strong>Location not available</strong>${esc(r.error)} You can still log this visit, but it won't earn points.</div>`;
-    else if (r.verified) banner = `<div class="result ok"><strong>You're here</strong>${fmtDist(r.distance)} from ${esc(s.name)}. This visit earns ${s.points} points.</div>`;
-    else banner = `<div class="result far"><strong>You're ${fmtDist(r.distance)} away</strong>Get within ${CHECKIN_RADIUS_M} m to verify your visit. You can log it anyway, without points.</div>`;
-
-    const verified = !!r.verified;
+    if (r.verified) { // saved straight away
+      const { mem, points } = recordVisit(spotId, true, r.distance);
+      return showStampMoment(CITIES[s.cityId], s, true, points, mem.id);
+    }
+    const banner = r.error
+      ? `<div class="result far"><strong>Location not available</strong>${esc(r.error)} You can still log this visit, but it won't earn points.</div>`
+      : `<div class="result far"><strong>You're ${fmtDist(r.distance)} away</strong>Get within ${CHECKIN_RADIUS_M} m to verify your visit and earn points. Or log it now without points.</div>`;
     sheetBody.innerHTML = `
-      <h2 id="sheet-title">${esc(s.name)}</h2>
+      <h2 id="sheet-title" tabindex="-1">${esc(s.name)}</h2>
       ${banner}
-      ${r.error || !verified ? `<button class="btn line block" id="retry" style="margin-bottom:16px">${ICON.pin} Try location again</button>` : ""}
-      ${photoFieldHTML()}
-      <label class="field"><span>Note (optional)</span><textarea id="caption" placeholder="What do you want to remember?"></textarea></label>
-      <button class="btn ${verified ? "go" : "primary"} block" id="save-visit">${verified ? "Save visit" : "Log visit without points"}</button>`;
-
-    const retry = $("#retry", sheetBody);
-    if (retry) retry.onclick = () => startCheckin(spotId);
-    const photo = bindPhotoField(sheetBody);
-    $("#save-visit", sheetBody).onclick = async e => {
-      e.target.disabled = true;
-      const memoryId = uid();
-      let photoId = null;
-      if (photo.blob) { photoId = "p_" + memoryId; try { await putPhoto(photoId, photo.blob); } catch (err) { photoId = null; toast("Couldn't save the photo on this device."); } }
-      const prev = state.visits[spotId];
-      const points = verified ? s.points : 0;
-      const best = prev && prev.verified && !verified ? prev : null;
-      state.visits[spotId] = best || { ts: Date.now(), verified, distance: r.distance != null ? Math.round(r.distance) : null, points, memoryId };
-      state.memories.push({
-        id: memoryId, ts: Date.now(), title: s.name, place: "", cityId: s.cityId, spotId,
-        caption: $("#caption", sheetBody).value.trim(), photoId, verified
-      });
-      save(); rerender();
-      showStampMoment(CITIES[s.cityId], s, verified, points);
+      <div class="stack">
+        <button class="btn go block" id="retry">${ICON.pin} Try location again</button>
+        <button class="btn line block" id="log-anyway">Log visit without points</button>
+      </div>`;
+    $("#retry", sheetBody).onclick = () => startCheckin(spotId);
+    $("#log-anyway", sheetBody).onclick = () => {
+      const { mem } = recordVisit(spotId, false, r.distance);
+      showStampMoment(CITIES[s.cityId], s, false, 0, mem.id);
     };
   }
 
-  function showStampMoment(city, spot, verified, points) {
+  function showStampMoment(city, spot, verified, points, memoryId) {
+    const firstInCity = verified && Object.keys(state.visits).filter(id => SPOTS[id] && SPOTS[id].cityId === city.id && state.visits[id].verified).length === 1;
+    const seen = city.spots.filter(sp => state.visits[sp.id]).length;
     sheetBody.innerHTML = `
-      <div class="stamp-land">${stampSVG(city, true, { date: new Date().toLocaleDateString(undefined, { day: "2-digit", month: "short", year: "numeric" }).toUpperCase(), rotate: -8 })}</div>
+      ${verified ? `<div class="stamp-land">${stampSVG(city, true, { date: new Date().toLocaleDateString(undefined, { day: "2-digit", month: "short", year: "numeric" }).toUpperCase(), rotate: -8 })}</div>` : ""}
       <div class="done-text">
-        <h2 id="sheet-title">${verified ? "Stamped!" : "Saved to your journal"}</h2>
-        <p>${esc(spot.name)}${verified ? ` — +${points} points` : " — logged without location"}</p>
+        <h2 id="sheet-title" tabindex="-1">${verified ? (firstInCity ? `${esc(city.name)} stamp collected!` : "Visit saved") : "Saved to your journal"}</h2>
+        <p>${esc(spot.name)}${verified ? ` · +${points} points` : " · logged without location"}</p>
+        <p class="done-progress">${seen} of ${city.spots.length} places in ${esc(city.name)} visited</p>
       </div>
-      <div class="btn-row" style="margin-top:22px">
-        <button class="btn line" id="see-journal">See passport</button>
-        <button class="btn primary" id="done">Done</button>
+      <div class="stack" style="margin-top:20px">
+        <button class="btn primary block" id="add-extra">${ICON.camera} Add a photo or note</button>
+        <div class="btn-row">
+          <button class="btn line" id="see-journal">See passport</button>
+          <button class="btn line" id="done">Done</button>
+        </div>
       </div>`;
     $("#done", sheetBody).onclick = closeSheet;
     $("#see-journal", sheetBody).onclick = () => { closeSheet(); go("#/journal"); };
+    $("#add-extra", sheetBody).onclick = () => {
+      const m = state.memories.find(x => x.id === memoryId);
+      if (m) openMemoryEditor(m); else closeSheet();
+    };
+    const t = $("#sheet-title", sheetBody); if (t) t.focus({ preventScroll: true });
   }
 
   function photoFieldHTML(existingId) {
@@ -1695,15 +1829,15 @@
 
   function openMemoryEditor(existing) {
     const m = existing || null;
-    const cityOpts = `<option value="">Somewhere else</option>` + Object.values(CITIES)
-      .map(c => `<option value="${c.id}" ${m && m.cityId === c.id ? "selected" : ""}>${c.flag} ${esc(c.name)}</option>`).join("");
+    const h = homeCity();
+    const cityOpts = cityOptions(m ? (m.cityId || "") : (h ? h.id : ""), "Somewhere not in the app");
     openSheet(`
       <h2 id="sheet-title" tabindex="-1">${m ? "Edit memory" : "Add a memory"}</h2>
       <p class="lede" style="margin-bottom:18px">A photo and a few words about a moment you want to keep.</p>
       ${photoFieldHTML(m && m.photoId)}
       <label class="field"><span>Title</span><input type="text" id="m-title" maxlength="80" placeholder="Sunset at the harbour" value="${m ? esc(m.title) : ""}"></label>
       <label class="field"><span>Place (optional)</span><input type="text" id="m-place" maxlength="80" placeholder="Lisbon, Portugal" value="${m ? esc(m.place) : ""}"></label>
-      <label class="field"><span>City stamp</span><select id="m-city">${cityOpts}</select></label>
+      <label class="field"><span>Which city?</span><select id="m-city">${cityOpts}</select></label>
       <label class="field"><span>Note (optional)</span><textarea id="m-caption" placeholder="What do you want to remember?">${m ? esc(m.caption) : ""}</textarea></label>
       <button class="btn primary block" id="m-save">${m ? "Save changes" : "Add to journal"}</button>`, body => {
       const photo = bindPhotoField(body, m && m.photoId);
@@ -1861,6 +1995,8 @@
     if (sv) { e.preventDefault(); toggleSave(sv.dataset.save); return; }
     const from = e.target.closest("[data-from]");
     if (from) { state.travelFrom = from.dataset.from; save(); }
+    const here = e.target.closest("[data-here]");
+    if (here) { e.preventDefault(); openSpot(here.dataset.here); startCheckin(here.dataset.here); return; }
     const spot = e.target.closest("[data-spot]");
     if (spot) { e.preventDefault(); openSpot(spot.dataset.spot); return; }
     const mem = e.target.closest("[data-memory]");

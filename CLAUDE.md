@@ -26,11 +26,12 @@ Routes: `#/welcome` (onboarding; `#/welcome/edit` to edit), `#/login`, `#/home`,
 
 Layout (Dec 2026 overhaul, photo-first, few buttons): full-bleed photo heroes and sideways
 photo "rails" that scroll across the screen.
-- Home: hero (city photo, "Hi name", city, dates or "Studying abroad"; initials button opens
-  the Settings sheet) → Your wishlist (rail of hearted cities, same tall city cards as Where next,
+- Home: hero (city photo, "Hi name", city, dates or "Studying abroad", progress bar "N of M
+  places visited"; initials button opens the Settings sheet) → Next up (first saved place in your
+  city not yet visited, with "I'm here" + Directions; hidden when none) → Your wishlist (rail of hearted cities, same tall city cards as Where next,
   "Plan a trip" link to Travel; hidden when empty) → Saved places: one rail of compact city cards (city's best-known photo on top = its first
   sight with a photo, then up to 4 saved places as rows, "N more · See all"), home city first → Where next rail (closest cities by straight-line km,
-  leaving out wishlist cities). Hearting or un-hearting a city on Home redraws it so the city
+  leaving out wishlist cities), with "Good to know" (see City) before it. Hearting or un-hearting a city on Home redraws it so the city
   moves between the two rows. Home has no journey/stamps section; that lives only in Passport.
 - Explore: search box with type-ahead suggestions (countries, cities and places; prefix and
   word-start matches, mid-word only from 3 letters; accents ignored; arrow keys + Enter work;
@@ -56,8 +57,16 @@ photo "rails" that scroll across the screen.
 - City: hero with back + heart, one line of facts, "Getting to X" button, filter tabs (All / Sights / Nightlife /
   Sports / Food & markets, only types the city has), places as big photo cards with a bookmark
   button (= saved places, `plan`). Tap a card for the sheet
-  ("I'm here", Save place, Directions).
-- Passport: dark cover (initials open Settings), stamps rail + visited countries with their
+  ("I'm here", Save place, Directions). After the places: "Good to know" rail (`goodToKnow()`):
+  emergency number first (tap to call), the city's three `phrases` (local word big), local time
+  (other cities only, from `tz`), money, plugs.
+- "I'm here": a verified visit (GPS within 300 m) is saved the moment the check passes
+  (`recordVisit()`), then the stamp sheet shows "N of M places visited" and offers "Add a photo
+  or note" (opens the journal editor for that visit). Too far / no location: "Try location again"
+  or "Log visit without points" (saved, no points).
+- Passport: dark cover (initials open Settings; "Share my passport" uses the Web Share API or
+  copies text), a reminder card when there's no account but there is data ("Your passport is only
+  on this phone" → Create account), stamps rail + visited countries with their
   cities, journal collage.
 - Settings sheet: edit setup, account (create/log in/change password/log out), backup.
   There is no separate Plan page; saving happens on photos.
@@ -78,8 +87,13 @@ photo "rails" that scroll across the screen.
 - Wide screens: `main` is full width on v2 pages; content lines up on `--edge` (centred 1200px
   column) while photos run edge to edge; landmarks become a grid.
 
-First run: with no profile saved, every route goes to `#/welcome`, a 4-step onboarding
-(sign up → studying abroad or traveling → city: search box or country dropdown that then lists its cities, a one-city country picks it; trip dates for travelers → wishlist; no term question) with a passport
+First run: with no profile saved, every route goes to `#/welcome`. Someone new first sees an
+intro screen (three tilted city photos, "Your time abroad, one stamp at a time", three points,
+"Get started" / "I already have an account"), then a 4-step onboarding
+(first name, optional last name, age, and an optional "Save your passport to an account" box with
+email + password; "Create account" or "Continue without an account" (account can be made later in
+Settings; if Supabase can't be reached the error says so) → studying abroad or traveling → city: search box or country dropdown that then lists its cities, a one-city country picks it; trip dates for travelers → wishlist: places in your city + "Weekend trips from X", other
+cities closest first with km; no term question) with a passport
 card that fills in as you type. It ends on `#/home`.
 The approved design is the Claude design canvas "WanderQuest onboarding".
 
@@ -109,6 +123,9 @@ Data lives on the device and, when logged in, in the user's Supabase account:
   - Free projects pause after a week with no activity; restore from the dashboard.
 
 - **Wording:** never say "check in" in the app. The button is "I'm here"; everywhere else say "visited".
+- **Robust to old or edited data.** Counts (`totals()`) ignore visits/memories that point at
+  places or cities the app no longer has; a profile whose city is gone is sent back to the city
+  step of setup instead of crashing.
 - **Nothing fake.** The old Antigravity version faked landmark recognition, weather and
   ticket prices. Don't reintroduce made-up data. Visits ("I'm here") are verified by real GPS
   (within 300 m, see `CHECKIN_RADIUS_M`); unverified visits are logged with no points.
