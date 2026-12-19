@@ -269,7 +269,7 @@
     main.innerHTML = `
       <div class="v2 tpage2" style="--acc:${toC.accent}">
         <header class="hero hero-travel">
-          <img class="hero-img" src="${esc(bigPhoto(toC.spots[0].image))}" alt="">
+          <img class="hero-img" src="${esc(bigPhoto(cityPhoto(toC)))}" alt="">
           <div class="hero-text">
             <p class="hero-kicker">Getting to</p>
             <h1>${esc(toC.name)}</h1>
@@ -302,7 +302,7 @@
           <div class="rail">${near.map(x => `
             <div class="cc2" style="--acc:${x.accent}">
               <a class="cc2-link" href="#/travel/${x.id}">
-                <img src="${esc(x.spots[0].image)}" alt="" loading="lazy">
+                <img src="${esc(cityPhoto(x))}" alt="" loading="lazy">
                 <span class="cc2-text"><b>${esc(x.name)}</b><small>${kmBetween(fromC, x)} km away</small></span>
               </a>
             </div>`).join("")}</div>
@@ -867,6 +867,20 @@
   const shortDay = iso => new Date(iso + "T12:00").toLocaleDateString(undefined, { month: "short", day: "numeric" });
 
   /* ================= Overhaul (v2): photo-first screens ================= */
+  // Place types. Every place has one; older data without a type counts as a sight.
+  const TYPES = {
+    sight:     { label: "Sights", one: "Sight", icon: '<path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/>' },
+    nightlife: { label: "Nightlife", one: "Nightlife", icon: '<path d="M5 4h14l-7 8zM12 12v7M8 20h8"/>' },
+    sports:    { label: "Sports", one: "Sports", icon: '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17M6 6c3 3 3 9 0 12M18 6c-3 3-3 9 0 12"/>' },
+    food:      { label: "Food & markets", one: "Food", icon: '<path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M17 3c-2 0-3 2-3 5v5h3v8"/>' }
+  };
+  Object.values(SPOTS).forEach(sp => { if (!TYPES[sp.type]) sp.type = "sight"; });
+  const cityPhoto = (c, nth = 0) => { const withPhoto = c.spots.filter(sp => sp.image); return (withPhoto[nth] || withPhoto[0] || {}).image || ""; };
+  // A photo when we have a checked one; otherwise a clean tile with the place's type icon.
+  const spotImg = sp => sp.image
+    ? `<img src="${esc(sp.image)}" alt="" loading="lazy">`
+    : `<span class="noimg" aria-hidden="true"><svg viewBox="0 0 24 24">${TYPES[sp.type].icon}</svg></span>`;
+
   const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.6A4.3 4.3 0 0112 7.3a4.3 4.3 0 017.5 2.6c0 6-7.5 10.6-7.5 10.6z"/></svg>';
   const kmBetween = (a, b) => Math.round(distanceM(a.lat, a.lng, b.lat, b.lng) / 1000);
   const homeCity = () => state.profile && CITIES[state.profile.city] ? CITIES[state.profile.city] : null;
@@ -883,7 +897,7 @@
     const h = homeCity();
     return `<div class="cc2 ${size || ""}" style="--acc:${c.accent}">
         <a class="cc2-link" href="#/city/${c.id}">
-          <img src="${esc(c.spots[0].image)}" alt="" loading="lazy">
+          <img src="${esc(cityPhoto(c))}" alt="" loading="lazy">
           <span class="cc2-text"><b>${esc(c.name)}</b><small>${sub}</small></span>
         </a>
         ${h && h.id === c.id ? "" : heartBtn(c)}
@@ -910,9 +924,9 @@
   // Shown instead of an empty stamp list: a photo card pointing at the first stamp to collect.
   function goalCard(c) {
     return `<a class="goal" href="#/city/${c.id}" style="--acc:${c.accent}">
-        <img src="${esc(c.spots[1] ? c.spots[1].image : c.spots[0].image)}" alt="" loading="lazy">
+        <img src="${esc(cityPhoto(c, 1))}" alt="" loading="lazy">
         <span class="goal-text"><small>Your first stamp</small><b>${esc(c.name)}</b>
-          <span>Go to any of its ${c.spots.length} landmarks and tap “I'm here”.</span></span>
+          <span>Go to any of its ${c.spots.length} places and tap “I'm here”.</span></span>
       </a>`;
   }
 
@@ -926,8 +940,10 @@
     const initials = ((p.first[0] || "") + (p.last[0] || "")).toUpperCase();
     const when = p.mode === "study" ? "Studying abroad"
       : (p.tripFrom ? shortDay(p.tripFrom) + (p.tripTo ? " – " + shortDay(p.tripTo) : "") : "Traveling");
-    const saved = state.plan.map(id => SPOTS[id]).filter(Boolean)
-      .sort((a, b) => (b.cityId === c.id) - (a.cityId === c.id));
+    const saved = state.plan.map(id => SPOTS[id]).filter(Boolean);
+    // Saved places grouped by city: your city first, then the cities with the most saved places.
+    const savedCities = [...new Set(saved.map(x => x.cityId))].map(id => ({ city: CITIES[id], list: saved.filter(x => x.cityId === id) }))
+      .sort((x, y) => (y.city.id === c.id) - (x.city.id === c.id) || y.list.length - x.list.length);
     // Where next: cities on your list first, then the closest ones (straight-line distance).
     const next = Object.values(CITIES).filter(x => x.id !== c.id)
       .sort((x, y) => state.wishCities.includes(y.id) - state.wishCities.includes(x.id) || kmBetween(c, x) - kmBetween(c, y))
@@ -940,7 +956,7 @@
     main.innerHTML = `
       <div class="v2" style="--acc:${c.accent}">
         <header class="hero">
-          <img class="hero-img" src="${esc(bigPhoto(c.spots[0].image))}" alt="">
+          <img class="hero-img" src="${esc(bigPhoto(cityPhoto(c)))}" alt="">
           <button class="hero-me" id="open-settings" aria-label="Your account and settings">${esc(initials)}</button>
           <div class="hero-text">
             <p class="hero-kicker">Hi ${esc(p.first)}</p>
@@ -956,24 +972,25 @@
           <div class="rail">${c.spots.map(s => `
             <div class="lm lm-rail">
               <button class="lm-open" data-spot="${s.id}">
-                <img src="${esc(s.image)}" alt="" loading="lazy">
+                ${spotImg(s)}
                 <span class="lm-text"><b>${esc(s.name)}</b><small>${esc(s.subtitle)}</small></span>
               </button>
               ${saveBtn(s)}
             </div>`).join("")}</div>
         </section>`}
-        <section class="row"${saved.length ? "" : " hidden"}>
-          <div class="row-h"><h2>Saved places</h2>${saved.length ? `<span>${saved.length}</span>` : ""}</div>
+        ${savedCities.map(sc => `
+        <section class="row">
+          <div class="row-h"><h2>Saved in ${esc(sc.city.name)}</h2><a href="#/city/${sc.city.id}">${sc.list.length} ${sc.list.length === 1 ? "place" : "places"}</a></div>
           <div class="rail">
-            ${saved.map(s => `
-              <button class="pc2" data-spot="${s.id}">
-                <img src="${esc(s.image)}" alt="" loading="lazy">
+            ${sc.list.map(s => `
+              <button class="pc2" data-spot="${s.id}" style="--acc:${sc.city.accent}">
+                ${spotImg(s)}
                 ${state.visits[s.id] ? `<i class="pc2-done">${ICON.check}<b class="visually-hidden">Visited</b></i>` : ""}
-                <span class="pc2-text"><b>${esc(s.name)}</b><small>${esc(CITIES[s.cityId].name)}</small></span>
+                <span class="pc2-text"><b>${esc(s.name)}</b><small>${esc(TYPES[s.type].one)}</small></span>
               </button>`).join("")}
-            <a class="pc2 pc2-add" href="#/city/${c.id}"><span class="pc2-plus">${ICON.plus}</span><b>${saved.length ? "Save more places" : `Find places in ${esc(c.name)}`}</b></a>
+            <a class="pc2 pc2-add" href="#/city/${sc.city.id}"><span class="pc2-plus">${ICON.plus}</span><b>More in ${esc(sc.city.name)}</b></a>
           </div>
-        </section>
+        </section>`).join("")}
 
         <section class="row">
           <div class="row-h"><h2>Where next</h2><a href="#/explore">All cities</a></div>
@@ -1017,7 +1034,7 @@
           <div class="row-h"><h2>${esc(co.name)}</h2><span>${cities.length} ${cities.length === 1 ? "city" : "cities"}</span></div>
           <div class="rail">${cities.map(c => {
             const seen = c.spots.filter(s => state.visits[s.id]).length;
-            return cityCard(c, `${c.spots.length} landmarks${seen ? ` · ${seen} visited` : ""}`, "is-tall");
+            return cityCard(c, `${c.spots.length} places${seen ? ` · ${seen} visited` : ""}`, "is-tall");
           }).join("")}</div>
         </section>`).join("") || `<p class="row-note">No cities match “${esc(input.value.trim())}”.</p>`;
     };
@@ -1033,27 +1050,32 @@
     document.title = `${c.name} · WanderQuest`;
     const h = homeCity();
     const seen = c.spots.filter(s => state.visits[s.id]).length;
+    const types = Object.keys(TYPES).filter(t => c.spots.some(x => x.type === t));
     main.innerHTML = `
       <div class="v2" style="--acc:${c.accent}">
         <header class="hero hero-city">
-          <img class="hero-img" src="${esc(bigPhoto(c.spots[0].image))}" alt="">
+          <img class="hero-img" src="${esc(bigPhoto(cityPhoto(c)))}" alt="">
           <a class="hero-back" href="#/explore" aria-label="Back to Explore">${ICON.back}</a>
           ${h && h.id === c.id ? "" : heartBtn(c).replace('class="heart"', 'class="heart hero-heart"')}
           <div class="hero-text">
             <p class="hero-kicker">${esc(c.country)}</p>
             <h1>${esc(c.name)}</h1>
-            <p class="hero-sub">${seen ? `${seen} of ${c.spots.length} landmarks visited` : `${c.spots.length} landmarks`}</p>
+            <p class="hero-sub">${seen ? `${seen} of ${c.spots.length} places visited` : `${c.spots.length} places`}</p>
           </div>
         </header>
         <p class="cline">${esc(c.money)} · Plugs ${esc(c.plugs.replace(/^Type /, ""))} · Emergency ${esc(c.sos)}</p>
         ${h && h.id !== c.id ? `<a class="cta" href="#/travel/${c.id}" data-from="${h.id}">Getting to ${esc(c.name)}</a>` : ""}
-        <section class="lm-list">
+        ${types.length > 1 ? `<div class="ftabs" role="group" aria-label="Show">
+          <button class="ftab" data-filter="all" aria-pressed="true">All <span>${c.spots.length}</span></button>
+          ${types.map(t => `<button class="ftab" data-filter="${t}" aria-pressed="false">${TYPES[t].label} <span>${c.spots.filter(x => x.type === t).length}</span></button>`).join("")}
+        </div>` : ""}
+        <section class="lm-list" id="lm-list">
           ${c.spots.map(s => {
             const v = state.visits[s.id];
-            return `<div class="lm">
+            return `<div class="lm" data-type="${s.type}">
               <button class="lm-open" data-spot="${s.id}">
-                <img src="${esc(s.image)}" alt="" loading="lazy">
-                <span class="lm-tag${v ? " is-done" : ""}">${v ? "Visited" : `${s.points} pts`}</span>
+                ${spotImg(s)}
+                <span class="lm-tag${v ? " is-done" : ""}">${v ? "Visited" : s.type === "sight" ? `${s.points} pts` : TYPES[s.type].one}</span>
                 <span class="lm-text"><b>${esc(s.name)}</b><small>${esc(s.subtitle)}</small></span>
               </button>
               ${saveBtn(s)}
@@ -1061,6 +1083,10 @@
           }).join("")}
         </section>
       </div>`;
+    main.querySelectorAll(".ftab").forEach(b => b.onclick = () => {
+      main.querySelectorAll(".ftab").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      main.querySelectorAll("#lm-list .lm").forEach(el => { el.hidden = b.dataset.filter !== "all" && el.dataset.type !== b.dataset.filter; });
+    });
   }
 
   /* ---------- Passport ---------- */
@@ -1178,7 +1204,7 @@
       ? `<div class="result ${v.verified ? "ok" : "far"}"><strong>${v.verified ? "You've been here" : "Logged without location"}</strong>${fmtDate(v.ts)}${v.verified ? ` — ${v.points} points` : ""}</div>`
       : "";
     openSheet(`
-      <img class="sheet-photo" src="${esc(s.image)}" alt="">
+      ${s.image ? `<img class="sheet-photo" src="${esc(s.image)}" alt="">` : ""}
       <h2 id="sheet-title" tabindex="-1">${esc(s.name)}</h2>
       <p class="lede">${esc(s.subtitle)} — ${esc(c.name)}</p>
       <div class="facts"><span>${esc(s.category)}</span><span>${s.points} points for a verified visit</span></div>

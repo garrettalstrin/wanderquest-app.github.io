@@ -13,7 +13,8 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no backend.
 
 - `index.html` – shell: tab bar (Home, Explore, Travel, Passport), bottom sheet, toast
 - `app.js` – everything else: hash router, views, sheets, visits, journal, backup
-- `data.js` – `window.WQ_DATA`: 10 countries, 12 cities, 63 landmarks (coords, points, photo).
+- `data.js` – `window.WQ_DATA`: 28 countries (every EU member plus the UK), 30 cities, 196 places
+  (coords, points, photo, `type`: sight / nightlife / sports / food).
   Each city also has `code`, `accent`, `tz`, `lang`, `phrases`, `money`, `plugs`, `sos`.
 - `styles.css` – all styling; design tokens at the top of the file
 - `sw.js` – service worker for offline use
@@ -26,12 +27,13 @@ Routes: `#/welcome` (onboarding; `#/welcome/edit` to edit), `#/login`, `#/home`,
 Layout (Dec 2026 overhaul, photo-first, few buttons): full-bleed photo heroes and sideways
 photo "rails" that scroll across the screen.
 - Home: hero (city photo, "Hi name", city, dates or "Studying abroad"; initials button opens
-  the Settings sheet) → Saved places rail → Where next rail (saved cities first, then closest
+  the Settings sheet) → saved places grouped by city ("Saved in X" rail per city, home city first) → Where next rail (saved cities first, then closest
   by straight-line km) → Your journey (stamps rail + countries with their cities).
 - Explore: search + one rail of tall city cards per country. Heart on a city card = save city
   (`wishCities`).
-- City: hero with back + heart, one line of facts, "Getting to X" button, landmarks as big
-  photo cards with a bookmark button (= saved places, `plan`). Tap a card for the sheet
+- City: hero with back + heart, one line of facts, "Getting to X" button, filter tabs (All / Sights / Nightlife /
+  Sports / Food & markets, only types the city has), places as big photo cards with a bookmark
+  button (= saved places, `plan`). Tap a card for the sheet
   ("I'm here", Save place, Directions).
 - Passport: dark cover (initials open Settings), stamps rail, journal collage.
 - Settings sheet: edit setup, account (create/log in/change password/log out), backup.
@@ -90,7 +92,11 @@ Data lives on the device and, when logged in, in the user's Supabase account:
   no browns, oranges or mustard. Stamps use the city's accent. Travel is a dark "boarding
   pass"; Passport has a dark cover.
 - **Photos:** Unsplash only (free licence, no credit needed). Every landmark photo was
-  checked by eye to show the right place. If you change one, look at it first.
+  checked by eye to show the right place. If you change one, look at it first. A place with
+  no photo that clearly shows it (most bars, clubs, many stadiums) has `image: ""` and shows a
+  colored tile with its type icon; never use a look-alike stock photo. Each city needs at least
+  one sight with a photo (used for its hero). Place coordinates were checked against
+  OpenStreetMap (Photon/Nominatim) because "I'm here" needs you within 300 m.
 
 ## Shipping a change
 
@@ -108,7 +114,10 @@ http://localhost:8000. Location checks need HTTPS or localhost.
 
 ## Known gaps / ideas
 
-- 12 cities (added Lisbon, Dublin, Berlin, Vienna). Adding one means a new entry in `data.js` (with an airport code and
-  checked photos) and adding it to its country's `cities` list.
+- 30 cities, one per EU country plus the originals. Next: more cities in existing countries
+  (Milan, Venice, Naples, Seville, Valencia, Granada, Munich, Hamburg, Edinburgh, Manchester,
+  Nice, Lyon, Porto, Rotterdam…) and nightlife/sports/food places for the original 12 cities.
+  Adding a city means a new entry in `data.js` (airport code, checked coords and photos, `type`
+  on every place) and adding it to its country's `cities` list. Bulgaria uses the euro (2026).
 - The Stride running-club CRM is a separate project still in Antigravity's folder
   (`~/.gemini/antigravity/scratch/stride-running-crm`); it will be moved over later.

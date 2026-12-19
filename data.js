@@ -1,13 +1,75 @@
-// City and landmark data for WanderQuest
 window.WQ_DATA = {
   "countries": [
     {
-      "id": "spain",
-      "name": "Spain",
-      "flag": "🇪🇸",
+      "id": "austria",
+      "name": "Austria",
+      "flag": "🇦🇹",
       "cities": [
-        "barcelona",
-        "madrid"
+        "vienna"
+      ]
+    },
+    {
+      "id": "belgium",
+      "name": "Belgium",
+      "flag": "🇧🇪",
+      "cities": [
+        "brussels"
+      ]
+    },
+    {
+      "id": "bulgaria",
+      "name": "Bulgaria",
+      "flag": "🇧🇬",
+      "cities": [
+        "sofia"
+      ]
+    },
+    {
+      "id": "croatia",
+      "name": "Croatia",
+      "flag": "🇭🇷",
+      "cities": [
+        "zagreb"
+      ]
+    },
+    {
+      "id": "cyprus",
+      "name": "Cyprus",
+      "flag": "🇨🇾",
+      "cities": [
+        "nicosia"
+      ]
+    },
+    {
+      "id": "czechia",
+      "name": "Czech Republic",
+      "flag": "🇨🇿",
+      "cities": [
+        "prague"
+      ]
+    },
+    {
+      "id": "denmark",
+      "name": "Denmark",
+      "flag": "🇩🇰",
+      "cities": [
+        "copenhagen"
+      ]
+    },
+    {
+      "id": "estonia",
+      "name": "Estonia",
+      "flag": "🇪🇪",
+      "cities": [
+        "tallinn"
+      ]
+    },
+    {
+      "id": "finland",
+      "name": "Finland",
+      "flag": "🇫🇮",
+      "cities": [
+        "helsinki"
       ]
     },
     {
@@ -16,6 +78,38 @@ window.WQ_DATA = {
       "flag": "🇫🇷",
       "cities": [
         "paris"
+      ]
+    },
+    {
+      "id": "germany",
+      "name": "Germany",
+      "flag": "🇩🇪",
+      "cities": [
+        "berlin"
+      ]
+    },
+    {
+      "id": "greece",
+      "name": "Greece",
+      "flag": "🇬🇷",
+      "cities": [
+        "athens"
+      ]
+    },
+    {
+      "id": "hungary",
+      "name": "Hungary",
+      "flag": "🇭🇺",
+      "cities": [
+        "budapest"
+      ]
+    },
+    {
+      "id": "ireland",
+      "name": "Ireland",
+      "flag": "🇮🇪",
+      "cities": [
+        "dublin"
       ]
     },
     {
@@ -28,11 +122,35 @@ window.WQ_DATA = {
       ]
     },
     {
-      "id": "uk",
-      "name": "United Kingdom",
-      "flag": "🇬🇧",
+      "id": "latvia",
+      "name": "Latvia",
+      "flag": "🇱🇻",
       "cities": [
-        "london"
+        "riga"
+      ]
+    },
+    {
+      "id": "lithuania",
+      "name": "Lithuania",
+      "flag": "🇱🇹",
+      "cities": [
+        "vilnius"
+      ]
+    },
+    {
+      "id": "luxembourg",
+      "name": "Luxembourg",
+      "flag": "🇱🇺",
+      "cities": [
+        "luxembourg"
+      ]
+    },
+    {
+      "id": "malta",
+      "name": "Malta",
+      "flag": "🇲🇹",
+      "cities": [
+        "valletta"
       ]
     },
     {
@@ -44,11 +162,11 @@ window.WQ_DATA = {
       ]
     },
     {
-      "id": "czechia",
-      "name": "Czech Republic",
-      "flag": "🇨🇿",
+      "id": "poland",
+      "name": "Poland",
+      "flag": "🇵🇱",
       "cities": [
-        "prague"
+        "krakow"
       ]
     },
     {
@@ -60,27 +178,52 @@ window.WQ_DATA = {
       ]
     },
     {
-      "id": "ireland",
-      "name": "Ireland",
-      "flag": "🇮🇪",
+      "id": "romania",
+      "name": "Romania",
+      "flag": "🇷🇴",
       "cities": [
-        "dublin"
+        "bucharest"
       ]
     },
     {
-      "id": "germany",
-      "name": "Germany",
-      "flag": "🇩🇪",
+      "id": "slovakia",
+      "name": "Slovakia",
+      "flag": "🇸🇰",
       "cities": [
-        "berlin"
+        "bratislava"
       ]
     },
     {
-      "id": "austria",
-      "name": "Austria",
-      "flag": "🇦🇹",
+      "id": "slovenia",
+      "name": "Slovenia",
+      "flag": "🇸🇮",
       "cities": [
-        "vienna"
+        "ljubljana"
+      ]
+    },
+    {
+      "id": "spain",
+      "name": "Spain",
+      "flag": "🇪🇸",
+      "cities": [
+        "barcelona",
+        "madrid"
+      ]
+    },
+    {
+      "id": "sweden",
+      "name": "Sweden",
+      "flag": "🇸🇪",
+      "cities": [
+        "stockholm"
+      ]
+    },
+    {
+      "id": "uk",
+      "name": "United Kingdom",
+      "flag": "🇬🇧",
+      "cities": [
+        "london"
       ]
     }
   ],
@@ -124,7 +267,8 @@ window.WQ_DATA = {
           "points": 100,
           "image": "https://images.unsplash.com/photo-1583422409516-2895a77efded?auto=format&fit=crop&w=800&q=80",
           "lat": 41.4036,
-          "lng": 2.1744
+          "lng": 2.1744,
+          "type": "sight"
         },
         {
           "id": "bunkers-del-carmel",
@@ -134,7 +278,8 @@ window.WQ_DATA = {
           "points": 150,
           "image": "https://images.unsplash.com/photo-1788979570708-45fc9c75f415?auto=format&fit=crop&w=800&q=80",
           "lat": 41.4193,
-          "lng": 2.1916
+          "lng": 2.1916,
+          "type": "sight"
         },
         {
           "id": "arc-de-triomf",
@@ -144,7 +289,8 @@ window.WQ_DATA = {
           "points": 75,
           "image": "https://images.unsplash.com/photo-1583395838144-09c70d270bda?auto=format&fit=crop&w=800&q=80",
           "lat": 41.391,
-          "lng": 2.1806
+          "lng": 2.1806,
+          "type": "sight"
         },
         {
           "id": "parc-guell",
@@ -154,7 +300,8 @@ window.WQ_DATA = {
           "points": 100,
           "image": "https://images.unsplash.com/photo-1654684784883-3423612c0629?auto=format&fit=crop&w=800&q=80",
           "lat": 41.4145,
-          "lng": 2.1527
+          "lng": 2.1527,
+          "type": "sight"
         },
         {
           "id": "montjuic",
@@ -164,7 +311,8 @@ window.WQ_DATA = {
           "points": 125,
           "image": "https://images.unsplash.com/photo-1791550993546-7868a32f9e9a?auto=format&fit=crop&w=800&q=80",
           "lat": 41.3634,
-          "lng": 2.1664
+          "lng": 2.1664,
+          "type": "sight"
         },
         {
           "id": "catedral-de-barcelona",
@@ -174,7 +322,8 @@ window.WQ_DATA = {
           "points": 75,
           "image": "https://images.unsplash.com/photo-1764692866498-a20b602b57e8?auto=format&fit=crop&w=800&q=80",
           "lat": 41.384,
-          "lng": 2.1762
+          "lng": 2.1762,
+          "type": "sight"
         }
       ]
     },
@@ -217,7 +366,8 @@ window.WQ_DATA = {
           "points": 100,
           "image": "https://images.unsplash.com/photo-1529655683826-aba9b3e77383?auto=format&fit=crop&w=800&q=80",
           "lat": 51.5007,
-          "lng": -0.1246
+          "lng": -0.1246,
+          "type": "sight"
         },
         {
           "id": "tower-bridge",
@@ -227,7 +377,8 @@ window.WQ_DATA = {
           "points": 100,
           "image": "https://images.unsplash.com/photo-1533929736458-ca588d08c8be?auto=format&fit=crop&w=800&q=80",
           "lat": 51.5055,
-          "lng": -0.0754
+          "lng": -0.0754,
+          "type": "sight"
         },
         {
           "id": "buckingham-palace",
@@ -237,7 +388,8 @@ window.WQ_DATA = {
           "points": 125,
           "image": "https://images.unsplash.com/photo-1775120061140-f48517f21196?auto=format&fit=crop&w=800&q=80",
           "lat": 51.5014,
-          "lng": -0.1419
+          "lng": -0.1419,
+          "type": "sight"
         },
         {
           "id": "london-eye",
@@ -247,7 +399,8 @@ window.WQ_DATA = {
           "points": 75,
           "image": "https://images.unsplash.com/photo-1545853332-147d5073187e?auto=format&fit=crop&w=800&q=80",
           "lat": 51.5033,
-          "lng": -0.1195
+          "lng": -0.1195,
+          "type": "sight"
         },
         {
           "id": "british-museum",
@@ -257,7 +410,8 @@ window.WQ_DATA = {
           "points": 75,
           "image": "https://images.unsplash.com/photo-1765969933751-87ce26489579?auto=format&fit=crop&w=800&q=80",
           "lat": 51.5194,
-          "lng": -0.127
+          "lng": -0.127,
+          "type": "sight"
         },
         {
           "id": "trafalgar-square",
@@ -267,7 +421,8 @@ window.WQ_DATA = {
           "points": 75,
           "image": "https://images.unsplash.com/photo-1668860707686-b51826f68e69?auto=format&fit=crop&w=800&q=80",
           "lat": 51.508,
-          "lng": -0.1281
+          "lng": -0.1281,
+          "type": "sight"
         }
       ]
     },
@@ -310,7 +465,8 @@ window.WQ_DATA = {
           "points": 150,
           "image": "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=800&q=80",
           "lat": 41.8902,
-          "lng": 12.4922
+          "lng": 12.4922,
+          "type": "sight"
         },
         {
           "id": "trevi-fountain",
@@ -320,7 +476,8 @@ window.WQ_DATA = {
           "points": 100,
           "image": "https://images.unsplash.com/photo-1525874684015-58379d421a52?auto=format&fit=crop&w=800&q=80",
           "lat": 41.9009,
-          "lng": 12.4833
+          "lng": 12.4833,
+          "type": "sight"
         },
         {
           "id": "pantheon-rome",
@@ -330,7 +487,8 @@ window.WQ_DATA = {
           "points": 100,
           "image": "https://images.unsplash.com/photo-1614354987493-a010f414d0d1?auto=format&fit=crop&w=800&q=80",
           "lat": 41.8986,
-          "lng": 12.4769
+          "lng": 12.4769,
+          "type": "sight"
         },
         {
           "id": "st-peters-basilica",
@@ -340,7 +498,8 @@ window.WQ_DATA = {
           "points": 150,
           "image": "https://images.unsplash.com/photo-1575057584359-7e7464d0913e?auto=format&fit=crop&w=800&q=80",
           "lat": 41.9022,
-          "lng": 12.4539
+          "lng": 12.4539,
+          "type": "sight"
         },
         {
           "id": "spanish-steps",
@@ -350,7 +509,8 @@ window.WQ_DATA = {
           "points": 75,
           "image": "https://images.unsplash.com/photo-1534016493773-9cdaf3eb86c0?auto=format&fit=crop&w=800&q=80",
           "lat": 41.906,
-          "lng": 12.4828
+          "lng": 12.4828,
+          "type": "sight"
         },
         {
           "id": "roman-forum",
@@ -360,7 +520,8 @@ window.WQ_DATA = {
           "points": 100,
           "image": "https://images.unsplash.com/photo-1787935114027-848b4ba74930?auto=format&fit=crop&w=800&q=80",
           "lat": 41.8925,
-          "lng": 12.4853
+          "lng": 12.4853,
+          "type": "sight"
         }
       ]
     },
@@ -403,7 +564,8 @@ window.WQ_DATA = {
           "points": 125,
           "image": "https://images.unsplash.com/photo-1660927308517-1f95b45a5dd0?auto=format&fit=crop&w=800&q=80",
           "lat": 40.418,
-          "lng": -3.7143
+          "lng": -3.7143,
+          "type": "sight"
         },
         {
           "id": "retiro-park",
@@ -413,7 +575,8 @@ window.WQ_DATA = {
           "points": 100,
           "image": "https://images.unsplash.com/photo-1594547290750-aac228651d21?auto=format&fit=crop&w=800&q=80",
           "lat": 40.4153,
-          "lng": -3.6844
+          "lng": -3.6844,
+          "type": "sight"
         },
         {
           "id": "plaza-mayor-madrid",
@@ -423,7 +586,8 @@ window.WQ_DATA = {
           "points": 75,
           "image": "https://images.unsplash.com/photo-1604506341132-5b3f43009c3e?auto=format&fit=crop&w=800&q=80",
           "lat": 40.4154,
-          "lng": -3.7074
+          "lng": -3.7074,
+          "type": "sight"
         },
         {
           "id": "prado-museum",
@@ -433,7 +597,8 @@ window.WQ_DATA = {
           "points": 100,
           "image": "https://images.unsplash.com/photo-1651902519299-9eaf6548b364?auto=format&fit=crop&w=800&q=80",
           "lat": 40.4138,
-          "lng": -3.6921
+          "lng": -3.6921,
+          "type": "sight"
         },
         {
           "id": "puerta-de-alcala",
@@ -443,7 +608,8 @@ window.WQ_DATA = {
           "points": 75,
           "image": "https://images.unsplash.com/photo-1625415111994-c5cde8763159?auto=format&fit=crop&w=800&q=80",
           "lat": 40.42,
-          "lng": -3.6887
+          "lng": -3.6887,
+          "type": "sight"
         },
         {
           "id": "temple-of-debod",
@@ -453,7 +619,8 @@ window.WQ_DATA = {
           "points": 125,
           "image": "https://images.unsplash.com/photo-1668089419686-747e094e8d71?auto=format&fit=crop&w=800&q=80",
           "lat": 40.424,
-          "lng": -3.7178
+          "lng": -3.7178,
+          "type": "sight"
         }
       ]
     },
@@ -496,7 +663,8 @@ window.WQ_DATA = {
           "points": 150,
           "image": "https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&fit=crop&w=800&q=80",
           "lat": 48.8584,
-          "lng": 2.2945
+          "lng": 2.2945,
+          "type": "sight"
         },
         {
           "id": "the-louvre",
@@ -506,7 +674,8 @@ window.WQ_DATA = {
           "points": 125,
           "image": "https://images.unsplash.com/photo-1564557823522-1319c627a1e3?auto=format&fit=crop&w=800&q=80",
           "lat": 48.8606,
-          "lng": 2.3376
+          "lng": 2.3376,
+          "type": "sight"
         },
         {
           "id": "arc-de-triomphe-paris",
@@ -516,7 +685,8 @@ window.WQ_DATA = {
           "points": 100,
           "image": "https://images.unsplash.com/photo-1472387259309-05275df25574?auto=format&fit=crop&w=800&q=80",
           "lat": 48.8738,
-          "lng": 2.295
+          "lng": 2.295,
+          "type": "sight"
         },
         {
           "id": "notre-dame-paris",
@@ -526,7 +696,8 @@ window.WQ_DATA = {
           "points": 100,
           "image": "https://images.unsplash.com/photo-1784118512739-9524349b8958?auto=format&fit=crop&w=800&q=80",
           "lat": 48.853,
-          "lng": 2.3499
+          "lng": 2.3499,
+          "type": "sight"
         },
         {
           "id": "sacre-coeur",
@@ -536,7 +707,8 @@ window.WQ_DATA = {
           "points": 125,
           "image": "https://images.unsplash.com/photo-1571525174124-2638d7c126ed?auto=format&fit=crop&w=800&q=80",
           "lat": 48.8867,
-          "lng": 2.3431
+          "lng": 2.3431,
+          "type": "sight"
         },
         {
           "id": "pantheon-paris",
@@ -546,7 +718,8 @@ window.WQ_DATA = {
           "points": 75,
           "image": "https://images.unsplash.com/photo-1565200380227-ede88b62b5a0?auto=format&fit=crop&w=800&q=80",
           "lat": 48.8462,
-          "lng": 2.3464
+          "lng": 2.3464,
+          "type": "sight"
         }
       ]
     },
@@ -589,7 +762,8 @@ window.WQ_DATA = {
           "points": 100,
           "image": "https://images.unsplash.com/photo-1753810808526-03ff166cf55b?auto=format&fit=crop&w=800&q=80",
           "lat": 52.36,
-          "lng": 4.8852
+          "lng": 4.8852,
+          "type": "sight"
         },
         {
           "id": "anne-frank-house",
@@ -599,7 +773,8 @@ window.WQ_DATA = {
           "points": 125,
           "image": "https://images.unsplash.com/photo-1666802947014-cb12a014f352?auto=format&fit=crop&w=800&q=80",
           "lat": 52.3752,
-          "lng": 4.884
+          "lng": 4.884,
+          "type": "sight"
         },
         {
           "id": "canal-ring",
@@ -609,7 +784,8 @@ window.WQ_DATA = {
           "points": 100,
           "image": "https://images.unsplash.com/photo-1534351590666-13e3e96b5017?auto=format&fit=crop&w=800&q=80",
           "lat": 52.3667,
-          "lng": 4.8897
+          "lng": 4.8897,
+          "type": "sight"
         },
         {
           "id": "dam-square",
@@ -619,7 +795,8 @@ window.WQ_DATA = {
           "points": 75,
           "image": "https://images.unsplash.com/photo-1685450127900-968eabfa3cc9?auto=format&fit=crop&w=800&q=80",
           "lat": 52.3731,
-          "lng": 4.8936
+          "lng": 4.8936,
+          "type": "sight"
         },
         {
           "id": "vondelpark",
@@ -629,7 +806,8 @@ window.WQ_DATA = {
           "points": 75,
           "image": "https://images.unsplash.com/photo-1746720828779-ac7ce59be31b?auto=format&fit=crop&w=800&q=80",
           "lat": 52.358,
-          "lng": 4.8686
+          "lng": 4.8686,
+          "type": "sight"
         }
       ]
     },
@@ -672,7 +850,8 @@ window.WQ_DATA = {
           "points": 150,
           "image": "https://images.unsplash.com/photo-1541370976299-4d24ebbc9077?auto=format&fit=crop&w=800&q=80",
           "lat": 43.7731,
-          "lng": 11.256
+          "lng": 11.256,
+          "type": "sight"
         },
         {
           "id": "ponte-vecchio",
@@ -682,7 +861,8 @@ window.WQ_DATA = {
           "points": 100,
           "image": "https://images.unsplash.com/photo-1759025681925-ab4d317df6ac?auto=format&fit=crop&w=800&q=80",
           "lat": 43.768,
-          "lng": 11.2532
+          "lng": 11.2532,
+          "type": "sight"
         },
         {
           "id": "piazzale-michelangelo",
@@ -692,7 +872,8 @@ window.WQ_DATA = {
           "points": 125,
           "image": "https://images.unsplash.com/photo-1693211064686-df121f6528ce?auto=format&fit=crop&w=800&q=80",
           "lat": 43.7629,
-          "lng": 11.265
+          "lng": 11.265,
+          "type": "sight"
         },
         {
           "id": "uffizi-gallery",
@@ -702,7 +883,8 @@ window.WQ_DATA = {
           "points": 100,
           "image": "https://images.unsplash.com/photo-1579748048451-365c9c9bfbc1?auto=format&fit=crop&w=800&q=80",
           "lat": 43.7678,
-          "lng": 11.2553
+          "lng": 11.2553,
+          "type": "sight"
         }
       ]
     },
@@ -745,7 +927,8 @@ window.WQ_DATA = {
           "points": 125,
           "image": "https://images.unsplash.com/photo-1592906209472-a36b1f3782ef?auto=format&fit=crop&w=800&q=80",
           "lat": 50.0865,
-          "lng": 14.4114
+          "lng": 14.4114,
+          "type": "sight"
         },
         {
           "id": "prague-castle",
@@ -755,7 +938,8 @@ window.WQ_DATA = {
           "points": 150,
           "image": "https://images.unsplash.com/photo-1763274939541-04068c68c803?auto=format&fit=crop&w=800&q=80",
           "lat": 50.091,
-          "lng": 14.4016
+          "lng": 14.4016,
+          "type": "sight"
         },
         {
           "id": "astronomical-clock",
@@ -765,7 +949,8 @@ window.WQ_DATA = {
           "points": 100,
           "image": "https://images.unsplash.com/photo-1715386193883-c0120023ebff?auto=format&fit=crop&w=800&q=80",
           "lat": 50.0875,
-          "lng": 14.4213
+          "lng": 14.4213,
+          "type": "sight"
         },
         {
           "id": "petrin-tower",
@@ -775,7 +960,8 @@ window.WQ_DATA = {
           "points": 75,
           "image": "https://images.unsplash.com/photo-1785420712044-e40a9618da23?auto=format&fit=crop&w=800&q=80",
           "lat": 50.0835,
-          "lng": 14.3951
+          "lng": 14.3951,
+          "type": "sight"
         }
       ]
     },
@@ -818,7 +1004,8 @@ window.WQ_DATA = {
           "points": 100,
           "image": "https://images.unsplash.com/photo-1580128845204-f1478685fa8b?auto=format&fit=crop&w=800&q=80",
           "lat": 38.6916,
-          "lng": -9.216
+          "lng": -9.216,
+          "type": "sight"
         },
         {
           "id": "jeronimos",
@@ -828,7 +1015,8 @@ window.WQ_DATA = {
           "points": 100,
           "image": "https://images.unsplash.com/photo-1680126800710-255188bbd1ac?auto=format&fit=crop&w=800&q=80",
           "lat": 38.6979,
-          "lng": -9.2068
+          "lng": -9.2068,
+          "type": "sight"
         },
         {
           "id": "padrao-dos-descobrimentos",
@@ -838,7 +1026,8 @@ window.WQ_DATA = {
           "points": 75,
           "image": "https://images.unsplash.com/photo-1713886500638-d142c4e73a48?auto=format&fit=crop&w=800&q=80",
           "lat": 38.6936,
-          "lng": -9.2058
+          "lng": -9.2058,
+          "type": "sight"
         },
         {
           "id": "praca-do-comercio",
@@ -848,7 +1037,8 @@ window.WQ_DATA = {
           "points": 75,
           "image": "https://images.unsplash.com/photo-1548707309-dcebeab9ea9b?auto=format&fit=crop&w=800&q=80",
           "lat": 38.7075,
-          "lng": -9.1364
+          "lng": -9.1364,
+          "type": "sight"
         },
         {
           "id": "santa-justa",
@@ -858,7 +1048,8 @@ window.WQ_DATA = {
           "points": 100,
           "image": "https://images.unsplash.com/photo-1556459539-9908d0809fe1?auto=format&fit=crop&w=800&q=80",
           "lat": 38.7122,
-          "lng": -9.1394
+          "lng": -9.1394,
+          "type": "sight"
         }
       ]
     },
@@ -901,7 +1092,8 @@ window.WQ_DATA = {
           "points": 75,
           "image": "https://images.unsplash.com/photo-1663509851482-56ffbd1cf076?auto=format&fit=crop&w=800&q=80",
           "lat": 53.3463,
-          "lng": -6.2631
+          "lng": -6.2631,
+          "type": "sight"
         },
         {
           "id": "trinity-college",
@@ -911,7 +1103,8 @@ window.WQ_DATA = {
           "points": 100,
           "image": "https://images.unsplash.com/photo-1509330336708-10b331f3ae6f?auto=format&fit=crop&w=800&q=80",
           "lat": 53.3438,
-          "lng": -6.2546
+          "lng": -6.2546,
+          "type": "sight"
         },
         {
           "id": "temple-bar",
@@ -921,7 +1114,8 @@ window.WQ_DATA = {
           "points": 75,
           "image": "https://images.unsplash.com/photo-1637092217801-65852b52a660?auto=format&fit=crop&w=800&q=80",
           "lat": 53.3455,
-          "lng": -6.2643
+          "lng": -6.2643,
+          "type": "nightlife"
         },
         {
           "id": "guinness-storehouse",
@@ -931,7 +1125,8 @@ window.WQ_DATA = {
           "points": 100,
           "image": "https://images.unsplash.com/photo-1732596290322-821a15a6a208?auto=format&fit=crop&w=800&q=80",
           "lat": 53.3419,
-          "lng": -6.2867
+          "lng": -6.2867,
+          "type": "sight"
         },
         {
           "id": "samuel-beckett-bridge",
@@ -941,7 +1136,8 @@ window.WQ_DATA = {
           "points": 75,
           "image": "https://images.unsplash.com/photo-1790768087451-d45f75e5594a?auto=format&fit=crop&w=800&q=80",
           "lat": 53.347,
-          "lng": -6.2414
+          "lng": -6.2414,
+          "type": "sight"
         }
       ]
     },
@@ -984,7 +1180,8 @@ window.WQ_DATA = {
           "points": 100,
           "image": "https://images.unsplash.com/photo-1587330979470-3595ac045ab0?auto=format&fit=crop&w=800&q=80",
           "lat": 52.5163,
-          "lng": 13.3777
+          "lng": 13.3777,
+          "type": "sight"
         },
         {
           "id": "reichstag",
@@ -994,7 +1191,8 @@ window.WQ_DATA = {
           "points": 100,
           "image": "https://images.unsplash.com/photo-1660587171812-7d6af364a322?auto=format&fit=crop&w=800&q=80",
           "lat": 52.5186,
-          "lng": 13.3761
+          "lng": 13.3761,
+          "type": "sight"
         },
         {
           "id": "east-side-gallery",
@@ -1004,7 +1202,8 @@ window.WQ_DATA = {
           "points": 125,
           "image": "https://images.unsplash.com/photo-1642764984363-a1d85a10b834?auto=format&fit=crop&w=800&q=80",
           "lat": 52.5054,
-          "lng": 13.4392
+          "lng": 13.4392,
+          "type": "sight"
         },
         {
           "id": "berliner-dom",
@@ -1014,7 +1213,8 @@ window.WQ_DATA = {
           "points": 75,
           "image": "https://images.unsplash.com/photo-1569404225992-9ac478f3c14e?auto=format&fit=crop&w=800&q=80",
           "lat": 52.5191,
-          "lng": 13.401
+          "lng": 13.401,
+          "type": "sight"
         },
         {
           "id": "fernsehturm",
@@ -1024,7 +1224,8 @@ window.WQ_DATA = {
           "points": 100,
           "image": "https://images.unsplash.com/photo-1560930950-5cc20e80e392?auto=format&fit=crop&w=800&q=80",
           "lat": 52.5208,
-          "lng": 13.4094
+          "lng": 13.4094,
+          "type": "sight"
         }
       ]
     },
@@ -1067,7 +1268,8 @@ window.WQ_DATA = {
           "points": 125,
           "image": "https://images.unsplash.com/photo-1709363143807-7968218c4d84?auto=format&fit=crop&w=800&q=80",
           "lat": 48.1845,
-          "lng": 16.3122
+          "lng": 16.3122,
+          "type": "sight"
         },
         {
           "id": "stephansdom",
@@ -1077,7 +1279,8 @@ window.WQ_DATA = {
           "points": 100,
           "image": "https://images.unsplash.com/photo-1565738590669-f80e4d0b8395?auto=format&fit=crop&w=800&q=80",
           "lat": 48.2085,
-          "lng": 16.3731
+          "lng": 16.3731,
+          "type": "sight"
         },
         {
           "id": "belvedere",
@@ -1087,7 +1290,8 @@ window.WQ_DATA = {
           "points": 100,
           "image": "https://images.unsplash.com/photo-1567597435927-80055c207c1c?auto=format&fit=crop&w=800&q=80",
           "lat": 48.1915,
-          "lng": 16.3809
+          "lng": 16.3809,
+          "type": "sight"
         },
         {
           "id": "hofburg",
@@ -1097,7 +1301,8 @@ window.WQ_DATA = {
           "points": 75,
           "image": "https://images.unsplash.com/photo-1653384889067-7376de3b167d?auto=format&fit=crop&w=800&q=80",
           "lat": 48.2081,
-          "lng": 16.367
+          "lng": 16.367,
+          "type": "sight"
         },
         {
           "id": "riesenrad",
@@ -1107,7 +1312,2065 @@ window.WQ_DATA = {
           "points": 75,
           "image": "https://images.unsplash.com/photo-1582843782227-f2cf2b43a759?auto=format&fit=crop&w=800&q=80",
           "lat": 48.2166,
-          "lng": 16.3958
+          "lng": 16.3958,
+          "type": "sight"
+        }
+      ]
+    },
+    "brussels": {
+      "id": "brussels",
+      "name": "Brussels",
+      "country": "Belgium",
+      "flag": "🇧🇪",
+      "lat": 50.8467,
+      "lng": 4.3525,
+      "station": "Bruxelles-Central",
+      "airport": "BRU",
+      "accent": "#7c2d92",
+      "tz": "Europe/Brussels",
+      "lang": "French and Dutch",
+      "phrases": [
+        [
+          "Hello",
+          "Bonjour"
+        ],
+        [
+          "Thank you",
+          "Merci"
+        ],
+        [
+          "Excuse me",
+          "Excusez-moi"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C and E",
+      "sos": "112",
+      "code": "BRU",
+      "spots": [
+        {
+          "id": "grand-place",
+          "name": "Grand-Place",
+          "subtitle": "Gilded guildhalls on Brussels' main square",
+          "category": "Historic Square",
+          "type": "sight",
+          "points": 150,
+          "image": "https://images.unsplash.com/photo-1548092304-e0205cb0031b?auto=format&fit=crop&w=800&q=80",
+          "lat": 50.84671,
+          "lng": 4.35252
+        },
+        {
+          "id": "atomium",
+          "name": "Atomium",
+          "subtitle": "Giant steel atom from the 1958 World's Fair",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1705759885469-ed74f535408a?auto=format&fit=crop&w=800&q=80",
+          "lat": 50.89517,
+          "lng": 4.34165
+        },
+        {
+          "id": "manneken-pis",
+          "name": "Manneken Pis",
+          "subtitle": "The city's tiny, famous fountain statue",
+          "category": "Monument",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1703523758313-bb7442c1e85a?auto=format&fit=crop&w=800&q=80",
+          "lat": 50.84499,
+          "lng": 4.34999
+        },
+        {
+          "id": "mont-des-arts",
+          "name": "Mont des Arts",
+          "subtitle": "Garden steps with a view over the old town",
+          "category": "Viewpoint",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1581161424127-30b1f7eee75f?auto=format&fit=crop&w=800&q=80",
+          "lat": 50.84386,
+          "lng": 4.35677
+        },
+        {
+          "id": "delirium-cafe",
+          "name": "Delirium Café",
+          "subtitle": "Beer bar with thousands of Belgian beers",
+          "category": "Famous Bar",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 50.84845,
+          "lng": 4.35383
+        },
+        {
+          "id": "a-la-mort-subite",
+          "name": "À la Mort Subite",
+          "subtitle": "Classic 1920s café known for its lambic beer",
+          "category": "Historic Bar",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 50.84862,
+          "lng": 4.35627
+        },
+        {
+          "id": "king-baudouin-stadium",
+          "name": "King Baudouin Stadium",
+          "subtitle": "Belgium's national stadium",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 50.89572,
+          "lng": 4.33413
+        }
+      ]
+    },
+    "sofia": {
+      "id": "sofia",
+      "name": "Sofia",
+      "country": "Bulgaria",
+      "flag": "🇧🇬",
+      "lat": 42.6977,
+      "lng": 23.3219,
+      "station": "Sofia Central Station",
+      "airport": "SOF",
+      "accent": "#0e7490",
+      "tz": "Europe/Sofia",
+      "lang": "Bulgarian",
+      "phrases": [
+        [
+          "Hello",
+          "Zdraveyte (Здравейте)"
+        ],
+        [
+          "Thank you",
+          "Blagodarya (Благодаря)"
+        ],
+        [
+          "Excuse me",
+          "Izvinete (Извинете)"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C and F",
+      "sos": "112",
+      "code": "SOF",
+      "spots": [
+        {
+          "id": "alexander-nevsky-sofia",
+          "name": "Alexander Nevsky Cathedral",
+          "subtitle": "Gold-domed Orthodox cathedral",
+          "category": "Cathedral",
+          "type": "sight",
+          "points": 150,
+          "image": "https://images.unsplash.com/photo-1594803294810-c860e5d29e07?auto=format&fit=crop&w=800&q=80",
+          "lat": 42.69581,
+          "lng": 23.33279
+        },
+        {
+          "id": "boyana-church",
+          "name": "Boyana Church",
+          "subtitle": "Medieval church with UNESCO-listed frescoes",
+          "category": "Church",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 42.64462,
+          "lng": 23.26619
+        },
+        {
+          "id": "national-palace-of-culture",
+          "name": "National Palace of Culture",
+          "subtitle": "Concert and congress hall with a fountain park",
+          "category": "Culture",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 42.68476,
+          "lng": 23.31894
+        },
+        {
+          "id": "sofia-university",
+          "name": "Sofia University",
+          "subtitle": "Bulgaria's oldest university",
+          "category": "University",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 42.69354,
+          "lng": 23.33528
+        },
+        {
+          "id": "vitosha-boulevard",
+          "name": "Vitosha Boulevard",
+          "subtitle": "Sofia's main street for cafés and shops",
+          "category": "Shopping Street",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 42.69,
+          "lng": 23.319
+        },
+        {
+          "id": "studentski-grad",
+          "name": "Studentski Grad",
+          "subtitle": "Student district, busy with bars and clubs at night",
+          "category": "Nightlife District",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 42.65135,
+          "lng": 23.34788
+        },
+        {
+          "id": "vasil-levski-stadium",
+          "name": "Vasil Levski National Stadium",
+          "subtitle": "Bulgaria's national stadium",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 42.68757,
+          "lng": 23.33524
+        }
+      ]
+    },
+    "zagreb": {
+      "id": "zagreb",
+      "name": "Zagreb",
+      "country": "Croatia",
+      "flag": "🇭🇷",
+      "lat": 45.8131,
+      "lng": 15.9775,
+      "station": "Zagreb Glavni kolodvor",
+      "airport": "ZAG",
+      "accent": "#b91c1c",
+      "tz": "Europe/Zagreb",
+      "lang": "Croatian",
+      "phrases": [
+        [
+          "Hello",
+          "Dobar dan"
+        ],
+        [
+          "Thank you",
+          "Hvala"
+        ],
+        [
+          "Excuse me",
+          "Oprostite"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C and F",
+      "sos": "112",
+      "code": "ZAG",
+      "spots": [
+        {
+          "id": "st-marks-church",
+          "name": "St. Mark's Church",
+          "subtitle": "Church with a coat-of-arms tiled roof",
+          "category": "Church",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1663086480502-47e1156bb594?auto=format&fit=crop&w=800&q=80",
+          "lat": 45.81639,
+          "lng": 15.97363
+        },
+        {
+          "id": "zagreb-cathedral",
+          "name": "Zagreb Cathedral",
+          "subtitle": "Twin neo-Gothic spires over the city",
+          "category": "Cathedral",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1659346476531-cb07b96c5b13?auto=format&fit=crop&w=800&q=80",
+          "lat": 45.81446,
+          "lng": 15.97986
+        },
+        {
+          "id": "ban-jelacic-square",
+          "name": "Ban Jelačić Square",
+          "subtitle": "Zagreb's central square and meeting point",
+          "category": "Square",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 45.81309,
+          "lng": 15.97717
+        },
+        {
+          "id": "museum-of-broken-relationships",
+          "name": "Museum of Broken Relationships",
+          "subtitle": "Objects left behind by past loves",
+          "category": "Museum",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 45.81497,
+          "lng": 15.97353
+        },
+        {
+          "id": "dolac-market",
+          "name": "Dolac Market",
+          "subtitle": "Open-air market under red umbrellas",
+          "category": "Market",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 45.81429,
+          "lng": 15.97724
+        },
+        {
+          "id": "tkalciceva-street",
+          "name": "Tkalčićeva Street",
+          "subtitle": "Street lined with cafés and bars",
+          "category": "Bar Street",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 45.817,
+          "lng": 15.9765
+        },
+        {
+          "id": "stadion-maksimir",
+          "name": "Stadion Maksimir",
+          "subtitle": "Home of Dinamo Zagreb",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 45.81869,
+          "lng": 16.01794
+        }
+      ]
+    },
+    "nicosia": {
+      "id": "nicosia",
+      "name": "Nicosia",
+      "country": "Cyprus",
+      "flag": "🇨🇾",
+      "lat": 35.1725,
+      "lng": 33.3617,
+      "station": "Solomou Square bus station (no trains)",
+      "airport": "LCA",
+      "accent": "#0f766e",
+      "tz": "Asia/Nicosia",
+      "lang": "Greek",
+      "phrases": [
+        [
+          "Hello",
+          "Yia sas (Γειά σας)"
+        ],
+        [
+          "Thank you",
+          "Efcharistó (Ευχαριστώ)"
+        ],
+        [
+          "Excuse me",
+          "Signómi (Συγγνώμη)"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type G",
+      "sos": "112",
+      "code": "LCA",
+      "spots": [
+        {
+          "id": "buyuk-han",
+          "name": "Büyük Han",
+          "subtitle": "Ottoman inn with courtyard cafés and crafts",
+          "category": "Historic Inn",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1652266371963-4585a84308ea?auto=format&fit=crop&w=800&q=80",
+          "lat": 35.17627,
+          "lng": 33.36279
+        },
+        {
+          "id": "ledra-street",
+          "name": "Ledra Street",
+          "subtitle": "Shopping street to the crossing into the north",
+          "category": "Shopping Street",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 35.172,
+          "lng": 33.361
+        },
+        {
+          "id": "famagusta-gate",
+          "name": "Famagusta Gate",
+          "subtitle": "Venetian gate in the old city walls",
+          "category": "Historic Gate",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 35.17424,
+          "lng": 33.37119
+        },
+        {
+          "id": "cyprus-museum",
+          "name": "Cyprus Museum",
+          "subtitle": "Island's main archaeology museum",
+          "category": "Museum",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 35.17173,
+          "lng": 33.35575
+        },
+        {
+          "id": "faneromeni-square",
+          "name": "Faneromeni Square",
+          "subtitle": "Old-town square with bars and evening crowds",
+          "category": "Nightlife",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 35.17348,
+          "lng": 33.36251
+        },
+        {
+          "id": "gsp-stadium",
+          "name": "GSP Stadium",
+          "subtitle": "Nicosia's main football stadium",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 35.11455,
+          "lng": 33.36369
+        }
+      ]
+    },
+    "copenhagen": {
+      "id": "copenhagen",
+      "name": "Copenhagen",
+      "country": "Denmark",
+      "flag": "🇩🇰",
+      "lat": 55.6761,
+      "lng": 12.5683,
+      "station": "København H",
+      "airport": "CPH",
+      "accent": "#1d4ed8",
+      "tz": "Europe/Copenhagen",
+      "lang": "Danish",
+      "phrases": [
+        [
+          "Hello",
+          "Hej"
+        ],
+        [
+          "Thank you",
+          "Tak"
+        ],
+        [
+          "Excuse me",
+          "Undskyld"
+        ]
+      ],
+      "money": "Danish krone (kr)",
+      "plugs": "Type C, E, F and K",
+      "sos": "112",
+      "code": "CPH",
+      "spots": [
+        {
+          "id": "nyhavn",
+          "name": "Nyhavn",
+          "subtitle": "Colourful canal-side houses and boats",
+          "category": "Harbour",
+          "type": "sight",
+          "points": 150,
+          "image": "https://images.unsplash.com/photo-1761408631616-28be60406669?auto=format&fit=crop&w=800&q=80",
+          "lat": 55.67974,
+          "lng": 12.59089
+        },
+        {
+          "id": "tivoli-gardens",
+          "name": "Tivoli Gardens",
+          "subtitle": "Historic amusement park and gardens",
+          "category": "Amusement Park",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1701944575881-1f85b071aabc?auto=format&fit=crop&w=800&q=80",
+          "lat": 55.67342,
+          "lng": 12.56918
+        },
+        {
+          "id": "little-mermaid",
+          "name": "The Little Mermaid",
+          "subtitle": "Bronze statue from Andersen's fairy tale",
+          "category": "Monument",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1578488802913-37289594f049?auto=format&fit=crop&w=800&q=80",
+          "lat": 55.69287,
+          "lng": 12.59929
+        },
+        {
+          "id": "rosenborg-castle",
+          "name": "Rosenborg Castle",
+          "subtitle": "Renaissance castle with the crown jewels",
+          "category": "Castle",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1757134779128-f35a8e09c92f?auto=format&fit=crop&w=800&q=80",
+          "lat": 55.68569,
+          "lng": 12.57742
+        },
+        {
+          "id": "christiansborg-palace",
+          "name": "Christiansborg Palace",
+          "subtitle": "Parliament palace with a free tower view",
+          "category": "Palace",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1652033763970-c58725425def?auto=format&fit=crop&w=800&q=80",
+          "lat": 55.67565,
+          "lng": 12.58004
+        },
+        {
+          "id": "christiania",
+          "name": "Freetown Christiania",
+          "subtitle": "Free town with cafés, music and art",
+          "category": "Neighbourhood",
+          "type": "nightlife",
+          "points": 50,
+          "image": "https://images.unsplash.com/photo-1597140372454-9267b0697bc7?auto=format&fit=crop&w=800&q=80",
+          "lat": 55.6745,
+          "lng": 12.599
+        },
+        {
+          "id": "kodbyen",
+          "name": "Kødbyen (Meatpacking District)",
+          "subtitle": "Meatpacking district of bars and restaurants",
+          "category": "Nightlife District",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 55.66768,
+          "lng": 12.55953
+        },
+        {
+          "id": "torvehallerne",
+          "name": "Torvehallerne",
+          "subtitle": "Glass food halls with Danish produce",
+          "category": "Food Market",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 55.68387,
+          "lng": 12.56955
+        },
+        {
+          "id": "parken-stadium",
+          "name": "Parken Stadium",
+          "subtitle": "Denmark's national stadium",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 55.7027,
+          "lng": 12.57226
+        }
+      ]
+    },
+    "tallinn": {
+      "id": "tallinn",
+      "name": "Tallinn",
+      "country": "Estonia",
+      "flag": "🇪🇪",
+      "lat": 59.437,
+      "lng": 24.7536,
+      "station": "Balti jaam",
+      "airport": "TLL",
+      "accent": "#155e75",
+      "tz": "Europe/Tallinn",
+      "lang": "Estonian",
+      "phrases": [
+        [
+          "Hello",
+          "Tere"
+        ],
+        [
+          "Thank you",
+          "Aitäh"
+        ],
+        [
+          "Excuse me",
+          "Vabandage"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C and F",
+      "sos": "112",
+      "code": "TLL",
+      "spots": [
+        {
+          "id": "tallinn-town-hall-square",
+          "name": "Town Hall Square",
+          "subtitle": "Medieval square at the heart of the old town",
+          "category": "Historic Square",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1691760585095-eea33a4c199e?auto=format&fit=crop&w=800&q=80",
+          "lat": 59.43735,
+          "lng": 24.74521
+        },
+        {
+          "id": "kohtuotsa-viewpoint",
+          "name": "Kohtuotsa Viewing Platform",
+          "subtitle": "Old-town rooftops from Toompea Hill",
+          "category": "Viewpoint",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1720173734399-afab3b700659?auto=format&fit=crop&w=800&q=80",
+          "lat": 59.43773,
+          "lng": 24.74221
+        },
+        {
+          "id": "alexander-nevsky-tallinn",
+          "name": "Alexander Nevsky Cathedral",
+          "subtitle": "Onion-domed Orthodox cathedral",
+          "category": "Cathedral",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1518975513267-071132b42e06?auto=format&fit=crop&w=800&q=80",
+          "lat": 59.43575,
+          "lng": 24.73932
+        },
+        {
+          "id": "kadriorg-palace",
+          "name": "Kadriorg Palace",
+          "subtitle": "Baroque palace and park",
+          "category": "Palace",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1589269806175-cf276021b659?auto=format&fit=crop&w=800&q=80",
+          "lat": 59.43847,
+          "lng": 24.79102
+        },
+        {
+          "id": "telliskivi",
+          "name": "Telliskivi Creative City",
+          "subtitle": "Creative city of street art, bars and food",
+          "category": "Creative Hub",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 59.43888,
+          "lng": 24.72812
+        },
+        {
+          "id": "a-le-coq-arena",
+          "name": "A. Le Coq Arena",
+          "subtitle": "Home of Estonia's national football team",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 59.42079,
+          "lng": 24.73226
+        }
+      ]
+    },
+    "helsinki": {
+      "id": "helsinki",
+      "name": "Helsinki",
+      "country": "Finland",
+      "flag": "🇫🇮",
+      "lat": 60.1699,
+      "lng": 24.9384,
+      "station": "Helsinki Central Station",
+      "airport": "HEL",
+      "accent": "#1e40af",
+      "tz": "Europe/Helsinki",
+      "lang": "Finnish and Swedish",
+      "phrases": [
+        [
+          "Hello",
+          "Hei"
+        ],
+        [
+          "Thank you",
+          "Kiitos"
+        ],
+        [
+          "Excuse me",
+          "Anteeksi"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C and F",
+      "sos": "112",
+      "code": "HEL",
+      "spots": [
+        {
+          "id": "helsinki-cathedral",
+          "name": "Helsinki Cathedral",
+          "subtitle": "White cathedral above Senate Square",
+          "category": "Cathedral",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1538332576228-eb5b4c4de6f5?auto=format&fit=crop&w=800&q=80",
+          "lat": 60.17042,
+          "lng": 24.95218
+        },
+        {
+          "id": "suomenlinna",
+          "name": "Suomenlinna",
+          "subtitle": "Island sea fortress, a short ferry ride",
+          "category": "Fortress",
+          "type": "sight",
+          "points": 150,
+          "image": "https://images.unsplash.com/photo-1568008842610-6642e5afe517?auto=format&fit=crop&w=800&q=80",
+          "lat": 60.14439,
+          "lng": 24.9854
+        },
+        {
+          "id": "temppeliaukio-church",
+          "name": "Temppeliaukio Church",
+          "subtitle": "Church carved into solid rock",
+          "category": "Church",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1713149019799-477ac308920f?auto=format&fit=crop&w=800&q=80",
+          "lat": 60.17296,
+          "lng": 24.92523
+        },
+        {
+          "id": "oodi-library",
+          "name": "Oodi Library",
+          "subtitle": "Wave-shaped central library",
+          "category": "Architecture",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1610971441312-6578dc23f34f?auto=format&fit=crop&w=800&q=80",
+          "lat": 60.17394,
+          "lng": 24.93798
+        },
+        {
+          "id": "helsinki-olympic-stadium",
+          "name": "Helsinki Olympic Stadium",
+          "subtitle": "1952 Olympic stadium with a viewing tower",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1691332342228-cf25775961e5?auto=format&fit=crop&w=800&q=80",
+          "lat": 60.18702,
+          "lng": 24.92724
+        },
+        {
+          "id": "old-market-hall",
+          "name": "Old Market Hall",
+          "subtitle": "Harbourside hall of Finnish food",
+          "category": "Food Market",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 60.16616,
+          "lng": 24.95279
+        },
+        {
+          "id": "kallio",
+          "name": "Kallio",
+          "subtitle": "Laid-back district full of bars",
+          "category": "Nightlife District",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 60.18398,
+          "lng": 24.95245
+        }
+      ]
+    },
+    "athens": {
+      "id": "athens",
+      "name": "Athens",
+      "country": "Greece",
+      "flag": "🇬🇷",
+      "lat": 37.9838,
+      "lng": 23.7275,
+      "station": "Athens Railway Station (Larissis)",
+      "airport": "ATH",
+      "accent": "#2563eb",
+      "tz": "Europe/Athens",
+      "lang": "Greek",
+      "phrases": [
+        [
+          "Hello",
+          "Yia sas (Γειά σας)"
+        ],
+        [
+          "Thank you",
+          "Efcharistó (Ευχαριστώ)"
+        ],
+        [
+          "Excuse me",
+          "Signómi (Συγγνώμη)"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C and F",
+      "sos": "112",
+      "code": "ATH",
+      "spots": [
+        {
+          "id": "acropolis",
+          "name": "The Acropolis",
+          "subtitle": "The Parthenon above the city",
+          "category": "Ancient Site",
+          "type": "sight",
+          "points": 150,
+          "image": "https://images.unsplash.com/photo-1555993539-1732b0258235?auto=format&fit=crop&w=800&q=80",
+          "lat": 37.97169,
+          "lng": 23.72632
+        },
+        {
+          "id": "ancient-agora",
+          "name": "Ancient Agora",
+          "subtitle": "Marketplace of ancient Athens",
+          "category": "Ancient Site",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1697455621605-751452417ce3?auto=format&fit=crop&w=800&q=80",
+          "lat": 37.97471,
+          "lng": 23.72249
+        },
+        {
+          "id": "lycabettus",
+          "name": "Mount Lycabettus",
+          "subtitle": "Highest hill in central Athens",
+          "category": "Viewpoint",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1656351415558-5851c2b7c657?auto=format&fit=crop&w=800&q=80",
+          "lat": 37.9819,
+          "lng": 23.7431
+        },
+        {
+          "id": "acropolis-museum",
+          "name": "Acropolis Museum",
+          "subtitle": "Treasures of the Acropolis",
+          "category": "Museum",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 37.96853,
+          "lng": 23.72847
+        },
+        {
+          "id": "plaka",
+          "name": "Plaka",
+          "subtitle": "Old neighbourhood below the Acropolis",
+          "category": "Neighbourhood",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 37.97285,
+          "lng": 23.73006
+        },
+        {
+          "id": "panathenaic-stadium",
+          "name": "Panathenaic Stadium",
+          "subtitle": "Marble stadium of the first modern Olympics",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1639159524830-562dcd089876?auto=format&fit=crop&w=800&q=80",
+          "lat": 37.96844,
+          "lng": 23.74095
+        },
+        {
+          "id": "psyrri",
+          "name": "Psyrri",
+          "subtitle": "Lanes of bars, tavernas and street art",
+          "category": "Nightlife District",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 37.97842,
+          "lng": 23.72494
+        },
+        {
+          "id": "gazi",
+          "name": "Gazi",
+          "subtitle": "Old gasworks district, now clubs and bars",
+          "category": "Nightlife District",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 37.978,
+          "lng": 23.712
+        },
+        {
+          "id": "oaka-stadium",
+          "name": "Olympic Stadium (OAKA)",
+          "subtitle": "2004 Olympic stadium",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 38.03618,
+          "lng": 23.78764
+        }
+      ]
+    },
+    "budapest": {
+      "id": "budapest",
+      "name": "Budapest",
+      "country": "Hungary",
+      "flag": "🇭🇺",
+      "lat": 47.4979,
+      "lng": 19.0402,
+      "station": "Budapest-Keleti",
+      "airport": "BUD",
+      "accent": "#166534",
+      "tz": "Europe/Budapest",
+      "lang": "Hungarian",
+      "phrases": [
+        [
+          "Hello",
+          "Jó napot"
+        ],
+        [
+          "Thank you",
+          "Köszönöm"
+        ],
+        [
+          "Excuse me",
+          "Elnézést"
+        ]
+      ],
+      "money": "Hungarian forint (Ft)",
+      "plugs": "Type C and F",
+      "sos": "112",
+      "code": "BUD",
+      "spots": [
+        {
+          "id": "hungarian-parliament",
+          "name": "Hungarian Parliament",
+          "subtitle": "Gothic Revival parliament on the Danube",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 150,
+          "image": "https://images.unsplash.com/photo-1616432902940-b7a1acbc60b3?auto=format&fit=crop&w=800&q=80",
+          "lat": 47.50705,
+          "lng": 19.04592
+        },
+        {
+          "id": "fishermans-bastion",
+          "name": "Fisherman's Bastion",
+          "subtitle": "Fairy-tale terraces over the Danube",
+          "category": "Viewpoint",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1549877452-9c387954fbc2?auto=format&fit=crop&w=800&q=80",
+          "lat": 47.50231,
+          "lng": 19.0347
+        },
+        {
+          "id": "szechenyi-bath",
+          "name": "Széchenyi Thermal Bath",
+          "subtitle": "Huge outdoor thermal baths",
+          "category": "Thermal Bath",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1733488299084-94758805a11a?auto=format&fit=crop&w=800&q=80",
+          "lat": 47.51844,
+          "lng": 19.08252
+        },
+        {
+          "id": "chain-bridge",
+          "name": "Széchenyi Chain Bridge",
+          "subtitle": "First permanent bridge linking Buda and Pest",
+          "category": "Bridge",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1563734484236-8b271b3c1e7a?auto=format&fit=crop&w=800&q=80",
+          "lat": 47.49898,
+          "lng": 19.04365
+        },
+        {
+          "id": "buda-castle",
+          "name": "Buda Castle",
+          "subtitle": "Royal palace on Castle Hill",
+          "category": "Castle",
+          "type": "sight",
+          "points": 125,
+          "image": "",
+          "lat": 47.49599,
+          "lng": 19.0398
+        },
+        {
+          "id": "great-market-hall",
+          "name": "Great Market Hall",
+          "subtitle": "Grand covered market",
+          "category": "Food Market",
+          "type": "food",
+          "points": 50,
+          "image": "https://images.unsplash.com/photo-1609832504706-af6b1d1a87bf?auto=format&fit=crop&w=800&q=80",
+          "lat": 47.48658,
+          "lng": 19.05899
+        },
+        {
+          "id": "szimpla-kert",
+          "name": "Szimpla Kert",
+          "subtitle": "The original ruin bar",
+          "category": "Famous Bar",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 47.49693,
+          "lng": 19.06331
+        },
+        {
+          "id": "puskas-arena",
+          "name": "Puskás Aréna",
+          "subtitle": "Hungary's national stadium",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 47.50311,
+          "lng": 19.09805
+        }
+      ]
+    },
+    "riga": {
+      "id": "riga",
+      "name": "Riga",
+      "country": "Latvia",
+      "flag": "🇱🇻",
+      "lat": 56.9496,
+      "lng": 24.1052,
+      "station": "Rīga Central Station",
+      "airport": "RIX",
+      "accent": "#881337",
+      "tz": "Europe/Riga",
+      "lang": "Latvian",
+      "phrases": [
+        [
+          "Hello",
+          "Labdien"
+        ],
+        [
+          "Thank you",
+          "Paldies"
+        ],
+        [
+          "Excuse me",
+          "Atvainojiet"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C and F",
+      "sos": "112",
+      "code": "RIX",
+      "spots": [
+        {
+          "id": "house-of-blackheads",
+          "name": "House of the Blackheads",
+          "subtitle": "Ornate guild house on Town Hall Square",
+          "category": "Historic Building",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1671629896376-6f4ad3229dc0?auto=format&fit=crop&w=800&q=80",
+          "lat": 56.9474,
+          "lng": 24.1065
+        },
+        {
+          "id": "riga-cathedral",
+          "name": "Riga Cathedral",
+          "subtitle": "Baltic's largest medieval church",
+          "category": "Cathedral",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1575659457724-aeb567c7af61?auto=format&fit=crop&w=800&q=80",
+          "lat": 56.94911,
+          "lng": 24.10474
+        },
+        {
+          "id": "freedom-monument",
+          "name": "Freedom Monument",
+          "subtitle": "Symbol of Latvian independence",
+          "category": "Monument",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1556727889-289d526d14cd?auto=format&fit=crop&w=800&q=80",
+          "lat": 56.95151,
+          "lng": 24.11338
+        },
+        {
+          "id": "alberta-iela",
+          "name": "Art Nouveau District",
+          "subtitle": "Street of Art Nouveau facades",
+          "category": "Architecture",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 56.95901,
+          "lng": 24.10985
+        },
+        {
+          "id": "riga-central-market",
+          "name": "Riga Central Market",
+          "subtitle": "Market in old Zeppelin hangars",
+          "category": "Food Market",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 56.94396,
+          "lng": 24.11673
+        },
+        {
+          "id": "livu-square",
+          "name": "Līvu Square",
+          "subtitle": "Old-town square with summer terraces and bars",
+          "category": "Nightlife",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 56.94994,
+          "lng": 24.10908
+        },
+        {
+          "id": "arena-riga",
+          "name": "Arēna Rīga",
+          "subtitle": "Ice hockey and concert arena",
+          "category": "Arena",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 56.96786,
+          "lng": 24.12127
+        }
+      ]
+    },
+    "vilnius": {
+      "id": "vilnius",
+      "name": "Vilnius",
+      "country": "Lithuania",
+      "flag": "🇱🇹",
+      "lat": 54.6872,
+      "lng": 25.2797,
+      "station": "Vilnius railway station",
+      "airport": "VNO",
+      "accent": "#15803d",
+      "tz": "Europe/Vilnius",
+      "lang": "Lithuanian",
+      "phrases": [
+        [
+          "Hello",
+          "Laba diena"
+        ],
+        [
+          "Thank you",
+          "Ačiū"
+        ],
+        [
+          "Excuse me",
+          "Atsiprašau"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C and F",
+      "sos": "112",
+      "code": "VNO",
+      "spots": [
+        {
+          "id": "gediminas-tower",
+          "name": "Gediminas Tower",
+          "subtitle": "Castle tower with views over Vilnius",
+          "category": "Castle",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1630843924233-83cd4491c28f?auto=format&fit=crop&w=800&q=80",
+          "lat": 54.68676,
+          "lng": 25.29068
+        },
+        {
+          "id": "vilnius-cathedral",
+          "name": "Vilnius Cathedral",
+          "subtitle": "Cathedral with a free-standing bell tower",
+          "category": "Cathedral",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1578845832207-b74a206ac25d?auto=format&fit=crop&w=800&q=80",
+          "lat": 54.68589,
+          "lng": 25.28779
+        },
+        {
+          "id": "gates-of-dawn",
+          "name": "Gates of Dawn",
+          "subtitle": "Last surviving city gate, with a chapel",
+          "category": "Historic Gate",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 54.67431,
+          "lng": 25.28956
+        },
+        {
+          "id": "vilnius-university",
+          "name": "Vilnius University",
+          "subtitle": "Courtyards of one of Europe's old universities",
+          "category": "University",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 54.68284,
+          "lng": 25.28725
+        },
+        {
+          "id": "uzupis",
+          "name": "Užupis",
+          "subtitle": "Self-declared artists' republic",
+          "category": "Neighbourhood",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 54.68128,
+          "lng": 25.29938
+        },
+        {
+          "id": "vokieciu-street",
+          "name": "Vokiečių Street",
+          "subtitle": "Wide old-town street of bars and restaurants",
+          "category": "Bar Street",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 54.67905,
+          "lng": 25.28457
+        },
+        {
+          "id": "arena-vilnius",
+          "name": "Arena Vilnius",
+          "subtitle": "Basketball and concert arena",
+          "category": "Arena",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 54.71624,
+          "lng": 25.27993
+        }
+      ]
+    },
+    "luxembourg": {
+      "id": "luxembourg",
+      "name": "Luxembourg City",
+      "country": "Luxembourg",
+      "flag": "🇱🇺",
+      "lat": 49.6116,
+      "lng": 6.1319,
+      "station": "Gare de Luxembourg",
+      "airport": "LUX",
+      "accent": "#0c4a6e",
+      "tz": "Europe/Luxembourg",
+      "lang": "Luxembourgish, French and German",
+      "phrases": [
+        [
+          "Hello",
+          "Moien"
+        ],
+        [
+          "Thank you",
+          "Merci"
+        ],
+        [
+          "Excuse me",
+          "Entschëllegt"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C and F",
+      "sos": "112",
+      "code": "LUX",
+      "spots": [
+        {
+          "id": "notre-dame-luxembourg",
+          "name": "Notre-Dame Cathedral",
+          "subtitle": "Cathedral with slender green spires",
+          "category": "Cathedral",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1657670002680-f4a3b1c9cfba?auto=format&fit=crop&w=800&q=80",
+          "lat": 49.60981,
+          "lng": 6.13156
+        },
+        {
+          "id": "bock-casemates",
+          "name": "Bock Casemates",
+          "subtitle": "Tunnels in the rock of the old fortress",
+          "category": "Fortress",
+          "type": "sight",
+          "points": 125,
+          "image": "",
+          "lat": 49.61166,
+          "lng": 6.13669
+        },
+        {
+          "id": "chemin-de-la-corniche",
+          "name": "Chemin de la Corniche",
+          "subtitle": "Promenade along the old city walls",
+          "category": "Viewpoint",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 49.60986,
+          "lng": 6.13426
+        },
+        {
+          "id": "grand-ducal-palace",
+          "name": "Grand Ducal Palace",
+          "subtitle": "Official home of the Grand Duke",
+          "category": "Palace",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 49.61094,
+          "lng": 6.13287
+        },
+        {
+          "id": "grund",
+          "name": "Grund",
+          "subtitle": "Riverside quarter with pubs below the cliffs",
+          "category": "Nightlife District",
+          "type": "nightlife",
+          "points": 50,
+          "image": "https://images.unsplash.com/photo-1662239936406-522b4f82546a?auto=format&fit=crop&w=800&q=80",
+          "lat": 49.60831,
+          "lng": 6.13748
+        },
+        {
+          "id": "rives-de-clausen",
+          "name": "Rives de Clausen",
+          "subtitle": "Old brewery turned bars and clubs",
+          "category": "Nightlife",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 49.6126,
+          "lng": 6.14243
+        },
+        {
+          "id": "stade-de-luxembourg",
+          "name": "Stade de Luxembourg",
+          "subtitle": "Luxembourg's national stadium",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 49.57707,
+          "lng": 6.11416
+        }
+      ]
+    },
+    "valletta": {
+      "id": "valletta",
+      "name": "Valletta",
+      "country": "Malta",
+      "flag": "🇲🇹",
+      "lat": 35.8989,
+      "lng": 14.5146,
+      "station": "Valletta bus terminus (no trains)",
+      "airport": "MLA",
+      "accent": "#a21caf",
+      "tz": "Europe/Malta",
+      "lang": "Maltese and English",
+      "phrases": [
+        [
+          "Hello",
+          "Bonġu"
+        ],
+        [
+          "Thank you",
+          "Grazzi"
+        ],
+        [
+          "Excuse me",
+          "Skużani"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type G",
+      "sos": "112",
+      "code": "MLA",
+      "spots": [
+        {
+          "id": "st-johns-co-cathedral",
+          "name": "St. John's Co-Cathedral",
+          "subtitle": "Baroque interior and Caravaggio paintings",
+          "category": "Cathedral",
+          "type": "sight",
+          "points": 150,
+          "image": "https://images.unsplash.com/photo-1667142328416-e7d1703e5647?auto=format&fit=crop&w=800&q=80",
+          "lat": 35.8977,
+          "lng": 14.51264
+        },
+        {
+          "id": "upper-barrakka-gardens",
+          "name": "Upper Barrakka Gardens",
+          "subtitle": "Gardens over the Grand Harbour",
+          "category": "Viewpoint",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1648460459444-a3ff320384fd?auto=format&fit=crop&w=800&q=80",
+          "lat": 35.89496,
+          "lng": 14.51201
+        },
+        {
+          "id": "grandmasters-palace",
+          "name": "Grandmaster's Palace",
+          "subtitle": "Palace of the Knights of Malta",
+          "category": "Palace",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 35.89856,
+          "lng": 14.5145
+        },
+        {
+          "id": "fort-st-elmo",
+          "name": "Fort St. Elmo",
+          "subtitle": "Star fort at the tip of Valletta",
+          "category": "Fortress",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 35.90198,
+          "lng": 14.51881
+        },
+        {
+          "id": "strait-street",
+          "name": "Strait Street",
+          "subtitle": "Narrow street of historic bars",
+          "category": "Bar Street",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 35.89901,
+          "lng": 14.5126
+        },
+        {
+          "id": "paceville",
+          "name": "Paceville",
+          "subtitle": "Malta's main clubbing district",
+          "category": "Nightlife District",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 35.92207,
+          "lng": 14.49002
+        },
+        {
+          "id": "ta-qali-stadium",
+          "name": "National Stadium Ta' Qali",
+          "subtitle": "Malta's national stadium",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 35.89483,
+          "lng": 14.41524
+        }
+      ]
+    },
+    "krakow": {
+      "id": "krakow",
+      "name": "Kraków",
+      "country": "Poland",
+      "flag": "🇵🇱",
+      "lat": 50.0647,
+      "lng": 19.945,
+      "station": "Kraków Główny",
+      "airport": "KRK",
+      "accent": "#991b1b",
+      "tz": "Europe/Warsaw",
+      "lang": "Polish",
+      "phrases": [
+        [
+          "Hello",
+          "Dzień dobry"
+        ],
+        [
+          "Thank you",
+          "Dziękuję"
+        ],
+        [
+          "Excuse me",
+          "Przepraszam"
+        ]
+      ],
+      "money": "Polish złoty (zł)",
+      "plugs": "Type C and E",
+      "sos": "112",
+      "code": "KRK",
+      "spots": [
+        {
+          "id": "rynek-glowny",
+          "name": "Main Market Square",
+          "subtitle": "One of Europe's largest medieval squares",
+          "category": "Historic Square",
+          "type": "sight",
+          "points": 150,
+          "image": "https://images.unsplash.com/photo-1699791915109-c227726d2457?auto=format&fit=crop&w=800&q=80",
+          "lat": 50.0615,
+          "lng": 19.93711
+        },
+        {
+          "id": "st-marys-basilica",
+          "name": "St. Mary's Basilica",
+          "subtitle": "Brick basilica with a trumpet call every hour",
+          "category": "Church",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1562050380-55da3bae840c?auto=format&fit=crop&w=800&q=80",
+          "lat": 50.06165,
+          "lng": 19.93945
+        },
+        {
+          "id": "wawel-castle",
+          "name": "Wawel Castle",
+          "subtitle": "Royal castle and cathedral on the hill",
+          "category": "Castle",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1679254327448-de1afe354b68?auto=format&fit=crop&w=800&q=80",
+          "lat": 50.05441,
+          "lng": 19.93602
+        },
+        {
+          "id": "wieliczka-salt-mine",
+          "name": "Wieliczka Salt Mine",
+          "subtitle": "Chapels carved from salt underground",
+          "category": "Historic Site",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1778765089143-5312b5e0997c?auto=format&fit=crop&w=800&q=80",
+          "lat": 49.98305,
+          "lng": 20.05571
+        },
+        {
+          "id": "schindlers-factory",
+          "name": "Schindler's Factory",
+          "subtitle": "Museum of Kraków under occupation",
+          "category": "Museum",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 50.04746,
+          "lng": 19.96171
+        },
+        {
+          "id": "kazimierz",
+          "name": "Kazimierz",
+          "subtitle": "Old Jewish quarter, now full of bars",
+          "category": "Nightlife District",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 50.05186,
+          "lng": 19.94495
+        },
+        {
+          "id": "plac-nowy",
+          "name": "Plac Nowy",
+          "subtitle": "Square famous for zapiekanka snacks",
+          "category": "Street Food",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 50.05174,
+          "lng": 19.94462
+        },
+        {
+          "id": "stadion-wisla",
+          "name": "Wisła Kraków Stadium",
+          "subtitle": "Home of Wisła Kraków",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 50.06356,
+          "lng": 19.91162
+        }
+      ]
+    },
+    "bucharest": {
+      "id": "bucharest",
+      "name": "Bucharest",
+      "country": "Romania",
+      "flag": "🇷🇴",
+      "lat": 44.4268,
+      "lng": 26.1025,
+      "station": "București Gara de Nord",
+      "airport": "OTP",
+      "accent": "#4338ca",
+      "tz": "Europe/Bucharest",
+      "lang": "Romanian",
+      "phrases": [
+        [
+          "Hello",
+          "Bună ziua"
+        ],
+        [
+          "Thank you",
+          "Mulțumesc"
+        ],
+        [
+          "Excuse me",
+          "Scuzați-mă"
+        ]
+      ],
+      "money": "Romanian leu (lei)",
+      "plugs": "Type C and F",
+      "sos": "112",
+      "code": "OTP",
+      "spots": [
+        {
+          "id": "palace-of-parliament",
+          "name": "Palace of the Parliament",
+          "subtitle": "One of the world's largest buildings",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 150,
+          "image": "https://images.unsplash.com/photo-1730120257566-9f4b7f37f20d?auto=format&fit=crop&w=800&q=80",
+          "lat": 44.42751,
+          "lng": 26.08725
+        },
+        {
+          "id": "stavropoleos-monastery",
+          "name": "Stavropoleos Monastery",
+          "subtitle": "Small, richly carved church",
+          "category": "Church",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1664768835935-7d6ca05c585c?auto=format&fit=crop&w=800&q=80",
+          "lat": 44.4318,
+          "lng": 26.09871
+        },
+        {
+          "id": "arcul-de-triumf-bucharest",
+          "name": "Arcul de Triumf",
+          "subtitle": "Bucharest's triumphal arch",
+          "category": "Monument",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1650901296988-a3cb2b46d87e?auto=format&fit=crop&w=800&q=80",
+          "lat": 44.46719,
+          "lng": 26.07813
+        },
+        {
+          "id": "romanian-athenaeum",
+          "name": "Romanian Athenaeum",
+          "subtitle": "Domed concert hall",
+          "category": "Concert Hall",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 44.44136,
+          "lng": 26.09736
+        },
+        {
+          "id": "herastrau-park",
+          "name": "King Michael I Park",
+          "subtitle": "Lakeside park, also called King Michael I Park",
+          "category": "Park",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 44.47,
+          "lng": 26.081
+        },
+        {
+          "id": "lipscani",
+          "name": "Old Town (Lipscani)",
+          "subtitle": "Old-town streets packed with bars",
+          "category": "Nightlife District",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 44.43181,
+          "lng": 26.10158
+        },
+        {
+          "id": "caru-cu-bere",
+          "name": "Caru' cu Bere",
+          "subtitle": "Historic beer hall from 1879",
+          "category": "Historic Bar",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 44.432,
+          "lng": 26.09811
+        },
+        {
+          "id": "arena-nationala",
+          "name": "Arena Națională",
+          "subtitle": "Romania's national stadium",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 44.43725,
+          "lng": 26.15248
+        }
+      ]
+    },
+    "bratislava": {
+      "id": "bratislava",
+      "name": "Bratislava",
+      "country": "Slovakia",
+      "flag": "🇸🇰",
+      "lat": 48.1486,
+      "lng": 17.1077,
+      "station": "Bratislava hlavná stanica",
+      "airport": "BTS",
+      "accent": "#047857",
+      "tz": "Europe/Bratislava",
+      "lang": "Slovak",
+      "phrases": [
+        [
+          "Hello",
+          "Dobrý deň"
+        ],
+        [
+          "Thank you",
+          "Ďakujem"
+        ],
+        [
+          "Excuse me",
+          "Prepáčte"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C and E",
+      "sos": "112",
+      "code": "BTS",
+      "spots": [
+        {
+          "id": "bratislava-castle",
+          "name": "Bratislava Castle",
+          "subtitle": "White castle above the Danube",
+          "category": "Castle",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1579948889900-cebe5135e34a?auto=format&fit=crop&w=800&q=80",
+          "lat": 48.14259,
+          "lng": 17.10047
+        },
+        {
+          "id": "st-martins-cathedral",
+          "name": "St. Martin's Cathedral",
+          "subtitle": "Coronation church of Hungarian kings",
+          "category": "Cathedral",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1673214031740-feb891924f11?auto=format&fit=crop&w=800&q=80",
+          "lat": 48.14198,
+          "lng": 17.10488
+        },
+        {
+          "id": "blue-church",
+          "name": "Blue Church",
+          "subtitle": "Art Nouveau church painted blue",
+          "category": "Church",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1747679499731-d32a3554d83c?auto=format&fit=crop&w=800&q=80",
+          "lat": 48.14336,
+          "lng": 17.11674
+        },
+        {
+          "id": "main-square-bratislava",
+          "name": "Main Square",
+          "subtitle": "Old-town square with the Old Town Hall",
+          "category": "Historic Square",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 48.14347,
+          "lng": 17.10824
+        },
+        {
+          "id": "ufo-bridge",
+          "name": "UFO Bridge",
+          "subtitle": "Bridge topped with a viewing deck",
+          "category": "Viewpoint",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 48.14073,
+          "lng": 17.10435
+        },
+        {
+          "id": "devin-castle",
+          "name": "Devín Castle",
+          "subtitle": "Castle ruin where two rivers meet",
+          "category": "Castle",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 48.17311,
+          "lng": 16.98037
+        },
+        {
+          "id": "hviezdoslav-square",
+          "name": "Hviezdoslav Square",
+          "subtitle": "Long square with cafés and evening life",
+          "category": "Nightlife",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 48.14157,
+          "lng": 17.10861
+        },
+        {
+          "id": "tehelne-pole",
+          "name": "Tehelné pole",
+          "subtitle": "Slovakia's national stadium",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 48.16349,
+          "lng": 17.13679
+        }
+      ]
+    },
+    "ljubljana": {
+      "id": "ljubljana",
+      "name": "Ljubljana",
+      "country": "Slovenia",
+      "flag": "🇸🇮",
+      "lat": 46.0569,
+      "lng": 14.5058,
+      "station": "Ljubljana railway station",
+      "airport": "LJU",
+      "accent": "#065f46",
+      "tz": "Europe/Ljubljana",
+      "lang": "Slovenian",
+      "phrases": [
+        [
+          "Hello",
+          "Dober dan"
+        ],
+        [
+          "Thank you",
+          "Hvala"
+        ],
+        [
+          "Excuse me",
+          "Oprostite"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C and F",
+      "sos": "112",
+      "code": "LJU",
+      "spots": [
+        {
+          "id": "ljubljana-castle",
+          "name": "Ljubljana Castle",
+          "subtitle": "Hilltop castle with city views",
+          "category": "Castle",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1699870192530-c70781bdea21?auto=format&fit=crop&w=800&q=80",
+          "lat": 46.04878,
+          "lng": 14.50854
+        },
+        {
+          "id": "preseren-square",
+          "name": "Prešeren Square & Triple Bridge",
+          "subtitle": "Main square by the Triple Bridge",
+          "category": "Square",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1599925355047-669e976bcd69?auto=format&fit=crop&w=800&q=80",
+          "lat": 46.05138,
+          "lng": 14.50599
+        },
+        {
+          "id": "dragon-bridge",
+          "name": "Dragon Bridge",
+          "subtitle": "Bridge guarded by four dragons",
+          "category": "Bridge",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1646003224990-b59ff1710e6e?auto=format&fit=crop&w=800&q=80",
+          "lat": 46.05193,
+          "lng": 14.51041
+        },
+        {
+          "id": "tivoli-park-ljubljana",
+          "name": "Tivoli Park",
+          "subtitle": "City's largest park",
+          "category": "Park",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 46.05515,
+          "lng": 14.49573
+        },
+        {
+          "id": "ljubljana-central-market",
+          "name": "Central Market",
+          "subtitle": "Riverside open-air market",
+          "category": "Food Market",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 46.0517,
+          "lng": 14.5094
+        },
+        {
+          "id": "metelkova",
+          "name": "Metelkova",
+          "subtitle": "Former barracks turned art and club scene",
+          "category": "Nightlife",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 46.05588,
+          "lng": 14.51702
+        },
+        {
+          "id": "stozice-stadium",
+          "name": "Stožice Stadium",
+          "subtitle": "Slovenia's national stadium",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 46.0805,
+          "lng": 14.52493
+        }
+      ]
+    },
+    "stockholm": {
+      "id": "stockholm",
+      "name": "Stockholm",
+      "country": "Sweden",
+      "flag": "🇸🇪",
+      "lat": 59.3293,
+      "lng": 18.0686,
+      "station": "Stockholm Central",
+      "airport": "ARN",
+      "accent": "#3b0764",
+      "tz": "Europe/Stockholm",
+      "lang": "Swedish",
+      "phrases": [
+        [
+          "Hello",
+          "Hej"
+        ],
+        [
+          "Thank you",
+          "Tack"
+        ],
+        [
+          "Excuse me",
+          "Ursäkta"
+        ]
+      ],
+      "money": "Swedish krona (kr)",
+      "plugs": "Type C and F",
+      "sos": "112",
+      "code": "ARN",
+      "spots": [
+        {
+          "id": "gamla-stan",
+          "name": "Gamla Stan",
+          "subtitle": "Old town of narrow lanes",
+          "category": "Old Town",
+          "type": "sight",
+          "points": 150,
+          "image": "https://images.unsplash.com/photo-1600290601473-3b73e4c531c9?auto=format&fit=crop&w=800&q=80",
+          "lat": 59.3251,
+          "lng": 18.0711
+        },
+        {
+          "id": "vasa-museum",
+          "name": "Vasa Museum",
+          "subtitle": "Salvaged 17th-century warship",
+          "category": "Museum",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1677755998695-3a029eb6b51b?auto=format&fit=crop&w=800&q=80",
+          "lat": 59.32815,
+          "lng": 18.09137
+        },
+        {
+          "id": "stockholm-city-hall",
+          "name": "Stockholm City Hall",
+          "subtitle": "Venue of the Nobel banquet",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1656747024513-1a34efeea8d5?auto=format&fit=crop&w=800&q=80",
+          "lat": 59.32749,
+          "lng": 18.05421
+        },
+        {
+          "id": "royal-palace-stockholm",
+          "name": "Royal Palace",
+          "subtitle": "Royal palace in the old town",
+          "category": "Palace",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 59.32693,
+          "lng": 18.07016
+        },
+        {
+          "id": "skansen",
+          "name": "Skansen",
+          "subtitle": "Open-air museum of Swedish life",
+          "category": "Museum",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 59.32662,
+          "lng": 18.10528
+        },
+        {
+          "id": "stureplan",
+          "name": "Stureplan",
+          "subtitle": "Stockholm's upscale club district",
+          "category": "Nightlife District",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 59.33637,
+          "lng": 18.0725
+        },
+        {
+          "id": "ostermalms-saluhall",
+          "name": "Östermalms Saluhall",
+          "subtitle": "Historic food hall",
+          "category": "Food Market",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 59.33591,
+          "lng": 18.07769
+        },
+        {
+          "id": "strawberry-arena",
+          "name": "Strawberry Arena",
+          "subtitle": "Sweden's national stadium in Solna",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 59.3725,
+          "lng": 18.00167
         }
       ]
     }
