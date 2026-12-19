@@ -89,8 +89,8 @@ photo "rails" that scroll across the screen.
   you've hearted drift slowly across the screen (CSS belt animation, pauses on hover/focus; with
   reduced motion it's a still, swipeable row); fewer than 4 favorites are topped up with your latest
   photos; none at all → an "Add photos" card → the arrival-stamps card ("Unlock stamps when you
-  arrive", until location is allowed) → **Countries and stamps**: every visited country (ticked, or a
-  city visited/stamped) with its unlocked city stamps (dated) and up to 2–3 faint locked ones →
+  arrive", until location is allowed) → **Countries and stamps** (condensed): one sideways row of country chips (flag, name, "2/3" stamps; tap = country sheet)
+  for every visited country (ticked, or a city visited/stamped), then one rail of all unlocked stamps, newest first →
   Your wishlist → Saved places (or Start your list) → Where next → Good to know → account reminder →
   Trip catalogs rail → Journal collage ("Photos" adds many, "Note").
 - **My city stays its own tab** (`viewHome()`, `#/home`); don't remove or merge it. **It follows the

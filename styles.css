@@ -1571,14 +1571,14 @@ body.sheet-open .toast { bottom: auto; top: calc(16px + env(safe-area-inset-top)
 .arrive-ic svg { width: 26px; height: 26px; fill: none; stroke: #fff; stroke-width: 2; }
 .arrive-off { margin: 0 var(--edge, 20px); font-size: var(--step--1); color: var(--slate); }
 
-.pc-list { display: flex; flex-direction: column; gap: 12px; padding: 14px var(--edge, 20px) 0; }
-.pc-country { background: #fff; border-radius: 22px; padding: 14px 16px 10px; }
-.pc-country-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-.pc-country-h b { font-size: var(--step-1); font-weight: 800; overflow-wrap: anywhere; }
-.pc-country-h span { font-size: var(--step--1); font-weight: 700; color: var(--slate); white-space: nowrap; }
-.pc-stamps { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 8px 0 4px; }
-.pc-stamps .stamp { flex: none; width: 104px; height: 104px; }
-.pc-stamps .stamp.is-locked svg { opacity: .28; }
+.pc-chips { display: flex; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: 14px var(--edge, 20px) 0; }
+.pc-chips::-webkit-scrollbar, .pc-stamps::-webkit-scrollbar { display: none; }
+.pc-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px; border: 0; border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-size: var(--step--1, 1rem); font-weight: 700; cursor: pointer; flex: none; white-space: nowrap; }
+.pc-chip span { font-size: 1.25rem; line-height: 1; }
+.pc-chip small { font-size: 0.875rem; font-weight: 700; color: var(--slate); }
+.pc-chip:focus-visible { outline: 3px solid var(--route); outline-offset: 2px; }
+.pc-stamps { display: flex; gap: 6px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: 12px var(--edge, 20px) 4px; }
+.pc-stamps .stamp { flex: none; width: 96px; height: 96px; }
 
 /* ---------- Explore map, drawn from our own country shapes (Dec 2026) ---------- */
 .xmap, .xmap.leaflet-container { background: #d6e2ef; touch-action: none; }

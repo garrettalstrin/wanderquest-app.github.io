@@ -1935,13 +1935,11 @@
       .map(co => ({ co, got: co.cities.filter(id => stamped.has(id)).sort((a, b) => stamped.get(a) - stamped.get(b)) }))
       .sort((a, b) => (Math.min(...a.got.map(id => stamped.get(id)), Infinity)) - (Math.min(...b.got.map(id => stamped.get(id)), Infinity)) || a.co.name.localeCompare(b.co.name));
     const stampDate = ts => new Date(ts).toLocaleDateString(undefined, { day: "2-digit", month: "short", year: "numeric" }).toUpperCase();
-    const countryList = countries.length ? `<div class="pc-list">${countries.map(({ co, got }) => `
-        <div class="pc-country">
-          <div class="pc-country-h"><b>${co.flag} ${esc(co.name)}</b><span>${got.length} of ${co.cities.length} ${co.cities.length === 1 ? "stamp" : "stamps"}</span></div>
-          <div class="pc-stamps">${got.map(id => `<a class="stamp" href="#/city/${id}" aria-label="${esc(CITIES[id].name)} stamp, ${esc(stampDate(stamped.get(id)))}">${stampSVG(CITIES[id], true, { date: stampDate(stamped.get(id)) })}</a>`).join("")}
-            ${co.cities.filter(id => !stamped.has(id)).slice(0, got.length ? 2 : 3).map(id => `<a class="stamp is-locked" href="#/city/${id}" aria-label="${esc(CITIES[id].name)}, not unlocked yet">${stampSVG(CITIES[id], false)}</a>`).join("")}
-          </div>
-        </div>`).join("")}</div>`
+    // Condensed: one wrap of country chips, then one rail of unlocked stamps (newest first).
+    const allStamps = [...stamped.keys()].filter(id => CITIES[id]).sort((a, b) => stamped.get(b) - stamped.get(a));
+    const countryList = countries.length ? `
+        <div class="pc-chips">${countries.map(({ co, got }) => `<button class="pc-chip" data-country="${co.id}" aria-label="${esc(co.name)}: ${got.length} of ${co.cities.length} ${co.cities.length === 1 ? "stamp" : "stamps"}"><span aria-hidden="true">${co.flag}</span>${esc(co.name)}<small>${got.length}/${co.cities.length}</small></button>`).join("")}</div>
+        ${allStamps.length ? `<div class="pc-stamps">${allStamps.map(id => `<a class="stamp" href="#/city/${id}" aria-label="${esc(CITIES[id].name)} stamp, ${esc(stampDate(stamped.get(id)))}">${stampSVG(CITIES[id], true, { date: stampDate(stamped.get(id)) })}</a>`).join("")}</div>` : ""}`
       : `<div class="rail">${goalCard(homeCity() || CITIES.paris)}</div>`;
 
     main.innerHTML = `
@@ -2009,6 +2007,7 @@
     $("#add-photos").onclick = openAddPhotos;
     const favEmpty = $("#fav-empty"); if (favEmpty) favEmpty.onclick = openAddPhotos;
     const nudge = $("#nudge-acct"); if (nudge) nudge.onclick = openCreateAccount;
+    main.querySelectorAll(".pc-chip").forEach(b => b.addEventListener("click", () => openCountry(b.dataset.country)));
     const share = $("#share-pass");
     if (share) share.onclick = async () => {
       const nCo = beenCo.size;
