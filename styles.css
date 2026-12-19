@@ -1147,21 +1147,6 @@ main:has(> .v2) { max-width: none; }
 .xs-t small { font-size: 0.9375rem; color: var(--slate); }
 .xs-t mark { background: none; color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 
-.xcos { display: flex; flex-direction: column; gap: 10px; padding: 22px var(--edge) 32px; }
-.xco { background: #fff; border-radius: 18px; overflow: hidden; }
-.xco > summary { list-style: none; display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 12px 16px; cursor: pointer; }
-.xco > summary::-webkit-details-marker { display: none; }
-.xco > summary:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; border-radius: 18px; }
-.xco-flag { font-size: 1.9rem; line-height: 1; }
-.xco-name { flex: 1; display: flex; flex-direction: column; min-width: 0; }
-.xco-name b { font-size: 1.1875rem; font-weight: 750; color: var(--ink); }
-.xco-name small { font-size: 0.9375rem; color: var(--slate); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.xco-n { font-size: 0.9375rem; font-weight: 700; color: var(--slate); white-space: nowrap; }
-.xco-chev { flex: none; width: 24px; height: 24px; fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
-.xco[open] .xco-chev { transform: rotate(180deg); }
-.v2 .xco .rail { padding: 0 16px 16px; scroll-padding: 0 16px; }
-.xco .cc2 { height: 210px; }
-@media (prefers-reduced-motion: reduce) { .xco-chev { transition: none; } }
 
 .rail-saved { align-items: flex-start; }
 .sc { flex: none; width: min(80vw, 320px); background: #fff; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
@@ -1185,3 +1170,95 @@ main:has(> .v2) { max-width: none; }
 .sc-done svg { width: 15px; height: 15px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .sc-more { display: flex; align-items: center; min-height: 52px; padding: 0 16px 6px; font-size: 0.9375rem; font-weight: 700; }
 .sc-thumb .noimg svg, .xs-ic .noimg svg { width: 24px; height: 24px; margin: 0; stroke: rgba(255,255,255,.85); stroke-width: 1.8; }
+
+/* ================= Explore v3: map, region chips, country cards ================= */
+.xsub { font-size: var(--step-0); color: var(--slate); margin-top: -4px; }
+.xchips { display: flex; gap: 8px; overflow-x: auto; padding: 18px var(--edge) 4px; scrollbar-width: none; }
+.xchips::-webkit-scrollbar { display: none; }
+.xchip { flex: none; min-height: 48px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.xchip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.xchip:focus-visible { outline: 3px solid var(--route, #2f5bea); outline-offset: 2px; }
+
+.xmap-wrap { position: relative; margin: 12px var(--edge) 6px; }
+.xmap { height: min(60vh, 520px); min-height: 340px; border-radius: 24px; overflow: hidden; background: #e8ecf2; box-shadow: 0 1px 0 rgba(23,32,51,.06), 0 10px 30px rgba(23,32,51,.10); z-index: 0; }
+.xmap-msg { height: 100%; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--slate); font-weight: 600; }
+.xmap .leaflet-control-zoom { border: 0; box-shadow: 0 4px 14px rgba(23,32,51,.18); border-radius: 14px; overflow: hidden; margin: 14px; }
+.xmap .leaflet-control-zoom a { width: 48px; height: 48px; line-height: 48px; font-size: 24px; color: var(--ink); }
+.xmap .leaflet-control-attribution { font-size: 11px; background: rgba(255,255,255,.8); }
+.xmap .leaflet-container, .xmap.leaflet-container { font-family: inherit; }
+
+/* pins */
+.mk-wrap { background: none; border: 0; }
+.mk { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.mk i { display: block; width: 18px; height: 18px; border-radius: 50%; background: var(--acc); border: 3px solid #fff; box-shadow: 0 2px 6px rgba(23,32,51,.35); flex: none; }
+.mk b { display: none; position: absolute; left: 22px; top: 50%; transform: translateY(-50%); white-space: nowrap; font-size: 0.9375rem; font-weight: 750; color: var(--ink);
+  background: rgba(255,255,255,.92); padding: 2px 8px; border-radius: 8px; box-shadow: 0 1px 4px rgba(23,32,51,.15); }
+.show-names .mk b, .mk-wrap:hover .mk b, .mk-wrap:focus .mk b { display: block; }
+.mk.is-wish i { box-shadow: 0 0 0 3px #e11d48, 0 2px 6px rgba(23,32,51,.35); }
+.mk.is-been i { box-shadow: 0 0 0 3px var(--stamp), 0 2px 6px rgba(23,32,51,.35); }
+.mk.is-home i { width: 26px; height: 26px; border-width: 4px; box-shadow: 0 0 0 3px var(--ink), 0 2px 8px rgba(23,32,51,.4); }
+.mk-wrap:focus { outline: none; }
+.mk-wrap:focus-visible .mk i { outline: 3px solid var(--ink); outline-offset: 3px; }
+.mk-wrap:hover .mk i { transform: scale(1.15); }
+
+.xlegend { list-style: none; margin: 10px 4px 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.9375rem; font-weight: 600; color: var(--slate); }
+.xlegend li { display: flex; align-items: center; gap: 8px; }
+.mk-key { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #9aa6b8; border: 2px solid #fff; }
+.mk-key.is-home { background: var(--ink); box-shadow: 0 0 0 2px var(--ink); }
+.mk-key.is-wish { box-shadow: 0 0 0 3px #e11d48; }
+.mk-key.is-been { box-shadow: 0 0 0 3px var(--stamp); }
+
+/* preview card over the map */
+.xpeek { position: absolute; z-index: 500; left: 12px; right: 12px; bottom: 52px; max-width: 460px; display: flex; align-items: center; gap: 14px; padding: 10px; padding-right: 12px;
+  background: #fff; border-radius: 20px; box-shadow: 0 14px 40px rgba(23,32,51,.25); }
+.xpeek[hidden] { display: none; }
+.xpeek-img { flex: none; width: 92px; height: 92px; border-radius: 14px; overflow: hidden; background: var(--acc); }
+.xpeek-img img { width: 100%; height: 100%; object-fit: cover; }
+.xpeek-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.xpeek-t b { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.01em; }
+.xpeek-t small { font-size: 0.9375rem; color: var(--slate); }
+.xpeek-go { align-self: flex-start; margin-top: 6px; min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 700; text-decoration: none; font-size: 1rem; }
+.xpeek .heart { position: static; flex: none; }
+.xpeek-x { position: absolute; top: -12px; right: -8px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 2px 8px rgba(23,32,51,.25); display: grid; place-items: center; cursor: pointer; }
+.xpeek-x svg { width: 18px; height: 18px; fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; }
+
+/* country cards */
+.xreg[hidden] { display: none; }
+.co-card { position: relative; flex: none; width: min(64vw, 250px); height: 300px; border: 0; padding: 0; border-radius: 22px; overflow: hidden; background: var(--acc); color: #fff; text-align: left; font: inherit; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; }
+.co-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.co-card:hover img { transform: scale(1.04); }
+.co-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,14,24,.05) 30%, rgba(10,14,24,.8)); }
+.co-flag { position: absolute; z-index: 1; top: 14px; left: 14px; font-size: 2rem; line-height: 1; filter: drop-shadow(0 2px 4px rgba(0,0,0,.3)); }
+.co-text { position: relative; z-index: 1; padding: 16px; display: flex; flex-direction: column; gap: 2px; }
+.co-text b { font-size: 1.625rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
+.co-text small { font-size: 0.9375rem; font-weight: 600; opacity: .95; }
+.co-card:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .co-card img { transition: none; } }
+
+/* country sheet */
+.co-sheet h2 { font-size: var(--step-2); font-weight: 800; letter-spacing: -0.02em; }
+.co-sheet-flag { font-size: 2.5rem; line-height: 1; margin-bottom: 6px; }
+.co-cities { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.co-cities li { display: flex; align-items: center; gap: 10px; background: var(--tint); border-radius: 18px; padding: 8px; padding-right: 12px; }
+.co-city { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; color: var(--ink); text-decoration: none; min-height: 64px; }
+.co-city-img { flex: none; width: 76px; height: 76px; border-radius: 14px; overflow: hidden; background: var(--acc); }
+.co-city-img img { width: 100%; height: 100%; object-fit: cover; }
+.co-city-t { display: flex; flex-direction: column; min-width: 0; }
+.co-city-t b { font-size: 1.1875rem; font-weight: 750; }
+.co-city-t small { font-size: 0.9375rem; color: var(--slate); }
+.co-cities .heart { position: static; flex: none; }
+
+@media (min-width: 900px) {
+  .xmap { height: 560px; }
+  .xpeek { left: 20px; bottom: 56px; }
+  .co-card { width: 260px; height: 320px; }
+}
+.xpeek .heart { border: 1.5px solid var(--line); }
+.mkc { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 38px; height: 38px; border-radius: 50%; background: var(--ink); color: #fff; border: 3px solid #fff; box-shadow: 0 3px 10px rgba(23,32,51,.35); display: grid; place-items: center; cursor: pointer; }
+.mkc b { font-size: 1rem; font-weight: 800; }
+.mk-wrap:hover .mkc { transform: translate(-50%, -50%) scale(1.08); }
+.mk-wrap:focus-visible .mkc { outline: 3px solid var(--route); outline-offset: 3px; }
+.xmap.leaflet-container .leaflet-bar { border: 0; border-radius: 14px; box-shadow: 0 4px 14px rgba(23,32,51,.18); }
+.xmap.leaflet-container .leaflet-bar a { width: 48px; height: 48px; line-height: 46px; font-size: 26px; color: var(--ink); }
+.xmap.leaflet-container .leaflet-bar a:first-child { border-top-left-radius: 14px; border-top-right-radius: 14px; }
+.xmap.leaflet-container .leaflet-bar a:last-child { border-bottom-left-radius: 14px; border-bottom-right-radius: 14px; }

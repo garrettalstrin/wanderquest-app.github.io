@@ -1023,9 +1023,7 @@
   }
 
   /* ---------- Explore ---------- */
-  // Countries are dropdowns (your home country starts open); the search box suggests
-  // countries, cities and places as you type.
-  const exploreOpen = new Set();
+  // Search suggestions for Explore: countries, cities and places as you type.
   const fold = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   function matchRank(text, q) {
     const t = fold(text);
@@ -1042,15 +1040,84 @@
     Object.values(SPOTS).forEach(sp => { const r = matchRank(sp.name, q); if (r >= 0) out.push({ kind: "spot", r: r + 0.4, sp }); });
     return out.sort((x, y) => x.r - y.r).slice(0, 8);
   }
+  // Countries grouped into regions for Explore (the map chips and the photo rails below).
+  const REGIONS = [
+    { id: "british",   name: "British Isles",     countries: ["uk", "ireland"] },
+    { id: "western",   name: "Western Europe",    countries: ["france", "netherlands", "belgium", "luxembourg"] },
+    { id: "southern",  name: "Southern Europe",   countries: ["spain", "italy", "portugal", "greece", "malta", "cyprus"] },
+    { id: "central",   name: "Central Europe",    countries: ["germany", "austria", "czechia", "poland", "hungary", "slovakia", "slovenia"] },
+    { id: "nordic",    name: "Nordic & Baltic",   countries: ["denmark", "sweden", "finland", "estonia", "latvia", "lithuania"] },
+    { id: "southeast", name: "Southeast Europe",  countries: ["croatia", "romania", "bulgaria"] }
+  ];
+  (() => { // any country not placed above still shows up
+    const placed = new Set(REGIONS.flatMap(r => r.countries));
+    const rest = DATA.countries.filter(co => !placed.has(co.id)).map(co => co.id);
+    if (rest.length) REGIONS.push({ id: "more", name: "More of Europe", countries: rest });
+  })();
+  const COUNTRY = Object.fromEntries(DATA.countries.map(co => [co.id, co]));
+  const regionCities = r => r.countries.flatMap(id => (COUNTRY[id] ? COUNTRY[id].cities : []).map(cid => CITIES[cid]));
+
+  let leafletP = null, xmap = null, exploreRegion = "all";
+  function loadLeaflet() {
+    if (window.L) return Promise.resolve(window.L);
+    return leafletP || (leafletP = new Promise((res, rej) => {
+      const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "vendor/leaflet/leaflet.css";
+      document.head.appendChild(css);
+      const js = document.createElement("script"); js.src = "vendor/leaflet/leaflet.js";
+      js.onload = () => res(window.L); js.onerror = () => { leafletP = null; rej(new Error("map")); };
+      document.head.appendChild(js);
+    }));
+  }
+  const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function countryCard(co) {
+    const cities = co.cities.map(id => CITIES[id]);
+    const lead = cities[0];
+    return `<button class="co-card" data-country="${co.id}" style="--acc:${lead.accent}">
+        <img src="${esc(cityPhoto(lead))}" alt="" loading="lazy">
+        <span class="co-flag" aria-hidden="true">${co.flag}</span>
+        <span class="co-text"><b>${esc(co.name)}</b>
+          <small>${cities.length === 1 ? esc(lead.name) : `${cities.length} cities · ${cities.slice(0, 3).map(c => esc(c.name)).join(", ")}${cities.length > 3 ? "…" : ""}`}</small></span>
+      </button>`;
+  }
+
+  function openCountry(id) {
+    const co = COUNTRY[id]; if (!co) return;
+    const cities = co.cities.map(c => CITIES[c]);
+    const places = cities.reduce((n, c) => n + c.spots.length, 0);
+    const h = homeCity();
+    openSheet(`
+      <div class="co-sheet">
+        <p class="co-sheet-flag" aria-hidden="true">${co.flag}</p>
+        <h2>${esc(co.name)}</h2>
+        <p class="sheet-sub">${cities.length} ${cities.length === 1 ? "city" : "cities"} · ${places} places</p>
+        <ul class="co-cities">${cities.map(c => {
+          const seen = c.spots.filter(sp => state.visits[sp.id]).length;
+          return `<li style="--acc:${c.accent}">
+            <a class="co-city" href="#/city/${c.id}">
+              <span class="co-city-img"><img src="${esc(cityPhoto(c))}" alt="" loading="lazy"></span>
+              <span class="co-city-t"><b>${esc(c.name)}</b><small>${c.spots.length} places${seen ? ` · ${seen} visited` : ""}${h && h.id === c.id ? " · Your city" : ""}</small></span>
+            </a>
+            ${h && h.id === c.id ? "" : heartBtn(c)}
+          </li>`; }).join("")}
+        </ul>
+      </div>`, body => {
+      body.querySelectorAll(".co-city").forEach(a => a.addEventListener("click", () => closeSheet()));
+      body.querySelectorAll("[data-wish]").forEach(b => b.addEventListener("click", () => toggleWish(b.dataset.wish)));
+    });
+  }
+
   function viewExplore() {
     setTab("explore");
     document.title = "Explore · WanderQuest";
     const h = homeCity();
-    if (!exploreOpen.size && h) exploreOpen.add(countryOf(h.id).id);
+    const visited = totals().cities;
+    const nCities = Object.keys(CITIES).length;
     main.innerHTML = `
       <div class="v2 xpage">
         <header class="xhead">
           <h1>Explore</h1>
+          <p class="xsub">${nCities} cities in ${DATA.countries.length} countries. Tap a pin or a country.</p>
           <div class="xsearch">
             <label class="osearch"><span class="visually-hidden">Search cities and places</span>
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -1059,26 +1126,116 @@
             <ul id="x-sug" class="xsug" role="listbox" aria-label="Suggestions" hidden></ul>
           </div>
         </header>
-        <div class="xcos">${DATA.countries.map(co => {
-          const cities = co.cities.map(id => CITIES[id]);
-          return `<details class="xco" id="co-${co.id}" data-co="${co.id}"${exploreOpen.has(co.id) ? " open" : ""}>
-            <summary>
-              <span class="xco-flag" aria-hidden="true">${co.flag}</span>
-              <span class="xco-name"><b>${esc(co.name)}</b><small>${cities.map(c => esc(c.name)).join(", ")}</small></span>
-              <span class="xco-n">${cities.length} ${cities.length === 1 ? "city" : "cities"}</span>
-              <svg class="xco-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-            </summary>
-            <div class="rail">${cities.map(c => {
-              const seen = c.spots.filter(sp => state.visits[sp.id]).length;
-              return cityCard(c, `${c.spots.length} places${seen ? ` · ${seen} visited` : ""}`);
-            }).join("")}</div>
-          </details>`; }).join("")}
+
+        <div class="xchips" role="group" aria-label="Show a region">
+          <button class="xchip" data-region="all" aria-pressed="${exploreRegion === "all"}">All of Europe</button>
+          ${REGIONS.map(r => `<button class="xchip" data-region="${r.id}" aria-pressed="${exploreRegion === r.id}">${esc(r.name)}</button>`).join("")}
+        </div>
+
+        <section class="xmap-wrap" aria-label="Map of cities">
+          <div id="xmap" class="xmap"><p class="xmap-msg">Loading map…</p></div>
+          <div class="xpeek" id="xpeek" hidden></div>
+          <ul class="xlegend" aria-label="Map key">
+            ${h ? `<li><i class="mk-key is-home"></i>Your city</li>` : ""}
+            <li><i class="mk-key is-wish"></i>On your list</li>
+            <li><i class="mk-key is-been"></i>Visited</li>
+          </ul>
+        </section>
+
+        <div id="x-regions">${REGIONS.map(r => {
+          const cos = r.countries.map(id => COUNTRY[id]).filter(Boolean);
+          const nc = cos.reduce((n, co) => n + co.cities.length, 0);
+          return `<section class="row xreg" data-region="${r.id}"${exploreRegion !== "all" && exploreRegion !== r.id ? " hidden" : ""}>
+            <div class="row-h"><h2>${esc(r.name)}</h2><span>${cos.length} ${cos.length === 1 ? "country" : "countries"} · ${nc} ${nc === 1 ? "city" : "cities"}</span></div>
+            <div class="rail">${cos.map(countryCard).join("")}</div>
+          </section>`; }).join("")}
         </div>
       </div>`;
-    main.querySelectorAll(".xco").forEach(d => d.addEventListener("toggle", () => {
-      d.open ? exploreOpen.add(d.dataset.co) : exploreOpen.delete(d.dataset.co);
-    }));
 
+    // --- region chips + country cards ---
+    let showRegion = () => {};
+    main.querySelectorAll(".xchip").forEach(b => b.addEventListener("click", () => {
+      exploreRegion = b.dataset.region;
+      main.querySelectorAll(".xchip").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      main.querySelectorAll(".xreg").forEach(sec => { sec.hidden = exploreRegion !== "all" && sec.dataset.region !== exploreRegion; });
+      showRegion(true);
+    }));
+    main.querySelectorAll("[data-country]").forEach(b => b.addEventListener("click", () => openCountry(b.dataset.country)));
+
+    // --- map ---
+    const peek = $("#xpeek");
+    const showPeek = c => {
+      const seen = c.spots.filter(sp => state.visits[sp.id]).length;
+      peek.style.setProperty("--acc", c.accent);
+      peek.innerHTML = `
+        <a class="xpeek-img" href="#/city/${c.id}" tabindex="-1" aria-hidden="true"><img src="${esc(cityPhoto(c))}" alt=""></a>
+        <div class="xpeek-t">
+          <b>${esc(c.name)}</b>
+          <small>${COUNTRY[countryOf(c.id).id].flag} ${esc(c.country)} · ${c.spots.length} places${seen ? ` · ${seen} visited` : ""}</small>
+          <a class="xpeek-go" href="#/city/${c.id}">Open ${esc(c.name)}</a>
+        </div>
+        ${h && h.id === c.id ? "" : heartBtn(c)}
+        <button class="xpeek-x" aria-label="Close">${'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'}</button>`;
+      peek.hidden = false;
+      $(".xpeek-x", peek).onclick = () => { peek.hidden = true; };
+    };
+    if (xmap) { try { xmap.remove(); } catch (e) {} xmap = null; }
+    loadLeaflet().then(L => {
+      const el = $("#xmap"); if (!el || !document.body.contains(el)) return;
+      el.innerHTML = "";
+      const map = L.map(el, { scrollWheelZoom: false, minZoom: 3, maxZoom: 17, zoomSnap: 0.5, zoomAnimation: !reduceMotion() });
+      xmap = map;
+      L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+        subdomains: "abcd", maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+      }).addTo(map);
+      const all = Object.values(CITIES);
+      const prio = c => (h && h.id === c.id ? 0 : state.wishCities.includes(c.id) ? 1 : visited.has(c.id) ? 2 : 3);
+      const cityMarker = c => {
+        const cls = [h && h.id === c.id ? "is-home" : "", visited.has(c.id) ? "is-been" : "", state.wishCities.includes(c.id) ? "is-wish" : ""].join(" ");
+        return L.marker([c.lat, c.lng], {
+          title: c.name, alt: c.name, keyboard: true, riseOnHover: true, zIndexOffset: 1000 - prio(c) * 100,
+          icon: L.divIcon({ className: "mk-wrap", iconSize: [36, 36], html: `<span class="mk ${cls}" style="--acc:${c.accent}"><i></i><b>${esc(c.name)}</b></span>` })
+        }).on("click", () => showPeek(c));
+      };
+      // Cities that would overlap on screen are grouped into one numbered bubble; tapping it zooms in.
+      const clusterMarker = list => {
+        const lat = list.reduce((n, c) => n + c.lat, 0) / list.length, lng = list.reduce((n, c) => n + c.lng, 0) / list.length;
+        const names = list.map(c => c.name).join(", ");
+        return L.marker([lat, lng], {
+          title: `${list.length} cities: ${names}`, alt: `${list.length} cities`, keyboard: true, zIndexOffset: 500,
+          icon: L.divIcon({ className: "mk-wrap", iconSize: [44, 44], html: `<span class="mkc"><b>${list.length}</b></span>` })
+        }).on("click", () => {
+          const z = map.getZoom();
+          map.fitBounds(L.latLngBounds(list.map(c => [c.lat, c.lng])), { padding: [70, 70], maxZoom: 10, animate: !reduceMotion() });
+          if (map.getZoom() <= z) map.setView([lat, lng], z + 2, { animate: !reduceMotion() });
+        });
+      };
+      const pins = L.layerGroup().addTo(map);
+      const draw = () => {
+        pins.clearLayers();
+        const z = map.getZoom();
+        const pts = all.map(c => ({ c, p: map.project([c.lat, c.lng], z) })).sort((a, b) => prio(a.c) - prio(b.c));
+        const used = new Set();
+        pts.forEach(a => {
+          if (used.has(a)) return;
+          const g = [a]; used.add(a);
+          pts.forEach(b => { if (!used.has(b) && a.p.distanceTo(b.p) < 40) { g.push(b); used.add(b); } });
+          pins.addLayer(g.length === 1 ? cityMarker(a.c) : clusterMarker(g.map(x => x.c)));
+        });
+      };
+      const names = () => el.classList.toggle("show-names", map.getZoom() >= 6);
+      map.on("zoomend", () => { draw(); names(); });
+      const boundsFor = id => L.latLngBounds((id === "all" ? all : regionCities(REGIONS.find(r => r.id === id))).map(c => [c.lat, c.lng]));
+      showRegion = animate => {
+        const b = boundsFor(exploreRegion), opts = { padding: [36, 36], maxZoom: 7 };
+        if (animate && !reduceMotion()) map.flyToBounds(b, Object.assign({ duration: 0.8 }, opts)); else map.fitBounds(b, opts);
+      };
+      showRegion(false); draw(); names();
+      map.on("click", () => { peek.hidden = true; });
+    }).catch(() => { const el = $("#xmap"); if (el) el.innerHTML = `<p class="xmap-msg">The map needs an internet connection. The countries below still work.</p>`; });
+
+    // --- search with suggestions ---
     const input = $("#x-q"), box = $("#x-sug");
     let items = [], active = -1;
     const close = () => { box.hidden = true; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); active = -1; };
@@ -1094,7 +1251,7 @@
       if (!q.trim()) return close();
       const hl = mark(q);
       box.innerHTML = items.length ? items.map((it, i) => {
-        if (it.kind === "country") return `<li role="option" id="sug-${i}" data-i="${i}" class="xs-co">
+        if (it.kind === "country") return `<li role="option" id="sug-${i}" data-i="${i}">
             <span class="xs-ic xs-flag">${it.co.flag}</span><span class="xs-t"><b>${hl(it.co.name)}</b><small>Country · ${it.co.cities.length} ${it.co.cities.length === 1 ? "city" : "cities"}</small></span></li>`;
         if (it.kind === "city") return `<li role="option" id="sug-${i}" data-i="${i}">
             <span class="xs-ic" style="--acc:${it.c.accent}"><img src="${esc(cityPhoto(it.c))}" alt=""></span><span class="xs-t"><b>${hl(it.c.name)}</b><small>City · ${esc(it.c.country)}</small></span></li>`;
@@ -1106,11 +1263,12 @@
     };
     const choose = i => {
       const it = items[i]; if (!it) return;
-      close();
+      close(); input.blur();
       if (it.kind === "city") return go("#/city/" + it.c.id);
-      if (it.kind === "spot") { input.blur(); return openSpot(it.sp.id); }
-      const d = $("#co-" + it.co.id); exploreOpen.add(it.co.id); d.open = true;
-      input.value = ""; d.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      if (it.kind === "spot") return openSpot(it.sp.id);
+      input.value = "";
+      if (xmap && window.L) xmap.fitBounds(L.latLngBounds(it.co.cities.map(id => [CITIES[id].lat, CITIES[id].lng])), { padding: [36, 36], maxZoom: 8 });
+      openCountry(it.co.id);
     };
     const setActive = i => {
       const opts = box.querySelectorAll("[data-i]"); if (!opts.length) return;
@@ -1127,7 +1285,7 @@
       else if (e.key === "Enter") { e.preventDefault(); choose(active >= 0 ? active : 0); }
       else if (e.key === "Escape") close();
     });
-    box.addEventListener("mousedown", e => e.preventDefault()); // keep focus so the tap lands
+    box.addEventListener("mousedown", e => e.preventDefault());
     box.addEventListener("click", e => { const li = e.target.closest("[data-i]"); if (li) choose(+li.dataset.i); });
     input.addEventListener("blur", () => setTimeout(close, 120));
   }

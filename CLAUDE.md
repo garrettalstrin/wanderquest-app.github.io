@@ -18,7 +18,7 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no backend.
   Each city also has `code`, `accent`, `tz`, `lang`, `phrases`, `money`, `plugs`, `sos`.
 - `styles.css` – all styling; design tokens at the top of the file
 - `sw.js` – service worker for offline use
-- `vendor/supabase.js` – Supabase client library; `supabase/setup.sql` – database setup
+- `vendor/supabase.js` – Supabase client library; `vendor/leaflet/` – map library (Explore); `supabase/setup.sql` – database setup
 - `manifest.json`, `icons/` – install to home screen
 
 Routes: `#/welcome` (onboarding; `#/welcome/edit` to edit), `#/login`, `#/home`, `#/explore`,
@@ -32,9 +32,15 @@ photo "rails" that scroll across the screen.
   by straight-line km) → Your journey (stamps rail + countries with their cities).
 - Explore: search box with type-ahead suggestions (countries, cities and places; prefix and
   word-start matches, mid-word only from 3 letters; accents ignored; arrow keys + Enter work;
-  a city opens its page, a place opens its sheet, a country opens its dropdown) + every country
-  as a dropdown (`<details>`, home country open) holding a rail of its city cards. Heart on a
-  city card = save city (`wishCities`).
+  a city opens its page, a place opens its sheet, a country opens its sheet) → region chips
+  (All of Europe, British Isles, Western, Southern, Central, Nordic & Baltic, Southeast; `REGIONS`
+  in app.js) → interactive map (Leaflet 1.9.4 in `vendor/leaflet/`, loaded only on Explore; CARTO
+  "light_all" tiles with OSM/CARTO credit). Every city is a pin in its accent colour (home city
+  bigger, red ring = on your list, green ring = visited); pins that would overlap are grouped
+  into a numbered bubble that zooms in when tapped; names show from zoom 6. Tapping a pin shows
+  a photo preview card with "Open X" and a heart. A region chip flies the map there and shows
+  only that region below. Below the map: one rail of country photo cards per region; tapping a
+  country opens a sheet listing its cities (photo, places, visited, heart).
 - City: hero with back + heart, one line of facts, "Getting to X" button, filter tabs (All / Sights / Nightlife /
   Sports / Food & markets, only types the city has), places as big photo cards with a bookmark
   button (= saved places, `plan`). Tap a card for the sheet
