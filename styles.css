@@ -1451,3 +1451,5 @@ body.sheet-open .toast { bottom: auto; top: calc(16px + env(safe-area-inset-top)
 .intro-pics { height: 290px; max-width: 420px; margin-left: auto; margin-right: auto; width: calc(100% - 40px); }
 .intro-pic { width: min(56%, 200px); height: 250px; aspect-ratio: auto; }
 .intro-pic.p1 { left: calc(50% - min(28%, 100px)); }
+.pcover-age { display: block; margin-top: 2px; font-size: 0.9375rem; font-weight: 600; opacity: .85; }
+.ofield-age { max-width: 300px; width: 100%; } .ofield-age input { width: 100%; }

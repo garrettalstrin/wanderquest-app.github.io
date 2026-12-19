@@ -90,7 +90,9 @@ photo "rails" that scroll across the screen.
 First run: with no profile saved, every route goes to `#/welcome`. Someone new first sees an
 intro screen (three tilted city photos, "Your time abroad, one stamp at a time", three points,
 "Get started" / "I already have an account"), then a 4-step onboarding
-(first name, optional last name, age, and an optional "Save your passport to an account" box with
+(first name, optional last name, birthday (age is worked out from it with `ageFrom()`, 13+ only;
+older profiles that only have a fixed `age` keep it until a birthday is added; Passport shows
+"Age N"), and an optional "Save your passport to an account" box with
 email + password; "Create account" or "Continue without an account" (account can be made later in
 Settings; if Supabase can't be reached the error says so) → studying abroad or traveling → city: search box or country dropdown that then lists its cities, a one-city country picks it; trip dates for travelers → wishlist: places in your city + "Weekend trips from X", other
 cities closest first with km; no term question) with a passport
@@ -98,7 +100,7 @@ card that fills in as you type. It ends on `#/home`.
 The approved design is the Claude design canvas "WanderQuest onboarding".
 
 Data lives on the device and, when logged in, in the user's Supabase account:
-- `localStorage["wanderquest.v3"]` – `{ profile, wishCities, visitedCountries, todo, plan, visits, memories, travelFrom, savedAt }`, copied to the account when logged in.
+- `localStorage["wanderquest.v3"]` – `{ profile (incl. `birthday` YYYY-MM-DD), wishCities, visitedCountries, todo, plan, visits, memories, travelFrom, savedAt }`, copied to the account when logged in.
   Wishlist places from onboarding go into `plan`.
 - IndexedDB `wanderquest-photos` – photo blobs (downscaled to 1600px JPEG)
 - "Save backup" / "Restore backup" on the Passport screen export/import a JSON file

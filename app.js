@@ -662,7 +662,7 @@
         // Account exists but setup was never finished: continue from step 2.
         const meta = user.user_metadata || {};
         startOnboarding(false);
-        Object.assign(draft, { first: meta.first || "", last: meta.last || "", age: meta.age ? String(meta.age) : "", email: user.email });
+        Object.assign(draft, { first: meta.first || "", last: meta.last || "", birthday: meta.birthday || "", email: user.email });
         onbStep = draftValid(0) ? 1 : 0;
         go("#/welcome");
       } catch (x) {
@@ -681,15 +681,27 @@
   const CITY_LIST = DATA.countries.flatMap(co => co.cities.map(id => CITIES[id]));
   const countryOf = cityId => DATA.countries.find(co => co.cities.includes(cityId));
   // A new account is made at step 1 unless someone is already logged in or is editing an older on-device journal.
+  // Age comes from the birthday, so it stays right as time goes on. Older profiles only have a
+  // fixed `age`; that is used until a birthday is added.
+  function ageFrom(bday, now = new Date()) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(bday || "")) return null;
+    const [y, m, d] = bday.split("-").map(Number);
+    let a = now.getFullYear() - y;
+    if (now.getMonth() + 1 < m || (now.getMonth() + 1 === m && now.getDate() < d)) a--;
+    return a;
+  }
+  const profileAge = p => (p ? (ageFrom(p.birthday) ?? (p.age ? parseInt(p.age, 10) : null)) : null);
+  const isoYearsAgo = n => { const d = new Date(); d.setFullYear(d.getFullYear() - n); return d.toISOString().slice(0, 10); };
+  const draftAge = d => ageFrom(d.birthday) ?? (!d.birthday && d.age ? parseInt(d.age, 10) : null);
   const needsAccount = () => !user && !draft.editing && !draft.skip;
   const offersAccount = () => !user && !draft.editing; // the email + password fields are shown
-  const coreValid = () => { const d = draft, age = parseInt(d.age, 10); return !!(d.first.trim() && age >= 13 && age <= 110); };
+  const coreValid = () => { const d = draft, age = draftAge(d); return !!(d.first.trim() && age != null && age >= 13 && age <= 110); };
 
   function startOnboarding(editing) {
     const p = state.profile;
     const meta = (user && user.user_metadata) || {};
-    draft = p ? { ...p, pw: "", editing: !!editing, wishCities: [...state.wishCities], places: [...state.plan] }
-              : { first: meta.first || "", last: meta.last || "", email: user ? user.email : "", pw: "", age: meta.age ? String(meta.age) : "", mode: null, city: null, tripFrom: "", tripTo: "", editing: false, wishCities: [], places: [], query: "" };
+    draft = p ? { birthday: "", ...p, pw: "", editing: !!editing, wishCities: [...state.wishCities], places: [...state.plan] }
+              : { first: meta.first || "", last: meta.last || "", email: user ? user.email : "", pw: "", age: "", birthday: meta.birthday || "", mode: null, city: null, tripFrom: "", tripTo: "", editing: false, wishCities: [], places: [], query: "" };
     draft.query = "";
     if (draft.city && !CITIES[draft.city]) { draft.city = null; draft.country = null; } // city no longer in the app
     draft.wishCities = draft.wishCities.filter(id => CITIES[id]);
@@ -713,9 +725,9 @@
     const d = draft;
     const name = [d.first.trim(), d.last.trim()].filter(Boolean).join(" ");
     const initials = ((d.first.trim()[0] || "") + (d.last.trim()[0] || "")).toUpperCase() || "WQ";
-    const age = parseInt(d.age, 10);
+    const age = draftAge(d);
     const bits = [];
-    if (age >= 13 && age <= 110) bits.push("Age " + age);
+    if (age != null && age >= 13 && age <= 110) bits.push("Age " + age);
     if (d.mode) bits.push(d.mode === "study" ? "Student abroad" : "Traveler");
     if (d.city) bits.push(CITIES[d.city].name);
     return `
@@ -736,6 +748,9 @@
     const btn = $("#onb-next"); if (btn) btn.disabled = !draftValid(onbStep);
     d.skip = wasSkip;
     const skip = $("#onb-skip"); if (skip) skip.disabled = !coreValid();
+    const hint = $("#f-bday-hint"), a = draftAge(d);
+    if (hint && d.birthday) hint.textContent = a != null && a < 13 ? "You need to be 13 or older to use WanderQuest."
+      : a != null && a > 110 ? "Check the year. That looks too far back." : `Age ${a}. It shows on your passport and isn't shared.`;
   }
 
   // First screen for someone new: what WanderQuest is, before any form.
@@ -783,7 +798,11 @@
           <label class="ofield">First name<input id="f-first" autocomplete="given-name" value="${esc(d.first)}"></label>
           <label class="ofield">Last name<input id="f-last" autocomplete="family-name" placeholder="Optional" value="${esc(d.last)}"></label>
         </div>
-        <label class="ofield ofield-age">Age<input id="f-age" type="number" inputmode="numeric" min="13" max="110" value="${esc(d.age)}"></label>
+        <div class="ofield ofield-age">
+          <label for="f-bday">Birthday</label>
+          <input id="f-bday" type="date" min="${isoYearsAgo(110)}" max="${isoYearsAgo(13)}" value="${esc(d.birthday || "")}" aria-describedby="f-bday-hint">
+          <span class="ohint" id="f-bday-hint">${d.birthday && draftAge(d) != null && draftAge(d) < 13 ? "You need to be 13 or older to use WanderQuest." : !d.birthday && d.age ? `Add it so your age stays up to date (now ${esc(String(d.age))}).` : "Your age shows on your passport. It isn't shared."}</span>
+        </div>
         ${user ? `<p class="onb-note">Logged in as <b>${esc(user.email)}</b></p>` : ""}
         ${offersAccount() ? `
         <div class="acct-box" role="group" aria-labelledby="acct-h">
@@ -870,8 +889,8 @@
       d.skip = true; d.pw = "";
       onbStep++; viewOnboarding(); window.scrollTo(0, 0);
     });
-    [["f-first", "first"], ["f-last", "last"], ["f-email", "email"], ["f-age", "age"], ["f-from", "tripFrom"], ["f-to", "tripTo"]]
-      .forEach(([id, key]) => on(id, "input", e => { d[key] = e.target.value; refreshCard(); }));
+    [["f-first", "first"], ["f-last", "last"], ["f-email", "email"], ["f-bday", "birthday"], ["f-from", "tripFrom"], ["f-to", "tripTo"]]
+      .forEach(([id, key]) => ["input", "change"].forEach(ev => on(id, ev, e => { d[key] = e.target.value; refreshCard(); })));
     on("f-pw", "input", e => {
       d.pw = e.target.value; refreshCard();
       const hint = $("#f-pw-hint"); const ok = d.pw.length >= 8;
@@ -904,7 +923,7 @@
       if (ONB_STEPS[onbStep] === "signup" && offersAccount()) d.skip = false;
       if (!draftValid(onbStep)) {
         const err = $("#onb-err");
-        if (err && ONB_STEPS[onbStep] === "signup") err.textContent = !coreValid() ? "Add your first name and age." : "Add an email and a password of 8+ characters, or continue without an account.";
+        if (err && ONB_STEPS[onbStep] === "signup") err.textContent = !coreValid() ? "Add your first name and your birthday (you need to be 13 or older)." : "Add an email and a password of 8+ characters, or continue without an account.";
         return;
       }
       if (ONB_STEPS[onbStep] === "signup" && needsAccount()) {
@@ -923,7 +942,7 @@
     try {
       const { data, error } = await sbc.auth.signUp({
         email: d.email.trim(), password: d.pw,
-        options: { data: { first: d.first.trim(), last: d.last.trim(), age: parseInt(d.age, 10) } }
+        options: { data: { first: d.first.trim(), last: d.last.trim(), birthday: d.birthday || null } }
       });
       if (error) throw error;
       if (!data.session) throw new Error("no session");
@@ -946,7 +965,8 @@
     const d = draft;
     const prev = state.profile || {};
     state.profile = {
-      first: d.first.trim(), last: d.last.trim(), email: user ? user.email : d.email.trim(), age: parseInt(d.age, 10),
+      first: d.first.trim(), last: d.last.trim(), email: user ? user.email : d.email.trim(),
+      ...(d.birthday ? { birthday: d.birthday } : { age: parseInt(d.age, 10) }),
       mode: d.mode, city: d.city,
       tripFrom: d.mode === "travel" ? d.tripFrom : "", tripTo: d.mode === "travel" ? d.tripTo : "",
       createdAt: prev.createdAt || Date.now()
@@ -1585,7 +1605,8 @@
           <svg class="pcover-rings" viewBox="0 0 260 260" aria-hidden="true"><circle cx="130" cy="130" r="120"/><circle cx="130" cy="130" r="92"/><circle cx="130" cy="130" r="64"/><path d="M10 130h240M130 10v240M45 45l170 170M215 45L45 215"/></svg>
           <div class="pcover-who">
             <button class="pcover-av" id="open-settings" aria-label="Your account and settings">${esc(((p.first || "?")[0] + ((p.last || "")[0] || "")).toUpperCase())}</button>
-            <div><span>Passport of</span><h1>${esc([p.first, p.last].filter(Boolean).join(" ") || "Traveler")}</h1></div>
+            <div><span>Passport of</span><h1>${esc([p.first, p.last].filter(Boolean).join(" ") || "Traveler")}</h1>
+              ${profileAge(p) != null ? `<span class="pcover-age">Age ${profileAge(p)}${p.birthday && p.birthday.slice(5) === new Date().toISOString().slice(5, 10) ? " · Happy birthday!" : ""}</span>` : ""}</div>
           </div>
           <div class="pcover-stats">
             <div><b>${t.cities.size}</b><span>${t.cities.size === 1 ? "city" : "cities"}</span></div>
