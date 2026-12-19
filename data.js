@@ -77,7 +77,11 @@ window.WQ_DATA = {
       "name": "France",
       "flag": "🇫🇷",
       "cities": [
-        "paris"
+        "paris",
+        "nice",
+        "lyon",
+        "marseille",
+        "bordeaux"
       ]
     },
     {
@@ -85,7 +89,11 @@ window.WQ_DATA = {
       "name": "Germany",
       "flag": "🇩🇪",
       "cities": [
-        "berlin"
+        "berlin",
+        "munich",
+        "hamburg",
+        "cologne",
+        "frankfurt"
       ]
     },
     {
@@ -207,7 +215,11 @@ window.WQ_DATA = {
       "flag": "🇪🇸",
       "cities": [
         "barcelona",
-        "madrid"
+        "madrid",
+        "seville",
+        "valencia",
+        "granada",
+        "salamanca"
       ]
     },
     {
@@ -223,7 +235,11 @@ window.WQ_DATA = {
       "name": "United Kingdom",
       "flag": "🇬🇧",
       "cities": [
-        "london"
+        "london",
+        "edinburgh",
+        "manchester",
+        "liverpool",
+        "oxford"
       ]
     }
   ],
@@ -3371,6 +3387,1854 @@ window.WQ_DATA = {
           "image": "",
           "lat": 59.3725,
           "lng": 18.00167
+        }
+      ]
+    },
+    "seville": {
+      "id": "seville",
+      "name": "Seville",
+      "country": "Spain",
+      "flag": "🇪🇸",
+      "lat": 37.3891,
+      "lng": -5.9845,
+      "station": "Sevilla-Santa Justa",
+      "airport": "SVQ",
+      "accent": "#be123c",
+      "tz": "Europe/Madrid",
+      "lang": "Spanish",
+      "phrases": [
+        [
+          "Hello",
+          "Hola"
+        ],
+        [
+          "Thank you",
+          "Gracias"
+        ],
+        [
+          "Excuse me",
+          "Perdón"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C and F",
+      "sos": "112",
+      "code": "SVQ",
+      "spots": [
+        {
+          "id": "seville-cathedral",
+          "name": "Seville Cathedral & Giralda",
+          "subtitle": "Huge Gothic cathedral and its bell tower",
+          "category": "Cathedral",
+          "type": "sight",
+          "points": 150,
+          "image": "https://images.unsplash.com/photo-1509840841025-9088ba78a826?auto=format&fit=crop&w=800&q=80",
+          "lat": 37.38591,
+          "lng": -5.99314
+        },
+        {
+          "id": "real-alcazar-seville",
+          "name": "Real Alcázar",
+          "subtitle": "Royal palace with Moorish courtyards and gardens",
+          "category": "Palace",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1663788225253-0d8458196a8e?auto=format&fit=crop&w=800&q=80",
+          "lat": 37.38321,
+          "lng": -5.99018
+        },
+        {
+          "id": "plaza-de-espana-seville",
+          "name": "Plaza de España",
+          "subtitle": "Grand tiled square with a canal",
+          "category": "Square",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1661442197060-5fce68a9afc6?auto=format&fit=crop&w=800&q=80",
+          "lat": 37.37697,
+          "lng": -5.98694
+        },
+        {
+          "id": "metropol-parasol",
+          "name": "Setas de Sevilla",
+          "subtitle": "Giant wooden parasol with a rooftop walk",
+          "category": "Viewpoint",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1706480320397-d2be675a0a0c?auto=format&fit=crop&w=800&q=80",
+          "lat": 37.39312,
+          "lng": -5.99185
+        },
+        {
+          "id": "calle-betis",
+          "name": "Calle Betis",
+          "subtitle": "Riverside bars in Triana",
+          "category": "Bar Street",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 37.3833,
+          "lng": -5.99969
+        },
+        {
+          "id": "alameda-de-hercules",
+          "name": "Alameda de Hércules",
+          "subtitle": "Long plaza lined with bars and terraces",
+          "category": "Nightlife",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 37.39888,
+          "lng": -5.99374
+        },
+        {
+          "id": "mercado-de-triana",
+          "name": "Mercado de Triana",
+          "subtitle": "Market with tapas bars by the bridge",
+          "category": "Food Market",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 37.38575,
+          "lng": -6.00355
+        },
+        {
+          "id": "ramon-sanchez-pizjuan",
+          "name": "Ramón Sánchez-Pizjuán",
+          "subtitle": "Home of Sevilla FC",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 37.38409,
+          "lng": -5.97063
+        }
+      ]
+    },
+    "valencia": {
+      "id": "valencia",
+      "name": "Valencia",
+      "country": "Spain",
+      "flag": "🇪🇸",
+      "lat": 39.4699,
+      "lng": -0.3763,
+      "station": "València Joaquín Sorolla",
+      "airport": "VLC",
+      "accent": "#0891b2",
+      "tz": "Europe/Madrid",
+      "lang": "Spanish",
+      "phrases": [
+        [
+          "Hello",
+          "Hola"
+        ],
+        [
+          "Thank you",
+          "Gracias"
+        ],
+        [
+          "Excuse me",
+          "Perdón"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C and F",
+      "sos": "112",
+      "code": "VLC",
+      "spots": [
+        {
+          "id": "city-of-arts-sciences",
+          "name": "City of Arts and Sciences",
+          "subtitle": "Futuristic museums and aquarium",
+          "category": "Architecture",
+          "type": "sight",
+          "points": 150,
+          "image": "https://images.unsplash.com/photo-1751834740962-9c41fe457858?auto=format&fit=crop&w=800&q=80",
+          "lat": 39.4549,
+          "lng": -0.3505
+        },
+        {
+          "id": "valencia-cathedral",
+          "name": "Valencia Cathedral",
+          "subtitle": "Cathedral with the Miguelete tower",
+          "category": "Cathedral",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1658800803457-51fe2f229a5b?auto=format&fit=crop&w=800&q=80",
+          "lat": 39.47557,
+          "lng": -0.37511
+        },
+        {
+          "id": "torres-de-serranos",
+          "name": "Torres de Serranos",
+          "subtitle": "Medieval city gate with views",
+          "category": "Historic Gate",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1602508983723-140009820dfb?auto=format&fit=crop&w=800&q=80",
+          "lat": 39.4792,
+          "lng": -0.3758
+        },
+        {
+          "id": "la-lonja-valencia",
+          "name": "La Lonja de la Seda",
+          "subtitle": "Gothic silk exchange",
+          "category": "Historic Building",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 39.4744,
+          "lng": -0.3785
+        },
+        {
+          "id": "malvarrosa-beach",
+          "name": "Malvarrosa Beach",
+          "subtitle": "City beach with a long promenade",
+          "category": "Beach",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 39.47939,
+          "lng": -0.32372
+        },
+        {
+          "id": "mercado-central-valencia",
+          "name": "Mercado Central",
+          "subtitle": "Art Nouveau food market",
+          "category": "Food Market",
+          "type": "food",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1661079181303-038b6346ded3?auto=format&fit=crop&w=800&q=80",
+          "lat": 39.4739,
+          "lng": -0.37863
+        },
+        {
+          "id": "mestalla",
+          "name": "Mestalla",
+          "subtitle": "Home of Valencia CF",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1650039724209-9fba9fbef730?auto=format&fit=crop&w=800&q=80",
+          "lat": 39.47453,
+          "lng": -0.35816
+        },
+        {
+          "id": "barrio-del-carmen",
+          "name": "Barrio del Carmen",
+          "subtitle": "Old quarter full of bars",
+          "category": "Nightlife District",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 39.47816,
+          "lng": -0.38017
+        }
+      ]
+    },
+    "granada": {
+      "id": "granada",
+      "name": "Granada",
+      "country": "Spain",
+      "flag": "🇪🇸",
+      "lat": 37.1773,
+      "lng": -3.5986,
+      "station": "Granada station",
+      "airport": "GRX",
+      "accent": "#7e22ce",
+      "tz": "Europe/Madrid",
+      "lang": "Spanish",
+      "phrases": [
+        [
+          "Hello",
+          "Hola"
+        ],
+        [
+          "Thank you",
+          "Gracias"
+        ],
+        [
+          "Excuse me",
+          "Perdón"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C and F",
+      "sos": "112",
+      "code": "GRX",
+      "spots": [
+        {
+          "id": "alhambra",
+          "name": "Alhambra",
+          "subtitle": "Moorish palace-fortress above the city",
+          "category": "Palace",
+          "type": "sight",
+          "points": 150,
+          "image": "https://images.unsplash.com/photo-1620677368158-32b1293fac36?auto=format&fit=crop&w=800&q=80",
+          "lat": 37.17605,
+          "lng": -3.58811
+        },
+        {
+          "id": "granada-cathedral",
+          "name": "Granada Cathedral",
+          "subtitle": "Renaissance cathedral in the centre",
+          "category": "Cathedral",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1567514582055-060ec38b7583?auto=format&fit=crop&w=800&q=80",
+          "lat": 37.17646,
+          "lng": -3.59921
+        },
+        {
+          "id": "mirador-san-nicolas",
+          "name": "Mirador de San Nicolás",
+          "subtitle": "Albaicín viewpoint facing the Alhambra",
+          "category": "Viewpoint",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 37.18111,
+          "lng": -3.59268
+        },
+        {
+          "id": "sacromonte",
+          "name": "Sacromonte",
+          "subtitle": "Cave houses known for flamenco",
+          "category": "Neighbourhood",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 37.18187,
+          "lng": -3.58499
+        },
+        {
+          "id": "calle-navas",
+          "name": "Calle Navas",
+          "subtitle": "Street of tapas bars",
+          "category": "Tapas Street",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 37.17346,
+          "lng": -3.59784
+        },
+        {
+          "id": "pedro-antonio-de-alarcon",
+          "name": "Calle Pedro Antonio de Alarcón",
+          "subtitle": "Student bar street",
+          "category": "Nightlife",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 37.17076,
+          "lng": -3.60509
+        },
+        {
+          "id": "nuevo-los-carmenes",
+          "name": "Nuevo Los Cármenes",
+          "subtitle": "Home of Granada CF",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 37.15289,
+          "lng": -3.59589
+        }
+      ]
+    },
+    "salamanca": {
+      "id": "salamanca",
+      "name": "Salamanca",
+      "country": "Spain",
+      "flag": "🇪🇸",
+      "lat": 40.9701,
+      "lng": -5.6635,
+      "station": "Salamanca station",
+      "airport": "MAD",
+      "accent": "#4c1d95",
+      "tz": "Europe/Madrid",
+      "lang": "Spanish",
+      "phrases": [
+        [
+          "Hello",
+          "Hola"
+        ],
+        [
+          "Thank you",
+          "Gracias"
+        ],
+        [
+          "Excuse me",
+          "Perdón"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C and F",
+      "sos": "112",
+      "code": "SAL",
+      "spots": [
+        {
+          "id": "plaza-mayor-salamanca",
+          "name": "Plaza Mayor",
+          "subtitle": "Golden Baroque main square",
+          "category": "Historic Square",
+          "type": "sight",
+          "points": 150,
+          "image": "https://images.unsplash.com/photo-1609055126911-64b3f3b6997f?auto=format&fit=crop&w=800&q=80",
+          "lat": 40.96503,
+          "lng": -5.66406
+        },
+        {
+          "id": "salamanca-cathedrals",
+          "name": "Salamanca Cathedrals",
+          "subtitle": "Old and New Cathedrals side by side",
+          "category": "Cathedral",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1590798724771-7433edff2cce?auto=format&fit=crop&w=800&q=80",
+          "lat": 40.96058,
+          "lng": -5.66598
+        },
+        {
+          "id": "university-of-salamanca",
+          "name": "University of Salamanca",
+          "subtitle": "Ornate facade of Spain's oldest university",
+          "category": "University",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1683913632602-1687f0a99823?auto=format&fit=crop&w=800&q=80",
+          "lat": 40.96133,
+          "lng": -5.6672
+        },
+        {
+          "id": "casa-de-las-conchas",
+          "name": "Casa de las Conchas",
+          "subtitle": "House covered in stone shells",
+          "category": "Historic Building",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1746306252478-31052de7808c?auto=format&fit=crop&w=800&q=80",
+          "lat": 40.96296,
+          "lng": -5.66565
+        },
+        {
+          "id": "puente-romano-salamanca",
+          "name": "Roman Bridge",
+          "subtitle": "Roman bridge over the Tormes",
+          "category": "Bridge",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 40.95792,
+          "lng": -5.67007
+        },
+        {
+          "id": "mercado-central-salamanca",
+          "name": "Mercado Central",
+          "subtitle": "Covered market by the Plaza Mayor",
+          "category": "Food Market",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 40.96463,
+          "lng": -5.6631
+        },
+        {
+          "id": "calle-prior",
+          "name": "Calle Prior",
+          "subtitle": "Student bars and clubs",
+          "category": "Nightlife",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 40.9648,
+          "lng": -5.66458
+        }
+      ]
+    },
+    "nice": {
+      "id": "nice",
+      "name": "Nice",
+      "country": "France",
+      "flag": "🇫🇷",
+      "lat": 43.7102,
+      "lng": 7.262,
+      "station": "Nice-Ville",
+      "airport": "NCE",
+      "accent": "#0284c7",
+      "tz": "Europe/Paris",
+      "lang": "French",
+      "phrases": [
+        [
+          "Hello",
+          "Bonjour"
+        ],
+        [
+          "Thank you",
+          "Merci"
+        ],
+        [
+          "Excuse me",
+          "Excusez-moi"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C and E",
+      "sos": "112",
+      "code": "NCE",
+      "spots": [
+        {
+          "id": "promenade-des-anglais",
+          "name": "Promenade des Anglais",
+          "subtitle": "Seafront walk along the Baie des Anges",
+          "category": "Promenade",
+          "type": "sight",
+          "points": 150,
+          "image": "https://images.unsplash.com/photo-1694725330422-64ed85b9f26e?auto=format&fit=crop&w=800&q=80",
+          "lat": 43.695,
+          "lng": 7.265
+        },
+        {
+          "id": "castle-hill-nice",
+          "name": "Castle Hill",
+          "subtitle": "Park and waterfall above the old town",
+          "category": "Viewpoint",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1580319943969-8c2acf6619f2?auto=format&fit=crop&w=800&q=80",
+          "lat": 43.69634,
+          "lng": 7.28063
+        },
+        {
+          "id": "place-massena",
+          "name": "Place Masséna",
+          "subtitle": "Red-ochre main square",
+          "category": "Square",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1669428678026-176f7bb5a7ec?auto=format&fit=crop&w=800&q=80",
+          "lat": 43.69695,
+          "lng": 7.27032
+        },
+        {
+          "id": "vieux-nice",
+          "name": "Vieux Nice",
+          "subtitle": "Narrow lanes of the old town",
+          "category": "Old Town",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 43.69718,
+          "lng": 7.27628
+        },
+        {
+          "id": "matisse-museum",
+          "name": "Matisse Museum",
+          "subtitle": "Matisse's work in a Cimiez villa",
+          "category": "Museum",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 43.71945,
+          "lng": 7.27597
+        },
+        {
+          "id": "cours-saleya",
+          "name": "Cours Saleya",
+          "subtitle": "Flower and food market",
+          "category": "Market",
+          "type": "food",
+          "points": 75,
+          "image": "",
+          "lat": 43.69561,
+          "lng": 7.2751
+        },
+        {
+          "id": "waynes-bar",
+          "name": "Wayne's Bar",
+          "subtitle": "Old-town bar with live music",
+          "category": "Famous Bar",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 43.6966,
+          "lng": 7.2756
+        },
+        {
+          "id": "allianz-riviera",
+          "name": "Allianz Riviera",
+          "subtitle": "Home of OGC Nice",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 43.70515,
+          "lng": 7.1926
+        }
+      ]
+    },
+    "lyon": {
+      "id": "lyon",
+      "name": "Lyon",
+      "country": "France",
+      "flag": "🇫🇷",
+      "lat": 45.764,
+      "lng": 4.8357,
+      "station": "Lyon Part-Dieu",
+      "airport": "LYS",
+      "accent": "#9d174d",
+      "tz": "Europe/Paris",
+      "lang": "French",
+      "phrases": [
+        [
+          "Hello",
+          "Bonjour"
+        ],
+        [
+          "Thank you",
+          "Merci"
+        ],
+        [
+          "Excuse me",
+          "Excusez-moi"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C and E",
+      "sos": "112",
+      "code": "LYS",
+      "spots": [
+        {
+          "id": "fourviere-basilica",
+          "name": "Basilica of Fourvière",
+          "subtitle": "Hilltop basilica over the city",
+          "category": "Church",
+          "type": "sight",
+          "points": 150,
+          "image": "https://images.unsplash.com/photo-1768324628746-c08afc79e99b?auto=format&fit=crop&w=800&q=80",
+          "lat": 45.76234,
+          "lng": 4.82199
+        },
+        {
+          "id": "vieux-lyon",
+          "name": "Vieux Lyon",
+          "subtitle": "Renaissance quarter with hidden passages",
+          "category": "Old Town",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1710635851336-82ede6083db9?auto=format&fit=crop&w=800&q=80",
+          "lat": 45.76017,
+          "lng": 4.82596
+        },
+        {
+          "id": "place-bellecour",
+          "name": "Place Bellecour",
+          "subtitle": "One of Europe's largest squares",
+          "category": "Square",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1775359226314-d74827afffcb?auto=format&fit=crop&w=800&q=80",
+          "lat": 45.75752,
+          "lng": 4.832
+        },
+        {
+          "id": "parc-tete-dor",
+          "name": "Parc de la Tête d'Or",
+          "subtitle": "Big park with a lake and greenhouses",
+          "category": "Park",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 45.77858,
+          "lng": 4.8521
+        },
+        {
+          "id": "halles-paul-bocuse",
+          "name": "Les Halles Paul Bocuse",
+          "subtitle": "Food hall of Lyon's best produce",
+          "category": "Food Market",
+          "type": "food",
+          "points": 75,
+          "image": "",
+          "lat": 45.764,
+          "lng": 4.85157
+        },
+        {
+          "id": "rhone-peniches",
+          "name": "Rhône riverboat bars",
+          "subtitle": "Bars and clubs on boats along the Rhône",
+          "category": "Nightlife",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 45.75698,
+          "lng": 4.84072
+        },
+        {
+          "id": "groupama-stadium",
+          "name": "Groupama Stadium",
+          "subtitle": "Home of Olympique Lyonnais",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 45.76536,
+          "lng": 4.98205
+        }
+      ]
+    },
+    "marseille": {
+      "id": "marseille",
+      "name": "Marseille",
+      "country": "France",
+      "flag": "🇫🇷",
+      "lat": 43.2965,
+      "lng": 5.3698,
+      "station": "Marseille Saint-Charles",
+      "airport": "MRS",
+      "accent": "#115e59",
+      "tz": "Europe/Paris",
+      "lang": "French",
+      "phrases": [
+        [
+          "Hello",
+          "Bonjour"
+        ],
+        [
+          "Thank you",
+          "Merci"
+        ],
+        [
+          "Excuse me",
+          "Excusez-moi"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C and E",
+      "sos": "112",
+      "code": "MRS",
+      "spots": [
+        {
+          "id": "notre-dame-de-la-garde",
+          "name": "Notre-Dame de la Garde",
+          "subtitle": "Basilica watching over the city",
+          "category": "Church",
+          "type": "sight",
+          "points": 150,
+          "image": "https://images.unsplash.com/photo-1692118450510-3c1d8e7d1ae8?auto=format&fit=crop&w=800&q=80",
+          "lat": 43.28395,
+          "lng": 5.37124
+        },
+        {
+          "id": "vieux-port",
+          "name": "Vieux-Port",
+          "subtitle": "Old harbour at the heart of the city",
+          "category": "Harbour",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1566838217578-1903568a76d9?auto=format&fit=crop&w=800&q=80",
+          "lat": 43.2951,
+          "lng": 5.374
+        },
+        {
+          "id": "mucem",
+          "name": "MuCEM",
+          "subtitle": "Museum of Mediterranean cultures",
+          "category": "Museum",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1592238429956-75d850d6de47?auto=format&fit=crop&w=800&q=80",
+          "lat": 43.2966,
+          "lng": 5.361
+        },
+        {
+          "id": "le-panier",
+          "name": "Le Panier",
+          "subtitle": "Oldest quarter, full of street art",
+          "category": "Neighbourhood",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 43.29906,
+          "lng": 5.36803
+        },
+        {
+          "id": "marche-des-capucins",
+          "name": "Marché des Capucins",
+          "subtitle": "Noailles market with spices and street food",
+          "category": "Market",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 43.29637,
+          "lng": 5.38012
+        },
+        {
+          "id": "cours-julien",
+          "name": "Cours Julien",
+          "subtitle": "Graffiti square with bars and live music",
+          "category": "Nightlife",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 43.29576,
+          "lng": 5.38221
+        },
+        {
+          "id": "orange-velodrome",
+          "name": "Orange Vélodrome",
+          "subtitle": "Home of Olympique de Marseille",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 43.2698,
+          "lng": 5.3959
+        }
+      ]
+    },
+    "bordeaux": {
+      "id": "bordeaux",
+      "name": "Bordeaux",
+      "country": "France",
+      "flag": "🇫🇷",
+      "lat": 44.8378,
+      "lng": -0.5792,
+      "station": "Bordeaux Saint-Jean",
+      "airport": "BOD",
+      "accent": "#831843",
+      "tz": "Europe/Paris",
+      "lang": "French",
+      "phrases": [
+        [
+          "Hello",
+          "Bonjour"
+        ],
+        [
+          "Thank you",
+          "Merci"
+        ],
+        [
+          "Excuse me",
+          "Excusez-moi"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C and E",
+      "sos": "112",
+      "code": "BOD",
+      "spots": [
+        {
+          "id": "place-de-la-bourse",
+          "name": "Place de la Bourse",
+          "subtitle": "Riverside square and the Water Mirror",
+          "category": "Square",
+          "type": "sight",
+          "points": 150,
+          "image": "https://images.unsplash.com/photo-1493564738392-d148cfbd6eda?auto=format&fit=crop&w=800&q=80",
+          "lat": 44.84146,
+          "lng": -0.57038
+        },
+        {
+          "id": "bordeaux-cathedral",
+          "name": "Bordeaux Cathedral",
+          "subtitle": "Gothic cathedral and bell tower",
+          "category": "Cathedral",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1596445161160-74a4d9d689e4?auto=format&fit=crop&w=800&q=80",
+          "lat": 44.83766,
+          "lng": -0.5778
+        },
+        {
+          "id": "grosse-cloche",
+          "name": "Grosse Cloche",
+          "subtitle": "Medieval belfry gate",
+          "category": "Historic Gate",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1668863317720-22b20bbc0e76?auto=format&fit=crop&w=800&q=80",
+          "lat": 44.83545,
+          "lng": -0.57136
+        },
+        {
+          "id": "cite-du-vin",
+          "name": "La Cité du Vin",
+          "subtitle": "Museum of wine by the river",
+          "category": "Museum",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 44.86072,
+          "lng": -0.5532
+        },
+        {
+          "id": "marche-des-capucins-bordeaux",
+          "name": "Marché des Capucins",
+          "subtitle": "Covered market with oyster bars",
+          "category": "Food Market",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 44.83044,
+          "lng": -0.56779
+        },
+        {
+          "id": "place-de-la-victoire",
+          "name": "Place de la Victoire",
+          "subtitle": "Student square full of bars",
+          "category": "Nightlife",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 44.83099,
+          "lng": -0.57233
+        },
+        {
+          "id": "matmut-atlantique",
+          "name": "Matmut Atlantique",
+          "subtitle": "Bordeaux's big stadium",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 44.89756,
+          "lng": -0.56163
+        }
+      ]
+    },
+    "edinburgh": {
+      "id": "edinburgh",
+      "name": "Edinburgh",
+      "country": "United Kingdom",
+      "flag": "🇬🇧",
+      "lat": 55.9533,
+      "lng": -3.1883,
+      "station": "Edinburgh Waverley",
+      "airport": "EDI",
+      "accent": "#312e81",
+      "tz": "Europe/London",
+      "lang": "British English",
+      "phrases": [
+        [
+          "Thank you",
+          "Cheers"
+        ],
+        [
+          "Line up",
+          "Queue"
+        ],
+        [
+          "Subway",
+          "The Tube"
+        ]
+      ],
+      "money": "Pound (£)",
+      "plugs": "Type G",
+      "sos": "999 or 112",
+      "code": "EDI",
+      "spots": [
+        {
+          "id": "edinburgh-castle",
+          "name": "Edinburgh Castle",
+          "subtitle": "Castle on volcanic rock",
+          "category": "Castle",
+          "type": "sight",
+          "points": 150,
+          "image": "https://images.unsplash.com/photo-1535448033526-c0e85c9e6968?auto=format&fit=crop&w=800&q=80",
+          "lat": 55.94869,
+          "lng": -3.20043
+        },
+        {
+          "id": "st-giles-cathedral",
+          "name": "St Giles' Cathedral",
+          "subtitle": "Crown-spired church on the Royal Mile",
+          "category": "Cathedral",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1575366922714-df3ab9418089?auto=format&fit=crop&w=800&q=80",
+          "lat": 55.94948,
+          "lng": -3.19087
+        },
+        {
+          "id": "calton-hill",
+          "name": "Calton Hill",
+          "subtitle": "Monuments and city views",
+          "category": "Viewpoint",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1567802942109-0a5d92ed35b8?auto=format&fit=crop&w=800&q=80",
+          "lat": 55.95556,
+          "lng": -3.18226
+        },
+        {
+          "id": "arthurs-seat",
+          "name": "Arthur's Seat",
+          "subtitle": "Hill walk with views over the city",
+          "category": "Viewpoint",
+          "type": "sight",
+          "points": 125,
+          "image": "",
+          "lat": 55.94407,
+          "lng": -3.1616
+        },
+        {
+          "id": "holyrood-palace",
+          "name": "Palace of Holyroodhouse",
+          "subtitle": "The King's Scottish residence",
+          "category": "Palace",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 55.95269,
+          "lng": -3.17161
+        },
+        {
+          "id": "grassmarket",
+          "name": "Grassmarket",
+          "subtitle": "Pubs below the castle",
+          "category": "Nightlife",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 55.94749,
+          "lng": -3.19624
+        },
+        {
+          "id": "sandy-bells",
+          "name": "Sandy Bell's",
+          "subtitle": "Pub famous for folk music sessions",
+          "category": "Famous Bar",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 55.94608,
+          "lng": -3.19129
+        },
+        {
+          "id": "murrayfield",
+          "name": "Murrayfield",
+          "subtitle": "Home of Scottish rugby",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 55.94231,
+          "lng": -3.2409
+        }
+      ]
+    },
+    "manchester": {
+      "id": "manchester",
+      "name": "Manchester",
+      "country": "United Kingdom",
+      "flag": "🇬🇧",
+      "lat": 53.4808,
+      "lng": -2.2426,
+      "station": "Manchester Piccadilly",
+      "airport": "MAN",
+      "accent": "#9b1c1c",
+      "tz": "Europe/London",
+      "lang": "British English",
+      "phrases": [
+        [
+          "Thank you",
+          "Cheers"
+        ],
+        [
+          "Line up",
+          "Queue"
+        ],
+        [
+          "Subway",
+          "The Tube"
+        ]
+      ],
+      "money": "Pound (£)",
+      "plugs": "Type G",
+      "sos": "999 or 112",
+      "code": "MAN",
+      "spots": [
+        {
+          "id": "john-rylands-library",
+          "name": "John Rylands Library",
+          "subtitle": "Gothic library reading room",
+          "category": "Library",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1793537661222-b9f4b5925de5?auto=format&fit=crop&w=800&q=80",
+          "lat": 53.48042,
+          "lng": -2.24914
+        },
+        {
+          "id": "manchester-cathedral",
+          "name": "Manchester Cathedral",
+          "subtitle": "Medieval cathedral in the centre",
+          "category": "Cathedral",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1678841653796-0de1da4bf3c2?auto=format&fit=crop&w=800&q=80",
+          "lat": 53.48523,
+          "lng": -2.2444
+        },
+        {
+          "id": "science-industry-museum",
+          "name": "Science and Industry Museum",
+          "subtitle": "Where the industrial city began",
+          "category": "Museum",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 53.47726,
+          "lng": -2.2547
+        },
+        {
+          "id": "old-trafford",
+          "name": "Old Trafford",
+          "subtitle": "Home of Manchester United",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1610894372363-21183fa31111?auto=format&fit=crop&w=800&q=80",
+          "lat": 53.46311,
+          "lng": -2.29139
+        },
+        {
+          "id": "etihad-stadium",
+          "name": "Etihad Stadium",
+          "subtitle": "Home of Manchester City",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1661632359980-9896d88b9b7b?auto=format&fit=crop&w=800&q=80",
+          "lat": 53.48314,
+          "lng": -2.20053
+        },
+        {
+          "id": "northern-quarter",
+          "name": "Northern Quarter",
+          "subtitle": "Indie bars, music and street art",
+          "category": "Nightlife District",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 53.48354,
+          "lng": -2.23511
+        },
+        {
+          "id": "canal-street",
+          "name": "Canal Street",
+          "subtitle": "Heart of the Gay Village",
+          "category": "Nightlife",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 53.47723,
+          "lng": -2.23658
+        },
+        {
+          "id": "mackie-mayor",
+          "name": "Mackie Mayor",
+          "subtitle": "Food hall in a Victorian market",
+          "category": "Food Hall",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 53.48549,
+          "lng": -2.23486
+        }
+      ]
+    },
+    "liverpool": {
+      "id": "liverpool",
+      "name": "Liverpool",
+      "country": "United Kingdom",
+      "flag": "🇬🇧",
+      "lat": 53.4084,
+      "lng": -2.9916,
+      "station": "Liverpool Lime Street",
+      "airport": "LPL",
+      "accent": "#e11d48",
+      "tz": "Europe/London",
+      "lang": "British English",
+      "phrases": [
+        [
+          "Thank you",
+          "Cheers"
+        ],
+        [
+          "Line up",
+          "Queue"
+        ],
+        [
+          "Subway",
+          "The Tube"
+        ]
+      ],
+      "money": "Pound (£)",
+      "plugs": "Type G",
+      "sos": "999 or 112",
+      "code": "LPL",
+      "spots": [
+        {
+          "id": "royal-albert-dock",
+          "name": "Royal Albert Dock",
+          "subtitle": "Historic docks with museums",
+          "category": "Harbour",
+          "type": "sight",
+          "points": 150,
+          "image": "https://images.unsplash.com/photo-1715523535314-df6e42385a87?auto=format&fit=crop&w=800&q=80",
+          "lat": 53.40009,
+          "lng": -2.99247
+        },
+        {
+          "id": "royal-liver-building",
+          "name": "Royal Liver Building",
+          "subtitle": "Waterfront icon with Liver Birds",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1640478902678-2d8f8268d506?auto=format&fit=crop&w=800&q=80",
+          "lat": 53.40585,
+          "lng": -2.99584
+        },
+        {
+          "id": "liverpool-cathedral",
+          "name": "Liverpool Cathedral",
+          "subtitle": "Britain's largest cathedral",
+          "category": "Cathedral",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 53.39732,
+          "lng": -2.97318
+        },
+        {
+          "id": "st-georges-hall",
+          "name": "St George's Hall",
+          "subtitle": "Neoclassical hall by Lime Street",
+          "category": "Historic Building",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 53.40866,
+          "lng": -2.98016
+        },
+        {
+          "id": "cavern-club",
+          "name": "The Cavern Club",
+          "subtitle": "Where the Beatles played",
+          "category": "Famous Bar",
+          "type": "nightlife",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1761902695213-c1071f8a2ba3?auto=format&fit=crop&w=800&q=80",
+          "lat": 53.40627,
+          "lng": -2.9879
+        },
+        {
+          "id": "anfield",
+          "name": "Anfield",
+          "subtitle": "Home of Liverpool FC",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1636959961919-985cbee8d6d9?auto=format&fit=crop&w=800&q=80",
+          "lat": 53.4309,
+          "lng": -2.96097
+        },
+        {
+          "id": "baltic-market",
+          "name": "Baltic Market",
+          "subtitle": "Street food in an old warehouse",
+          "category": "Food Hall",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 53.39316,
+          "lng": -2.97794
+        }
+      ]
+    },
+    "oxford": {
+      "id": "oxford",
+      "name": "Oxford",
+      "country": "United Kingdom",
+      "flag": "🇬🇧",
+      "lat": 51.752,
+      "lng": -1.2577,
+      "station": "Oxford station",
+      "airport": "LHR",
+      "accent": "#1e3a8a",
+      "tz": "Europe/London",
+      "lang": "British English",
+      "phrases": [
+        [
+          "Thank you",
+          "Cheers"
+        ],
+        [
+          "Line up",
+          "Queue"
+        ],
+        [
+          "Subway",
+          "The Tube"
+        ]
+      ],
+      "money": "Pound (£)",
+      "plugs": "Type G",
+      "sos": "999 or 112",
+      "code": "OXF",
+      "spots": [
+        {
+          "id": "radcliffe-camera",
+          "name": "Radcliffe Camera",
+          "subtitle": "Domed library at the centre of Oxford",
+          "category": "Library",
+          "type": "sight",
+          "points": 150,
+          "image": "https://images.unsplash.com/photo-1603163100019-9594158f39de?auto=format&fit=crop&w=800&q=80",
+          "lat": 51.75345,
+          "lng": -1.25399
+        },
+        {
+          "id": "christ-church-oxford",
+          "name": "Christ Church",
+          "subtitle": "College and cathedral with Tom Tower",
+          "category": "College",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1582542021865-bde52fd7c3cf?auto=format&fit=crop&w=800&q=80",
+          "lat": 51.75043,
+          "lng": -1.25542
+        },
+        {
+          "id": "bridge-of-sighs-oxford",
+          "name": "Bridge of Sighs",
+          "subtitle": "Hertford College's skyway",
+          "category": "Bridge",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1547546494-07e9b31ad9bd?auto=format&fit=crop&w=800&q=80",
+          "lat": 51.7543,
+          "lng": -1.2536
+        },
+        {
+          "id": "ashmolean-museum",
+          "name": "Ashmolean Museum",
+          "subtitle": "Art and archaeology, free entry",
+          "category": "Museum",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1779819710352-2ecda09367ab?auto=format&fit=crop&w=800&q=80",
+          "lat": 51.7555,
+          "lng": -1.26026
+        },
+        {
+          "id": "magdalen-bridge",
+          "name": "Magdalen Bridge",
+          "subtitle": "Where punts set off on the Cherwell",
+          "category": "Bridge",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1601926806490-2a50ef749dff?auto=format&fit=crop&w=800&q=80",
+          "lat": 51.75087,
+          "lng": -1.24564
+        },
+        {
+          "id": "covered-market-oxford",
+          "name": "Covered Market",
+          "subtitle": "Market of cafés and food stalls",
+          "category": "Food Market",
+          "type": "food",
+          "points": 50,
+          "image": "https://images.unsplash.com/photo-1683348900440-269d4c5fd87a?auto=format&fit=crop&w=800&q=80",
+          "lat": 51.75273,
+          "lng": -1.25672
+        },
+        {
+          "id": "turf-tavern",
+          "name": "The Turf Tavern",
+          "subtitle": "Old pub hidden down an alley",
+          "category": "Famous Bar",
+          "type": "nightlife",
+          "points": 75,
+          "image": "",
+          "lat": 51.75469,
+          "lng": -1.25286
+        }
+      ]
+    },
+    "munich": {
+      "id": "munich",
+      "name": "Munich",
+      "country": "Germany",
+      "flag": "🇩🇪",
+      "lat": 48.1351,
+      "lng": 11.582,
+      "station": "München Hauptbahnhof",
+      "airport": "MUC",
+      "accent": "#0f4c81",
+      "tz": "Europe/Berlin",
+      "lang": "German",
+      "phrases": [
+        [
+          "Hello",
+          "Hallo"
+        ],
+        [
+          "Thank you",
+          "Danke"
+        ],
+        [
+          "Excuse me",
+          "Entschuldigung"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C and F",
+      "sos": "112",
+      "code": "MUC",
+      "spots": [
+        {
+          "id": "marienplatz",
+          "name": "Marienplatz",
+          "subtitle": "Main square with the Glockenspiel",
+          "category": "Square",
+          "type": "sight",
+          "points": 150,
+          "image": "https://images.unsplash.com/photo-1649609765902-254a227dc960?auto=format&fit=crop&w=800&q=80",
+          "lat": 48.13728,
+          "lng": 11.576
+        },
+        {
+          "id": "frauenkirche",
+          "name": "Frauenkirche",
+          "subtitle": "Cathedral with twin onion domes",
+          "category": "Cathedral",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1544267822-2d9ac57fc38b?auto=format&fit=crop&w=800&q=80",
+          "lat": 48.13858,
+          "lng": 11.57359
+        },
+        {
+          "id": "english-garden",
+          "name": "English Garden",
+          "subtitle": "Huge park with river surfers",
+          "category": "Park",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1609237756216-2d5448d96807?auto=format&fit=crop&w=800&q=80",
+          "lat": 48.14988,
+          "lng": 11.59092
+        },
+        {
+          "id": "bmw-welt",
+          "name": "BMW Welt",
+          "subtitle": "BMW showroom and museum",
+          "category": "Museum",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1652126557548-d629026cf994?auto=format&fit=crop&w=800&q=80",
+          "lat": 48.17722,
+          "lng": 11.55638
+        },
+        {
+          "id": "nymphenburg-palace",
+          "name": "Nymphenburg Palace",
+          "subtitle": "Baroque palace and gardens",
+          "category": "Palace",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 48.15833,
+          "lng": 11.50329
+        },
+        {
+          "id": "allianz-arena",
+          "name": "Allianz Arena",
+          "subtitle": "Home of Bayern Munich",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1573559055341-51c1ced2b864?auto=format&fit=crop&w=800&q=80",
+          "lat": 48.21879,
+          "lng": 11.62363
+        },
+        {
+          "id": "viktualienmarkt",
+          "name": "Viktualienmarkt",
+          "subtitle": "Daily food market with a beer garden",
+          "category": "Food Market",
+          "type": "food",
+          "points": 75,
+          "image": "",
+          "lat": 48.13552,
+          "lng": 11.57618
+        },
+        {
+          "id": "hofbrauhaus",
+          "name": "Hofbräuhaus",
+          "subtitle": "Famous beer hall since 1589",
+          "category": "Beer Hall",
+          "type": "nightlife",
+          "points": 100,
+          "image": "",
+          "lat": 48.1376,
+          "lng": 11.5799
+        }
+      ]
+    },
+    "hamburg": {
+      "id": "hamburg",
+      "name": "Hamburg",
+      "country": "Germany",
+      "flag": "🇩🇪",
+      "lat": 53.5511,
+      "lng": 9.9937,
+      "station": "Hamburg Hauptbahnhof",
+      "airport": "HAM",
+      "accent": "#134e4a",
+      "tz": "Europe/Berlin",
+      "lang": "German",
+      "phrases": [
+        [
+          "Hello",
+          "Hallo"
+        ],
+        [
+          "Thank you",
+          "Danke"
+        ],
+        [
+          "Excuse me",
+          "Entschuldigung"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C and F",
+      "sos": "112",
+      "code": "HAM",
+      "spots": [
+        {
+          "id": "elbphilharmonie",
+          "name": "Elbphilharmonie",
+          "subtitle": "Concert hall with a free public plaza",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 150,
+          "image": "https://images.unsplash.com/photo-1553547274-0df401ae03c9?auto=format&fit=crop&w=800&q=80",
+          "lat": 53.54129,
+          "lng": 9.98421
+        },
+        {
+          "id": "speicherstadt",
+          "name": "Speicherstadt",
+          "subtitle": "Red-brick warehouse district",
+          "category": "Historic District",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1473615695634-d284ec918736?auto=format&fit=crop&w=800&q=80",
+          "lat": 53.5439,
+          "lng": 9.9898
+        },
+        {
+          "id": "hamburg-rathaus",
+          "name": "Hamburg Town Hall",
+          "subtitle": "Neo-Renaissance city hall",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1560274927-01bf55f1810c?auto=format&fit=crop&w=800&q=80",
+          "lat": 53.5503,
+          "lng": 9.9925
+        },
+        {
+          "id": "miniatur-wunderland",
+          "name": "Miniatur Wunderland",
+          "subtitle": "World's largest model railway",
+          "category": "Museum",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 53.54382,
+          "lng": 9.98894
+        },
+        {
+          "id": "st-michaels-hamburg",
+          "name": "St. Michael's Church",
+          "subtitle": "Church tower with harbour views",
+          "category": "Church",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 53.54843,
+          "lng": 9.97889
+        },
+        {
+          "id": "reeperbahn",
+          "name": "Reeperbahn",
+          "subtitle": "Hamburg's famous nightlife mile",
+          "category": "Nightlife District",
+          "type": "nightlife",
+          "points": 75,
+          "image": "",
+          "lat": 53.54964,
+          "lng": 9.95745
+        },
+        {
+          "id": "fischmarkt",
+          "name": "Fischmarkt",
+          "subtitle": "Sunday-morning harbour market",
+          "category": "Market",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 53.54447,
+          "lng": 9.93836
+        },
+        {
+          "id": "volksparkstadion",
+          "name": "Volksparkstadion",
+          "subtitle": "Home of Hamburger SV",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 53.58715,
+          "lng": 9.89871
+        }
+      ]
+    },
+    "cologne": {
+      "id": "cologne",
+      "name": "Cologne",
+      "country": "Germany",
+      "flag": "🇩🇪",
+      "lat": 50.9375,
+      "lng": 6.9603,
+      "station": "Köln Hauptbahnhof",
+      "airport": "CGN",
+      "accent": "#6b21a8",
+      "tz": "Europe/Berlin",
+      "lang": "German",
+      "phrases": [
+        [
+          "Hello",
+          "Hallo"
+        ],
+        [
+          "Thank you",
+          "Danke"
+        ],
+        [
+          "Excuse me",
+          "Entschuldigung"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C and F",
+      "sos": "112",
+      "code": "CGN",
+      "spots": [
+        {
+          "id": "cologne-cathedral",
+          "name": "Cologne Cathedral",
+          "subtitle": "Gothic cathedral with twin spires",
+          "category": "Cathedral",
+          "type": "sight",
+          "points": 150,
+          "image": "https://images.unsplash.com/photo-1758793883091-5927f189b53e?auto=format&fit=crop&w=800&q=80",
+          "lat": 50.9413,
+          "lng": 6.95814
+        },
+        {
+          "id": "hohenzollern-bridge",
+          "name": "Hohenzollern Bridge",
+          "subtitle": "Rhine bridge covered in love locks",
+          "category": "Bridge",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1742507807398-84bbcd76ce3e?auto=format&fit=crop&w=800&q=80",
+          "lat": 50.94144,
+          "lng": 6.9657
+        },
+        {
+          "id": "museum-ludwig",
+          "name": "Museum Ludwig",
+          "subtitle": "Modern art next to the cathedral",
+          "category": "Museum",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1635172564950-3b095f2b5314?auto=format&fit=crop&w=800&q=80",
+          "lat": 50.94083,
+          "lng": 6.96002
+        },
+        {
+          "id": "chocolate-museum",
+          "name": "Chocolate Museum",
+          "subtitle": "Chocolate history with a tasting fountain",
+          "category": "Museum",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 50.93198,
+          "lng": 6.96444
+        },
+        {
+          "id": "fruh-am-dom",
+          "name": "Früh am Dom",
+          "subtitle": "Classic Kölsch brewery tavern",
+          "category": "Beer Hall",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 50.93977,
+          "lng": 6.95696
+        },
+        {
+          "id": "zulpicher-strasse",
+          "name": "Zülpicher Straße",
+          "subtitle": "Student bar street",
+          "category": "Nightlife",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 50.92866,
+          "lng": 6.93643
+        },
+        {
+          "id": "rheinenergiestadion",
+          "name": "RheinEnergieStadion",
+          "subtitle": "Home of 1. FC Köln",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 50.93351,
+          "lng": 6.87512
+        }
+      ]
+    },
+    "frankfurt": {
+      "id": "frankfurt",
+      "name": "Frankfurt",
+      "country": "Germany",
+      "flag": "🇩🇪",
+      "lat": 50.1109,
+      "lng": 8.6821,
+      "station": "Frankfurt (Main) Hauptbahnhof",
+      "airport": "FRA",
+      "accent": "#14532d",
+      "tz": "Europe/Berlin",
+      "lang": "German",
+      "phrases": [
+        [
+          "Hello",
+          "Hallo"
+        ],
+        [
+          "Thank you",
+          "Danke"
+        ],
+        [
+          "Excuse me",
+          "Entschuldigung"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C and F",
+      "sos": "112",
+      "code": "FRA",
+      "spots": [
+        {
+          "id": "romerberg",
+          "name": "Römerberg",
+          "subtitle": "Old town square with timber houses",
+          "category": "Historic Square",
+          "type": "sight",
+          "points": 150,
+          "image": "https://images.unsplash.com/photo-1638648153951-d64fdb07b0d3?auto=format&fit=crop&w=800&q=80",
+          "lat": 50.11021,
+          "lng": 8.68217
+        },
+        {
+          "id": "frankfurt-cathedral",
+          "name": "Frankfurt Cathedral",
+          "subtitle": "Where emperors were crowned",
+          "category": "Cathedral",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1751837789045-06ae6e5372ae?auto=format&fit=crop&w=800&q=80",
+          "lat": 50.11067,
+          "lng": 8.68534
+        },
+        {
+          "id": "eiserner-steg",
+          "name": "Eiserner Steg",
+          "subtitle": "Iron footbridge with skyline views",
+          "category": "Bridge",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1605186620429-1ece911f171c?auto=format&fit=crop&w=800&q=80",
+          "lat": 50.10883,
+          "lng": 8.68187
+        },
+        {
+          "id": "main-tower",
+          "name": "Main Tower",
+          "subtitle": "Skyscraper with an open-air deck",
+          "category": "Viewpoint",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 50.11254,
+          "lng": 8.6722
+        },
+        {
+          "id": "stadel-museum",
+          "name": "Städel Museum",
+          "subtitle": "Seven centuries of European art",
+          "category": "Museum",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 50.10329,
+          "lng": 8.67386
+        },
+        {
+          "id": "kleinmarkthalle",
+          "name": "Kleinmarkthalle",
+          "subtitle": "Indoor food market",
+          "category": "Food Market",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 50.11272,
+          "lng": 8.68304
+        },
+        {
+          "id": "alt-sachsenhausen",
+          "name": "Alt-Sachsenhausen",
+          "subtitle": "Apple-wine taverns and bars",
+          "category": "Nightlife District",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 50.10571,
+          "lng": 8.69095
+        },
+        {
+          "id": "deutsche-bank-park",
+          "name": "Deutsche Bank Park",
+          "subtitle": "Home of Eintracht Frankfurt",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 50.06861,
+          "lng": 8.64542
         }
       ]
     }

@@ -13,7 +13,7 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no backend.
 
 - `index.html` – shell: tab bar (Home, Explore, Travel, Passport), bottom sheet, toast
 - `app.js` – everything else: hash router, views, sheets, visits, journal, backup
-- `data.js` – `window.WQ_DATA`: 28 countries (every EU member plus the UK), 30 cities, 196 places
+- `data.js` – `window.WQ_DATA`: 28 countries (every EU member plus the UK), 46 cities, 316 places
   (coords, points, photo, `type`: sight / nightlife / sports / food).
   Each city also has `code`, `accent`, `tz`, `lang`, `phrases`, `money`, `plugs`, `sos`.
 - `styles.css` – all styling; design tokens at the top of the file
@@ -118,9 +118,12 @@ http://localhost:8000. Location checks need HTTPS or localhost.
 
 ## Known gaps / ideas
 
-- 30 cities, one per EU country plus the originals. Next: more cities in existing countries
-  (Milan, Venice, Naples, Seville, Valencia, Granada, Munich, Hamburg, Edinburgh, Manchester,
-  Nice, Lyon, Porto, Rotterdam…) and nightlife/sports/food places for the original 12 cities.
+- 46 cities: one per EU country, plus Spain (Seville, Valencia, Granada, Salamanca), France
+  (Nice, Lyon, Marseille, Bordeaux), UK (Edinburgh, Manchester, Liverpool, Oxford) and Germany
+  (Munich, Hamburg, Cologne, Frankfurt). Cities without their own airport (Salamanca, Oxford)
+  use the nearest big one in `airport` (MAD, LHR) and their own 3-letter `code`. Next: Italy
+  (Milan, Venice, Naples), Portugal (Porto), Netherlands (Rotterdam)… and nightlife/sports/food
+  places for the original 12 cities.
   Adding a city means a new entry in `data.js` (airport code, checked coords and photos, `type`
   on every place) and adding it to its country's `cities` list. Bulgaria uses the euro (2026).
 - The Stride running-club CRM is a separate project still in Antigravity's folder
