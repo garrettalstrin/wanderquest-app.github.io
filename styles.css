@@ -1310,3 +1310,24 @@ main:has(> .v2) { max-width: none; }
 }
 @media (min-width: 1100px) { .ways { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 .pc-from .pc-change { align-self: flex-start; }
+
+/* Travel: suggested trip + "which city on your list is cheapest?" */
+.t-suggest { margin: 12px var(--edge) 0; padding: 12px 16px; border-radius: 16px; background: var(--route-soft); color: var(--ink); font-size: 1rem; }
+.t-suggest b { display: block; color: var(--route); font-size: 0.875rem; }
+.t-lead { color: var(--slate); margin: -4px 0 12px; font-size: 1rem; }
+.t-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.t-list li { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 18px; padding: 8px; padding-right: 10px; }
+.t-row { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; min-height: 60px; }
+.t-row-img { flex: none; width: 64px; height: 64px; border-radius: 14px; overflow: hidden; background: var(--acc); }
+.t-row-img img { width: 100%; height: 100%; object-fit: cover; }
+.t-row-t { display: flex; flex-direction: column; min-width: 0; }
+.t-row-t b { font-size: 1.125rem; font-weight: 750; }
+.t-row-t small { font-size: 0.9375rem; color: var(--slate); }
+.t-price { flex: none; min-height: 48px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 700; font-size: 0.9375rem; text-decoration: none; }
+.t-price:focus-visible, .t-row:focus-visible, .t-every:focus-visible, .t-empty:focus-visible { outline: 3px solid var(--route); outline-offset: 2px; }
+.t-every { position: relative; display: flex; flex-direction: column; gap: 2px; margin-top: 10px; padding: 16px 52px 16px 18px; border-radius: 18px; background: var(--ink); color: #fff; text-decoration: none; }
+.t-every b { font-size: 1.0625rem; }
+.t-every span { font-size: 0.9375rem; opacity: .85; }
+.t-every svg { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.t-empty { display: flex; flex-direction: column; gap: 4px; margin-top: 18px; padding: 16px 18px; border-radius: 18px; background: #fff; border: 2px dashed var(--line); color: var(--ink); text-decoration: none; }
+.t-empty span { color: var(--slate); font-size: 0.9375rem; }

@@ -252,14 +252,16 @@
   function viewTravel(toId) {
     setTab("travel");
     const h = homeCity();
-    // Start filled in: from your last choice (or home) to the chosen, saved or closest city.
+    // Plain #/travel is the suggested trip: from your home city to the closest city on your list.
+    // (The app has no prices, so "closest" is what we can honestly rank by; the list below links
+    // out to compare real fares.) #/travel/<city> keeps the From you last chose.
+    if (!toId) state.travelFrom = "";
     let fromC = CITIES[state.travelFrom] || h || CITIES.paris;
-    const pickTo = () => {
-      const others = Object.values(CITIES).filter(x => x.id !== fromC.id);
-      return others.find(x => state.wishCities.includes(x.id))
-        || others.sort((x, y) => kmBetween(fromC, x) - kmBetween(fromC, y))[0];
-    };
+    const byKm = (a, list) => list.slice().sort((x, y) => kmBetween(a, x) - kmBetween(a, y));
+    const wish = state.wishCities.map(id => CITIES[id]).filter(c => c && c.id !== fromC.id);
+    const pickTo = () => byKm(fromC, wish)[0] || byKm(fromC, Object.values(CITIES).filter(x => x.id !== fromC.id))[0];
     let toC = CITIES[toId] && toId !== fromC.id ? CITIES[toId] : pickTo();
+    const suggested = !toId;
     document.title = `Getting to ${toC.name} · WanderQuest`;
     const swapIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>';
     const chev = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
@@ -291,9 +293,13 @@
             <span class="pc-km">${kmBetween(fromC, toC)} km</span>
           </div>
         </section>
+        ${suggested ? `<p class="t-suggest"><b>Suggested trip</b> ${wish.length
+          ? `${esc(toC.name)} is the closest city on your list to ${esc(fromC.name)}. Compare prices for your whole list below.`
+          : `${esc(toC.name)} is the closest city to ${esc(fromC.name)}. Heart cities in Explore and the closest one on your list shows up here instead.`}</p>` : ""}
         <div class="t-wrap3">
           <label class="t-date"><span>Travel date <small>(optional)</small></span>
             <input type="date" id="t-date" value="${travelDate}" min="${isoDay(0)}"></label>
+          <div id="t-list"></div>
           <div id="t-results"></div>
         </div>
         <section class="row">
@@ -324,7 +330,37 @@
           </a>`).join("")}</div>
         <p class="t-tip"><b>Not ready to book?</b> Google Flights and Skyscanner can email you when this trip's price changes.</p>`;
     };
-    dateIn.onchange = () => { travelDate = dateIn.value; paint(); };
+    // "Which city on your list is cheapest?" – real fares live on the booking sites, so each row
+    // links to a Google Flights search from home, and one button opens Skyscanner's Everywhere
+    // search from the home airport (destinations sorted cheapest first).
+    const base = h || fromC;
+    const listOut = $("#t-list");
+    const paintList = () => {
+      const mine = byKm(base, state.wishCities.map(id => CITIES[id]).filter(c => c && c.id !== base.id));
+      if (!mine.length) {
+        listOut.innerHTML = `<a class="t-empty" href="#/explore"><b>Build your list</b><span>Tap the heart on cities in Explore. They'll show up here so you can compare prices from ${esc(base.name)}.</span></a>`;
+        return;
+      }
+      listOut.innerHTML = `
+        <h2 class="t-h">Which city on your list is cheapest?</h2>
+        <p class="t-lead">Prices change every day, so check them on the booking sites. From ${esc(base.name)}:</p>
+        <ul class="t-list">${mine.map(c => `
+          <li style="--acc:${c.accent}">
+            <a class="t-row" href="#/travel/${c.id}">
+              <span class="t-row-img"><img src="${esc(cityPhoto(c))}" alt="" loading="lazy"></span>
+              <span class="t-row-t"><b>${esc(c.name)}</b><small>${kmBetween(base, c)} km${c.id === toC.id ? " · showing now" : ""}</small></span>
+            </a>
+            <a class="t-price" href="${travelLinks(base, c, dateIn.value)[0].href}" target="_blank" rel="noopener">Check price<span class="visually-hidden"> from ${esc(base.name)} to ${esc(c.name)} on Google Flights (opens in a new tab)</span></a>
+          </li>`).join("")}
+        </ul>
+        <a class="t-every" href="https://www.skyscanner.net/transport/flights-from/${base.airport.toLowerCase()}/" target="_blank" rel="noopener">
+          <b>See the cheapest flights from ${esc(base.name)}</b>
+          <span>Skyscanner lists every destination, cheapest first</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>`;
+    };
+    paintList();
+    dateIn.onchange = () => { travelDate = dateIn.value; paint(); paintList(); };
     $("#t-from").onchange = e => { if (!e.target.value) return; state.travelFrom = e.target.value; save(); go(`#/travel/${toC.id === e.target.value ? "" : toC.id}`); };
     $("#t-to").onchange = e => { if (e.target.value) go(`#/travel/${e.target.value}`); };
     $("#t-swap").onclick = () => { state.travelFrom = toC.id; save(); go(`#/travel/${fromC.id}`); };

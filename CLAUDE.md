@@ -52,8 +52,13 @@ photo "rails" that scroll across the screen.
   There is no separate Plan page; saving happens on photos.
 - Travel ("postcards", Dec 2026; replaced the boarding pass): title + two city photos side by
   side (From left, To right) with name, station and a "Change" pill (a native select laid over
-  it), a round swap button and the km between them on the seam. Starts filled in: from your last
-  choice or home city, to a saved or the closest city. Then optional date, "Ways to get to X"
+  it), a round swap button and the km between them on the seam. Plain `#/travel` is the
+  suggested trip: from the home city to the closest city on the wishlist (`wishCities`), with a
+  "Suggested trip" note (no wishlist: closest city overall). `#/travel/<city>` keeps the From you
+  last chose. The app has no prices, so "cheapest" is answered by linking out: "Which city on your
+  list is cheapest?" lists wishlist cities from home (by km) with a "Check price" link each (Google
+  Flights search) and a Skyscanner "Everywhere" link from the home airport
+  (`/transport/flights-from/<iata>/`, cheapest destinations first). Then optional date, "Ways to get to X"
   tiles (one per booking site, labelled by mode: flights, trains and buses, trains, every way),
   the price-alert tip, and a "More trips from X" rail.
 - No empty sections: Home with nothing saved shows "Start your list" (home city landmarks with
