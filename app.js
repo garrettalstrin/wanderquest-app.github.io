@@ -22,6 +22,7 @@
     s = s || {};
     const profile = s.profile ? Object.assign({}, s.profile) : null;
     if (profile) delete profile.pass; // old on-device password hash: accounts now live in Supabase
+    if (profile) { profile.first = String(profile.first || ""); profile.last = String(profile.last || ""); } // edited or partial data
     return { plan: s.plan || [], visits: s.visits || {}, memories: s.memories || [], travelFrom: s.travelFrom || "", profile, wishCities: s.wishCities || [], visitedCountries: s.visitedCountries || [], todo: s.todo || {}, savedAt: s.savedAt || 0 };
   }
   function load() {
@@ -1108,7 +1109,7 @@
     setTab("home");
     const c = CITIES[p.city];
     document.title = `${c.name} · WanderQuest`;
-    const initials = ((p.first[0] || "") + (p.last[0] || "")).toUpperCase();
+    const initials = (((p.first || "")[0] || "") + ((p.last || "")[0] || "")).toUpperCase();
     const when = p.mode === "study" ? "Studying abroad"
       : (p.tripFrom ? shortDay(p.tripFrom) + (p.tripTo ? " – " + shortDay(p.tripTo) : "") : "Traveling");
     const saved = state.plan.map(id => SPOTS[id]).filter(Boolean);
