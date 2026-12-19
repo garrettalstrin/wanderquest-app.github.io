@@ -266,7 +266,7 @@
     lastArrivalCheck = Date.now();
     const here = await hereNow();
     if (!here) { if (ask) toast("Location isn't available. Check that it's allowed for this site."); return; }
-    const c = cityAt(here.lat, here.lng);
+    const c = notePosition(here) || cityAt(here.lat, here.lng);
     if (!c) { if (ask) { toast("You're not in a WanderQuest city right now. Your next stamp will unlock when you arrive in one."); rerender(); } return; }
     if (stampedCities().has(c.id)) { if (ask) { toast(`You're in ${c.name}. Its stamp is already in your passport.`); rerender(); } return; }
     state.stamps[c.id] = { ts: Date.now(), how: "arrived" };
@@ -285,7 +285,7 @@
         <p class="done-progress">Tap “I'm here” at its ${c.spots.length} places to move your ring toward ${esc((tierFor(provenPlaces().size).next || TIERS[4]).name)}.</p>
       </div>
       <div class="stack" style="margin-top:20px">
-        <a class="btn primary block" href="#/city/${c.id}">Explore ${esc(c.name)}</a>
+        <a class="btn primary block" href="#/home">Explore ${esc(c.name)}</a>
         <a class="btn line block" href="#/journal">See your passport</a>
       </div>`;
     if (!sheet.hidden) { toast(`${c.name} stamp unlocked!`); return; }
@@ -1208,7 +1208,33 @@
   }
 
   /* ---------- Home ---------- */
-  /* ---------------- My city (kept as its own tab; its sections are also shown on the Passport) ---------------- */
+  /* ---------------- My city: the city you're in right now ----------------
+     Follows the phone's location (once allowed): in a WanderQuest city it shows that city; otherwise
+     your home city. You can also pick a city by hand ("Change"). Kept on this device only
+     (localStorage "wanderquest.here"), not synced: it's about where this phone is. */
+  const HERE_KEY = "wanderquest.here", HERE_FRESH_MS = 3 * 86400000, POS_FRESH_MS = 5 * 60000;
+  let lastPos = null; // { lat, lng, ts } from the last location check
+  const readHere = () => { try { return JSON.parse(localStorage.getItem(HERE_KEY)) || null; } catch (e) { return null; } };
+  const writeHere = v => { try { localStorage.setItem(HERE_KEY, JSON.stringify(v)); } catch (e) {} };
+  function notePosition(pos) {
+    lastPos = Object.assign({ ts: Date.now() }, pos);
+    const c = cityAt(pos.lat, pos.lng);
+    const prev = readHere();
+    // a city chosen by hand stays until the phone shows you somewhere else
+    if (prev && prev.how === "chosen" && Date.now() - prev.ts < HERE_FRESH_MS && (!c || c.id === prev.cityId)) return c;
+    writeHere(c ? { cityId: c.id, how: "gps", ts: Date.now() } : { cityId: null, how: "away", ts: Date.now() });
+    return c;
+  }
+  function currentCity() {
+    const home = homeCity(), h = readHere();
+    if (h && Date.now() - h.ts < HERE_FRESH_MS) {
+      if (h.cityId && CITIES[h.cityId]) return { c: CITIES[h.cityId], how: h.how };
+      if (h.how === "away") return { c: home, how: "away" };
+    }
+    return { c: home, how: "home" };
+  }
+  const fmtM = m => m < 950 ? `${Math.max(50, Math.round(m / 50) * 50)} m` : `${(m / 1000).toFixed(m < 9500 ? 1 : 0)} km`;
+
   function viewHome() {
     const p = state.profile;
     if (!p) return go("#/welcome");
@@ -1217,36 +1243,96 @@
       return go("#/welcome/edit");
     }
     setTab("home");
-    const c = CITIES[p.city];
+    const home = CITIES[p.city];
+    const cur = currentCity(), c = cur.c || home, away = c.id !== home.id;
     document.title = `${c.name} · WanderQuest`;
     const initials = (((p.first || "")[0] || "") + ((p.last || "")[0] || "")).toUpperCase();
     const when = p.mode === "study" ? "Studying abroad"
       : (p.tripFrom ? shortDay(p.tripFrom) + (p.tripTo ? " – " + shortDay(p.tripTo) : "") : "Traveling");
     const seenHere = c.spots.filter(s => state.visits[s.id]).length;
     const hs = homeSections(c);
+    // Near you: this city's places, closest first when we know where you are in it.
+    const posHere = lastPos && Date.now() - lastPos.ts < POS_FRESH_MS && cityAt(lastPos.lat, lastPos.lng) === c ? lastPos : null;
+    const places = c.spots.map(s => ({ s, d: posHere ? distanceM(posHere.lat, posHere.lng, s.lat, s.lng) : null }))
+      .sort((a, b) => (a.d != null && b.d != null ? a.d - b.d : 0) || (!!state.visits[a.s.id] - !!state.visits[b.s.id]));
+    const how = { gps: "From your location", chosen: "You chose this city", home: "Your home city", away: "You're not in a WanderQuest city, so this is home" }[cur.how];
+    const opts = `<option value="">Follow my location</option>` + CITY_LIST.slice().sort((a, b) => a.name.localeCompare(b.name))
+      .map(x => `<option value="${x.id}"${cur.how === "chosen" && x.id === c.id ? " selected" : ""}>${esc(x.name)}, ${esc(x.country)}</option>`).join("");
+
     main.innerHTML = `
       <div class="v2" style="--acc:${c.accent}">
         <header class="hero">
           <img class="hero-img" src="${esc(bigPhoto(cityPhoto(c)))}" alt="">
           <button class="hero-me" id="open-settings" aria-label="Your account and settings">${esc(initials)}</button>
           <div class="hero-text">
-            <p class="hero-kicker">Hi ${esc(p.first)}</p>
+            <p class="hero-kicker">${away ? "You're in" : `Hi ${esc(p.first)}`}</p>
             <h1>${esc(c.name)}</h1>
-            <p class="hero-sub">${esc(c.country)} · ${esc(when)}</p>
+            <p class="hero-sub">${away ? `${esc(c.country)} · ${kmBetween(home, c).toLocaleString()} km from ${esc(home.name)}` : `${esc(c.country)} · ${esc(when)}`}</p>
             <div class="hero-progress" aria-label="${seenHere} of ${c.spots.length} places in ${esc(c.name)} visited">
               <span class="hp-bar"><i style="width:${Math.round(seenHere / c.spots.length * 100)}%"></i></span>
               <span>${seenHere} of ${c.spots.length} places visited</span>
             </div>
+            <div class="here-pill">
+              ${ICON.pin}<span>${esc(how)}</span>
+              <label class="here-change">Change<select id="here-pick" aria-label="Choose the city you're in">${opts}</select></label>
+            </div>
           </div>
         </header>
+        <div id="follow-slot"></div>
         ${hs.nextUp}
-        ${hs.startList}
-        ${hs.wishlist}
-        ${hs.saved}
-        ${hs.goodToKnow}
+        <section class="row">
+          <div class="row-h"><h2>${posHere ? "Near you" : `Places in ${esc(c.name)}`}</h2><a href="#/city/${c.id}">See all</a></div>
+          <div class="rail">${places.map(({ s, d }) => {
+            const v = state.visits[s.id];
+            return `
+            <div class="lm lm-rail" style="--acc:${c.accent}">
+              <button class="lm-open" data-spot="${s.id}">
+                ${spotImg(s)}
+                <span class="lm-tag${v ? " is-done" : ""}">${v ? "Visited" : d != null ? fmtM(d) + " away" : TYPES[s.type].one}</span>
+                <span class="lm-text"><b>${esc(s.name)}</b><small>${esc(s.subtitle)}</small></span>
+              </button>
+              ${saveBtn(s)}
+            </div>`; }).join("")}</div>
+        </section>
+        ${away ? `
+        <section class="row">
+          <a class="back-home" href="#/travel/${home.id}" data-from="${c.id}">
+            <span class="back-home-ic">${'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5L12 5l8 6.5V20h-5.5v-5h-5v5H4z"/></svg>'}</span>
+            <span><b>Getting back to ${esc(home.name)}</b><small>${kmBetween(home, c).toLocaleString()} km · trains, buses and flights</small></span>
+          </a>
+        </section>` : ""}
+        ${goodToKnow(c, away)}
         ${hs.whereNext}
       </div>`;
     $("#open-settings").onclick = openSettings;
+    $("#here-pick").onchange = e => {
+      const id = e.target.value;
+      if (id) writeHere({ cityId: id, how: "chosen", ts: Date.now() });
+      else { try { localStorage.removeItem(HERE_KEY); } catch (err) {} }
+      rerender();
+      if (!id) followLocation(true);
+    };
+    // Keep up with where you are: check now if location is allowed, else offer to turn it on.
+    geoPermission().then(st => {
+      const slot = $("#follow-slot"); if (!slot || !document.body.contains(slot)) return;
+      if (st === "granted") { if (!lastPos || Date.now() - lastPos.ts > POS_FRESH_MS) followLocation(false); return; }
+      if (st === "denied") return;
+      slot.innerHTML = `<button class="arrive-card" id="follow-on">
+          <span class="arrive-ic">${ICON.pin}</span>
+          <span><b>Let this page follow you</b><small>Allow your location and My city shows the city you're in, with the places nearest to you first.</small></span>
+        </button>`;
+      $("#follow-on").onclick = () => followLocation(true);
+    });
+  }
+  // Find where the phone is; redraw My city if the city (or the order of places) changed.
+  async function followLocation(ask) {
+    const before = currentCity().c, beforeAt = lastPos;
+    const pos = await hereNow();
+    if (!pos) { if (ask) toast("Couldn't find your location. Check that it's allowed for this site."); return; }
+    const c = notePosition(pos);
+    if (!/^#\/home/.test(location.hash)) return;
+    const now = currentCity().c;
+    if (ask || !before || now.id !== before.id || !beforeAt || c) { const y = window.scrollY; viewHome(); window.scrollTo(0, y); }
   }
 
   // The My city sections, shared by My city and the Passport.

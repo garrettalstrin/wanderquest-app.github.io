@@ -1628,3 +1628,18 @@ body.sheet-open .toast { bottom: auto; top: calc(16px + env(safe-area-inset-top)
 .pcover.has-home { isolation: isolate; }
 .pcover.has-home .pcover-photo { z-index: -1; }
 .pcover.has-home::before { background: linear-gradient(180deg, rgba(14,20,34,.7) 0%, rgba(14,20,34,.3) 26%, rgba(14,20,34,.35) 40%, rgba(14,20,34,.86) 62%, rgba(14,20,34,.97) 100%); }
+
+/* ---------- My city follows you (Dec 2026) ---------- */
+.here-pill { margin-top: 14px; display: inline-flex; align-items: center; gap: 8px; max-width: 100%; padding: 6px 6px 6px 12px; border-radius: 999px;
+  background: rgba(10,14,24,.45); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 0.9375rem; font-weight: 650; }
+.here-pill > svg { flex: none; width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2.2; }
+.here-pill > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.here-change { position: relative; flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px; background: #fff; color: var(--ink); font-weight: 800; cursor: pointer; }
+.here-change select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+.here-change:focus-within { outline: 3px solid #fff; outline-offset: 2px; }
+#follow-slot:not(:empty) { margin-top: 18px; }
+.back-home { margin: 0 var(--edge, 20px); display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 22px; background: #fff; color: var(--ink); text-decoration: none; }
+.back-home b { display: block; font-size: var(--step-1); font-weight: 800; }
+.back-home small { display: block; color: var(--slate); font-size: var(--step--1); }
+.back-home-ic { flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; }
+.back-home-ic svg { width: 24px; height: 24px; fill: #fff; }

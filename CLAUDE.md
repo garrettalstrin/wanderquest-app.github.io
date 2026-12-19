@@ -93,8 +93,19 @@ photo "rails" that scroll across the screen.
   city visited/stamped) with its unlocked city stamps (dated) and up to 2–3 faint locked ones →
   Your wishlist → Saved places (or Start your list) → Where next → Good to know → account reminder →
   Trip catalogs rail → Journal collage ("Photos" adds many, "Note").
-- **My city stays its own tab** (`viewHome()`, `#/home`): the owner has other plans for it, so don't
-  remove or merge it. Its sections come from `homeSections(city)`, shared with the Passport.
+- **My city stays its own tab** (`viewHome()`, `#/home`); don't remove or merge it. **It follows the
+  city you're in** (Dec 2026): `currentCity()` from `localStorage["wanderquest.here"]` (this device only,
+  not synced: `{ cityId, how: "gps" | "chosen" | "away", ts }`, valid 3 days). `notePosition()` sets it from
+  the phone's location (also during `checkArrival()`); `followLocation()` checks on opening once location
+  is allowed (else a "Let this page follow you" card). In another city the banner says "You're in X ·
+  N km from <home>"; elsewhere / no location → home ("You're not in a WanderQuest city, so this is
+  home"). The "Change" pill (a select over it) picks a city by hand or "Follow my location"; a chosen
+  city stays until the phone shows you somewhere else. Sections: Next up (saved, unvisited, in that
+  city) → Near you (the city's places by distance from you, "650 m away"; "Places in X" without a fresh
+  position) → "Getting back to <home>" (away only; opens Travel from there) → Good to know (with local
+  time when away) → Where next (from that city). Wishlist/saved places live on the Passport.
+  `homeSections(city)` is shared with the Passport (which always uses the home city). The "Welcome to
+  X!" arrival sheet's "Explore X" opens My city.
 - **No points in the app** (Dec 2026): exploration, not point-chasing. Nothing shows points; the data
   still has `points` on places and visits (unused). Progress is shown as places visited and tiers.
 - Favorites: `memory.fav`; the heart button is in the photo's sheet ("Add to favorites").
