@@ -1610,3 +1610,17 @@ body.sheet-open .toast { bottom: auto; top: calc(16px + env(safe-area-inset-top)
 .xmap .xtools a[aria-pressed="true"] { background: var(--ink); color: #fff; }
 @keyframes pulse-me { 50% { opacity: .3; } }
 @media (prefers-reduced-motion: reduce) { .xmap .xtools a.is-busy svg { animation: none; } }
+
+/* ---------- Passport banner with the home city behind it (My city folded in, Dec 2026) ---------- */
+.pcover.has-home { background: var(--ink); padding-top: calc(env(safe-area-inset-top, 0px) + 22px); gap: 12px; min-height: 520px; }
+.pcover-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pcover.has-home::before { content: ""; position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(180deg, rgba(14,20,34,.72) 0%, rgba(14,20,34,.25) 30%, rgba(14,20,34,.2) 42%, rgba(14,20,34,.82) 70%, rgba(14,20,34,.96) 100%); }
+.pcover.has-home > *:not(.pcover-photo) { position: relative; z-index: 1; }
+.pcover-home { margin-top: auto; padding-top: 70px; }
+.pcover-home h2 { font-size: clamp(2.9rem, 13vw, 4.4rem); font-weight: 800; letter-spacing: -0.05em; line-height: .92; text-shadow: 0 2px 18px rgba(0,0,0,.3); overflow-wrap: anywhere; }
+.pcover-home p { font-weight: 650; margin-top: 6px; opacity: .95; }
+.pcover-home .hero-progress { margin-top: 10px; }
+.pcover.has-home .pcover-stats div { background: rgba(255,255,255,.14); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.pcover.has-home .tier-line span { color: #dfe5ef; }
+@media (min-width: 900px) { .pcover.has-home { min-height: 600px; } }

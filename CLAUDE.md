@@ -80,16 +80,23 @@ photo "rails" that scroll across the screen.
 - "I'm here": a verified visit (GPS within 300 m) is saved the moment the check passes
   (`recordVisit()`), then the stamp sheet shows "N of M places visited" and offers "Add a photo
   or note" (opens the journal editor for that visit). Too far / no location: "Try location again"
-  or "Log visit without points" (saved, no points).
-- Passport (the opening page, Dec 2026): dark cover with the initials inside a **tier ring**
-  (`tierRing()`; tapping it opens Settings), the tier line ("Silver traveler · 12 places visited ·
-  13 more to Gold"), stats (stamps, countries, points), "Share my passport" → **Favorites**: photos
+  or "Log it without my location" (saved, not verified).
+- Passport (the opening page, Dec 2026): banner with the **home city's photo behind it** (city name,
+  "Spain · Studying abroad", "N of M places in X visited" bar, like My city) over a dark gradient, the
+  initials inside a **tier ring** (`tierRing()`; tapping it opens Settings), the tier line ("Silver
+  traveler · 12 places visited · 13 more to Gold"), stats (stamps, countries, places), "Share my
+  passport" → Next up → **Favorites**: photos
   you've hearted drift slowly across the screen (CSS belt animation, pauses on hover/focus; with
   reduced motion it's a still, swipeable row); fewer than 4 favorites are topped up with your latest
   photos; none at all → an "Add photos" card → the arrival-stamps card ("Unlock stamps when you
   arrive", until location is allowed) → **Countries and stamps**: every visited country (ticked, or a
   city visited/stamped) with its unlocked city stamps (dated) and up to 2–3 faint locked ones →
-  account reminder → Trip catalogs rail → Journal collage ("Photos" adds many, "Note").
+  Your wishlist → Saved places (or Start your list) → Where next → Good to know → account reminder →
+  Trip catalogs rail → Journal collage ("Photos" adds many, "Note").
+- **My city stays its own tab** (`viewHome()`, `#/home`): the owner has other plans for it, so don't
+  remove or merge it. Its sections come from `homeSections(city)`, shared with the Passport.
+- **No points in the app** (Dec 2026): exploration, not point-chasing. Nothing shows points; the data
+  still has `points` on places and visits (unused). Progress is shown as places visited and tiers.
 - Favorites: `memory.fav`; the heart button is in the photo's sheet ("Add to favorites").
 - **Stamps** (`stampedCities()`): a city's stamp unlocks by being there, shown by the phone's
   location: arriving in the city (`checkArrival()` runs on start-up and when the app comes back on
