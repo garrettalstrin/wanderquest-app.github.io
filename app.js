@@ -16,7 +16,7 @@
   // memories: [{ id, ts, title, place, cityId, spotId, caption, photoId, verified }]
   // savedAt: when this copy last changed, used to decide which copy is newer when syncing.
   // stamps: { cityId: { ts, how: "arrived" } } – a city's stamp unlocks when the phone's location shows you've arrived.
-  const emptyState = () => ({ plan: [], visits: {}, memories: [], travelFrom: "", profile: null, wishCities: [], visitedCountries: [], visitedCities: [], stamps: {}, todo: {}, savedAt: 0 });
+  const emptyState = () => ({ plan: [], visits: {}, memories: [], travelFrom: "", profile: null, wishCities: [], visitedCountries: [], visitedCities: [], tickedAt: {}, stamps: {}, todo: {}, savedAt: 0 });
   let state = emptyState();
 
   function normalize(s) {
@@ -24,7 +24,7 @@
     const profile = s.profile ? Object.assign({}, s.profile) : null;
     if (profile) delete profile.pass; // old on-device password hash: accounts now live in Supabase
     if (profile) { profile.first = String(profile.first || ""); profile.last = String(profile.last || ""); } // edited or partial data
-    return { plan: s.plan || [], visits: s.visits || {}, memories: s.memories || [], travelFrom: s.travelFrom || "", profile, wishCities: s.wishCities || [], visitedCountries: s.visitedCountries || [], visitedCities: (s.visitedCities || []).filter(id => CITIES[id]), stamps: (s.stamps && typeof s.stamps === "object") ? s.stamps : {}, todo: s.todo || {}, savedAt: s.savedAt || 0 };
+    return { plan: s.plan || [], visits: s.visits || {}, memories: s.memories || [], travelFrom: s.travelFrom || "", profile, wishCities: s.wishCities || [], visitedCountries: s.visitedCountries || [], visitedCities: (s.visitedCities || []).filter(id => CITIES[id]), tickedAt: (s.tickedAt && typeof s.tickedAt === "object") ? s.tickedAt : {}, stamps: (s.stamps && typeof s.stamps === "object") ? s.stamps : {}, todo: s.todo || {}, savedAt: s.savedAt || 0 };
   }
   function load() {
     try {
@@ -199,6 +199,7 @@
     const c = CITIES[id]; if (!c) return false;
     const on = state.visitedCities.includes(id);
     state.visitedCities = on ? state.visitedCities.filter(x => x !== id) : [...state.visitedCities, id];
+    if (on) delete state.tickedAt[id]; else state.tickedAt[id] = Date.now();
     save();
     toast(on ? `${c.name} unticked` : `${c.name} ticked off`);
     if (typeof exploreRefresh === "function") exploreRefresh();
@@ -229,6 +230,28 @@
     Object.entries(state.visits).forEach(([id, v]) => { if (SPOTS[id] && v && v.verified) add(SPOTS[id].cityId, v.ts); });
     state.memories.forEach(m => { if (m.located === "gps" && m.cityId && m.lat != null) add(m.cityId, m.ts); });
     return out;
+  }
+  // Every city stamp in the passport: the proven ones above (dated), plus cities you've marked yourself:
+  // ticked "I've been to X", a place logged without location, or a photo or note there. Those show the
+  // country instead of a date (we don't know when you were there). → Map cityId → { ts, proved }
+  function allStamps() {
+    const out = new Map();
+    stampedCities().forEach((ts, cid) => out.set(cid, { ts, proved: true }));
+    const add = (cid, ts) => {
+      if (!CITIES[cid] || (out.has(cid) && out.get(cid).proved)) return;
+      const t = ts || state.savedAt || Date.now();
+      if (!out.has(cid) || t < out.get(cid).ts) out.set(cid, { ts: t, proved: false });
+    };
+    (state.visitedCities || []).forEach(cid => add(cid, (state.tickedAt || {})[cid]));
+    Object.entries(state.visits).forEach(([id, v]) => { if (SPOTS[id]) add(SPOTS[id].cityId, v && v.ts); });
+    state.memories.forEach(m => { if (m.cityId) add(m.cityId, m.ts); });
+    return out;
+  }
+  // Every place you've logged, with or without proof (the "places" count on the Passport).
+  function visitedPlaces() {
+    const set = new Set(Object.keys(state.visits).filter(id => SPOTS[id]));
+    state.memories.forEach(m => { if (m.spotId && SPOTS[m.spotId]) set.add(m.spotId); });
+    return set;
   }
   // Places you've been to with proof: a verified "I'm here" or a photo taken there (its stored location).
   function provenPlaces() {
@@ -2164,8 +2187,10 @@
     const seenHere = home.spots.filter(s => state.visits[s.id]).length;
     const when = p.mode === "study" ? "Studying abroad"
       : (p.tripFrom ? shortDay(p.tripFrom) + (p.tripTo ? " – " + shortDay(p.tripTo) : "") : "Traveling");
-    const stamped = stampedCities();
+    const stampInfo = allStamps();
+    const stamped = new Map([...stampInfo].map(([cid, v]) => [cid, v.ts]));
     const proven = provenPlaces();
+    const placesN = visitedPlaces().size;
     const tier = tierFor(proven.size);
     const beenCo = visitedCountries();
     const initials = (((p.first || "?")[0] || "") + ((p.last || "")[0] || "")).toUpperCase();
@@ -2201,10 +2226,10 @@
       .sort((a, b) => (Math.min(...a.got.map(id => stamped.get(id)), Infinity)) - (Math.min(...b.got.map(id => stamped.get(id)), Infinity)) || a.co.name.localeCompare(b.co.name));
     const stampDate = ts => new Date(ts).toLocaleDateString(undefined, { day: "2-digit", month: "short", year: "numeric" }).toUpperCase();
     // Condensed: one wrap of country chips, then one rail of unlocked stamps (newest first).
-    const allStamps = [...stamped.keys()].filter(id => CITIES[id]).sort((a, b) => stamped.get(b) - stamped.get(a));
+    const stampList = [...stamped.keys()].filter(id => CITIES[id]).sort((a, b) => stamped.get(b) - stamped.get(a));
     const countryList = countries.length ? `
         <div class="pc-chips">${countries.map(({ co, got }) => `<button class="pc-chip" data-country="${co.id}" aria-label="${esc(co.name)}: ${got.length} of ${co.cities.length} ${co.cities.length === 1 ? "stamp" : "stamps"}"><span aria-hidden="true">${co.flag}</span>${esc(co.name)}<small>${got.length}/${co.cities.length}</small></button>`).join("")}</div>
-        ${allStamps.length ? `<div class="pc-stamps">${allStamps.map(id => `<a class="stamp" href="#/city/${id}" aria-label="${esc(CITIES[id].name)} stamp, ${esc(stampDate(stamped.get(id)))}">${stampSVG(CITIES[id], true, { date: stampDate(stamped.get(id)) })}</a>`).join("")}</div>` : ""}`
+        ${stampList.length ? `<div class="pc-stamps">${stampList.map(id => { const pr = stampInfo.get(id).proved; return `<a class="stamp${pr ? "" : " is-added"}" href="#/city/${id}" aria-label="${esc(CITIES[id].name)} stamp, ${pr ? esc(stampDate(stamped.get(id))) : "added by you"}">${stampSVG(CITIES[id], true, pr ? { date: stampDate(stamped.get(id)) } : {})}</a>`; }).join("")}</div>` : ""}`
       : `<div class="rail">${goalCard(homeCity() || CITIES.paris)}</div>`;
 
     main.innerHTML = `
@@ -2226,12 +2251,12 @@
           </div>
           <div class="tier-line tier-${tier.cur.id}">
             <b>${tier.cur.id === "start" ? "No tier yet" : esc(tier.cur.name) + " traveler"}</b>
-            <span>${tier.n} ${tier.n === 1 ? "place" : "places"} visited${tier.next ? ` · ${tier.left} more to ${esc(tier.next.name)}` : " · the top tier"}</span>
+            <span>${tier.n} ${tier.n === 1 ? "place" : "places"} verified by location${tier.next ? ` · ${tier.left} more to ${esc(tier.next.name)}` : " · the top tier"}</span>
           </div>
           <div class="pcover-stats">
             <div><b>${stamped.size}</b><span>${stamped.size === 1 ? "stamp" : "stamps"}</span></div>
             <div><b>${beenCo.size}</b><span>${beenCo.size === 1 ? "country" : "countries"}</span></div>
-            <div><b>${tier.n}</b><span>${tier.n === 1 ? "place" : "places"}</span></div>
+            <div><b>${placesN}</b><span>${placesN === 1 ? "place" : "places"}</span></div>
           </div>
           ${stamped.size || beenCo.size ? `<button class="pcover-share" id="share-pass">${ICON.share || ""}Share my passport</button>` : ""}
         </header>
@@ -2458,8 +2483,9 @@
       </div>`;
     $("#retry", sheetBody).onclick = () => startCheckin(spotId);
     $("#log-anyway", sheetBody).onclick = () => {
+      const hadStamp = allStamps().has(s.cityId);
       const { mem } = recordVisit(spotId, false, r.distance);
-      showStampMoment(CITIES[s.cityId], s, false, 0, mem.id);
+      showStampMoment(CITIES[s.cityId], s, false, 0, mem.id, !hadStamp);
     };
   }
 
@@ -2468,9 +2494,10 @@
     const tier = tierFor(provenPlaces().size);
     const seen = city.spots.filter(sp => state.visits[sp.id]).length;
     sheetBody.innerHTML = `
-      ${verified ? `<div class="stamp-land">${stampSVG(city, true, { date: new Date().toLocaleDateString(undefined, { day: "2-digit", month: "short", year: "numeric" }).toUpperCase(), rotate: -8 })}</div>` : ""}
+      ${verified ? `<div class="stamp-land">${stampSVG(city, true, { date: new Date().toLocaleDateString(undefined, { day: "2-digit", month: "short", year: "numeric" }).toUpperCase(), rotate: -8 })}</div>`
+        : newStamp ? `<div class="stamp-land">${stampSVG(city, true, { rotate: -8 })}</div>` : ""}
       <div class="done-text">
-        <h2 id="sheet-title" tabindex="-1">${verified ? (firstInCity ? `${esc(city.name)} stamp collected!` : "Visit saved") : "Saved to your journal"}</h2>
+        <h2 id="sheet-title" tabindex="-1">${verified ? (firstInCity ? `${esc(city.name)} stamp collected!` : "Visit saved") : newStamp ? `${esc(city.name)} stamp added` : "Saved to your journal"}</h2>
         <p>${esc(spot.name)}${verified ? " · verified visit" : " · logged without location"}</p>
         <p class="done-progress">${seen} of ${city.spots.length} places in ${esc(city.name)} visited</p>
         ${verified ? `<p class="done-progress">${tier.cur.id === "start" ? "" : esc(tier.cur.name) + " tier · "}${tier.next ? `${tier.left} more ${tier.left === 1 ? "place" : "places"} to ${esc(tier.next.name)}` : "Diamond: the top tier"}</p>` : ""}

@@ -137,6 +137,12 @@ photo "rails" that scroll across the screen.
   saved in `state.stamps[cityId] = { ts, how: "arrived" }`; shows a "Welcome to X!" stamp sheet), a
   verified "I'm here", or a photo whose stored location is in the city. A web app can't check in the
   background, so the stamp unlocks the next time the app is opened there.
+  **Hand-added stamps** (Dec 2026, `allStamps()`): cities you mark yourself also get their stamp: a ticked
+  "I've been to X" (`state.tickedAt[cityId]` keeps when), a place logged without location, or a photo/note
+  there. These show the country instead of a date (aria "added by you"); proven ones show the date.
+  `stampedCities()` stays proof-only (so arriving later still shows "Welcome to X!"). The Passport's
+  stamps, chips and "places" stat (`visitedPlaces()`: every logged place) use these; the tier ring still
+  counts only places verified by location ("N places verified by location").
 - **Tiers** (`TIERS`, `tierFor()`): count of places visited with proof (`provenPlaces()`: verified
   "I'm here" or a photo located there by its GPS). Bronze from 1, Silver 10, Gold 25, Diamond 50.
   "Logged without location" doesn't count. The bronze/silver/gold/diamond colours are only used for the
