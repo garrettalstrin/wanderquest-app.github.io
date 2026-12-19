@@ -27,9 +27,11 @@ Routes: `#/welcome` (onboarding; `#/welcome/edit` to edit), `#/login`, `#/home`,
 Layout (Dec 2026 overhaul, photo-first, few buttons): full-bleed photo heroes and sideways
 photo "rails" that scroll across the screen.
 - Home: hero (city photo, "Hi name", city, dates or "Studying abroad"; initials button opens
-  the Settings sheet) → Saved places: one rail of compact city cards (city's best-known photo on top = its first
-  sight with a photo, then up to 4 saved places as rows, "N more · See all"), home city first → Where next rail (saved cities first, then closest
-  by straight-line km). Home has no journey/stamps section; that lives only in Passport.
+  the Settings sheet) → Your wishlist (rail of hearted cities, same tall city cards as Where next,
+  "Plan a trip" link to Travel; hidden when empty) → Saved places: one rail of compact city cards (city's best-known photo on top = its first
+  sight with a photo, then up to 4 saved places as rows, "N more · See all"), home city first → Where next rail (closest cities by straight-line km,
+  leaving out wishlist cities). Hearting or un-hearting a city on Home redraws it so the city
+  moves between the two rows. Home has no journey/stamps section; that lives only in Passport.
 - Explore: search box with type-ahead suggestions (countries, cities and places; prefix and
   word-start matches, mid-word only from 3 letters; accents ignored; arrow keys + Enter work;
   a city opens its page, a place opens its sheet, a country opens its sheet) → region chips

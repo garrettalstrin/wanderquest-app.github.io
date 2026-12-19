@@ -947,6 +947,8 @@
     save();
     document.querySelectorAll(`[data-wish="${id}"]`).forEach(b => b.setAttribute("aria-pressed", String(!on)));
     toast(on ? `${c.name} removed from your list` : `${c.name} saved to your list`);
+    // On Home the city moves between "Your wishlist" and "Where next", so redraw in place.
+    if (/^#\/home/.test(location.hash) || !location.hash) { const y = window.scrollY; viewHome(); window.scrollTo(0, y); }
   }
   function toggleSave(id) {
     const s = SPOTS[id]; if (!s) return;
@@ -1001,9 +1003,10 @@
     // Saved places grouped by city: your city first, then the cities with the most saved places.
     const savedCities = [...new Set(saved.map(x => x.cityId))].map(id => ({ city: CITIES[id], list: saved.filter(x => x.cityId === id) }))
       .sort((x, y) => (y.city.id === c.id) - (x.city.id === c.id) || y.list.length - x.list.length);
-    // Where next: cities on your list first, then the closest ones (straight-line distance).
-    const next = Object.values(CITIES).filter(x => x.id !== c.id)
-      .sort((x, y) => state.wishCities.includes(y.id) - state.wishCities.includes(x.id) || kmBetween(c, x) - kmBetween(c, y))
+    // Your wishlist (hearted cities) gets its own row; Where next is the closest cities not on it.
+    const wish = state.wishCities.map(id => CITIES[id]).filter(x => x && x.id !== c.id);
+    const next = Object.values(CITIES).filter(x => x.id !== c.id && !state.wishCities.includes(x.id))
+      .sort((x, y) => kmBetween(c, x) - kmBetween(c, y))
       .slice(0, 8);
 
     main.innerHTML = `
@@ -1031,6 +1034,13 @@
               ${saveBtn(s)}
             </div>`).join("")}</div>
         </section>`}
+        ${wish.length ? `
+        <section class="row">
+          <div class="row-h"><h2>Your wishlist</h2><a href="#/travel">Plan a trip</a></div>
+          <div class="rail">
+            ${wish.map(x => cityCard(x, `${kmBetween(c, x)} km away`)).join("")}
+          </div>
+        </section>` : ""}
         ${savedCities.length ? `
         <section class="row">
           <div class="row-h"><h2>Saved places</h2><span>${saved.length} in ${savedCities.length} ${savedCities.length === 1 ? "city" : "cities"}</span></div>
@@ -1040,7 +1050,7 @@
         <section class="row">
           <div class="row-h"><h2>Where next</h2><a href="#/explore">All cities</a></div>
           <div class="rail">
-            ${next.map(x => cityCard(x, `${state.wishCities.includes(x.id) ? "On your list · " : ""}${kmBetween(c, x)} km away`)).join("")}
+            ${next.map(x => cityCard(x, `${kmBetween(c, x)} km away`)).join("")}
           </div>
         </section>
 
