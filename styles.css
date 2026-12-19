@@ -1643,3 +1643,33 @@ body.sheet-open .toast { bottom: auto; top: calc(16px + env(safe-area-inset-top)
 .back-home small { display: block; color: var(--slate); font-size: var(--step--1); }
 .back-home-ic { flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; }
 .back-home-ic svg { width: 24px; height: 24px; fill: #fff; }
+
+/* ---- Dec 2026: tick cities, Where next by country, slimmer Good to know, money ---- */
+.city-tick { padding: 16px var(--edge, 20px) 0; }
+.city-tick .co-tick { margin: 0; }
+.ctick { flex: none; width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--stamp); background: #fff; display: grid; place-items: center; cursor: pointer; padding: 0; }
+.ctick svg { width: 22px; height: 22px; fill: none; stroke: var(--stamp); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ctick[aria-pressed="true"] { background: var(--stamp); }
+.ctick[aria-pressed="true"] svg { stroke: #fff; }
+.ctick:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.wn-card { width: min(56vw, 220px); height: 260px; }
+button.gk { border: 0; font: inherit; text-align: left; cursor: pointer; }
+button.gk:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.gk-say span { color: rgba(255,255,255,.88); }
+.gk-money { width: 200px; }
+.gk-money span { color: var(--ink); font-weight: 700; font-size: 0.9375rem; }
+.say-list { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.say-list li { background: var(--acc); color: #fff; border-radius: 18px; padding: 14px 18px; display: flex; flex-direction: column; }
+.say-list small { font-size: 0.9375rem; font-weight: 700; opacity: .88; }
+.say-list b { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; overflow-wrap: anywhere; }
+.money-rate { margin: 16px 0 0; background: var(--tint); border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 2px; }
+.money-rate b { font-size: 1.625rem; font-weight: 800; }
+.money-rate span { color: var(--slate); font-weight: 700; }
+.money-conv { display: flex; flex-direction: column; gap: 6px; margin-top: 16px; font-weight: 700; }
+.money-conv input { min-height: 56px; border-radius: 14px; border: 2px solid #cfd6e2; padding: 0 16px; font: inherit; font-size: 1.375rem; color: var(--ink); }
+.money-conv input:focus { outline: 3px solid var(--route); outline-offset: 1px; border-color: transparent; }
+.money-out { margin: 10px 0 0; font-size: 1.25rem; font-weight: 800; min-height: 1.5em; }
+.money-src, .money-note { margin: 14px 0 0; color: var(--slate); font-size: 0.9375rem; }
+.money-note { font-size: 1.0625rem; color: var(--ink); }
+.money-sheet .btn { margin-top: 14px; }
+.money-src a { color: var(--route); }

@@ -16,7 +16,7 @@
   // memories: [{ id, ts, title, place, cityId, spotId, caption, photoId, verified }]
   // savedAt: when this copy last changed, used to decide which copy is newer when syncing.
   // stamps: { cityId: { ts, how: "arrived" } } – a city's stamp unlocks when the phone's location shows you've arrived.
-  const emptyState = () => ({ plan: [], visits: {}, memories: [], travelFrom: "", profile: null, wishCities: [], visitedCountries: [], stamps: {}, todo: {}, savedAt: 0 });
+  const emptyState = () => ({ plan: [], visits: {}, memories: [], travelFrom: "", profile: null, wishCities: [], visitedCountries: [], visitedCities: [], stamps: {}, todo: {}, savedAt: 0 });
   let state = emptyState();
 
   function normalize(s) {
@@ -24,7 +24,7 @@
     const profile = s.profile ? Object.assign({}, s.profile) : null;
     if (profile) delete profile.pass; // old on-device password hash: accounts now live in Supabase
     if (profile) { profile.first = String(profile.first || ""); profile.last = String(profile.last || ""); } // edited or partial data
-    return { plan: s.plan || [], visits: s.visits || {}, memories: s.memories || [], travelFrom: s.travelFrom || "", profile, wishCities: s.wishCities || [], visitedCountries: s.visitedCountries || [], stamps: (s.stamps && typeof s.stamps === "object") ? s.stamps : {}, todo: s.todo || {}, savedAt: s.savedAt || 0 };
+    return { plan: s.plan || [], visits: s.visits || {}, memories: s.memories || [], travelFrom: s.travelFrom || "", profile, wishCities: s.wishCities || [], visitedCountries: s.visitedCountries || [], visitedCities: (s.visitedCities || []).filter(id => CITIES[id]), stamps: (s.stamps && typeof s.stamps === "object") ? s.stamps : {}, todo: s.todo || {}, savedAt: s.savedAt || 0 };
   }
   function load() {
     try {
@@ -177,6 +177,7 @@
     const cities = new Set();
     Object.keys(state.visits).forEach(id => SPOTS[id] && cities.add(SPOTS[id].cityId));
     state.memories.forEach(m => m.cityId && CITIES[m.cityId] && cities.add(m.cityId));
+    (state.visitedCities || []).forEach(id => CITIES[id] && cities.add(id)); // ticked off by hand ("I've been to X")
     return { points, verified, cities };
   }
   // Countries count as visited when you tick them off yourself (state.visitedCountries) or when
@@ -185,6 +186,36 @@
     const set = new Set(state.visitedCountries);
     totals().cities.forEach(cid => { const co = DATA.countries.find(c => c.cities.includes(cid)); if (co) set.add(co.id); });
     return set;
+  }
+  // Cities you've visited because of a place, photo or note there (not just a tick).
+  function provedCities() {
+    const set = new Set();
+    Object.keys(state.visits).forEach(id => SPOTS[id] && set.add(SPOTS[id].cityId));
+    state.memories.forEach(m => m.cityId && CITIES[m.cityId] && set.add(m.cityId));
+    return set;
+  }
+  // Tick a city off by hand, like a country: no stamp (stamps need the phone's location).
+  function toggleCityBeen(id) {
+    const c = CITIES[id]; if (!c) return false;
+    const on = state.visitedCities.includes(id);
+    state.visitedCities = on ? state.visitedCities.filter(x => x !== id) : [...state.visitedCities, id];
+    save();
+    toast(on ? `${c.name} unticked` : `${c.name} ticked off`);
+    if (typeof exploreRefresh === "function") exploreRefresh();
+    return !on;
+  }
+  // Redraw whatever page is behind the sheet so counts and lists match the tick.
+  function refreshAfterTick() {
+    const y = window.scrollY;
+    if (onPassport()) viewJournal();
+    else if (/^#\/home/.test(location.hash)) viewHome();
+    else { const w = document.getElementById("city-tick"), m = location.hash.match(/^#\/city\/(.+)/); if (w && m && CITIES[m[1]]) w.innerHTML = cityTickHTML(CITIES[m[1]]); return; }
+    window.scrollTo(0, y);
+  }
+  function cityTickHTML(c) {
+    if (provedCities().has(c.id)) return `<p class="co-tick is-auto">${ICON.check}<span><b>Visited</b> You've been to places in ${esc(c.name)}.</span></p>`;
+    const on = state.visitedCities.includes(c.id);
+    return `<button class="co-tick" data-ctick="${c.id}" aria-pressed="${on}">${ICON.check}<span>${on ? `<b>Visited</b> Tap to undo` : `<b>I've been to ${esc(c.name)}</b> Tick it off your map`}</span></button>`;
   }
 
   /* ---------------- Stamps and tiers ----------------
@@ -792,6 +823,8 @@
   let draft = null;
   let onbStep = 0;
   const CITY_LIST = DATA.countries.flatMap(co => co.cities.map(id => CITIES[id]));
+  const CITY_CO = {}; DATA.countries.forEach(co => co.cities.forEach(id => { CITY_CO[id] = co.id; }));
+  const coIdOf = c => c && CITY_CO[c.id];
   const countryOf = cityId => DATA.countries.find(co => co.cities.includes(cityId));
   // A new account is made at step 1 unless someone is already logged in or is editing an older on-device journal.
   // Age comes from the birthday, so it stays right as time goes on. Older profiles only have a
@@ -808,7 +841,7 @@
   const draftAge = d => ageFrom(d.birthday) ?? (!d.birthday && d.age ? parseInt(d.age, 10) : null);
   const needsAccount = () => !user && !draft.editing && !draft.skip;
   const offersAccount = () => !user && !draft.editing; // the email + password fields are shown
-  const coreValid = () => { const d = draft, age = draftAge(d); return !!(d.first.trim() && age != null && age >= 13 && age <= 110); };
+  const coreValid = () => { const d = draft, age = draftAge(d); return !!(d.first.trim() && age != null && age >= 13 && age <= 110 && HOME_CUR[d.from]); };
 
   function startOnboarding(editing) {
     const p = state.profile;
@@ -816,6 +849,7 @@
     draft = p ? { birthday: "", ...p, pw: "", editing: !!editing, wishCities: [...state.wishCities], places: [...state.plan] }
               : { first: meta.first || "", last: meta.last || "", email: user ? user.email : "", pw: "", age: "", birthday: meta.birthday || "", mode: null, city: null, tripFrom: "", tripTo: "", editing: false, wishCities: [], places: [], query: "" };
     draft.query = "";
+    if (!HOME_CUR[draft.from]) draft.from = guessHomeCountry(); // home country: a best guess from the phone's language, which they confirm
     if (draft.city && !CITIES[draft.city]) { draft.city = null; draft.country = null; } // city no longer in the app
     draft.wishCities = draft.wishCities.filter(id => CITIES[id]);
     draft.places = draft.places.filter(id => SPOTS[id]);
@@ -841,6 +875,7 @@
     const age = draftAge(d);
     const bits = [];
     if (age != null && age >= 13 && age <= 110) bits.push("Age " + age);
+    if (HOME_CUR[d.from]) bits.push(flagOf(d.from) + " " + regionName(d.from));
     if (d.mode) bits.push(d.mode === "study" ? "Student abroad" : "Traveler");
     if (d.city) bits.push(CITIES[d.city].name);
     return `
@@ -915,6 +950,11 @@
           <label for="f-bday">Birthday</label>
           <input id="f-bday" type="date" min="${isoYearsAgo(110)}" max="${isoYearsAgo(13)}" value="${esc(d.birthday || "")}" aria-describedby="f-bday-hint">
           <span class="ohint" id="f-bday-hint">${d.birthday && draftAge(d) != null && draftAge(d) < 13 ? "You need to be 13 or older to use WanderQuest." : !d.birthday && d.age ? `Add it so your age stays up to date (now ${esc(String(d.age))}).` : "Your age shows on your passport. It isn't shared."}</span>
+        </div>
+        <div class="ofield">
+          <label for="f-home">Home country</label>
+          <div class="select-wrap"><select id="f-home" class="oselect" aria-describedby="f-home-hint">${homeCountryOptions(d.from)}</select></div>
+          <span class="ohint" id="f-home-hint">Where you're from. We use it to show prices in your own money.</span>
         </div>
         ${user ? `<p class="onb-note">Logged in as <b>${esc(user.email)}</b></p>` : ""}
         ${offersAccount() ? `
@@ -1002,7 +1042,7 @@
       d.skip = true; d.pw = "";
       onbStep++; viewOnboarding(); window.scrollTo(0, 0);
     });
-    [["f-first", "first"], ["f-last", "last"], ["f-email", "email"], ["f-bday", "birthday"], ["f-from", "tripFrom"], ["f-to", "tripTo"]]
+    [["f-first", "first"], ["f-last", "last"], ["f-email", "email"], ["f-bday", "birthday"], ["f-home", "from"], ["f-from", "tripFrom"], ["f-to", "tripTo"]]
       .forEach(([id, key]) => ["input", "change"].forEach(ev => on(id, ev, e => { d[key] = e.target.value; refreshCard(); })));
     on("f-pw", "input", e => {
       d.pw = e.target.value; refreshCard();
@@ -1036,7 +1076,7 @@
       if (ONB_STEPS[onbStep] === "signup" && offersAccount()) d.skip = false;
       if (!draftValid(onbStep)) {
         const err = $("#onb-err");
-        if (err && ONB_STEPS[onbStep] === "signup") err.textContent = !coreValid() ? "Add your first name and your birthday (you need to be 13 or older)." : "Add an email and a password of 8+ characters, or continue without an account.";
+        if (err && ONB_STEPS[onbStep] === "signup") err.textContent = !coreValid() ? "Add your first name, your birthday (you need to be 13 or older) and your home country." : "Add an email and a password of 8+ characters, or continue without an account.";
         return;
       }
       if (ONB_STEPS[onbStep] === "signup" && needsAccount()) {
@@ -1080,6 +1120,7 @@
     state.profile = {
       first: d.first.trim(), last: d.last.trim(), email: user ? user.email : d.email.trim(),
       ...(d.birthday ? { birthday: d.birthday } : { age: parseInt(d.age, 10) }),
+      from: d.from,
       mode: d.mode, city: d.city,
       tripFrom: d.mode === "travel" ? d.tripFrom : "", tripTo: d.mode === "travel" ? d.tripTo : "",
       createdAt: prev.createdAt || Date.now()
@@ -1187,24 +1228,120 @@
       </article>`;
   }
 
-  // "Good to know": everyday phrases, emergency number, money, plugs (and local time for other
-  // cities). All of it is real data from data.js.
+  /* ---------------- Home country and money ----------------
+     Where you're from (profile.from, an ISO country code) sets your home currency. Exchange rates are
+     real: fetched from open.er-api.com (free, daily, no key; credit required) and kept on the device
+     for 12 hours so the card still shows the last rate offline. */
+  const HOME_CUR = {};
+  "AFAFNALALLDZDZDASUSDADEURAOAOAAIXCDAGXCDARARSAMAMDAWAWGAUAUDATEURAZAZNBSBSDBHBHDBDBDTBBBBDBYBYNBEEURBZBZDBJXOFBMBMDBTINRBOBOBBABAMBWBWPBRBRLVGUSDBNBNDBGEURBFXOFBIBIFKHKHRCMXAFCACADCVCVEBQUSDKYKYDCFXAFTDXAFCLCLPCNCNYCXAUDCCAUDCOCOPKMKMFCGXAFCDCDFCKNZDCRCRCHREURCUCUPCWXCGCYEURCZCZKCIXOFDKDKKDJDJFDMXCDDODOPECUSDEGEGPSVUSDGQXAFERERNEEEURSZSZLETETBFKFKPFODKKFJFJDFIEURFREURGFEURPFXPFGAXAFGMGMDGEGELDEEURGHGHSGIGIPGREURGLDKKGDXCDGPEURGUUSDGTGTQGGGBPGNGNFGWXOFGYGYDHTHTGHNHNLHKHKDHUHUFISISKININRIDIDRIRIRRIQIQDIEEURIMGBPILILSITEURJMJMDJPJPYJEGBPJOJODKZKZTKEKESKIAUDXKEURKWKWDKGKGSLALAKLVEURLBLBPLSZARLRLRDLYLYDLICHFLTEURLUEURMOMOPMGMGAMWMWKMYMYRMVMVRMLXOFMTEURMHUSDMQEURMRMRUMUMURYTEURMXMXNFMUSDMDMDLMCEURMNMNTMEEURMSXCDMAMADMZMZNMMMMKNAZARNRAUDNPNPRNLEURNCXPFNZNZDNINIONEXOFNGNGNNUNZDNFAUDKPKPWMKMKDMPUSDNONOKOMOMRPKPKRPWUSDPSILSPAPABPGPGKPYPYGPEPENPHPHPPNNZDPLPLNPTEURPRUSDQAQARRORONRURUBRWRWFREEURWSWSTSMEURSASARSNXOFRSRSDSCSCRSLSLESGSGDSXXCGSKEURSIEURSBSBDSOSOSZAZARGSGBPKRKRWSSSSPESEURLKLKRBLEURSHSHPKNXCDLCXCDMFEURPMEURVCXCDSDSDGSRSRDSJNOKSESEKCHCHFSYSYPSTSTNTWTWDTJTJSTZTZSTHTHBTLUSDTGXOFTKNZDTOTOPTTTTDTNTNDTMTMTTCUSDTVAUDTRTRYVIUSDUGUGXUAUAHAEAEDGBGBPUSUSDUYUYUUZUZSVUVUVVAEURVEVESVNVNDWFXPFEHMADYEYERZMZMWZWUSDAXEUR".match(/.{5}/g).forEach(x => { HOME_CUR[x.slice(0, 2)] = x.slice(2); });
+  const dnRegion = (() => { try { return new Intl.DisplayNames(["en"], { type: "region" }); } catch (e) { return null; } })();
+  const dnCur = (() => { try { return new Intl.DisplayNames(["en"], { type: "currency" }); } catch (e) { return null; } })();
+  const regionName = code => (dnRegion && dnRegion.of(code)) || code;
+  const curName = code => (dnCur && dnCur.of(code)) || code;
+  const flagOf = code => String.fromCodePoint(...[...code].map(ch => 0x1F1E6 + ch.charCodeAt(0) - 65));
+  const HOME_COUNTRIES = Object.keys(HOME_CUR).map(code => ({ code, name: regionName(code) })).sort((a, b) => a.name.localeCompare(b.name));
+  const guessHomeCountry = () => { const r = ((navigator.language || "").split("-")[1] || "").toUpperCase(); return HOME_CUR[r] ? r : ""; };
+  const homeCountryOptions = sel => `<option value="">Choose your country</option>` +
+    HOME_COUNTRIES.map(x => `<option value="${x.code}"${x.code === sel ? " selected" : ""}>${flagOf(x.code)} ${esc(x.name)}</option>`).join("");
+  // Currency of each country in the app; everywhere else uses the euro.
+  const CO_CUR = { albania: "ALL", bosnia: "BAM", czechia: "CZK", denmark: "DKK", egypt: "EGP", hungary: "HUF", iceland: "ISK", moldova: "MDL",
+    morocco: "MAD", "north-macedonia": "MKD", norway: "NOK", poland: "PLN", romania: "RON", serbia: "RSD", sweden: "SEK",
+    switzerland: "CHF", tunisia: "TND", turkey: "TRY", uk: "GBP" };
+  const curOfCity = c => CO_CUR[coIdOf(c)] || "EUR";
+  const homeCur = () => { const f = state.profile && state.profile.from; return f && HOME_CUR[f] ? HOME_CUR[f] : ""; };
+  const RATE_KEY = "wanderquest.rates", RATE_FRESH_MS = 12 * 3600000;
+  const cachedRates = base => { try { const r = JSON.parse(localStorage.getItem(RATE_KEY)); return r && r.base === base && r.rates ? r : null; } catch (e) { return null; } };
+  let ratesP = null;
+  function loadRates(base) {
+    const have = cachedRates(base);
+    if (!base || (have && Date.now() - have.fetched < RATE_FRESH_MS)) return Promise.resolve(have);
+    if (ratesP) return ratesP;
+    ratesP = fetch(`https://open.er-api.com/v6/latest/${base}`).then(r => r.json()).then(j => {
+      if (j.result !== "success" || !j.rates) throw new Error("rates");
+      const v = { base, rates: j.rates, updated: (j.time_last_update_unix || 0) * 1000, fetched: Date.now() };
+      try { localStorage.setItem(RATE_KEY, JSON.stringify(v)); } catch (e) {}
+      return v;
+    }).catch(() => have).finally(() => { ratesP = null; });
+    return ratesP;
+  }
+  const fmtNum = n => new Intl.NumberFormat(undefined, { maximumSignificantDigits: n >= 100 ? 5 : 4 }).format(n);
+  // The line on the money card: "1 USD = 0.86 EUR", or why there's no rate.
+  function rateLine(c) {
+    const from = homeCur(), to = curOfCity(c);
+    if (!from) return { text: "Add your home country to see the rate", missing: true };
+    if (from === to) return { text: `Same as at home (${to})` };
+    const r = cachedRates(from);
+    if (r && r.rates[to]) return { text: `1 ${from} = ${fmtNum(r.rates[to])} ${to}` };
+    return { text: navigator.onLine === false ? "Rate shows when you're online" : "Getting today's rate…", pending: true };
+  }
+  // Fill in the rate once it arrives (cards are drawn first, then updated in place).
+  function fillRates() {
+    const from = homeCur();
+    if (!from || !document.querySelector("[data-rate]")) return;
+    loadRates(from).then(() => document.querySelectorAll("[data-rate]").forEach(el => {
+      const c = CITIES[el.dataset.rate]; if (c) el.textContent = rateLine(c).text;
+    }));
+  }
+
+  // "Good to know": phrases (one card, tap for all), local time for other cities, money with the
+  // exchange rate from your home currency, and the emergency number last. All real data.
   function goodToKnow(c, withTime) {
     let time = "";
     if (withTime && c.tz) { try { time = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit", timeZone: c.tz }).format(new Date()); } catch (e) { time = ""; } }
     const sosNum = (String(c.sos).match(/\d+/) || ["112"])[0];
     const card = (label, big, small, extra = "") => `<div class="gk ${extra}"><small>${label}</small><b>${big}</b>${small ? `<span>${small}</span>` : ""}</div>`;
+    const ph = c.phrases || [];
+    const to = curOfCity(c), rl = rateLine(c);
+    setTimeout(fillRates, 0);
     return `
       <section class="row gk-row" aria-label="Good to know in ${esc(c.name)}">
         <div class="row-h"><h2>Good to know</h2><span>${esc(c.lang)}</span></div>
         <div class="rail">
-          <a class="gk gk-sos" href="tel:${sosNum}"><small>Emergency</small><b>${esc(c.sos)}</b><span>${esc(c.sosNote || "Police, ambulance, fire.")} Tap to call.</span></a>
-          ${(c.phrases || []).map(([en, local]) => card(esc(en), esc(local), "", "gk-say")).join("")}
+          ${ph.length ? `<button class="gk gk-say" data-gk="say" data-city="${c.id}"><small>Say it in ${esc(c.lang)}</small><b>${esc(ph[0][1])}</b><span>${esc(ph[0][0])} · ${ph.length} phrases ›</span></button>` : ""}
           ${time ? card("Local time", esc(time), esc(c.tz.split("/").pop().replace(/_/g, " ")) + " time") : ""}
-          ${card("Money", esc(c.money.replace(/ \(.*\)$/, "")), esc((c.money.match(/\((.*)\)/) || ["", ""])[1]))}
-          ${card("Plugs", esc(c.plugs.replace(/^Type /, "Type ")), "Bring an adapter if yours differ")}
+          <button class="gk gk-money" data-gk="money" data-city="${c.id}"><small>Money</small><b>${esc(curName(to))}</b><span data-rate="${c.id}">${esc(rl.text)}</span></button>
+          <a class="gk gk-sos" href="tel:${sosNum}"><small>Emergency</small><b>${esc(c.sos)}</b><span>${esc(c.sosNote || "Police, ambulance, fire.")} Tap to call.</span></a>
         </div>
       </section>`;
+  }
+  function openPhrases(c) {
+    if (!c) return;
+    openSheet(`
+      <div class="say-sheet" style="--acc:${c.accent}">
+        <h2>Say it in ${esc(c.lang)}</h2>
+        <p class="sheet-sub">Everyday phrases for ${esc(c.name)}</p>
+        <ul class="say-list">${(c.phrases || []).map(([en, local]) => `<li><small>${esc(en)}</small><b>${esc(local)}</b></li>`).join("")}</ul>
+      </div>`);
+  }
+  function openMoney(c) {
+    if (!c) return;
+    const from = homeCur(), to = curOfCity(c);
+    const sym = esc((c.money.match(/\((.*)\)/) || ["", ""])[1]);
+    const draw = () => {
+      const r = from ? cachedRates(from) : null, rate = r && r.rates[to];
+      if (!from) return `<p class="money-note">Tell us where you're from to see the exchange rate.</p><a class="btn go" href="#/welcome/edit">Add your home country</a>`;
+      if (from === to) return `<p class="money-note">${esc(curName(to))} is your home currency too, so prices are what you're used to.</p>`;
+      if (!rate) return `<p class="money-note">${navigator.onLine === false ? "The rate shows when you're online." : "Getting today's rate…"}</p>`;
+      return `
+        <p class="money-rate"><b>1 ${from} = ${fmtNum(rate)} ${to}</b><span>1 ${to} = ${fmtNum(1 / rate)} ${from}</span></p>
+        <label class="money-conv"><span>${esc(curName(to))} (${to})</span><input id="mc-to" type="number" inputmode="decimal" min="0" value="10"></label>
+        <p class="money-out" id="mc-out" aria-live="polite"></p>
+        <p class="money-src">Rate from ${esc(new Date(r.updated || r.fetched).toLocaleDateString(undefined, { day: "numeric", month: "long" }))}. Banks and card fees vary. <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates by Exchange Rate API</a></p>`;
+    };
+    openSheet(`
+      <div class="money-sheet" style="--acc:${c.accent}">
+        <h2>Money in ${esc(c.name)}</h2>
+        <p class="sheet-sub">${esc(curName(to))}${sym ? ` (${sym})` : ""}${from && from !== to ? ` · from your ${esc(curName(from))}` : ""}</p>
+        <div id="money-body">${draw()}</div>
+      </div>`, body => {
+      const wire = () => {
+        const inp = body.querySelector("#mc-to"); if (!inp) return;
+        const calc = () => { const r = cachedRates(from), v = parseFloat(inp.value); body.querySelector("#mc-out").textContent = r && v >= 0 ? `${fmtNum(v)} ${to} is about ${fmtNum(v / r.rates[to])} ${from}` : ""; };
+        inp.addEventListener("input", calc); calc();
+      };
+      wire();
+      if (from && from !== to && !(cachedRates(from) || {}).rates) loadRates(from).then(() => { const m = body.querySelector("#money-body"); if (m) { m.innerHTML = draw(); wire(); } });
+    });
   }
 
   /* ---------- Home ---------- */
@@ -1345,8 +1482,14 @@
     const nextUp = saved.find(s => s.cityId === c.id && !state.visits[s.id]);
     // Your wishlist (hearted cities) gets its own row; Where next is the closest cities not on it.
     const wish = state.wishCities.map(id => CITIES[id]).filter(x => x && x.id !== c.id);
-    const next = Object.values(CITIES).filter(x => x.id !== c.id && !state.wishCities.includes(x.id))
-      .sort((x, y) => kmBetween(c, x) - kmBetween(c, y)).slice(0, 8);
+    // Where next: countries, closest first (by their nearest city); tapping one lets you pick the city.
+    const beenCo = visitedCountries();
+    const nextCo = DATA.countries.map(co => {
+      const opts = co.cities.map(id => CITIES[id]).filter(x => x && x.id !== c.id);
+      if (!opts.length) return null;
+      const near = opts.reduce((a, b) => kmBetween(c, a) <= kmBetween(c, b) ? a : b);
+      return { co, near, km: kmBetween(c, near), n: opts.length };
+    }).filter(Boolean).sort((a, b) => a.km - b.km).slice(0, 10);
     return {
       nextUp: nextUp ? `
         <section class="row">
@@ -1388,8 +1531,14 @@
       goodToKnow: goodToKnow(c, false),
       whereNext: `
         <section class="row">
-          <div class="row-h"><h2>Where next</h2><a href="#/explore">All cities</a></div>
-          <div class="rail">${next.map(x => cityCard(x, `${kmBetween(c, x)} km away`)).join("")}</div>
+          <div class="row-h"><h2>Where next</h2><a href="#/explore">All countries</a></div>
+          <div class="rail">${nextCo.map(({ co, near, km, n }) => `
+            <button class="co-card wn-card${beenCo.has(co.id) ? " is-been" : ""}" data-wn="${co.id}" data-near="${c.id}" style="--acc:${near.accent}" aria-label="${esc(co.name)}${co.id === coIdOf(c) ? " (more of it)" : ""}, ${km} km away. Choose a city">
+              <img src="${esc(cityPhoto(near))}" alt="" loading="lazy">
+              <span class="co-flag" aria-hidden="true">${co.flag}</span>
+              ${beenCo.has(co.id) ? `<span class="co-been" aria-hidden="true">${ICON.check} Visited</span>` : ""}
+              <span class="co-text"><b>${esc(co.name)}</b><small>${km} km · ${n === 1 ? esc(near.name) : `${n} cities, from ${esc(near.name)}`}</small></span>
+            </button>`).join("")}</div>
         </section>`
     };
   }
@@ -1457,14 +1606,16 @@
   }
 
   let exploreRefresh = null; // set by Explore so the map and cards update after ticking a country
-  function openCountry(id) {
+  function openCountry(id, near) {
     const co = COUNTRY[id]; if (!co) return;
+    // From "Where next": closest city first, with its distance, so you can pick where to go.
     const cities = co.cities.map(c => CITIES[c]);
+    if (near) cities.sort((a, b) => (a.id === near.id) - (b.id === near.id) || kmBetween(near, a) - kmBetween(near, b));
     const places = cities.reduce((n, c) => n + c.spots.length, 0);
     const h = homeCity();
     const beenCities = totals().cities;
-    const fromVisits = cities.filter(c => beenCities.has(c.id));
     const tickBtn = () => {
+      const fromVisits = cities.filter(c => totals().cities.has(c.id));
       if (fromVisits.length) return `<p class="co-tick is-auto">${ICON.check}<span><b>Visited</b> You've been to ${fromVisits.map(c => esc(c.name)).join(", ")}.</span></p>`;
       const on = state.visitedCountries.includes(id);
       return `<button class="co-tick" id="co-tick" aria-pressed="${on}">${ICON.check}<span>${on ? `<b>Visited</b> Tap to undo` : `<b>I've been to ${esc(co.name)}</b> Tick it off your map`}</span></button>`;
@@ -1481,13 +1632,25 @@
           return `<li style="--acc:${c.accent}">
             <a class="co-city" href="#/city/${c.id}">
               <span class="co-city-img"><img src="${esc(cityPhoto(c))}" alt="" loading="lazy">${been ? `<i class="co-city-been" aria-hidden="true">${ICON.check}</i>` : ""}</span>
-              <span class="co-city-t"><b>${esc(c.name)}</b><small>${been ? `<span class="been-tag">Visited</span> ` : ""}${c.spots.length} places${seen ? ` · ${seen} visited` : ""}${h && h.id === c.id ? " · Your city" : ""}</small></span>
+              <span class="co-city-t"><b>${esc(c.name)}</b><small>${been ? `<span class="been-tag">Visited</span> ` : ""}${near && near.id !== c.id ? `${kmBetween(near, c)} km away · ` : ""}${c.spots.length} places${seen ? ` · ${seen} visited` : ""}${h && h.id === c.id ? " · Your city" : near && near.id === c.id ? " · You're here" : ""}</small></span>
             </a>
-            ${h && h.id === c.id ? "" : heartBtn(c)}
+            ${h && h.id === c.id ? "" : `${provedCities().has(c.id) ? "" : `<button class="ctick" data-ctick-row="${c.id}" aria-pressed="${state.visitedCities.includes(c.id)}" aria-label="I've been to ${esc(c.name)}">${ICON.check}</button>`}${heartBtn(c)}`}
           </li>`; }).join("")}
         </ul>
       </div>`, body => {
       body.querySelectorAll(".co-city").forEach(a => a.addEventListener("click", () => closeSheet()));
+      body.querySelectorAll("[data-ctick-row]").forEach(b => b.addEventListener("click", () => {
+        const cid = b.dataset.ctickRow, on = toggleCityBeen(cid);
+        b.setAttribute("aria-pressed", String(on));
+        const li = b.closest("li"), img = li.querySelector(".co-city-img"), tag = li.querySelector(".been-tag");
+        const has = on || totals().cities.has(cid);
+        if (has && !img.querySelector(".co-city-been")) img.insertAdjacentHTML("beforeend", `<i class="co-city-been" aria-hidden="true">${ICON.check}</i>`);
+        if (!has) { const i = img.querySelector(".co-city-been"); if (i) i.remove(); }
+        if (has && !tag) li.querySelector(".co-city-t small").insertAdjacentHTML("afterbegin", `<span class="been-tag">Visited</span> `);
+        if (!has && tag) tag.remove();
+        body.querySelector("#co-tick-wrap").innerHTML = tickBtn(); wire();
+        refreshAfterTick();
+      }));
       body.querySelectorAll("[data-wish]").forEach(b => b.addEventListener("click", () => { toggleWish(b.dataset.wish); if (exploreRefresh) exploreRefresh(); }));
       const wire = () => {
         const b = body.querySelector("#co-tick"); if (!b) return;
@@ -1859,6 +2022,7 @@
             <p class="hero-sub">${seen ? `${seen} of ${c.spots.length} places visited` : `${c.spots.length} places`}</p>
           </div>
         </header>
+        ${h && h.id !== c.id ? `<div class="city-tick" id="city-tick">${cityTickHTML(c)}</div>` : ""}
         ${h && h.id !== c.id ? `<a class="cta" href="#/travel/${c.id}" data-from="${h.id}">Getting to ${esc(c.name)}</a>` : ""}
         ${types.length > 1 ? `<div class="ftabs" role="group" aria-label="Show">
           <button class="ftab" data-filter="all" aria-pressed="true">All <span>${c.spots.length}</span></button>
@@ -2059,7 +2223,7 @@
       <p class="lede">${user ? `Logged in as ${esc(user.email)}` : "Saved on this phone only"}</p>
       ${user ? `<p class="fineprint sync-line" id="sync-line" style="padding:0 0 10px">${syncText()}</p>` : ""}
       <div class="set-list">
-        <a class="set-row" href="#/welcome/edit"><b>Edit your setup</b><small>Name, city, studying or traveling</small></a>
+        <a class="set-row" href="#/welcome/edit"><b>Edit your setup</b><small>Name, home country, city, studying or traveling</small></a>
         ${user ? `
           <button class="set-row" id="s-pw"><b>Change password</b></button>
           <button class="set-row" id="s-out"><b>Log out</b><small>Your journal stays in your account</small></button>`
@@ -2916,6 +3080,12 @@
   window.addEventListener("hashchange", () => { if (!sheet.hidden) closeSheet(); route(); main.focus({ preventScroll: true }); });
 
   main.addEventListener("click", e => {
+    const ct = e.target.closest("[data-ctick]");
+    if (ct) { e.preventDefault(); toggleCityBeen(ct.dataset.ctick); const w = document.getElementById("city-tick"); if (w) { w.innerHTML = cityTickHTML(CITIES[ct.dataset.ctick]); const b = w.querySelector("button"); if (b) b.focus(); } return; }
+    const wn = e.target.closest("[data-wn]");
+    if (wn) { e.preventDefault(); openCountry(wn.dataset.wn, CITIES[wn.dataset.near]); return; }
+    const gk = e.target.closest("[data-gk]");
+    if (gk) { e.preventDefault(); (gk.dataset.gk === "say" ? openPhrases : openMoney)(CITIES[gk.dataset.city]); return; }
     const wish = e.target.closest("[data-wish]");
     if (wish) { e.preventDefault(); toggleWish(wish.dataset.wish); return; }
     const sv = e.target.closest("[data-save]");

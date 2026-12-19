@@ -38,8 +38,9 @@ photo "rails" that scroll across the screen.
   places visited"; initials button opens the Settings sheet) → Next up (first saved place in your
   city not yet visited, with "I'm here" + Directions; hidden when none) → Your wishlist (rail of hearted cities, same tall city cards as Where next,
   "Plan a trip" link to Travel; hidden when empty) → Saved places: one rail of compact city cards (city's best-known photo on top = its first
-  sight with a photo, then up to 4 saved places as rows, "N more · See all"), home city first → Where next rail (closest cities by straight-line km,
-  leaving out wishlist cities), with "Good to know" (see City) before it. Hearting or un-hearting a city on Home redraws it so the city
+  sight with a photo, then up to 4 saved places as rows, "N more · See all"), home city first → Where next rail: **countries**, closest
+  first by their nearest city (photo of that city, "303 km · 5 cities, from Valencia"); tapping one opens the country sheet with its
+  cities sorted by distance and "N km away", to pick the city, with "Good to know" (see City) before it. Hearting or un-hearting a city on Home redraws it so the city
   moves between the two rows. Home has no journey/stamps section; that lives only in Passport.
 - Explore: search box with type-ahead suggestions (countries, cities and places; prefix and
   word-start matches, mid-word only from 3 letters; accents ignored; arrow keys + Enter work;
@@ -74,9 +75,18 @@ photo "rails" that scroll across the screen.
 - City: hero with back + heart, one line of facts, "Getting to X" button, filter tabs (All / Sights / Nightlife /
   Sports / Food & markets, only types the city has), places as big photo cards with a bookmark
   button (= saved places, `plan`). Tap a card for the sheet
-  ("I'm here", Save place, Directions). After the places: "Good to know" rail (`goodToKnow()`):
-  emergency number first (tap to call), the city's three `phrases` (local word big), local time
-  (other cities only, from `tz`), money, plugs.
+  ("I'm here", Save place, Directions). Under the hero (not for the home city): "I've been to X"
+  (`state.visitedCities`, a hand tick like countries: counts the city and its country as visited, no
+  stamp, no tier; shown as "Visited" instead when you've logged places/photos there). The country sheet
+  has the same tick per city (round check button). After the places: "Good to know" rail (`goodToKnow()`),
+  in this order: one phrases card ("Say it in X", tap → sheet with the city's `phrases`), local time
+  (other cities only, from `tz`), money (tap → sheet), emergency number last (tap to call). No plugs card.
+- **Home country and money** (Dec 2026): setup step 1 asks "Home country" (`profile.from`, ISO code;
+  required; preselected from the phone's language). `HOME_CUR` (all countries → currency, made with
+  Python babel) gives the home currency; `CO_CUR` gives each app country's currency (default EUR). The
+  money card shows "1 USD = 0.86 EUR"; its sheet has both directions, a converter, the rate's date and
+  the required credit link. Rates are real, from open.er-api.com (free, no key, daily), cached in
+  `localStorage["wanderquest.rates"]` for 12 h. Old profiles without `from` see "Add your home country".
 - "I'm here": a verified visit (GPS within 300 m) is saved the moment the check passes
   (`recordVisit()`), then the stamp sheet shows "N of M places visited" and offers "Add a photo
   or note" (opens the journal editor for that visit). Too far / no location: "Try location again"
