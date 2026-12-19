@@ -126,7 +126,11 @@ window.WQ_DATA = {
       "flag": "🇮🇹",
       "cities": [
         "rome",
-        "florence"
+        "florence",
+        "milan",
+        "venice",
+        "naples",
+        "bologna"
       ]
     },
     {
@@ -166,7 +170,8 @@ window.WQ_DATA = {
       "name": "Netherlands",
       "flag": "🇳🇱",
       "cities": [
-        "amsterdam"
+        "amsterdam",
+        "rotterdam"
       ]
     },
     {
@@ -182,7 +187,8 @@ window.WQ_DATA = {
       "name": "Portugal",
       "flag": "🇵🇹",
       "cities": [
-        "lisbon"
+        "lisbon",
+        "porto"
       ]
     },
     {
@@ -340,6 +346,50 @@ window.WQ_DATA = {
           "lat": 41.384,
           "lng": 2.1762,
           "type": "sight"
+        },
+        {
+          "id": "camp-nou",
+          "name": "Spotify Camp Nou",
+          "subtitle": "Home of FC Barcelona",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1585170236738-aadfce97f025?auto=format&fit=crop&w=800&q=80",
+          "lat": 41.38088,
+          "lng": 2.12282
+        },
+        {
+          "id": "la-boqueria",
+          "name": "La Boqueria",
+          "subtitle": "Famous food market off La Rambla",
+          "category": "Food Market",
+          "type": "food",
+          "points": 75,
+          "image": "",
+          "lat": 41.38174,
+          "lng": 2.17155
+        },
+        {
+          "id": "el-born",
+          "name": "El Born",
+          "subtitle": "Cocktail bars in the old quarter",
+          "category": "Nightlife District",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 41.38465,
+          "lng": 2.18275
+        },
+        {
+          "id": "bar-marsella",
+          "name": "Bar Marsella",
+          "subtitle": "Absinthe bar open since 1820",
+          "category": "Famous Bar",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 41.37824,
+          "lng": 2.17124
         }
       ]
     },
@@ -439,6 +489,50 @@ window.WQ_DATA = {
           "lat": 51.508,
           "lng": -0.1281,
           "type": "sight"
+        },
+        {
+          "id": "wembley",
+          "name": "Wembley Stadium",
+          "subtitle": "England's national stadium",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1764010330616-5f73e0c86dd9?auto=format&fit=crop&w=800&q=80",
+          "lat": 51.55607,
+          "lng": -0.2796
+        },
+        {
+          "id": "borough-market",
+          "name": "Borough Market",
+          "subtitle": "London's oldest food market",
+          "category": "Food Market",
+          "type": "food",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1599033183537-54ff77f58f75?auto=format&fit=crop&w=800&q=80",
+          "lat": 51.50558,
+          "lng": -0.0902
+        },
+        {
+          "id": "shoreditch",
+          "name": "Shoreditch",
+          "subtitle": "Bars, clubs and street art",
+          "category": "Nightlife District",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 51.52325,
+          "lng": -0.07447
+        },
+        {
+          "id": "ye-olde-cheshire-cheese",
+          "name": "Ye Olde Cheshire Cheese",
+          "subtitle": "Pub rebuilt after the Great Fire",
+          "category": "Famous Bar",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 51.51434,
+          "lng": -0.10718
         }
       ]
     },
@@ -538,6 +632,39 @@ window.WQ_DATA = {
           "lat": 41.8925,
           "lng": 12.4853,
           "type": "sight"
+        },
+        {
+          "id": "stadio-olimpico",
+          "name": "Stadio Olimpico",
+          "subtitle": "Home of Roma and Lazio",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 100,
+          "image": "",
+          "lat": 41.93394,
+          "lng": 12.45477
+        },
+        {
+          "id": "campo-de-fiori",
+          "name": "Campo de' Fiori",
+          "subtitle": "Morning market, bars by night",
+          "category": "Market",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 41.89558,
+          "lng": 12.47216
+        },
+        {
+          "id": "trastevere",
+          "name": "Trastevere",
+          "subtitle": "Cobbled lanes of trattorias and bars",
+          "category": "Nightlife District",
+          "type": "nightlife",
+          "points": 75,
+          "image": "",
+          "lat": 41.88953,
+          "lng": 12.47052
         }
       ]
     },
@@ -637,6 +764,50 @@ window.WQ_DATA = {
           "lat": 40.424,
           "lng": -3.7178,
           "type": "sight"
+        },
+        {
+          "id": "santiago-bernabeu",
+          "name": "Santiago Bernabéu",
+          "subtitle": "Home of Real Madrid",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1522778034537-20a2486be803?auto=format&fit=crop&w=800&q=80",
+          "lat": 40.45304,
+          "lng": -3.6882
+        },
+        {
+          "id": "mercado-de-san-miguel",
+          "name": "Mercado de San Miguel",
+          "subtitle": "Iron-and-glass tapas market",
+          "category": "Food Market",
+          "type": "food",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1664695407561-72d0d171e44e?auto=format&fit=crop&w=800&q=80",
+          "lat": 40.41537,
+          "lng": -3.70902
+        },
+        {
+          "id": "chocolateria-san-gines",
+          "name": "Chocolatería San Ginés",
+          "subtitle": "Churros and chocolate since 1894",
+          "category": "Café",
+          "type": "food",
+          "points": 50,
+          "image": "https://images.unsplash.com/photo-1667974207632-6630ba212d53?auto=format&fit=crop&w=800&q=80",
+          "lat": 40.41677,
+          "lng": -3.7068
+        },
+        {
+          "id": "malasana",
+          "name": "Malasaña",
+          "subtitle": "Indie bars around Dos de Mayo",
+          "category": "Nightlife District",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 40.42697,
+          "lng": -3.70409
         }
       ]
     },
@@ -736,6 +907,50 @@ window.WQ_DATA = {
           "lat": 48.8462,
           "lng": 2.3464,
           "type": "sight"
+        },
+        {
+          "id": "parc-des-princes",
+          "name": "Parc des Princes",
+          "subtitle": "Home of Paris Saint-Germain",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1641947189504-7605b4ee6c9d?auto=format&fit=crop&w=800&q=80",
+          "lat": 48.84136,
+          "lng": 2.25307
+        },
+        {
+          "id": "moulin-rouge",
+          "name": "Moulin Rouge",
+          "subtitle": "Famous cabaret in Pigalle",
+          "category": "Cabaret",
+          "type": "nightlife",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1640693039882-1bcd61d9cb2b?auto=format&fit=crop&w=800&q=80",
+          "lat": 48.88411,
+          "lng": 2.33236
+        },
+        {
+          "id": "rue-oberkampf",
+          "name": "Rue Oberkampf",
+          "subtitle": "Bar street in the 11th",
+          "category": "Nightlife",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 48.86505,
+          "lng": 2.37467
+        },
+        {
+          "id": "marche-des-enfants-rouges",
+          "name": "Marché des Enfants Rouges",
+          "subtitle": "Oldest covered market in Paris",
+          "category": "Food Market",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 48.8628,
+          "lng": 2.36197
         }
       ]
     },
@@ -824,6 +1039,50 @@ window.WQ_DATA = {
           "lat": 52.358,
           "lng": 4.8686,
           "type": "sight"
+        },
+        {
+          "id": "johan-cruijff-arena",
+          "name": "Johan Cruijff ArenA",
+          "subtitle": "Home of Ajax",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1735925456894-baed06dd20eb?auto=format&fit=crop&w=800&q=80",
+          "lat": 52.31435,
+          "lng": 4.94284
+        },
+        {
+          "id": "albert-cuyp-market",
+          "name": "Albert Cuyp Market",
+          "subtitle": "Street market with stroopwafels",
+          "category": "Market",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 52.35573,
+          "lng": 4.89436
+        },
+        {
+          "id": "leidseplein",
+          "name": "Leidseplein",
+          "subtitle": "Square of bars, clubs and Paradiso",
+          "category": "Nightlife",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 52.36396,
+          "lng": 4.88276
+        },
+        {
+          "id": "heineken-experience",
+          "name": "Heineken Experience",
+          "subtitle": "Brewery tour with tastings",
+          "category": "Brewery",
+          "type": "nightlife",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1741290722612-37f163e18121?auto=format&fit=crop&w=800&q=80",
+          "lat": 52.35784,
+          "lng": 4.89178
         }
       ]
     },
@@ -901,6 +1160,39 @@ window.WQ_DATA = {
           "lat": 43.7678,
           "lng": 11.2553,
           "type": "sight"
+        },
+        {
+          "id": "mercato-centrale-firenze",
+          "name": "Mercato Centrale",
+          "subtitle": "Market hall with a food court upstairs",
+          "category": "Food Market",
+          "type": "food",
+          "points": 75,
+          "image": "",
+          "lat": 43.77658,
+          "lng": 11.25321
+        },
+        {
+          "id": "santo-spirito",
+          "name": "Piazza Santo Spirito",
+          "subtitle": "Laid-back square with bars",
+          "category": "Nightlife",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 43.7665,
+          "lng": 11.248
+        },
+        {
+          "id": "stadio-franchi",
+          "name": "Stadio Artemio Franchi",
+          "subtitle": "Home of Fiorentina",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 43.7808,
+          "lng": 11.2822
         }
       ]
     },
@@ -978,6 +1270,50 @@ window.WQ_DATA = {
           "lat": 50.0835,
           "lng": 14.3951,
           "type": "sight"
+        },
+        {
+          "id": "u-fleku",
+          "name": "U Fleků",
+          "subtitle": "Brewery tavern since 1499",
+          "category": "Beer Hall",
+          "type": "nightlife",
+          "points": 75,
+          "image": "",
+          "lat": 50.07874,
+          "lng": 14.41702
+        },
+        {
+          "id": "cross-club",
+          "name": "Cross Club",
+          "subtitle": "Club built of scrap-metal sculptures",
+          "category": "Club",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 50.10829,
+          "lng": 14.44323
+        },
+        {
+          "id": "naplavka",
+          "name": "Náplavka",
+          "subtitle": "Riverside farmers' market and bars",
+          "category": "Market",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 50.07,
+          "lng": 14.414
+        },
+        {
+          "id": "letna-stadium",
+          "name": "Sparta Stadium",
+          "subtitle": "Home of Sparta Prague",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 50.09971,
+          "lng": 14.41589
         }
       ]
     },
@@ -1066,6 +1402,50 @@ window.WQ_DATA = {
           "lat": 38.7122,
           "lng": -9.1394,
           "type": "sight"
+        },
+        {
+          "id": "bairro-alto",
+          "name": "Bairro Alto",
+          "subtitle": "Hilltop lanes packed with bars",
+          "category": "Nightlife District",
+          "type": "nightlife",
+          "points": 75,
+          "image": "",
+          "lat": 38.71339,
+          "lng": -9.14555
+        },
+        {
+          "id": "pink-street",
+          "name": "Pink Street",
+          "subtitle": "Pink-painted bar street",
+          "category": "Nightlife",
+          "type": "nightlife",
+          "points": 50,
+          "image": "https://images.unsplash.com/photo-1559163806-3ca824710bf8?auto=format&fit=crop&w=800&q=80",
+          "lat": 38.70712,
+          "lng": -9.14341
+        },
+        {
+          "id": "time-out-market",
+          "name": "Time Out Market",
+          "subtitle": "Food hall in Mercado da Ribeira",
+          "category": "Food Hall",
+          "type": "food",
+          "points": 75,
+          "image": "",
+          "lat": 38.70709,
+          "lng": -9.1459
+        },
+        {
+          "id": "estadio-da-luz",
+          "name": "Estádio da Luz",
+          "subtitle": "Home of Benfica",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1775725181672-0670a0710280?auto=format&fit=crop&w=800&q=80",
+          "lat": 38.75269,
+          "lng": -9.18469
         }
       ]
     },
@@ -1154,6 +1534,39 @@ window.WQ_DATA = {
           "lat": 53.347,
           "lng": -6.2414,
           "type": "sight"
+        },
+        {
+          "id": "croke-park",
+          "name": "Croke Park",
+          "subtitle": "Home of Gaelic games",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 100,
+          "image": "",
+          "lat": 53.36036,
+          "lng": -6.25098
+        },
+        {
+          "id": "aviva-stadium",
+          "name": "Aviva Stadium",
+          "subtitle": "Ireland's rugby and football stadium",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1757872236103-664e7e7c2571?auto=format&fit=crop&w=800&q=80",
+          "lat": 53.33523,
+          "lng": -6.22819
+        },
+        {
+          "id": "brazen-head",
+          "name": "The Brazen Head",
+          "subtitle": "Ireland's oldest pub",
+          "category": "Famous Bar",
+          "type": "nightlife",
+          "points": 75,
+          "image": "",
+          "lat": 53.34494,
+          "lng": -6.27631
         }
       ]
     },
@@ -1242,6 +1655,50 @@ window.WQ_DATA = {
           "lat": 52.5208,
           "lng": 13.4094,
           "type": "sight"
+        },
+        {
+          "id": "berghain",
+          "name": "Berghain",
+          "subtitle": "World-famous techno club",
+          "category": "Club",
+          "type": "nightlife",
+          "points": 75,
+          "image": "",
+          "lat": 52.51117,
+          "lng": 13.44304
+        },
+        {
+          "id": "prater-garten",
+          "name": "Prater Garten",
+          "subtitle": "Berlin's oldest beer garden",
+          "category": "Beer Garden",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 52.5398,
+          "lng": 13.41
+        },
+        {
+          "id": "markthalle-neun",
+          "name": "Markthalle Neun",
+          "subtitle": "Market hall with Street Food Thursday",
+          "category": "Food Hall",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 52.50217,
+          "lng": 13.43149
+        },
+        {
+          "id": "olympiastadion",
+          "name": "Olympiastadion",
+          "subtitle": "1936 Olympic stadium, home of Hertha",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1749651340944-4ac71fad61f6?auto=format&fit=crop&w=800&q=80",
+          "lat": 52.5147,
+          "lng": 13.2395
         }
       ]
     },
@@ -1330,6 +1787,50 @@ window.WQ_DATA = {
           "lat": 48.2166,
           "lng": 16.3958,
           "type": "sight"
+        },
+        {
+          "id": "naschmarkt",
+          "name": "Naschmarkt",
+          "subtitle": "Vienna's biggest market",
+          "category": "Market",
+          "type": "food",
+          "points": 75,
+          "image": "",
+          "lat": 48.19818,
+          "lng": 16.36262
+        },
+        {
+          "id": "cafe-central",
+          "name": "Café Central",
+          "subtitle": "Grand Viennese coffee house",
+          "category": "Café",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 48.21037,
+          "lng": 16.36539
+        },
+        {
+          "id": "bermuda-triangle",
+          "name": "Bermuda Triangle",
+          "subtitle": "Bar district in the old town",
+          "category": "Nightlife District",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 48.21171,
+          "lng": 16.37466
+        },
+        {
+          "id": "ernst-happel-stadion",
+          "name": "Ernst-Happel-Stadion",
+          "subtitle": "Austria's national stadium",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 48.20719,
+          "lng": 16.42092
         }
       ]
     },
@@ -5235,6 +5736,721 @@ window.WQ_DATA = {
           "image": "",
           "lat": 50.06861,
           "lng": 8.64542
+        }
+      ]
+    },
+    "milan": {
+      "id": "milan",
+      "name": "Milan",
+      "country": "Italy",
+      "flag": "🇮🇹",
+      "lat": 45.4642,
+      "lng": 9.19,
+      "station": "Milano Centrale",
+      "airport": "MXP",
+      "accent": "#5b21b6",
+      "tz": "Europe/Rome",
+      "lang": "Italian",
+      "phrases": [
+        [
+          "Hello",
+          "Buongiorno"
+        ],
+        [
+          "Thank you",
+          "Grazie"
+        ],
+        [
+          "Excuse me",
+          "Mi scusi"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C, F and L",
+      "sos": "112",
+      "code": "MIL",
+      "spots": [
+        {
+          "id": "milan-duomo",
+          "name": "Duomo di Milano",
+          "subtitle": "Marble Gothic cathedral with a rooftop walk",
+          "category": "Cathedral",
+          "type": "sight",
+          "points": 150,
+          "image": "https://images.unsplash.com/photo-1610016302534-6f67f1c968d8?auto=format&fit=crop&w=800&q=80",
+          "lat": 45.46417,
+          "lng": 9.19161
+        },
+        {
+          "id": "galleria-vittorio-emanuele",
+          "name": "Galleria Vittorio Emanuele II",
+          "subtitle": "Glass-roofed 1870s shopping arcade",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1518797814703-ed31ee241ef8?auto=format&fit=crop&w=800&q=80",
+          "lat": 45.46656,
+          "lng": 9.19004
+        },
+        {
+          "id": "sforza-castle",
+          "name": "Sforza Castle",
+          "subtitle": "Brick castle with museums",
+          "category": "Castle",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1648315574956-9656d61fd447?auto=format&fit=crop&w=800&q=80",
+          "lat": 45.4703,
+          "lng": 9.17809
+        },
+        {
+          "id": "last-supper",
+          "name": "The Last Supper",
+          "subtitle": "Leonardo's mural (book ahead)",
+          "category": "Art",
+          "type": "sight",
+          "points": 125,
+          "image": "",
+          "lat": 45.46598,
+          "lng": 9.17113
+        },
+        {
+          "id": "brera",
+          "name": "Brera",
+          "subtitle": "Artsy quarter and picture gallery",
+          "category": "Neighbourhood",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 45.47224,
+          "lng": 9.18841
+        },
+        {
+          "id": "navigli",
+          "name": "Navigli",
+          "subtitle": "Canal-side aperitivo bars",
+          "category": "Nightlife District",
+          "type": "nightlife",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1595193284747-a1e41bae7746?auto=format&fit=crop&w=800&q=80",
+          "lat": 45.452,
+          "lng": 9.175
+        },
+        {
+          "id": "san-siro",
+          "name": "San Siro",
+          "subtitle": "Home of AC Milan and Inter",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1782471643030-ce0e7588c796?auto=format&fit=crop&w=800&q=80",
+          "lat": 45.4782,
+          "lng": 9.12396
+        },
+        {
+          "id": "mercato-centrale-milano",
+          "name": "Mercato Centrale Milano",
+          "subtitle": "Food hall at Centrale station",
+          "category": "Food Hall",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 45.48729,
+          "lng": 9.20406
+        }
+      ]
+    },
+    "venice": {
+      "id": "venice",
+      "name": "Venice",
+      "country": "Italy",
+      "flag": "🇮🇹",
+      "lat": 45.4408,
+      "lng": 12.3155,
+      "station": "Venezia Santa Lucia",
+      "airport": "VCE",
+      "accent": "#0d9488",
+      "tz": "Europe/Rome",
+      "lang": "Italian",
+      "phrases": [
+        [
+          "Hello",
+          "Buongiorno"
+        ],
+        [
+          "Thank you",
+          "Grazie"
+        ],
+        [
+          "Excuse me",
+          "Mi scusi"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C, F and L",
+      "sos": "112",
+      "code": "VCE",
+      "spots": [
+        {
+          "id": "st-marks-basilica",
+          "name": "St Mark's Basilica",
+          "subtitle": "Golden mosaics on St Mark's Square",
+          "category": "Cathedral",
+          "type": "sight",
+          "points": 150,
+          "image": "https://images.unsplash.com/photo-1628106881749-88bf2fb79103?auto=format&fit=crop&w=800&q=80",
+          "lat": 45.4345,
+          "lng": 12.3397
+        },
+        {
+          "id": "doges-palace",
+          "name": "Doge's Palace",
+          "subtitle": "Gothic palace and the Bridge of Sighs",
+          "category": "Palace",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1770462957072-88c5d8b84203?auto=format&fit=crop&w=800&q=80",
+          "lat": 45.43421,
+          "lng": 12.34059
+        },
+        {
+          "id": "rialto-bridge",
+          "name": "Rialto Bridge",
+          "subtitle": "Oldest bridge over the Grand Canal",
+          "category": "Bridge",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=800&q=80",
+          "lat": 45.43807,
+          "lng": 12.33571
+        },
+        {
+          "id": "burano",
+          "name": "Burano",
+          "subtitle": "Island of brightly painted houses",
+          "category": "Island",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1518730518541-d0843268c287?auto=format&fit=crop&w=800&q=80",
+          "lat": 45.48664,
+          "lng": 12.41689
+        },
+        {
+          "id": "rialto-market",
+          "name": "Rialto Market",
+          "subtitle": "Fish and produce market",
+          "category": "Market",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 45.43964,
+          "lng": 12.33452
+        },
+        {
+          "id": "campo-santa-margherita",
+          "name": "Campo Santa Margherita",
+          "subtitle": "Student square full of bars",
+          "category": "Nightlife",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 45.43429,
+          "lng": 12.32371
+        },
+        {
+          "id": "cantina-do-mori",
+          "name": "Cantina Do Mori",
+          "subtitle": "Centuries-old wine bar with cicchetti",
+          "category": "Famous Bar",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 45.43896,
+          "lng": 12.33396
+        },
+        {
+          "id": "stadio-penzo",
+          "name": "Stadio Pier Luigi Penzo",
+          "subtitle": "Home of Venezia FC, reached by boat",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 45.42771,
+          "lng": 12.36402
+        }
+      ]
+    },
+    "naples": {
+      "id": "naples",
+      "name": "Naples",
+      "country": "Italy",
+      "flag": "🇮🇹",
+      "lat": 40.8518,
+      "lng": 14.2681,
+      "station": "Napoli Centrale",
+      "airport": "NAP",
+      "accent": "#1d4ed8",
+      "tz": "Europe/Rome",
+      "lang": "Italian",
+      "phrases": [
+        [
+          "Hello",
+          "Buongiorno"
+        ],
+        [
+          "Thank you",
+          "Grazie"
+        ],
+        [
+          "Excuse me",
+          "Mi scusi"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C, F and L",
+      "sos": "112",
+      "code": "NAP",
+      "spots": [
+        {
+          "id": "piazza-del-plebiscito",
+          "name": "Piazza del Plebiscito",
+          "subtitle": "Grand square by the Royal Palace",
+          "category": "Square",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1692449945909-844aae4fee92?auto=format&fit=crop&w=800&q=80",
+          "lat": 40.83586,
+          "lng": 14.24857
+        },
+        {
+          "id": "spaccanapoli",
+          "name": "Spaccanapoli",
+          "subtitle": "Long straight street through the old town",
+          "category": "Old Town",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1665406902101-1044757c7e2e?auto=format&fit=crop&w=800&q=80",
+          "lat": 40.84912,
+          "lng": 14.25744
+        },
+        {
+          "id": "naples-archaeological-museum",
+          "name": "National Archaeological Museum",
+          "subtitle": "Treasures from Pompeii",
+          "category": "Museum",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1736080440197-089af1509f13?auto=format&fit=crop&w=800&q=80",
+          "lat": 40.85361,
+          "lng": 14.25115
+        },
+        {
+          "id": "castel-dell-ovo",
+          "name": "Castel dell'Ovo",
+          "subtitle": "Seaside castle with bay views",
+          "category": "Castle",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 40.82774,
+          "lng": 14.24803
+        },
+        {
+          "id": "naples-cathedral",
+          "name": "Naples Cathedral",
+          "subtitle": "Cathedral of San Gennaro",
+          "category": "Cathedral",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 40.85265,
+          "lng": 14.25987
+        },
+        {
+          "id": "da-michele",
+          "name": "L'Antica Pizzeria da Michele",
+          "subtitle": "Classic Neapolitan pizza since 1870",
+          "category": "Pizzeria",
+          "type": "food",
+          "points": 75,
+          "image": "",
+          "lat": 40.84975,
+          "lng": 14.26335
+        },
+        {
+          "id": "piazza-bellini",
+          "name": "Piazza Bellini",
+          "subtitle": "Student square with bars",
+          "category": "Nightlife",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 40.84994,
+          "lng": 14.25218
+        },
+        {
+          "id": "stadio-maradona",
+          "name": "Stadio Diego Armando Maradona",
+          "subtitle": "Home of SSC Napoli",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 100,
+          "image": "",
+          "lat": 40.82798,
+          "lng": 14.19289
+        }
+      ]
+    },
+    "bologna": {
+      "id": "bologna",
+      "name": "Bologna",
+      "country": "Italy",
+      "flag": "🇮🇹",
+      "lat": 44.4949,
+      "lng": 11.3426,
+      "station": "Bologna Centrale",
+      "airport": "BLQ",
+      "accent": "#b91c1c",
+      "tz": "Europe/Rome",
+      "lang": "Italian",
+      "phrases": [
+        [
+          "Hello",
+          "Buongiorno"
+        ],
+        [
+          "Thank you",
+          "Grazie"
+        ],
+        [
+          "Excuse me",
+          "Mi scusi"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C, F and L",
+      "sos": "112",
+      "code": "BLQ",
+      "spots": [
+        {
+          "id": "two-towers",
+          "name": "Two Towers",
+          "subtitle": "Leaning medieval towers",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 150,
+          "image": "https://images.unsplash.com/photo-1669060435698-a0dbc4883965?auto=format&fit=crop&w=800&q=80",
+          "lat": 44.49449,
+          "lng": 11.34798
+        },
+        {
+          "id": "piazza-maggiore",
+          "name": "Piazza Maggiore",
+          "subtitle": "Main square with San Petronio",
+          "category": "Square",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1592151144537-5635115dbd3c?auto=format&fit=crop&w=800&q=80",
+          "lat": 44.49366,
+          "lng": 11.34305
+        },
+        {
+          "id": "san-luca",
+          "name": "Sanctuary of San Luca",
+          "subtitle": "Hilltop church reached by long porticoes",
+          "category": "Church",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 44.4791,
+          "lng": 11.29817
+        },
+        {
+          "id": "palazzo-poggi",
+          "name": "University of Bologna",
+          "subtitle": "The world's oldest university",
+          "category": "University",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 44.49678,
+          "lng": 11.35234
+        },
+        {
+          "id": "quadrilatero",
+          "name": "Quadrilatero",
+          "subtitle": "Old market streets of food shops",
+          "category": "Market",
+          "type": "food",
+          "points": 75,
+          "image": "",
+          "lat": 44.49316,
+          "lng": 11.3451
+        },
+        {
+          "id": "via-del-pratello",
+          "name": "Via del Pratello",
+          "subtitle": "Street of student bars",
+          "category": "Nightlife",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 44.49543,
+          "lng": 11.33039
+        },
+        {
+          "id": "stadio-dall-ara",
+          "name": "Stadio Renato Dall'Ara",
+          "subtitle": "Home of Bologna FC",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 44.49232,
+          "lng": 11.31
+        }
+      ]
+    },
+    "porto": {
+      "id": "porto",
+      "name": "Porto",
+      "country": "Portugal",
+      "flag": "🇵🇹",
+      "lat": 41.1579,
+      "lng": -8.6291,
+      "station": "Porto Campanhã",
+      "airport": "OPO",
+      "accent": "#1e40af",
+      "tz": "Europe/Lisbon",
+      "lang": "Portuguese",
+      "phrases": [
+        [
+          "Hello",
+          "Olá"
+        ],
+        [
+          "Thank you",
+          "Obrigado · Obrigada"
+        ],
+        [
+          "Excuse me",
+          "Com licença"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C and F",
+      "sos": "112",
+      "code": "OPO",
+      "spots": [
+        {
+          "id": "ribeira",
+          "name": "Ribeira",
+          "subtitle": "Colourful riverside quarter",
+          "category": "Neighbourhood",
+          "type": "sight",
+          "points": 150,
+          "image": "https://images.unsplash.com/photo-1642197288459-a038450c6217?auto=format&fit=crop&w=800&q=80",
+          "lat": 41.14055,
+          "lng": -8.61184
+        },
+        {
+          "id": "dom-luis-bridge",
+          "name": "Dom Luís I Bridge",
+          "subtitle": "Iron bridge with a walk across the top",
+          "category": "Bridge",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1555881400-89d5a9c86668?auto=format&fit=crop&w=800&q=80",
+          "lat": 41.13838,
+          "lng": -8.60886
+        },
+        {
+          "id": "livraria-lello",
+          "name": "Livraria Lello",
+          "subtitle": "Famous neo-Gothic bookshop",
+          "category": "Bookshop",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1648670086311-fca5a49d4dee?auto=format&fit=crop&w=800&q=80",
+          "lat": 41.14689,
+          "lng": -8.61479
+        },
+        {
+          "id": "clerigos-tower",
+          "name": "Clérigos Tower",
+          "subtitle": "Baroque bell tower with city views",
+          "category": "Viewpoint",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1594157722122-8c8caadef6cb?auto=format&fit=crop&w=800&q=80",
+          "lat": 41.14565,
+          "lng": -8.61463
+        },
+        {
+          "id": "sao-bento-station",
+          "name": "São Bento Station",
+          "subtitle": "Station hall lined with blue tiles",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 41.14548,
+          "lng": -8.61052
+        },
+        {
+          "id": "gaia-wine-cellars",
+          "name": "Port wine cellars",
+          "subtitle": "Port tastings across the river",
+          "category": "Wine Cellars",
+          "type": "nightlife",
+          "points": 75,
+          "image": "",
+          "lat": 41.1375,
+          "lng": -8.614
+        },
+        {
+          "id": "mercado-do-bolhao",
+          "name": "Mercado do Bolhão",
+          "subtitle": "Historic market hall",
+          "category": "Food Market",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 41.14932,
+          "lng": -8.60695
+        },
+        {
+          "id": "galerias-de-paris",
+          "name": "Rua Galerias de Paris",
+          "subtitle": "Bar street at the heart of the nightlife",
+          "category": "Nightlife",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 41.14711,
+          "lng": -8.61431
+        },
+        {
+          "id": "estadio-do-dragao",
+          "name": "Estádio do Dragão",
+          "subtitle": "Home of FC Porto",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 100,
+          "image": "",
+          "lat": 41.16182,
+          "lng": -8.58375
+        }
+      ]
+    },
+    "rotterdam": {
+      "id": "rotterdam",
+      "name": "Rotterdam",
+      "country": "Netherlands",
+      "flag": "🇳🇱",
+      "lat": 51.9244,
+      "lng": 4.4777,
+      "station": "Rotterdam Centraal",
+      "airport": "AMS",
+      "accent": "#0f766e",
+      "tz": "Europe/Amsterdam",
+      "lang": "Dutch",
+      "phrases": [
+        [
+          "Hello",
+          "Hallo"
+        ],
+        [
+          "Thank you",
+          "Dank je wel"
+        ],
+        [
+          "Excuse me",
+          "Pardon"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C and F",
+      "sos": "112",
+      "code": "RTM",
+      "spots": [
+        {
+          "id": "cube-houses",
+          "name": "Cube Houses",
+          "subtitle": "Tilted yellow cube homes",
+          "category": "Architecture",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1694548689772-bac10d568fbb?auto=format&fit=crop&w=800&q=80",
+          "lat": 51.92039,
+          "lng": 4.49013
+        },
+        {
+          "id": "erasmus-bridge",
+          "name": "Erasmus Bridge",
+          "subtitle": "White 'Swan' bridge over the Maas",
+          "category": "Bridge",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1572202378710-71d8b1cce96c?auto=format&fit=crop&w=800&q=80",
+          "lat": 51.90961,
+          "lng": 4.48546
+        },
+        {
+          "id": "euromast",
+          "name": "Euromast",
+          "subtitle": "Tower with the city's best views",
+          "category": "Viewpoint",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1726496214987-f1644fd00680?auto=format&fit=crop&w=800&q=80",
+          "lat": 51.9054,
+          "lng": 4.4666
+        },
+        {
+          "id": "hotel-new-york",
+          "name": "Hotel New York",
+          "subtitle": "Old Holland America Line HQ",
+          "category": "Historic Building",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1597091364951-83cb6f79da30?auto=format&fit=crop&w=800&q=80",
+          "lat": 51.90409,
+          "lng": 4.48451
+        },
+        {
+          "id": "markthal",
+          "name": "Markthal",
+          "subtitle": "Arched market hall with a painted ceiling",
+          "category": "Food Hall",
+          "type": "food",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1707000706838-a13ce2b6f968?auto=format&fit=crop&w=800&q=80",
+          "lat": 51.91977,
+          "lng": 4.48626
+        },
+        {
+          "id": "witte-de-withstraat",
+          "name": "Witte de Withstraat",
+          "subtitle": "Street of bars, galleries and food",
+          "category": "Nightlife",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 51.91552,
+          "lng": 4.47678
+        },
+        {
+          "id": "de-kuip",
+          "name": "De Kuip",
+          "subtitle": "Home of Feyenoord",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 100,
+          "image": "",
+          "lat": 51.89567,
+          "lng": 4.52405
         }
       ]
     }

@@ -13,7 +13,7 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no backend.
 
 - `index.html` – shell: tab bar (Home, Explore, Travel, Passport), bottom sheet, toast
 - `app.js` – everything else: hash router, views, sheets, visits, journal, backup
-- `data.js` – `window.WQ_DATA`: 28 countries (every EU member plus the UK), 46 cities, 316 places
+- `data.js` – `window.WQ_DATA`: 28 countries (every EU member plus the UK), 52 cities, 408 places
   (coords, points, photo, `type`: sight / nightlife / sports / food).
   Each city also has `code`, `accent`, `tz`, `lang`, `phrases`, `money`, `plugs`, `sos`.
 - `styles.css` – all styling; design tokens at the top of the file
@@ -118,12 +118,14 @@ http://localhost:8000. Location checks need HTTPS or localhost.
 
 ## Known gaps / ideas
 
-- 46 cities: one per EU country, plus Spain (Seville, Valencia, Granada, Salamanca), France
-  (Nice, Lyon, Marseille, Bordeaux), UK (Edinburgh, Manchester, Liverpool, Oxford) and Germany
-  (Munich, Hamburg, Cologne, Frankfurt). Cities without their own airport (Salamanca, Oxford)
-  use the nearest big one in `airport` (MAD, LHR) and their own 3-letter `code`. Next: Italy
-  (Milan, Venice, Naples), Portugal (Porto), Netherlands (Rotterdam)… and nightlife/sports/food
-  places for the original 12 cities.
+- 52 cities: one per EU country, plus Spain (Seville, Valencia, Granada, Salamanca), France
+  (Nice, Lyon, Marseille, Bordeaux), UK (Edinburgh, Manchester, Liverpool, Oxford), Germany
+  (Munich, Hamburg, Cologne, Frankfurt), Italy (Milan, Venice, Naples, Bologna), Porto and
+  Rotterdam. The original 12 cities also have nightlife, bars, food and stadium places now.
+  Cities without a good airport of their own (Salamanca, Oxford, Rotterdam) use the nearest big
+  one in `airport` (MAD, LHR, AMS) and their own 3-letter `code`. Ideas: Seville-style rounds
+  for the other countries (e.g. Kraków-like second cities: Gdańsk, Warsaw, Thessaloniki, Split,
+  Dubrovnik, Gothenburg, Antwerp, Ghent, Brno, Salzburg, Galway).
   Adding a city means a new entry in `data.js` (airport code, checked coords and photos, `type`
   on every place) and adding it to its country's `cities` list. Bulgaria uses the euro (2026).
 - The Stride running-club CRM is a separate project still in Antigravity's folder
