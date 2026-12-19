@@ -233,7 +233,9 @@
     const slug = c => c.name.toLowerCase();
     const enc = encodeURIComponent;
     const yymmdd = date ? date.slice(2).replace(/-/g, "") : "";
-    return [
+    // No rail link across the sea: Trainline and Omio don't sell trains to North Africa or the islands.
+    const overSea = [a, b].some(c => NO_RAIL.has(c.country)) && a.country !== b.country;
+    const links = [
       { title: "Flights", note: date ? "Opens on your date. Tap “Cheapest” to sort by price." : "Tap “Cheapest” to sort by price.", site: "Google Flights",
         href: `https://www.google.com/travel/flights?q=${enc(`Flights from ${a.name} to ${b.name}${date ? ` on ${date}` : ""} one way`)}&curr=EUR`, icon: "plane" },
       { title: "Flights", note: date ? `${a.airport} to ${b.airport} on your date` : `${a.airport} to ${b.airport}`, site: "Skyscanner",
@@ -247,7 +249,9 @@
       { title: "Every way to go", note: "Trains, buses and flights side by side", site: "Rome2Rio",
         href: `https://www.rome2rio.com/s/${enc(a.name)}/${enc(b.name)}`, icon: "compare" }
     ];
+    return overSea ? links.filter(l => l.site !== "Omio" && l.site !== "Trainline") : links;
   }
+  const NO_RAIL = new Set(["Morocco", "Tunisia", "Egypt", "Iceland", "Malta", "Cyprus"]);
 
   const TRAVEL_ICON = {
     compare: '<path d="M4 8h13l-3-3M20 16H7l3 3"/>',
@@ -765,7 +769,7 @@
           <p class="intro-brand">WanderQuest</p>
           <h1>Your time abroad, one stamp at a time</h1>
           <ul class="intro-points">
-            <li><span class="ip-ic">${ICON.pin}</span><span><b>Collect stamps</b>Tap “I'm here” at places in ${Object.keys(CITIES).length} European cities.</span></li>
+            <li><span class="ip-ic">${ICON.pin}</span><span><b>Collect stamps</b>Tap “I'm here” at places in ${Object.keys(CITIES).length} cities across Europe and North Africa.</span></li>
             <li><span class="ip-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${TRAVEL_ICON.train}</svg></span><span><b>Plan weekend trips</b>Compare trains, buses and flights from your city.</span></li>
             <li><span class="ip-ic">${ICON.camera}</span><span><b>Keep a photo journal</b>Every visit and memory in one passport.</span></li>
           </ul>
@@ -1084,7 +1088,7 @@
       <section class="row gk-row" aria-label="Good to know in ${esc(c.name)}">
         <div class="row-h"><h2>Good to know</h2><span>${esc(c.lang)}</span></div>
         <div class="rail">
-          <a class="gk gk-sos" href="tel:${sosNum}"><small>Emergency</small><b>${esc(c.sos)}</b><span>Police, ambulance, fire. Tap to call.</span></a>
+          <a class="gk gk-sos" href="tel:${sosNum}"><small>Emergency</small><b>${esc(c.sos)}</b><span>${esc(c.sosNote || "Police, ambulance, fire.")} Tap to call.</span></a>
           ${(c.phrases || []).map(([en, local]) => card(esc(en), esc(local), "", "gk-say")).join("")}
           ${time ? card("Local time", esc(time), esc(c.tz.split("/").pop().replace(/_/g, " ")) + " time") : ""}
           ${card("Money", esc(c.money.replace(/ \(.*\)$/, "")), esc((c.money.match(/\((.*)\)/) || ["", ""])[1]))}
@@ -1210,16 +1214,17 @@
   // Countries grouped into regions for Explore (the map chips and the photo rails below).
   const REGIONS = [
     { id: "british",   name: "British Isles",     countries: ["uk", "ireland"] },
-    { id: "western",   name: "Western Europe",    countries: ["france", "netherlands", "belgium", "luxembourg"] },
+    { id: "western",   name: "Western Europe",    countries: ["france", "netherlands", "belgium", "luxembourg", "switzerland", "monaco"] },
     { id: "southern",  name: "Southern Europe",   countries: ["spain", "italy", "portugal", "greece", "malta", "cyprus"] },
     { id: "central",   name: "Central Europe",    countries: ["germany", "austria", "czechia", "poland", "hungary", "slovakia", "slovenia"] },
-    { id: "nordic",    name: "Nordic & Baltic",   countries: ["denmark", "sweden", "finland", "estonia", "latvia", "lithuania"] },
-    { id: "southeast", name: "Southeast Europe",  countries: ["croatia", "romania", "bulgaria"] }
+    { id: "nordic",    name: "Nordic & Baltic",   countries: ["norway", "sweden", "denmark", "finland", "iceland", "estonia", "latvia", "lithuania"] },
+    { id: "southeast", name: "Balkans & Turkey",  countries: ["croatia", "serbia", "bosnia", "montenegro", "albania", "north-macedonia", "kosovo", "romania", "bulgaria", "moldova", "turkey"] },
+    { id: "africa",    name: "North Africa",      countries: ["morocco", "tunisia", "egypt"] }
   ];
   (() => { // any country not placed above still shows up
     const placed = new Set(REGIONS.flatMap(r => r.countries));
     const rest = DATA.countries.filter(co => !placed.has(co.id)).map(co => co.id);
-    if (rest.length) REGIONS.push({ id: "more", name: "More of Europe", countries: rest });
+    if (rest.length) REGIONS.push({ id: "more", name: "More places", countries: rest });
   })();
   const COUNTRY = Object.fromEntries(DATA.countries.map(co => [co.id, co]));
   const regionCities = r => r.countries.flatMap(id => (COUNTRY[id] ? COUNTRY[id].cities : []).map(cid => CITIES[cid]));
@@ -1320,7 +1325,7 @@
         </header>
 
         <div class="xchips" role="group" aria-label="Show a region">
-          <button class="xchip" data-region="all" aria-pressed="${exploreRegion === "all"}">All of Europe</button>
+          <button class="xchip" data-region="all" aria-pressed="${exploreRegion === "all"}">Everywhere</button>
           ${REGIONS.map(r => `<button class="xchip" data-region="${r.id}" aria-pressed="${exploreRegion === r.id}">${esc(r.name)}</button>`).join("")}
         </div>
 

@@ -1,6 +1,14 @@
 window.WQ_DATA = {
   "countries": [
     {
+      "id": "albania",
+      "name": "Albania",
+      "flag": "🇦🇱",
+      "cities": [
+        "tirana"
+      ]
+    },
+    {
       "id": "austria",
       "name": "Austria",
       "flag": "🇦🇹",
@@ -14,6 +22,15 @@ window.WQ_DATA = {
       "flag": "🇧🇪",
       "cities": [
         "brussels"
+      ]
+    },
+    {
+      "id": "bosnia",
+      "name": "Bosnia and Herzegovina",
+      "flag": "🇧🇦",
+      "cities": [
+        "sarajevo",
+        "mostar"
       ]
     },
     {
@@ -54,6 +71,15 @@ window.WQ_DATA = {
       "flag": "🇩🇰",
       "cities": [
         "copenhagen"
+      ]
+    },
+    {
+      "id": "egypt",
+      "name": "Egypt",
+      "flag": "🇪🇬",
+      "cities": [
+        "cairo",
+        "luxor"
       ]
     },
     {
@@ -113,6 +139,14 @@ window.WQ_DATA = {
       ]
     },
     {
+      "id": "iceland",
+      "name": "Iceland",
+      "flag": "🇮🇸",
+      "cities": [
+        "reykjavik"
+      ]
+    },
+    {
       "id": "ireland",
       "name": "Ireland",
       "flag": "🇮🇪",
@@ -131,6 +165,14 @@ window.WQ_DATA = {
         "venice",
         "naples",
         "bologna"
+      ]
+    },
+    {
+      "id": "kosovo",
+      "name": "Kosovo",
+      "flag": "🇽🇰",
+      "cities": [
+        "pristina"
       ]
     },
     {
@@ -166,6 +208,42 @@ window.WQ_DATA = {
       ]
     },
     {
+      "id": "moldova",
+      "name": "Moldova",
+      "flag": "🇲🇩",
+      "cities": [
+        "chisinau"
+      ]
+    },
+    {
+      "id": "monaco",
+      "name": "Monaco",
+      "flag": "🇲🇨",
+      "cities": [
+        "monaco"
+      ]
+    },
+    {
+      "id": "montenegro",
+      "name": "Montenegro",
+      "flag": "🇲🇪",
+      "cities": [
+        "podgorica",
+        "kotor"
+      ]
+    },
+    {
+      "id": "morocco",
+      "name": "Morocco",
+      "flag": "🇲🇦",
+      "cities": [
+        "rabat",
+        "casablanca",
+        "marrakech",
+        "fes"
+      ]
+    },
+    {
       "id": "netherlands",
       "name": "Netherlands",
       "flag": "🇳🇱",
@@ -175,10 +253,29 @@ window.WQ_DATA = {
       ]
     },
     {
+      "id": "north-macedonia",
+      "name": "North Macedonia",
+      "flag": "🇲🇰",
+      "cities": [
+        "skopje",
+        "ohrid"
+      ]
+    },
+    {
+      "id": "norway",
+      "name": "Norway",
+      "flag": "🇳🇴",
+      "cities": [
+        "oslo",
+        "bergen"
+      ]
+    },
+    {
       "id": "poland",
       "name": "Poland",
       "flag": "🇵🇱",
       "cities": [
+        "warsaw",
         "krakow"
       ]
     },
@@ -197,6 +294,15 @@ window.WQ_DATA = {
       "flag": "🇷🇴",
       "cities": [
         "bucharest"
+      ]
+    },
+    {
+      "id": "serbia",
+      "name": "Serbia",
+      "flag": "🇷🇸",
+      "cities": [
+        "belgrade",
+        "novi-sad"
       ]
     },
     {
@@ -234,6 +340,33 @@ window.WQ_DATA = {
       "flag": "🇸🇪",
       "cities": [
         "stockholm"
+      ]
+    },
+    {
+      "id": "switzerland",
+      "name": "Switzerland",
+      "flag": "🇨🇭",
+      "cities": [
+        "bern",
+        "zurich",
+        "geneva"
+      ]
+    },
+    {
+      "id": "tunisia",
+      "name": "Tunisia",
+      "flag": "🇹🇳",
+      "cities": [
+        "tunis"
+      ]
+    },
+    {
+      "id": "turkey",
+      "name": "Turkey",
+      "flag": "🇹🇷",
+      "cities": [
+        "ankara",
+        "istanbul"
       ]
     },
     {
@@ -6453,6 +6586,3202 @@ window.WQ_DATA = {
           "lng": 4.52405
         }
       ]
+    },
+    "warsaw": {
+      "id": "warsaw",
+      "name": "Warsaw",
+      "country": "Poland",
+      "flag": "🇵🇱",
+      "lat": 52.2297,
+      "lng": 21.0122,
+      "station": "Warszawa Centralna",
+      "airport": "WAW",
+      "accent": "#be123c",
+      "tz": "Europe/Warsaw",
+      "lang": "Polish",
+      "phrases": [
+        [
+          "Hello",
+          "Dzień dobry"
+        ],
+        [
+          "Thank you",
+          "Dziękuję"
+        ],
+        [
+          "Excuse me",
+          "Przepraszam"
+        ]
+      ],
+      "money": "Polish złoty (zł)",
+      "plugs": "Type C and E",
+      "sos": "112",
+      "code": "WAW",
+      "spots": [
+        {
+          "id": "warsaw-old-town",
+          "name": "Old Town Market Square",
+          "subtitle": "Rebuilt after 1944, now UNESCO-listed",
+          "category": "World Heritage",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1700129817497-71ad28b47bbf?auto=format&fit=crop&w=800&q=80",
+          "lat": 52.249798,
+          "lng": 21.012167
+        },
+        {
+          "id": "royal-castle-warsaw",
+          "name": "Royal Castle",
+          "subtitle": "Kings' residence on Castle Square",
+          "category": "Palace",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1697447597347-8b744b5aa4e8?auto=format&fit=crop&w=800&q=80",
+          "lat": 52.247566,
+          "lng": 21.014158
+        },
+        {
+          "id": "palace-of-culture",
+          "name": "Palace of Culture and Science",
+          "subtitle": "1950s tower with a 30th-floor terrace",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1548495009-79fcdbf1a4e7?auto=format&fit=crop&w=800&q=80",
+          "lat": 52.231766,
+          "lng": 21.005798
+        },
+        {
+          "id": "lazienki-park",
+          "name": "Łazienki Park",
+          "subtitle": "Palace on the Water and the Chopin statue",
+          "category": "Park",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1657566189125-9cc928919b19?auto=format&fit=crop&w=800&q=80",
+          "lat": 52.2151,
+          "lng": 21.0355
+        },
+        {
+          "id": "warsaw-rising-museum",
+          "name": "Warsaw Rising Museum",
+          "subtitle": "The 1944 uprising, told day by day",
+          "category": "Museum",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 52.232102,
+          "lng": 20.981378
+        },
+        {
+          "id": "polin-museum",
+          "name": "POLIN Museum",
+          "subtitle": "A thousand years of Polish Jews",
+          "category": "Museum",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 52.249372,
+          "lng": 20.993161
+        },
+        {
+          "id": "pge-narodowy",
+          "name": "PGE Narodowy",
+          "subtitle": "National stadium on the Vistula",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1683575435766-01468c69f5af?auto=format&fit=crop&w=800&q=80",
+          "lat": 52.2394,
+          "lng": 21.0456
+        },
+        {
+          "id": "hala-koszyki",
+          "name": "Hala Koszyki",
+          "subtitle": "Food hall in a restored market",
+          "category": "Food Hall",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 52.222224,
+          "lng": 21.011017
+        },
+        {
+          "id": "pawilony-nowy-swiat",
+          "name": "Pawilony",
+          "subtitle": "Maze of tiny bars behind Nowy Świat",
+          "category": "Bars",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 52.233047,
+          "lng": 21.020384
+        },
+        {
+          "id": "legia-stadium",
+          "name": "Legia Warsaw Stadium",
+          "subtitle": "Home of Legia Warszawa",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 52.220468,
+          "lng": 21.040746
+        }
+      ]
+    },
+    "oslo": {
+      "id": "oslo",
+      "name": "Oslo",
+      "country": "Norway",
+      "flag": "🇳🇴",
+      "lat": 59.9139,
+      "lng": 10.7522,
+      "station": "Oslo S",
+      "airport": "OSL",
+      "accent": "#1d4ed8",
+      "tz": "Europe/Oslo",
+      "lang": "Norwegian",
+      "phrases": [
+        [
+          "Hello",
+          "Hei"
+        ],
+        [
+          "Thank you",
+          "Takk"
+        ],
+        [
+          "Excuse me",
+          "Unnskyld"
+        ]
+      ],
+      "money": "Norwegian krone (kr)",
+      "plugs": "Type C and F",
+      "sos": "112",
+      "code": "OSL",
+      "spots": [
+        {
+          "id": "oslo-opera-house",
+          "name": "Oslo Opera House",
+          "subtitle": "Walk up its sloping marble roof",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1561794047-cc8f58725bdd?auto=format&fit=crop&w=800&q=80",
+          "lat": 59.907524,
+          "lng": 10.752681
+        },
+        {
+          "id": "munch-museum",
+          "name": "MUNCH",
+          "subtitle": "Edvard Munch's work, including The Scream",
+          "category": "Museum",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1715633870257-6cb3a11cb659?auto=format&fit=crop&w=800&q=80",
+          "lat": 59.905624,
+          "lng": 10.755155
+        },
+        {
+          "id": "vigeland-park",
+          "name": "Vigeland Sculpture Park",
+          "subtitle": "200+ granite and bronze figures",
+          "category": "Park",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1673112574931-76fe4f5869fe?auto=format&fit=crop&w=800&q=80",
+          "lat": 59.927,
+          "lng": 10.7006
+        },
+        {
+          "id": "akershus-fortress",
+          "name": "Akershus Fortress",
+          "subtitle": "Medieval castle over the harbour",
+          "category": "Castle",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1715614178628-e82806bd1f7e?auto=format&fit=crop&w=800&q=80",
+          "lat": 59.906095,
+          "lng": 10.73767
+        },
+        {
+          "id": "fram-museum",
+          "name": "Fram Museum",
+          "subtitle": "Polar exploration ship on Bygdøy",
+          "category": "Museum",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 59.903362,
+          "lng": 10.699552
+        },
+        {
+          "id": "holmenkollen",
+          "name": "Holmenkollen Ski Jump",
+          "subtitle": "Ski jump with a view over the city",
+          "category": "Sports",
+          "type": "sports",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1651756090962-b9453b4aaf74?auto=format&fit=crop&w=800&q=80",
+          "lat": 59.964449,
+          "lng": 10.666791
+        },
+        {
+          "id": "mathallen-oslo",
+          "name": "Mathallen",
+          "subtitle": "Food hall by the Akerselva river",
+          "category": "Food Hall",
+          "type": "food",
+          "points": 50,
+          "image": "https://images.unsplash.com/photo-1794667193684-b7657c0ef7e8?auto=format&fit=crop&w=800&q=80",
+          "lat": 59.922118,
+          "lng": 10.75203
+        },
+        {
+          "id": "grunerlokka",
+          "name": "Grünerløkka",
+          "subtitle": "Bars and cafés in the old mill district",
+          "category": "Nightlife District",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 59.923,
+          "lng": 10.759
+        }
+      ],
+      "sosNote": "Police. Ambulance 113, fire 110."
+    },
+    "bergen": {
+      "id": "bergen",
+      "name": "Bergen",
+      "country": "Norway",
+      "flag": "🇳🇴",
+      "lat": 60.3913,
+      "lng": 5.3221,
+      "station": "Bergen stasjon",
+      "airport": "BGO",
+      "accent": "#0f766e",
+      "tz": "Europe/Oslo",
+      "lang": "Norwegian",
+      "phrases": [
+        [
+          "Hello",
+          "Hei"
+        ],
+        [
+          "Thank you",
+          "Takk"
+        ],
+        [
+          "Excuse me",
+          "Unnskyld"
+        ]
+      ],
+      "money": "Norwegian krone (kr)",
+      "plugs": "Type C and F",
+      "sos": "112",
+      "code": "BGO",
+      "spots": [
+        {
+          "id": "bryggen",
+          "name": "Bryggen",
+          "subtitle": "Wooden Hanseatic wharf (UNESCO)",
+          "category": "World Heritage",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1609951022212-7aff21c1ab1f?auto=format&fit=crop&w=800&q=80",
+          "lat": 60.397726,
+          "lng": 5.322933
+        },
+        {
+          "id": "floyen",
+          "name": "Mount Fløyen",
+          "subtitle": "Funicular up for the city view",
+          "category": "Viewpoint",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1713381625186-d9ae4781f3c0?auto=format&fit=crop&w=800&q=80",
+          "lat": 60.394782,
+          "lng": 5.342646
+        },
+        {
+          "id": "ulriken",
+          "name": "Mount Ulriken",
+          "subtitle": "Cable car to the highest of the seven hills",
+          "category": "Viewpoint",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 60.377503,
+          "lng": 5.386923
+        },
+        {
+          "id": "bergen-fish-market",
+          "name": "Fish Market",
+          "subtitle": "Seafood stalls on the harbour",
+          "category": "Market",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 60.394678,
+          "lng": 5.324236
+        },
+        {
+          "id": "brann-stadion",
+          "name": "Brann Stadion",
+          "subtitle": "Home of SK Brann",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 60.366833,
+          "lng": 5.357426
+        }
+      ],
+      "sosNote": "Police. Ambulance 113, fire 110."
+    },
+    "reykjavik": {
+      "id": "reykjavik",
+      "name": "Reykjavík",
+      "country": "Iceland",
+      "flag": "🇮🇸",
+      "lat": 64.1466,
+      "lng": -21.9426,
+      "station": "BSÍ Bus Terminal",
+      "airport": "KEF",
+      "accent": "#0e7490",
+      "tz": "Atlantic/Reykjavik",
+      "lang": "Icelandic",
+      "phrases": [
+        [
+          "Hello",
+          "Halló"
+        ],
+        [
+          "Thank you",
+          "Takk"
+        ],
+        [
+          "Excuse me",
+          "Afsakið"
+        ]
+      ],
+      "money": "Icelandic króna (kr)",
+      "plugs": "Type C and F",
+      "sos": "112",
+      "code": "REK",
+      "spots": [
+        {
+          "id": "hallgrimskirkja",
+          "name": "Hallgrímskirkja",
+          "subtitle": "Basalt-column church with a tower view",
+          "category": "Church",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1596920070143-4b817f5f2537?auto=format&fit=crop&w=800&q=80",
+          "lat": 64.141795,
+          "lng": -21.92671
+        },
+        {
+          "id": "harpa",
+          "name": "Harpa",
+          "subtitle": "Glass concert hall on the harbour",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1686771056298-957f18fcc283?auto=format&fit=crop&w=800&q=80",
+          "lat": 64.150433,
+          "lng": -21.932854
+        },
+        {
+          "id": "sun-voyager",
+          "name": "Sun Voyager",
+          "subtitle": "Steel ship sculpture on the seafront",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1601650904409-0ba17f32926a?auto=format&fit=crop&w=800&q=80",
+          "lat": 64.147607,
+          "lng": -21.922262
+        },
+        {
+          "id": "perlan",
+          "name": "Perlan",
+          "subtitle": "Glass dome with an ice-cave exhibit",
+          "category": "Museum",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1712299565430-c55766bf101e?auto=format&fit=crop&w=800&q=80",
+          "lat": 64.1292,
+          "lng": -21.9187
+        },
+        {
+          "id": "laugavegur",
+          "name": "Laugavegur",
+          "subtitle": "Main street for bars on weekend nights",
+          "category": "Nightlife District",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 64.145536,
+          "lng": -21.928335
+        },
+        {
+          "id": "baejarins-beztu",
+          "name": "Bæjarins Beztu Pylsur",
+          "subtitle": "Hot dog stand open since 1937",
+          "category": "Street Food",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 64.1484,
+          "lng": -21.9399
+        },
+        {
+          "id": "laugardalsvollur",
+          "name": "Laugardalsvöllur",
+          "subtitle": "Iceland's national stadium",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 64.143501,
+          "lng": -21.879052
+        }
+      ]
+    },
+    "bern": {
+      "id": "bern",
+      "name": "Bern",
+      "country": "Switzerland",
+      "flag": "🇨🇭",
+      "lat": 46.948,
+      "lng": 7.4474,
+      "station": "Bern",
+      "airport": "ZRH",
+      "accent": "#b91c1c",
+      "tz": "Europe/Zurich",
+      "lang": "German",
+      "phrases": [
+        [
+          "Hello",
+          "Grüezi"
+        ],
+        [
+          "Thank you",
+          "Merci · Danke"
+        ],
+        [
+          "Excuse me",
+          "Entschuldigung"
+        ]
+      ],
+      "money": "Swiss franc (CHF)",
+      "plugs": "Type J (Type C fits)",
+      "sos": "112",
+      "code": "BRN",
+      "spots": [
+        {
+          "id": "zytglogge",
+          "name": "Zytglogge",
+          "subtitle": "Medieval clock tower with moving figures",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1583495833696-852f6573e8ae?auto=format&fit=crop&w=800&q=80",
+          "lat": 46.947947,
+          "lng": 7.447795
+        },
+        {
+          "id": "bern-minster",
+          "name": "Bern Minster",
+          "subtitle": "Gothic church with Switzerland's tallest spire",
+          "category": "Cathedral",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1776763342113-757fa17c8e30?auto=format&fit=crop&w=800&q=80",
+          "lat": 46.947238,
+          "lng": 7.451579
+        },
+        {
+          "id": "federal-palace",
+          "name": "Federal Palace",
+          "subtitle": "Swiss parliament with free tours",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1582883038945-5d0110d0f47e?auto=format&fit=crop&w=800&q=80",
+          "lat": 46.946488,
+          "lng": 7.444332
+        },
+        {
+          "id": "bear-park",
+          "name": "Bear Park",
+          "subtitle": "Bern's bears beside the river Aare",
+          "category": "Park",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 46.948398,
+          "lng": 7.459469
+        },
+        {
+          "id": "einstein-house",
+          "name": "Einstein House",
+          "subtitle": "The flat where Einstein worked out relativity",
+          "category": "Museum",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 46.947674,
+          "lng": 7.449971
+        },
+        {
+          "id": "rose-garden-bern",
+          "name": "Rose Garden",
+          "subtitle": "Old-town view from the hill",
+          "category": "Viewpoint",
+          "type": "sight",
+          "points": 50,
+          "image": "",
+          "lat": 46.951968,
+          "lng": 7.460298
+        },
+        {
+          "id": "wankdorf",
+          "name": "Stadion Wankdorf",
+          "subtitle": "Young Boys' stadium",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 46.963104,
+          "lng": 7.464864
+        }
+      ],
+      "sosNote": "Police 117, ambulance 144, fire 118 also work."
+    },
+    "zurich": {
+      "id": "zurich",
+      "name": "Zurich",
+      "country": "Switzerland",
+      "flag": "🇨🇭",
+      "lat": 47.3769,
+      "lng": 8.5417,
+      "station": "Zürich HB",
+      "airport": "ZRH",
+      "accent": "#1e40af",
+      "tz": "Europe/Zurich",
+      "lang": "German",
+      "phrases": [
+        [
+          "Hello",
+          "Grüezi"
+        ],
+        [
+          "Thank you",
+          "Merci · Danke"
+        ],
+        [
+          "Excuse me",
+          "Entschuldigung"
+        ]
+      ],
+      "money": "Swiss franc (CHF)",
+      "plugs": "Type J (Type C fits)",
+      "sos": "112",
+      "code": "ZRH",
+      "spots": [
+        {
+          "id": "grossmunster",
+          "name": "Grossmünster",
+          "subtitle": "Twin-towered church; climb the Karlsturm",
+          "category": "Church",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1554899199-f6d99e6be6f7?auto=format&fit=crop&w=800&q=80",
+          "lat": 47.370121,
+          "lng": 8.543912
+        },
+        {
+          "id": "lake-zurich",
+          "name": "Lake Zurich at Bürkliplatz",
+          "subtitle": "Swim, stroll or take a lake boat",
+          "category": "Waterfront",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1599082323832-2676eca28e86?auto=format&fit=crop&w=800&q=80",
+          "lat": 47.366498,
+          "lng": 8.540765
+        },
+        {
+          "id": "fraumunster",
+          "name": "Fraumünster",
+          "subtitle": "Chagall stained-glass windows",
+          "category": "Church",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 47.369715,
+          "lng": 8.5412
+        },
+        {
+          "id": "lindenhof",
+          "name": "Lindenhof",
+          "subtitle": "Shady hill with old-town views",
+          "category": "Viewpoint",
+          "type": "sight",
+          "points": 50,
+          "image": "",
+          "lat": 47.372916,
+          "lng": 8.540176
+        },
+        {
+          "id": "uetliberg",
+          "name": "Uetliberg",
+          "subtitle": "Zurich's own mountain, 30 min by train",
+          "category": "Viewpoint",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 47.3496,
+          "lng": 8.4918
+        },
+        {
+          "id": "bahnhofstrasse",
+          "name": "Bahnhofstrasse",
+          "subtitle": "Shopping street from the station to the lake",
+          "category": "Street",
+          "type": "sight",
+          "points": 50,
+          "image": "",
+          "lat": 47.371953,
+          "lng": 8.538453
+        },
+        {
+          "id": "langstrasse",
+          "name": "Langstrasse",
+          "subtitle": "Zurich's bar and club street",
+          "category": "Nightlife District",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 47.379058,
+          "lng": 8.52736
+        },
+        {
+          "id": "frau-gerolds-garten",
+          "name": "Frau Gerolds Garten",
+          "subtitle": "Container garden with food and drinks",
+          "category": "Food & Drink",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 47.385302,
+          "lng": 8.519136
+        },
+        {
+          "id": "letzigrund",
+          "name": "Letzigrund",
+          "subtitle": "FC Zürich's stadium",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 47.382821,
+          "lng": 8.503739
+        }
+      ],
+      "sosNote": "Police 117, ambulance 144, fire 118 also work."
+    },
+    "geneva": {
+      "id": "geneva",
+      "name": "Geneva",
+      "country": "Switzerland",
+      "flag": "🇨🇭",
+      "lat": 46.2044,
+      "lng": 6.1432,
+      "station": "Genève Cornavin",
+      "airport": "GVA",
+      "accent": "#0369a1",
+      "tz": "Europe/Zurich",
+      "lang": "French",
+      "phrases": [
+        [
+          "Hello",
+          "Bonjour"
+        ],
+        [
+          "Thank you",
+          "Merci"
+        ],
+        [
+          "Excuse me",
+          "Excusez-moi"
+        ]
+      ],
+      "money": "Swiss franc (CHF)",
+      "plugs": "Type J (Type C fits)",
+      "sos": "112",
+      "code": "GVA",
+      "spots": [
+        {
+          "id": "jet-deau",
+          "name": "Jet d'Eau",
+          "subtitle": "140-metre fountain on the lake",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1752405165625-15bc2e842f05?auto=format&fit=crop&w=800&q=80",
+          "lat": 46.207381,
+          "lng": 6.155889
+        },
+        {
+          "id": "st-pierre-geneva",
+          "name": "St Pierre Cathedral",
+          "subtitle": "Climb the towers over the old town",
+          "category": "Cathedral",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1623278611959-aeba76e21846?auto=format&fit=crop&w=800&q=80",
+          "lat": 46.201086,
+          "lng": 6.1485
+        },
+        {
+          "id": "palais-des-nations",
+          "name": "Palais des Nations",
+          "subtitle": "UN offices with guided tours",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1689859438394-2b59a858e31c?auto=format&fit=crop&w=800&q=80",
+          "lat": 46.225705,
+          "lng": 6.140806
+        },
+        {
+          "id": "broken-chair",
+          "name": "Broken Chair",
+          "subtitle": "Giant three-legged chair at the UN",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 50,
+          "image": "https://images.unsplash.com/photo-1559640699-c4621b35383d?auto=format&fit=crop&w=800&q=80",
+          "lat": 46.222804,
+          "lng": 6.138849
+        },
+        {
+          "id": "reformation-wall",
+          "name": "Reformation Wall",
+          "subtitle": "Stone reformers in Parc des Bastions",
+          "category": "Monument",
+          "type": "sight",
+          "points": 50,
+          "image": "https://images.unsplash.com/photo-1690435064161-2ecbd4d56a14?auto=format&fit=crop&w=800&q=80",
+          "lat": 46.200153,
+          "lng": 6.145909
+        },
+        {
+          "id": "cern-science-gateway",
+          "name": "CERN Globe and Science Gateway",
+          "subtitle": "Free exhibitions at the physics lab",
+          "category": "Museum",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1735831492344-1034faee636a?auto=format&fit=crop&w=800&q=80",
+          "lat": 46.233673,
+          "lng": 6.056643
+        },
+        {
+          "id": "flower-clock",
+          "name": "Flower Clock",
+          "subtitle": "Working clock made of flowers",
+          "category": "Park",
+          "type": "sight",
+          "points": 50,
+          "image": "",
+          "lat": 46.204185,
+          "lng": 6.150981
+        },
+        {
+          "id": "bains-des-paquis",
+          "name": "Bains des Pâquis",
+          "subtitle": "Lake baths with a cheap café",
+          "category": "Food & Drink",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 46.211448,
+          "lng": 6.152766
+        },
+        {
+          "id": "stade-de-geneve",
+          "name": "Stade de Genève",
+          "subtitle": "Servette FC's stadium",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 46.177827,
+          "lng": 6.127409
+        }
+      ],
+      "sosNote": "Police 117, ambulance 144, fire 118 also work."
+    },
+    "monaco": {
+      "id": "monaco",
+      "name": "Monaco",
+      "country": "Monaco",
+      "flag": "🇲🇨",
+      "lat": 43.7384,
+      "lng": 7.4246,
+      "station": "Monaco-Monte-Carlo",
+      "airport": "NCE",
+      "accent": "#be185d",
+      "tz": "Europe/Monaco",
+      "lang": "French",
+      "phrases": [
+        [
+          "Hello",
+          "Bonjour"
+        ],
+        [
+          "Thank you",
+          "Merci"
+        ],
+        [
+          "Excuse me",
+          "Excusez-moi"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C, E and F",
+      "sos": "112",
+      "code": "MCM",
+      "spots": [
+        {
+          "id": "monte-carlo-casino",
+          "name": "Casino de Monte-Carlo",
+          "subtitle": "Belle Époque casino and gardens",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1694975692529-720aef1ad448?auto=format&fit=crop&w=800&q=80",
+          "lat": 43.73916,
+          "lng": 7.428023
+        },
+        {
+          "id": "princes-palace",
+          "name": "Prince's Palace",
+          "subtitle": "Changing of the guard just before noon",
+          "category": "Palace",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1610688950760-3539f765c755?auto=format&fit=crop&w=800&q=80",
+          "lat": 43.73126,
+          "lng": 7.419823
+        },
+        {
+          "id": "oceanographic-museum",
+          "name": "Oceanographic Museum",
+          "subtitle": "Aquarium on a sea cliff",
+          "category": "Museum",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1637224257334-32bc575c2c33?auto=format&fit=crop&w=800&q=80",
+          "lat": 43.73068,
+          "lng": 7.425513
+        },
+        {
+          "id": "monaco-cathedral",
+          "name": "Monaco Cathedral",
+          "subtitle": "Where Grace Kelly is buried",
+          "category": "Cathedral",
+          "type": "sight",
+          "points": 50,
+          "image": "https://images.unsplash.com/photo-1567165224321-409649a8edac?auto=format&fit=crop&w=800&q=80",
+          "lat": 43.730247,
+          "lng": 7.422654
+        },
+        {
+          "id": "port-hercule",
+          "name": "Port Hercule",
+          "subtitle": "Superyachts and the Grand Prix track",
+          "category": "Harbour",
+          "type": "sight",
+          "points": 50,
+          "image": "https://images.unsplash.com/photo-1655460622044-4149390f30d7?auto=format&fit=crop&w=800&q=80",
+          "lat": 43.735156,
+          "lng": 7.426738
+        },
+        {
+          "id": "stade-louis-ii",
+          "name": "Stade Louis II",
+          "subtitle": "AS Monaco's stadium",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 43.727078,
+          "lng": 7.414383
+        }
+      ]
+    },
+    "tirana": {
+      "id": "tirana",
+      "name": "Tirana",
+      "country": "Albania",
+      "flag": "🇦🇱",
+      "lat": 41.3275,
+      "lng": 19.8187,
+      "station": "Tirana bus terminal",
+      "airport": "TIA",
+      "accent": "#9f1239",
+      "tz": "Europe/Tirane",
+      "lang": "Albanian",
+      "phrases": [
+        [
+          "Hello",
+          "Përshëndetje"
+        ],
+        [
+          "Thank you",
+          "Faleminderit"
+        ],
+        [
+          "Excuse me",
+          "Më falni"
+        ]
+      ],
+      "money": "Albanian lek (L)",
+      "plugs": "Type C and F",
+      "sos": "112",
+      "code": "TIA",
+      "spots": [
+        {
+          "id": "skanderbeg-square",
+          "name": "Skanderbeg Square",
+          "subtitle": "Huge stone square in the centre",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1586674572976-68d3c69d3a7f?auto=format&fit=crop&w=800&q=80",
+          "lat": 41.328144,
+          "lng": 19.818434
+        },
+        {
+          "id": "ethem-bey-mosque",
+          "name": "Et'hem Bey Mosque",
+          "subtitle": "Painted 18th-century mosque",
+          "category": "Mosque",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1742500482030-ab3fe0449f7c?auto=format&fit=crop&w=800&q=80",
+          "lat": 41.327802,
+          "lng": 19.819326
+        },
+        {
+          "id": "pyramid-of-tirana",
+          "name": "Pyramid of Tirana",
+          "subtitle": "Climb the restored concrete pyramid",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1759731578354-73227161a245?auto=format&fit=crop&w=800&q=80",
+          "lat": 41.323019,
+          "lng": 19.821589
+        },
+        {
+          "id": "bunkart-2",
+          "name": "Bunk'Art 2",
+          "subtitle": "Cold War bunker museum",
+          "category": "Museum",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 41.327022,
+          "lng": 19.819551
+        },
+        {
+          "id": "dajti-ekspres",
+          "name": "Dajti Ekspres",
+          "subtitle": "Cable car up Mount Dajti",
+          "category": "Viewpoint",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 41.368393,
+          "lng": 19.905629
+        },
+        {
+          "id": "blloku",
+          "name": "Blloku",
+          "subtitle": "Old leaders' quarter, now full of bars",
+          "category": "Nightlife District",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 41.321333,
+          "lng": 19.816066
+        },
+        {
+          "id": "pazari-i-ri",
+          "name": "New Bazaar",
+          "subtitle": "Market hall and street food",
+          "category": "Market",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 41.330246,
+          "lng": 19.82435
+        },
+        {
+          "id": "air-albania-stadium",
+          "name": "Air Albania Stadium",
+          "subtitle": "National stadium",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 41.318389,
+          "lng": 19.824576
+        }
+      ],
+      "sosNote": "Works in Tirana. Police 129, ambulance 127, fire 128."
+    },
+    "sarajevo": {
+      "id": "sarajevo",
+      "name": "Sarajevo",
+      "country": "Bosnia and Herzegovina",
+      "flag": "🇧🇦",
+      "lat": 43.8563,
+      "lng": 18.4131,
+      "station": "Sarajevo station",
+      "airport": "SJJ",
+      "accent": "#1e3a8a",
+      "tz": "Europe/Sarajevo",
+      "lang": "Bosnian",
+      "phrases": [
+        [
+          "Hello",
+          "Zdravo"
+        ],
+        [
+          "Thank you",
+          "Hvala"
+        ],
+        [
+          "Excuse me",
+          "Izvinite"
+        ]
+      ],
+      "money": "Convertible mark (KM)",
+      "plugs": "Type C and F",
+      "sos": "122",
+      "code": "SJJ",
+      "spots": [
+        {
+          "id": "bascarsija",
+          "name": "Baščaršija",
+          "subtitle": "Ottoman bazaar and Sebilj fountain",
+          "category": "Old Town",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1683764681443-c85ff83109b4?auto=format&fit=crop&w=800&q=80",
+          "lat": 43.859103,
+          "lng": 18.43095
+        },
+        {
+          "id": "sarajevo-city-hall",
+          "name": "City Hall (Vijećnica)",
+          "subtitle": "Rebuilt Moorish-style library",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1680220700545-9e6d6cbcf916?auto=format&fit=crop&w=800&q=80",
+          "lat": 43.859167,
+          "lng": 18.433347
+        },
+        {
+          "id": "trebevic-cable-car",
+          "name": "Trebević Cable Car",
+          "subtitle": "Cable car to the 1984 Olympic bobsled track",
+          "category": "Viewpoint",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1694551351580-e3d17e363478?auto=format&fit=crop&w=800&q=80",
+          "lat": 43.8562,
+          "lng": 18.4365
+        },
+        {
+          "id": "gazi-husrev-beg-mosque",
+          "name": "Gazi Husrev-beg Mosque",
+          "subtitle": "16th-century Ottoman mosque",
+          "category": "Mosque",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 43.859151,
+          "lng": 18.429002
+        },
+        {
+          "id": "latin-bridge",
+          "name": "Latin Bridge",
+          "subtitle": "Near where Franz Ferdinand was shot in 1914",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 43.857627,
+          "lng": 18.428934
+        },
+        {
+          "id": "tunnel-of-hope",
+          "name": "Tunnel of Hope",
+          "subtitle": "Siege-era tunnel museum by the airport",
+          "category": "Museum",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 43.820374,
+          "lng": 18.337942
+        },
+        {
+          "id": "yellow-fortress",
+          "name": "Yellow Fortress",
+          "subtitle": "Sunset view over the city",
+          "category": "Viewpoint",
+          "type": "sight",
+          "points": 50,
+          "image": "",
+          "lat": 43.861458,
+          "lng": 18.437724
+        },
+        {
+          "id": "kosevo-stadium",
+          "name": "Koševo Stadium",
+          "subtitle": "1984 Olympic stadium",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 43.873714,
+          "lng": 18.408451
+        }
+      ],
+      "sosNote": "Police. Ambulance 124, fire 123."
+    },
+    "mostar": {
+      "id": "mostar",
+      "name": "Mostar",
+      "country": "Bosnia and Herzegovina",
+      "flag": "🇧🇦",
+      "lat": 43.3438,
+      "lng": 17.8078,
+      "station": "Mostar station",
+      "airport": "SJJ",
+      "accent": "#047857",
+      "tz": "Europe/Sarajevo",
+      "lang": "Bosnian",
+      "phrases": [
+        [
+          "Hello",
+          "Zdravo"
+        ],
+        [
+          "Thank you",
+          "Hvala"
+        ],
+        [
+          "Excuse me",
+          "Izvinite"
+        ]
+      ],
+      "money": "Convertible mark (KM)",
+      "plugs": "Type C and F",
+      "sos": "122",
+      "code": "OMO",
+      "spots": [
+        {
+          "id": "stari-most",
+          "name": "Stari Most",
+          "subtitle": "The Old Bridge; divers jump in summer",
+          "category": "World Heritage",
+          "type": "sight",
+          "points": 150,
+          "image": "https://images.unsplash.com/photo-1658238154693-7f8d29ee3960?auto=format&fit=crop&w=800&q=80",
+          "lat": 43.337264,
+          "lng": 17.815037
+        },
+        {
+          "id": "kujundziluk",
+          "name": "Kujundžiluk",
+          "subtitle": "Cobbled bazaar street",
+          "category": "Old Town",
+          "type": "sight",
+          "points": 50,
+          "image": "",
+          "lat": 43.337818,
+          "lng": 17.815461
+        },
+        {
+          "id": "koski-mehmed-pasha-mosque",
+          "name": "Koski Mehmed Pasha Mosque",
+          "subtitle": "Minaret with the classic bridge view",
+          "category": "Mosque",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 43.338671,
+          "lng": 17.81478
+        },
+        {
+          "id": "crooked-bridge",
+          "name": "Crooked Bridge",
+          "subtitle": "The Old Bridge's little twin",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 50,
+          "image": "",
+          "lat": 43.336956,
+          "lng": 17.813136
+        }
+      ],
+      "sosNote": "Police. Ambulance 124, fire 123."
+    },
+    "podgorica": {
+      "id": "podgorica",
+      "name": "Podgorica",
+      "country": "Montenegro",
+      "flag": "🇲🇪",
+      "lat": 42.4304,
+      "lng": 19.2594,
+      "station": "Podgorica station",
+      "airport": "TGD",
+      "accent": "#6d28d9",
+      "tz": "Europe/Podgorica",
+      "lang": "Montenegrin",
+      "phrases": [
+        [
+          "Hello",
+          "Zdravo"
+        ],
+        [
+          "Thank you",
+          "Hvala"
+        ],
+        [
+          "Excuse me",
+          "Izvinite"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C and F",
+      "sos": "112",
+      "code": "TGD",
+      "spots": [
+        {
+          "id": "millennium-bridge-podgorica",
+          "name": "Millennium Bridge",
+          "subtitle": "Cable bridge over the Morača",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 50,
+          "image": "https://images.unsplash.com/photo-1641899936619-b3cc3cfe2cbd?auto=format&fit=crop&w=800&q=80",
+          "lat": 42.445131,
+          "lng": 19.258355
+        },
+        {
+          "id": "podgorica-cathedral",
+          "name": "Cathedral of Christ's Resurrection",
+          "subtitle": "Gilded Orthodox cathedral",
+          "category": "Cathedral",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 42.445713,
+          "lng": 19.248243
+        },
+        {
+          "id": "stara-varos",
+          "name": "Stara Varoš",
+          "subtitle": "Ottoman quarter with a clock tower",
+          "category": "Old Town",
+          "type": "sight",
+          "points": 50,
+          "image": "",
+          "lat": 42.436124,
+          "lng": 19.259753
+        },
+        {
+          "id": "gorica-hill",
+          "name": "Gorica Hill",
+          "subtitle": "Forest park above the city",
+          "category": "Park",
+          "type": "sight",
+          "points": 50,
+          "image": "",
+          "lat": 42.452,
+          "lng": 19.257
+        },
+        {
+          "id": "podgorica-city-stadium",
+          "name": "Podgorica City Stadium",
+          "subtitle": "Montenegro's national stadium",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 42.44362,
+          "lng": 19.2638
+        }
+      ]
+    },
+    "kotor": {
+      "id": "kotor",
+      "name": "Kotor",
+      "country": "Montenegro",
+      "flag": "🇲🇪",
+      "lat": 42.4247,
+      "lng": 18.7712,
+      "station": "Kotor bus station",
+      "airport": "TIV",
+      "accent": "#0d9488",
+      "tz": "Europe/Podgorica",
+      "lang": "Montenegrin",
+      "phrases": [
+        [
+          "Hello",
+          "Zdravo"
+        ],
+        [
+          "Thank you",
+          "Hvala"
+        ],
+        [
+          "Excuse me",
+          "Izvinite"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C and F",
+      "sos": "112",
+      "code": "KTR",
+      "spots": [
+        {
+          "id": "kotor-old-town",
+          "name": "Kotor Old Town",
+          "subtitle": "Walled medieval town (UNESCO)",
+          "category": "World Heritage",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1700549586671-6d5868866337?auto=format&fit=crop&w=800&q=80",
+          "lat": 42.4247,
+          "lng": 18.7712
+        },
+        {
+          "id": "kotor-fortress",
+          "name": "San Giovanni Fortress",
+          "subtitle": "About 1,350 steps to the bay view",
+          "category": "Viewpoint",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1641234354133-df0ae680f2db?auto=format&fit=crop&w=800&q=80",
+          "lat": 42.422084,
+          "lng": 18.774877
+        },
+        {
+          "id": "st-tryphon-cathedral",
+          "name": "St Tryphon's Cathedral",
+          "subtitle": "Romanesque cathedral from 1166",
+          "category": "Cathedral",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1628823153001-6d8890648429?auto=format&fit=crop&w=800&q=80",
+          "lat": 42.424167,
+          "lng": 18.771542
+        },
+        {
+          "id": "our-lady-of-the-rocks",
+          "name": "Our Lady of the Rocks",
+          "subtitle": "Island church off Perast",
+          "category": "Church",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1619034515681-77e10b3b9ef3?auto=format&fit=crop&w=800&q=80",
+          "lat": 42.486695,
+          "lng": 18.688753
+        },
+        {
+          "id": "kotor-market",
+          "name": "Kotor Green Market",
+          "subtitle": "Morning market by the walls",
+          "category": "Market",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 42.424063,
+          "lng": 18.770201
+        }
+      ]
+    },
+    "skopje": {
+      "id": "skopje",
+      "name": "Skopje",
+      "country": "North Macedonia",
+      "flag": "🇲🇰",
+      "lat": 41.9981,
+      "lng": 21.4254,
+      "station": "Skopje station",
+      "airport": "SKP",
+      "accent": "#b91c1c",
+      "tz": "Europe/Skopje",
+      "lang": "Macedonian",
+      "phrases": [
+        [
+          "Hello",
+          "Zdravo (Здраво)"
+        ],
+        [
+          "Thank you",
+          "Blagodaram (Благодарам)"
+        ],
+        [
+          "Excuse me",
+          "Izvinete (Извинете)"
+        ]
+      ],
+      "money": "Macedonian denar (den)",
+      "plugs": "Type C and F",
+      "sos": "112",
+      "code": "SKP",
+      "spots": [
+        {
+          "id": "macedonia-square",
+          "name": "Macedonia Square",
+          "subtitle": "Giant 'Warrior on a Horse' statue",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1690951788602-d01f3db5afaa?auto=format&fit=crop&w=800&q=80",
+          "lat": 41.995695,
+          "lng": 21.431248
+        },
+        {
+          "id": "kale-fortress",
+          "name": "Kale Fortress",
+          "subtitle": "Hilltop fortress over the river",
+          "category": "Castle",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1696314769678-29490b4c22b7?auto=format&fit=crop&w=800&q=80",
+          "lat": 42.0008107,
+          "lng": 21.4330288
+        },
+        {
+          "id": "old-bazaar-skopje",
+          "name": "Old Bazaar",
+          "subtitle": "One of the Balkans' biggest Ottoman bazaars",
+          "category": "Old Town",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 42.001355,
+          "lng": 21.437182
+        },
+        {
+          "id": "skopje-stone-bridge",
+          "name": "Stone Bridge",
+          "subtitle": "Ottoman bridge over the Vardar",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 41.997115,
+          "lng": 21.43325
+        },
+        {
+          "id": "millennium-cross",
+          "name": "Millennium Cross",
+          "subtitle": "66 m cross on Vodno, by cable car",
+          "category": "Viewpoint",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 41.96502,
+          "lng": 21.394421
+        },
+        {
+          "id": "mother-teresa-house",
+          "name": "Mother Teresa Memorial House",
+          "subtitle": "Museum near her birthplace",
+          "category": "Museum",
+          "type": "sight",
+          "points": 50,
+          "image": "",
+          "lat": 41.993845,
+          "lng": 21.430864
+        },
+        {
+          "id": "debar-maalo",
+          "name": "Debar Maalo",
+          "subtitle": "Taverns and bars in old houses",
+          "category": "Nightlife District",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 42.00159,
+          "lng": 21.420484
+        },
+        {
+          "id": "tose-proeski-arena",
+          "name": "Toše Proeski Arena",
+          "subtitle": "National stadium",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 42.005725,
+          "lng": 21.425557
+        }
+      ]
+    },
+    "ohrid": {
+      "id": "ohrid",
+      "name": "Ohrid",
+      "country": "North Macedonia",
+      "flag": "🇲🇰",
+      "lat": 41.1172,
+      "lng": 20.8016,
+      "station": "Ohrid bus station",
+      "airport": "OHD",
+      "accent": "#0284c7",
+      "tz": "Europe/Skopje",
+      "lang": "Macedonian",
+      "phrases": [
+        [
+          "Hello",
+          "Zdravo (Здраво)"
+        ],
+        [
+          "Thank you",
+          "Blagodaram (Благодарам)"
+        ],
+        [
+          "Excuse me",
+          "Izvinete (Извинете)"
+        ]
+      ],
+      "money": "Macedonian denar (den)",
+      "plugs": "Type C and F",
+      "sos": "112",
+      "code": "OHD",
+      "spots": [
+        {
+          "id": "st-john-kaneo",
+          "name": "Church of St John at Kaneo",
+          "subtitle": "Clifftop church over Lake Ohrid",
+          "category": "Church",
+          "type": "sight",
+          "points": 150,
+          "image": "https://images.unsplash.com/photo-1653389167152-7dbd6d165631?auto=format&fit=crop&w=800&q=80",
+          "lat": 41.111124,
+          "lng": 20.788765
+        },
+        {
+          "id": "st-sophia-ohrid",
+          "name": "St Sophia Church",
+          "subtitle": "11th-century frescoes",
+          "category": "Church",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1651731664780-b78712252a1b?auto=format&fit=crop&w=800&q=80",
+          "lat": 41.112609,
+          "lng": 20.794281
+        },
+        {
+          "id": "bay-of-bones",
+          "name": "Bay of Bones",
+          "subtitle": "Rebuilt stilt village on the lake",
+          "category": "Museum",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1739671682623-30290389e166?auto=format&fit=crop&w=800&q=80",
+          "lat": 40.994368,
+          "lng": 20.798184
+        },
+        {
+          "id": "samuels-fortress",
+          "name": "Samuel's Fortress",
+          "subtitle": "Walls on Ohrid's hilltop",
+          "category": "Castle",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 41.1153,
+          "lng": 20.7939
+        },
+        {
+          "id": "ohrid-ancient-theatre",
+          "name": "Ancient Theatre",
+          "subtitle": "Hellenistic theatre in the old town",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 41.114648,
+          "lng": 20.793712
+        },
+        {
+          "id": "plaosnik",
+          "name": "Plaošnik",
+          "subtitle": "St Clement's church and mosaics",
+          "category": "Church",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 41.112755,
+          "lng": 20.79064
+        }
+      ]
+    },
+    "belgrade": {
+      "id": "belgrade",
+      "name": "Belgrade",
+      "country": "Serbia",
+      "flag": "🇷🇸",
+      "lat": 44.8125,
+      "lng": 20.4612,
+      "station": "Beograd Centar",
+      "airport": "BEG",
+      "accent": "#4338ca",
+      "tz": "Europe/Belgrade",
+      "lang": "Serbian",
+      "phrases": [
+        [
+          "Hello",
+          "Zdravo"
+        ],
+        [
+          "Thank you",
+          "Hvala"
+        ],
+        [
+          "Excuse me",
+          "Izvinite"
+        ]
+      ],
+      "money": "Serbian dinar (din)",
+      "plugs": "Type C and F",
+      "sos": "192",
+      "code": "BEG",
+      "spots": [
+        {
+          "id": "belgrade-fortress",
+          "name": "Belgrade Fortress",
+          "subtitle": "Kalemegdan park where two rivers meet",
+          "category": "Castle",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1632343084107-353ad9e95e37?auto=format&fit=crop&w=800&q=80",
+          "lat": 44.823502,
+          "lng": 20.449765
+        },
+        {
+          "id": "st-sava-temple",
+          "name": "Church of Saint Sava",
+          "subtitle": "One of the largest Orthodox churches",
+          "category": "Church",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1776714679072-973ae3e5279a?auto=format&fit=crop&w=800&q=80",
+          "lat": 44.7981,
+          "lng": 20.4688
+        },
+        {
+          "id": "museum-of-yugoslavia",
+          "name": "Museum of Yugoslavia",
+          "subtitle": "Tito's House of Flowers",
+          "category": "Museum",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1759686126317-a8269e3a0a23?auto=format&fit=crop&w=800&q=80",
+          "lat": 44.788019,
+          "lng": 20.452314
+        },
+        {
+          "id": "gardos-tower",
+          "name": "Gardoš Tower",
+          "subtitle": "Tower over the Danube in Zemun",
+          "category": "Viewpoint",
+          "type": "sight",
+          "points": 50,
+          "image": "https://images.unsplash.com/photo-1642716465537-684fc2442428?auto=format&fit=crop&w=800&q=80",
+          "lat": 44.8481,
+          "lng": 20.4111
+        },
+        {
+          "id": "knez-mihailova",
+          "name": "Knez Mihailova",
+          "subtitle": "Pedestrian main street",
+          "category": "Street",
+          "type": "sight",
+          "points": 50,
+          "image": "",
+          "lat": 44.817,
+          "lng": 20.457
+        },
+        {
+          "id": "nikola-tesla-museum",
+          "name": "Nikola Tesla Museum",
+          "subtitle": "Tesla's notes, inventions and ashes",
+          "category": "Museum",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 44.805105,
+          "lng": 20.4707
+        },
+        {
+          "id": "skadarlija",
+          "name": "Skadarlija",
+          "subtitle": "Cobbled street of old taverns",
+          "category": "Food & Drink",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 44.817854,
+          "lng": 20.464545
+        },
+        {
+          "id": "savamala",
+          "name": "Savamala",
+          "subtitle": "Clubs and bars by the Sava",
+          "category": "Nightlife District",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 44.812814,
+          "lng": 20.452443
+        },
+        {
+          "id": "rajko-mitic-stadium",
+          "name": "Rajko Mitić Stadium",
+          "subtitle": "Red Star's 'Marakana'",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 100,
+          "image": "",
+          "lat": 44.78322,
+          "lng": 20.464675
+        },
+        {
+          "id": "partizan-stadium",
+          "name": "Partizan Stadium",
+          "subtitle": "Home of Partizan",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 44.788758,
+          "lng": 20.459092
+        }
+      ],
+      "sosNote": "Police. Ambulance 194, fire 193."
+    },
+    "novi-sad": {
+      "id": "novi-sad",
+      "name": "Novi Sad",
+      "country": "Serbia",
+      "flag": "🇷🇸",
+      "lat": 45.2671,
+      "lng": 19.8335,
+      "station": "Novi Sad station",
+      "airport": "BEG",
+      "accent": "#7c3aed",
+      "tz": "Europe/Belgrade",
+      "lang": "Serbian",
+      "phrases": [
+        [
+          "Hello",
+          "Zdravo"
+        ],
+        [
+          "Thank you",
+          "Hvala"
+        ],
+        [
+          "Excuse me",
+          "Izvinite"
+        ]
+      ],
+      "money": "Serbian dinar (din)",
+      "plugs": "Type C and F",
+      "sos": "192",
+      "code": "NVS",
+      "spots": [
+        {
+          "id": "petrovaradin-fortress",
+          "name": "Petrovaradin Fortress",
+          "subtitle": "Fortress with a backwards clock; EXIT festival",
+          "category": "Castle",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1630137294239-96731fe3271e?auto=format&fit=crop&w=800&q=80",
+          "lat": 45.252155,
+          "lng": 19.863828
+        },
+        {
+          "id": "novi-sad-liberty-square",
+          "name": "Liberty Square",
+          "subtitle": "City Hall and the Name of Mary Church",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1719915605168-c69a1e8cfd21?auto=format&fit=crop&w=800&q=80",
+          "lat": 45.254964,
+          "lng": 19.845386
+        },
+        {
+          "id": "dunavska-street",
+          "name": "Dunavska Street",
+          "subtitle": "Old-town street down to the Danube park",
+          "category": "Street",
+          "type": "sight",
+          "points": 50,
+          "image": "",
+          "lat": 45.256,
+          "lng": 19.849
+        },
+        {
+          "id": "strand-novi-sad",
+          "name": "Štrand",
+          "subtitle": "Sandy Danube beach",
+          "category": "Beach",
+          "type": "sight",
+          "points": 50,
+          "image": "",
+          "lat": 45.236311,
+          "lng": 19.846541
+        },
+        {
+          "id": "laze-teleckog",
+          "name": "Laze Telečkog",
+          "subtitle": "Street of bars",
+          "category": "Nightlife District",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 45.256618,
+          "lng": 19.845642
+        },
+        {
+          "id": "karadjordje-stadium",
+          "name": "Karađorđe Stadium",
+          "subtitle": "Vojvodina's stadium",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 45.2469,
+          "lng": 19.8418
+        }
+      ],
+      "sosNote": "Police. Ambulance 194, fire 193."
+    },
+    "pristina": {
+      "id": "pristina",
+      "name": "Pristina",
+      "country": "Kosovo",
+      "flag": "🇽🇰",
+      "lat": 42.6629,
+      "lng": 21.1655,
+      "station": "Pristina bus station",
+      "airport": "PRN",
+      "accent": "#1d4ed8",
+      "tz": "Europe/Belgrade",
+      "lang": "Albanian & Serbian",
+      "phrases": [
+        [
+          "Hello",
+          "Përshëndetje"
+        ],
+        [
+          "Thank you",
+          "Faleminderit"
+        ],
+        [
+          "Excuse me",
+          "Më falni"
+        ]
+      ],
+      "money": "Euro (€)",
+      "plugs": "Type C and F",
+      "sos": "112",
+      "code": "PRN",
+      "spots": [
+        {
+          "id": "newborn-monument",
+          "name": "Newborn Monument",
+          "subtitle": "Letters repainted each independence day",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1743324401900-0e5c4f9c96b4?auto=format&fit=crop&w=800&q=80",
+          "lat": 42.660733,
+          "lng": 21.158407
+        },
+        {
+          "id": "gracanica-monastery",
+          "name": "Gračanica Monastery",
+          "subtitle": "14th-century monastery (UNESCO)",
+          "category": "World Heritage",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1568638370945-6cf3677afcca?auto=format&fit=crop&w=800&q=80",
+          "lat": 42.59859,
+          "lng": 21.193492
+        },
+        {
+          "id": "national-library-kosovo",
+          "name": "National Library",
+          "subtitle": "Domed 1980s library",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 42.657518,
+          "lng": 21.16234
+        },
+        {
+          "id": "mother-teresa-boulevard",
+          "name": "Mother Teresa Boulevard",
+          "subtitle": "Pedestrian boulevard of cafés",
+          "category": "Street",
+          "type": "sight",
+          "points": 50,
+          "image": "",
+          "lat": 42.661,
+          "lng": 21.161
+        },
+        {
+          "id": "mother-teresa-cathedral",
+          "name": "Mother Teresa Cathedral",
+          "subtitle": "Bell tower with a city view",
+          "category": "Cathedral",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 42.656474,
+          "lng": 21.159437
+        },
+        {
+          "id": "fadil-vokrri-stadium",
+          "name": "Fadil Vokrri Stadium",
+          "subtitle": "National stadium",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 42.662853,
+          "lng": 21.157083
+        }
+      ]
+    },
+    "chisinau": {
+      "id": "chisinau",
+      "name": "Chișinău",
+      "country": "Moldova",
+      "flag": "🇲🇩",
+      "lat": 47.0105,
+      "lng": 28.8638,
+      "station": "Chișinău station",
+      "airport": "RMO",
+      "accent": "#a21caf",
+      "tz": "Europe/Chisinau",
+      "lang": "Romanian",
+      "phrases": [
+        [
+          "Hello",
+          "Bună ziua"
+        ],
+        [
+          "Thank you",
+          "Mulțumesc"
+        ],
+        [
+          "Excuse me",
+          "Scuzați-mă"
+        ]
+      ],
+      "money": "Moldovan leu (L)",
+      "plugs": "Type C and F",
+      "sos": "112",
+      "code": "RMO",
+      "spots": [
+        {
+          "id": "nativity-cathedral-chisinau",
+          "name": "Nativity Cathedral",
+          "subtitle": "Main cathedral in Cathedral Park",
+          "category": "Cathedral",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1629045951640-fb182dba0a33?auto=format&fit=crop&w=800&q=80",
+          "lat": 47.026062,
+          "lng": 28.834528
+        },
+        {
+          "id": "stefan-cel-mare-park",
+          "name": "Ștefan cel Mare Park",
+          "subtitle": "Central park and statue",
+          "category": "Park",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1592510153064-0051bec407d4?auto=format&fit=crop&w=800&q=80",
+          "lat": 47.0256,
+          "lng": 28.83
+        },
+        {
+          "id": "triumphal-arch-chisinau",
+          "name": "Triumphal Arch",
+          "subtitle": "1840 arch in Cathedral Park",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 50,
+          "image": "",
+          "lat": 47.024731,
+          "lng": 28.832597
+        },
+        {
+          "id": "valea-morilor",
+          "name": "Valea Morilor Park",
+          "subtitle": "Lake park with a long stone stair",
+          "category": "Park",
+          "type": "sight",
+          "points": 50,
+          "image": "",
+          "lat": 47.014074,
+          "lng": 28.810711
+        },
+        {
+          "id": "cricova",
+          "name": "Cricova Winery",
+          "subtitle": "Underground wine city (book a tour)",
+          "category": "Winery",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 47.136946,
+          "lng": 28.861805
+        },
+        {
+          "id": "central-market-chisinau",
+          "name": "Central Market",
+          "subtitle": "Big open-air city market",
+          "category": "Market",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 47.019517,
+          "lng": 28.842825
+        },
+        {
+          "id": "zimbru-stadium",
+          "name": "Zimbru Stadium",
+          "subtitle": "National stadium",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 46.981011,
+          "lng": 28.867203
+        }
+      ]
+    },
+    "ankara": {
+      "id": "ankara",
+      "name": "Ankara",
+      "country": "Turkey",
+      "flag": "🇹🇷",
+      "lat": 39.9334,
+      "lng": 32.8597,
+      "station": "Ankara Garı",
+      "airport": "ESB",
+      "accent": "#be123c",
+      "tz": "Europe/Istanbul",
+      "lang": "Turkish",
+      "phrases": [
+        [
+          "Hello",
+          "Merhaba"
+        ],
+        [
+          "Thank you",
+          "Teşekkür ederim"
+        ],
+        [
+          "Excuse me",
+          "Affedersiniz"
+        ]
+      ],
+      "money": "Turkish lira (₺)",
+      "plugs": "Type C and F",
+      "sos": "112",
+      "code": "ESB",
+      "spots": [
+        {
+          "id": "anitkabir",
+          "name": "Anıtkabir",
+          "subtitle": "Atatürk's mausoleum",
+          "category": "Monument",
+          "type": "sight",
+          "points": 150,
+          "image": "https://images.unsplash.com/photo-1616256570961-4c1683a896b9?auto=format&fit=crop&w=800&q=80",
+          "lat": 39.926738,
+          "lng": 32.836563
+        },
+        {
+          "id": "ankara-castle",
+          "name": "Ankara Castle",
+          "subtitle": "Old citadel with a city view",
+          "category": "Castle",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1728113278031-30d24597673d?auto=format&fit=crop&w=800&q=80",
+          "lat": 39.941493,
+          "lng": 32.865427
+        },
+        {
+          "id": "kocatepe-mosque",
+          "name": "Kocatepe Mosque",
+          "subtitle": "Huge modern Ottoman-style mosque",
+          "category": "Mosque",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1579886797203-ceb84da62310?auto=format&fit=crop&w=800&q=80",
+          "lat": 39.916753,
+          "lng": 32.860684
+        },
+        {
+          "id": "anatolian-civilizations-museum",
+          "name": "Museum of Anatolian Civilizations",
+          "subtitle": "Hittite and Stone Age finds",
+          "category": "Museum",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 39.937948,
+          "lng": 32.861762
+        },
+        {
+          "id": "hamamonu",
+          "name": "Hamamönü",
+          "subtitle": "Restored Ottoman houses and cafés",
+          "category": "Food & Drink",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 39.933469,
+          "lng": 32.866078
+        },
+        {
+          "id": "tunali-hilmi",
+          "name": "Tunalı Hilmi Street",
+          "subtitle": "Bars and cafés in Kavaklıdere",
+          "category": "Nightlife District",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 39.906311,
+          "lng": 32.860928
+        }
+      ]
+    },
+    "istanbul": {
+      "id": "istanbul",
+      "name": "Istanbul",
+      "country": "Turkey",
+      "flag": "🇹🇷",
+      "lat": 41.0082,
+      "lng": 28.9784,
+      "station": "Söğütlüçeşme",
+      "airport": "IST",
+      "accent": "#0f766e",
+      "tz": "Europe/Istanbul",
+      "lang": "Turkish",
+      "phrases": [
+        [
+          "Hello",
+          "Merhaba"
+        ],
+        [
+          "Thank you",
+          "Teşekkür ederim"
+        ],
+        [
+          "Excuse me",
+          "Affedersiniz"
+        ]
+      ],
+      "money": "Turkish lira (₺)",
+      "plugs": "Type C and F",
+      "sos": "112",
+      "code": "IST",
+      "spots": [
+        {
+          "id": "hagia-sophia",
+          "name": "Hagia Sophia",
+          "subtitle": "1,500-year-old church, now a mosque",
+          "category": "World Heritage",
+          "type": "sight",
+          "points": 150,
+          "image": "https://images.unsplash.com/photo-1667816405141-197c14c30738?auto=format&fit=crop&w=800&q=80",
+          "lat": 41.008515,
+          "lng": 28.979991
+        },
+        {
+          "id": "blue-mosque",
+          "name": "Blue Mosque",
+          "subtitle": "Six minarets and blue İznik tiles",
+          "category": "Mosque",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1591212165880-9a580a815b6e?auto=format&fit=crop&w=800&q=80",
+          "lat": 41.0054,
+          "lng": 28.9768
+        },
+        {
+          "id": "topkapi-palace",
+          "name": "Topkapı Palace",
+          "subtitle": "Sultans' palace over the Bosphorus",
+          "category": "Palace",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1696711156435-5872e329edd4?auto=format&fit=crop&w=800&q=80",
+          "lat": 41.011344,
+          "lng": 28.983203
+        },
+        {
+          "id": "basilica-cistern",
+          "name": "Basilica Cistern",
+          "subtitle": "Underground columns and Medusa heads",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1710924447482-94a28e497e6f?auto=format&fit=crop&w=800&q=80",
+          "lat": 41.008479,
+          "lng": 28.978383
+        },
+        {
+          "id": "galata-tower",
+          "name": "Galata Tower",
+          "subtitle": "Medieval tower with a 360° view",
+          "category": "Viewpoint",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1582631608254-f75fdf938e19?auto=format&fit=crop&w=800&q=80",
+          "lat": 41.025412,
+          "lng": 28.97415
+        },
+        {
+          "id": "grand-bazaar",
+          "name": "Grand Bazaar",
+          "subtitle": "Thousands of shops under one roof",
+          "category": "Market",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1784749931294-7dc7ab9582f4?auto=format&fit=crop&w=800&q=80",
+          "lat": 41.011812,
+          "lng": 28.969007
+        },
+        {
+          "id": "istiklal-avenue",
+          "name": "İstiklal Avenue",
+          "subtitle": "Busy street with a red tram",
+          "category": "Street",
+          "type": "sight",
+          "points": 50,
+          "image": "https://images.unsplash.com/photo-1579554370034-9aa1275e9c7b?auto=format&fit=crop&w=800&q=80",
+          "lat": 41.033861,
+          "lng": 28.978167
+        },
+        {
+          "id": "suleymaniye-mosque",
+          "name": "Süleymaniye Mosque",
+          "subtitle": "Sinan's hilltop masterpiece",
+          "category": "Mosque",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 41.0162,
+          "lng": 28.9639
+        },
+        {
+          "id": "spice-bazaar",
+          "name": "Spice Bazaar",
+          "subtitle": "Spices, sweets and teas",
+          "category": "Market",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 41.016479,
+          "lng": 28.970538
+        },
+        {
+          "id": "kadikoy-market",
+          "name": "Kadıköy Market",
+          "subtitle": "Food streets on the Asian side",
+          "category": "Market",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 40.991205,
+          "lng": 29.025854
+        },
+        {
+          "id": "kadife-sokak",
+          "name": "Kadife Sokak",
+          "subtitle": "Kadıköy's 'bar street'",
+          "category": "Bars",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 40.986833,
+          "lng": 29.026761
+        },
+        {
+          "id": "besiktas-stadium",
+          "name": "Beşiktaş Stadium",
+          "subtitle": "Beşiktaş by the Bosphorus",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 100,
+          "image": "",
+          "lat": 41.039498,
+          "lng": 28.994338
+        },
+        {
+          "id": "sukru-saracoglu",
+          "name": "Şükrü Saracoğlu Stadium",
+          "subtitle": "Fenerbahçe's home",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 100,
+          "image": "",
+          "lat": 40.987581,
+          "lng": 29.03778
+        }
+      ]
+    },
+    "rabat": {
+      "id": "rabat",
+      "name": "Rabat",
+      "country": "Morocco",
+      "flag": "🇲🇦",
+      "lat": 34.0209,
+      "lng": -6.8416,
+      "station": "Rabat Ville",
+      "airport": "RBA",
+      "accent": "#15803d",
+      "tz": "Africa/Casablanca",
+      "lang": "Arabic, Amazigh & French",
+      "phrases": [
+        [
+          "Hello",
+          "Salam · Bonjour"
+        ],
+        [
+          "Thank you",
+          "Shukran · Merci"
+        ],
+        [
+          "Excuse me",
+          "Smeh liya · Pardon"
+        ]
+      ],
+      "money": "Moroccan dirham (DH)",
+      "plugs": "Type C and E",
+      "sos": "190",
+      "code": "RBA",
+      "spots": [
+        {
+          "id": "hassan-tower",
+          "name": "Hassan Tower",
+          "subtitle": "Unfinished 12th-century minaret",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1669413558136-eb4de5f4dabc?auto=format&fit=crop&w=800&q=80",
+          "lat": 34.0242,
+          "lng": -6.8228
+        },
+        {
+          "id": "mausoleum-mohammed-v",
+          "name": "Mausoleum of Mohammed V",
+          "subtitle": "Royal tomb with guards on horseback",
+          "category": "Monument",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1671471122995-b27ba131195b?auto=format&fit=crop&w=800&q=80",
+          "lat": 34.022658,
+          "lng": -6.821425
+        },
+        {
+          "id": "kasbah-of-the-udayas",
+          "name": "Kasbah of the Udayas",
+          "subtitle": "Blue-and-white lanes over the sea",
+          "category": "Old Town",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1702840628874-97ed05f0725b?auto=format&fit=crop&w=800&q=80",
+          "lat": 34.031657,
+          "lng": -6.835847
+        },
+        {
+          "id": "chellah",
+          "name": "Chellah",
+          "subtitle": "Roman and Marinid ruins with storks",
+          "category": "Ruins",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 34.006374,
+          "lng": -6.820782
+        },
+        {
+          "id": "rabat-medina",
+          "name": "Rabat Medina",
+          "subtitle": "Everyday souks, calmer than Marrakech",
+          "category": "Old Town",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 34.025912,
+          "lng": -6.836772
+        },
+        {
+          "id": "moulay-abdellah-stadium",
+          "name": "Prince Moulay Abdellah Stadium",
+          "subtitle": "National stadium",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 33.95982,
+          "lng": -6.889071
+        }
+      ],
+      "sosNote": "Police. Ambulance and fire 150."
+    },
+    "casablanca": {
+      "id": "casablanca",
+      "name": "Casablanca",
+      "country": "Morocco",
+      "flag": "🇲🇦",
+      "lat": 33.5731,
+      "lng": -7.5898,
+      "station": "Casa-Voyageurs",
+      "airport": "CMN",
+      "accent": "#0369a1",
+      "tz": "Africa/Casablanca",
+      "lang": "Arabic, Amazigh & French",
+      "phrases": [
+        [
+          "Hello",
+          "Salam · Bonjour"
+        ],
+        [
+          "Thank you",
+          "Shukran · Merci"
+        ],
+        [
+          "Excuse me",
+          "Smeh liya · Pardon"
+        ]
+      ],
+      "money": "Moroccan dirham (DH)",
+      "plugs": "Type C and E",
+      "sos": "190",
+      "code": "CAS",
+      "spots": [
+        {
+          "id": "hassan-ii-mosque",
+          "name": "Hassan II Mosque",
+          "subtitle": "Minaret over the Atlantic; tours inside",
+          "category": "Mosque",
+          "type": "sight",
+          "points": 150,
+          "image": "https://images.unsplash.com/photo-1538230575309-59dfc388ae36?auto=format&fit=crop&w=800&q=80",
+          "lat": 33.6084,
+          "lng": -7.6326
+        },
+        {
+          "id": "casablanca-old-medina",
+          "name": "Old Medina",
+          "subtitle": "Small walled old town by the port",
+          "category": "Old Town",
+          "type": "sight",
+          "points": 50,
+          "image": "",
+          "lat": 33.600722,
+          "lng": -7.620333
+        },
+        {
+          "id": "quartier-habous",
+          "name": "Quartier Habous",
+          "subtitle": "1930s 'new medina' of shops",
+          "category": "Market",
+          "type": "sight",
+          "points": 50,
+          "image": "",
+          "lat": 33.5786,
+          "lng": -7.6068
+        },
+        {
+          "id": "ricks-cafe",
+          "name": "Rick's Café",
+          "subtitle": "Bar and restaurant styled on the film",
+          "category": "Bar",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 33.604995,
+          "lng": -7.620406
+        },
+        {
+          "id": "casablanca-central-market",
+          "name": "Central Market",
+          "subtitle": "Fish and produce market",
+          "category": "Market",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 33.594885,
+          "lng": -7.611996
+        },
+        {
+          "id": "ain-diab-corniche",
+          "name": "Ain Diab Corniche",
+          "subtitle": "Beach clubs along the ocean",
+          "category": "Nightlife District",
+          "type": "nightlife",
+          "points": 50,
+          "image": "",
+          "lat": 33.572789,
+          "lng": -7.686831
+        },
+        {
+          "id": "mohammed-v-stadium",
+          "name": "Mohammed V Stadium",
+          "subtitle": "Home of Raja and Wydad",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 100,
+          "image": "",
+          "lat": 33.582825,
+          "lng": -7.646833
+        }
+      ],
+      "sosNote": "Police. Ambulance and fire 150."
+    },
+    "marrakech": {
+      "id": "marrakech",
+      "name": "Marrakech",
+      "country": "Morocco",
+      "flag": "🇲🇦",
+      "lat": 31.6295,
+      "lng": -7.9811,
+      "station": "Marrakech station",
+      "airport": "RAK",
+      "accent": "#be185d",
+      "tz": "Africa/Casablanca",
+      "lang": "Arabic, Amazigh & French",
+      "phrases": [
+        [
+          "Hello",
+          "Salam · Bonjour"
+        ],
+        [
+          "Thank you",
+          "Shukran · Merci"
+        ],
+        [
+          "Excuse me",
+          "Smeh liya · Pardon"
+        ]
+      ],
+      "money": "Moroccan dirham (DH)",
+      "plugs": "Type C and E",
+      "sos": "190",
+      "code": "RAK",
+      "spots": [
+        {
+          "id": "jemaa-el-fna",
+          "name": "Jemaa el-Fnaa",
+          "subtitle": "Square of food stalls, music and storytellers",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 150,
+          "image": "https://images.unsplash.com/photo-1587974928442-77dc3e0dba72?auto=format&fit=crop&w=800&q=80",
+          "lat": 31.625831,
+          "lng": -7.98892
+        },
+        {
+          "id": "koutoubia",
+          "name": "Koutoubia Mosque",
+          "subtitle": "12th-century minaret over the medina",
+          "category": "Mosque",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1597212618440-806262de4f6b?auto=format&fit=crop&w=800&q=80",
+          "lat": 31.6239,
+          "lng": -7.9933
+        },
+        {
+          "id": "jardin-majorelle",
+          "name": "Jardin Majorelle",
+          "subtitle": "Cobalt-blue garden and villa",
+          "category": "Garden",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1739686176648-2b53d1bbe87f?auto=format&fit=crop&w=800&q=80",
+          "lat": 31.641475,
+          "lng": -8.002908
+        },
+        {
+          "id": "bahia-palace",
+          "name": "Bahia Palace",
+          "subtitle": "Painted ceilings and courtyards",
+          "category": "Palace",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1580814488128-5880a40726be?auto=format&fit=crop&w=800&q=80",
+          "lat": 31.622087,
+          "lng": -7.983121
+        },
+        {
+          "id": "ben-youssef-madrasa",
+          "name": "Ben Youssef Madrasa",
+          "subtitle": "Carved cedar and tilework",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1719084198651-5ac167cb3e6e?auto=format&fit=crop&w=800&q=80",
+          "lat": 31.631994,
+          "lng": -7.986037
+        },
+        {
+          "id": "saadian-tombs",
+          "name": "Saadian Tombs",
+          "subtitle": "16th-century royal tombs",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 31.617259,
+          "lng": -7.988555
+        },
+        {
+          "id": "le-jardin-secret",
+          "name": "Le Jardin Secret",
+          "subtitle": "Quiet garden in the medina",
+          "category": "Garden",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 31.630875,
+          "lng": -7.990053
+        },
+        {
+          "id": "souk-semmarine",
+          "name": "The Souks",
+          "subtitle": "Lanes of stalls north of the square",
+          "category": "Market",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 31.627915,
+          "lng": -7.988092
+        },
+        {
+          "id": "grand-stade-marrakech",
+          "name": "Grand Stade de Marrakech",
+          "subtitle": "City stadium",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 31.70701,
+          "lng": -7.980396
+        }
+      ],
+      "sosNote": "Police. Ambulance and fire 150."
+    },
+    "fes": {
+      "id": "fes",
+      "name": "Fes",
+      "country": "Morocco",
+      "flag": "🇲🇦",
+      "lat": 34.0181,
+      "lng": -5.0078,
+      "station": "Fès station",
+      "airport": "FEZ",
+      "accent": "#1e40af",
+      "tz": "Africa/Casablanca",
+      "lang": "Arabic, Amazigh & French",
+      "phrases": [
+        [
+          "Hello",
+          "Salam · Bonjour"
+        ],
+        [
+          "Thank you",
+          "Shukran · Merci"
+        ],
+        [
+          "Excuse me",
+          "Smeh liya · Pardon"
+        ]
+      ],
+      "money": "Moroccan dirham (DH)",
+      "plugs": "Type C and E",
+      "sos": "190",
+      "code": "FEZ",
+      "spots": [
+        {
+          "id": "chouara-tannery",
+          "name": "Chouara Tannery",
+          "subtitle": "Dye pits seen from leather-shop terraces",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1553898439-93ac04cfe972?auto=format&fit=crop&w=800&q=80",
+          "lat": 34.065918,
+          "lng": -4.970992
+        },
+        {
+          "id": "bab-bou-jeloud",
+          "name": "Bab Bou Jeloud",
+          "subtitle": "The Blue Gate into Fes el-Bali",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 34.061702,
+          "lng": -4.984021
+        },
+        {
+          "id": "al-qarawiyyin",
+          "name": "Al-Qarawiyyin",
+          "subtitle": "Founded 859, one of the oldest universities",
+          "category": "Mosque",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 34.064823,
+          "lng": -4.973297
+        },
+        {
+          "id": "bou-inania-madrasa",
+          "name": "Bou Inania Madrasa",
+          "subtitle": "14th-century school you can visit",
+          "category": "Landmark",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 34.062251,
+          "lng": -4.982693
+        },
+        {
+          "id": "royal-palace-fes",
+          "name": "Royal Palace Gates",
+          "subtitle": "Seven bronze doors",
+          "category": "Palace",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 34.0546,
+          "lng": -4.9913
+        },
+        {
+          "id": "merenid-tombs",
+          "name": "Marinid Tombs",
+          "subtitle": "Sunset view over the medina",
+          "category": "Viewpoint",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 34.069813,
+          "lng": -4.979405
+        }
+      ],
+      "sosNote": "Police. Ambulance and fire 150."
+    },
+    "tunis": {
+      "id": "tunis",
+      "name": "Tunis",
+      "country": "Tunisia",
+      "flag": "🇹🇳",
+      "lat": 36.8065,
+      "lng": 10.1815,
+      "station": "Tunis Ville",
+      "airport": "TUN",
+      "accent": "#0e7490",
+      "tz": "Africa/Tunis",
+      "lang": "Arabic & French",
+      "phrases": [
+        [
+          "Hello",
+          "Aslema · Bonjour"
+        ],
+        [
+          "Thank you",
+          "Yaïchek · Merci"
+        ],
+        [
+          "Excuse me",
+          "Samahni · Pardon"
+        ]
+      ],
+      "money": "Tunisian dinar (DT)",
+      "plugs": "Type C and E",
+      "sos": "197",
+      "code": "TUN",
+      "spots": [
+        {
+          "id": "carthage",
+          "name": "Carthage",
+          "subtitle": "Antonine Baths ruins by the sea",
+          "category": "Ruins",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1728361328876-74e396d3defc?auto=format&fit=crop&w=800&q=80",
+          "lat": 36.854457,
+          "lng": 10.335085
+        },
+        {
+          "id": "sidi-bou-said",
+          "name": "Sidi Bou Said",
+          "subtitle": "Blue-and-white cliff village",
+          "category": "Village",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1726428977623-39f687724a40?auto=format&fit=crop&w=800&q=80",
+          "lat": 36.872649,
+          "lng": 10.348175
+        },
+        {
+          "id": "avenue-habib-bourguiba",
+          "name": "Avenue Habib Bourguiba",
+          "subtitle": "Tree-lined main avenue",
+          "category": "Street",
+          "type": "sight",
+          "points": 50,
+          "image": "https://images.unsplash.com/photo-1663674785257-dc3ca7a51102?auto=format&fit=crop&w=800&q=80",
+          "lat": 36.800405,
+          "lng": 10.186591
+        },
+        {
+          "id": "tunis-medina",
+          "name": "Medina of Tunis",
+          "subtitle": "Walled old town (UNESCO)",
+          "category": "World Heritage",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 36.798659,
+          "lng": 10.172113
+        },
+        {
+          "id": "zitouna-mosque",
+          "name": "Al-Zaytuna Mosque",
+          "subtitle": "Great mosque at the heart of the medina",
+          "category": "Mosque",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 36.797359,
+          "lng": 10.171515
+        },
+        {
+          "id": "bardo-museum",
+          "name": "Bardo National Museum",
+          "subtitle": "Great collection of Roman mosaics",
+          "category": "Museum",
+          "type": "sight",
+          "points": 125,
+          "image": "",
+          "lat": 36.809265,
+          "lng": 10.134251
+        },
+        {
+          "id": "cafe-des-delices",
+          "name": "Café des Délices",
+          "subtitle": "Terrace café over the bay",
+          "category": "Café",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 36.8696,
+          "lng": 10.3508
+        },
+        {
+          "id": "stade-rades",
+          "name": "Hammadi Agrebi Stadium",
+          "subtitle": "National stadium in Radès",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 36.747772,
+          "lng": 10.27314
+        }
+      ],
+      "sosNote": "Police. Ambulance 190, fire 198."
+    },
+    "cairo": {
+      "id": "cairo",
+      "name": "Cairo",
+      "country": "Egypt",
+      "flag": "🇪🇬",
+      "lat": 30.0444,
+      "lng": 31.2357,
+      "station": "Ramses Station",
+      "airport": "CAI",
+      "accent": "#4338ca",
+      "tz": "Africa/Cairo",
+      "lang": "Arabic",
+      "phrases": [
+        [
+          "Hello",
+          "Ahlan (أهلاً)"
+        ],
+        [
+          "Thank you",
+          "Shukran (شكراً)"
+        ],
+        [
+          "Excuse me",
+          "Law samaht (لو سمحت)"
+        ]
+      ],
+      "money": "Egyptian pound (E£)",
+      "plugs": "Type C and F",
+      "sos": "122",
+      "code": "CAI",
+      "spots": [
+        {
+          "id": "giza-pyramids",
+          "name": "Pyramids of Giza",
+          "subtitle": "The last ancient wonder still standing",
+          "category": "World Heritage",
+          "type": "sight",
+          "points": 200,
+          "image": "https://images.unsplash.com/photo-1544815521-80841127c00f?auto=format&fit=crop&w=800&q=80",
+          "lat": 29.979165,
+          "lng": 31.134213
+        },
+        {
+          "id": "great-sphinx",
+          "name": "Great Sphinx",
+          "subtitle": "Lion with a pharaoh's face",
+          "category": "Monument",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1722595053086-eb36d4c3a6f5?auto=format&fit=crop&w=800&q=80",
+          "lat": 29.975281,
+          "lng": 31.137512
+        },
+        {
+          "id": "grand-egyptian-museum",
+          "name": "Grand Egyptian Museum",
+          "subtitle": "Tutankhamun's treasures by the pyramids",
+          "category": "Museum",
+          "type": "sight",
+          "points": 150,
+          "image": "https://images.unsplash.com/photo-1777189978576-08b21689fcc9?auto=format&fit=crop&w=800&q=80",
+          "lat": 29.994575,
+          "lng": 31.119074
+        },
+        {
+          "id": "egyptian-museum",
+          "name": "Egyptian Museum",
+          "subtitle": "The pink museum on Tahrir Square",
+          "category": "Museum",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1707068226685-27a15039f19b?auto=format&fit=crop&w=800&q=80",
+          "lat": 30.047966,
+          "lng": 31.233609
+        },
+        {
+          "id": "cairo-citadel",
+          "name": "Citadel of Saladin",
+          "subtitle": "Hilltop fort and Muhammad Ali Mosque",
+          "category": "Castle",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1710659765214-71843ff2d4b6?auto=format&fit=crop&w=800&q=80",
+          "lat": 30.0293,
+          "lng": 31.261583
+        },
+        {
+          "id": "al-azhar-park",
+          "name": "Al-Azhar Park",
+          "subtitle": "Gardens with a skyline view",
+          "category": "Park",
+          "type": "sight",
+          "points": 50,
+          "image": "https://images.unsplash.com/photo-1693273647335-f4db423cc8ae?auto=format&fit=crop&w=800&q=80",
+          "lat": 30.0401,
+          "lng": 31.26408
+        },
+        {
+          "id": "cairo-tower",
+          "name": "Cairo Tower",
+          "subtitle": "Lattice tower on Zamalek island",
+          "category": "Viewpoint",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1719659018185-8a239c35fb4a?auto=format&fit=crop&w=800&q=80",
+          "lat": 30.046014,
+          "lng": 31.224313
+        },
+        {
+          "id": "khan-el-khalili",
+          "name": "Khan el-Khalili",
+          "subtitle": "Medieval bazaar and El Fishawy café",
+          "category": "Market",
+          "type": "sight",
+          "points": 100,
+          "image": "",
+          "lat": 30.048938,
+          "lng": 31.261338
+        },
+        {
+          "id": "koshary-abou-tarek",
+          "name": "Koshary Abou Tarek",
+          "subtitle": "Famous koshari restaurant",
+          "category": "Restaurant",
+          "type": "food",
+          "points": 50,
+          "image": "",
+          "lat": 30.0503,
+          "lng": 31.2391
+        },
+        {
+          "id": "cairo-stadium",
+          "name": "Cairo International Stadium",
+          "subtitle": "Al Ahly and Zamalek derbies",
+          "category": "Stadium",
+          "type": "sports",
+          "points": 75,
+          "image": "",
+          "lat": 30.069031,
+          "lng": 31.31221
+        }
+      ],
+      "sosNote": "Police. Ambulance 123, tourist police 126."
+    },
+    "luxor": {
+      "id": "luxor",
+      "name": "Luxor",
+      "country": "Egypt",
+      "flag": "🇪🇬",
+      "lat": 25.6872,
+      "lng": 32.6396,
+      "station": "Luxor station",
+      "airport": "LXR",
+      "accent": "#0f766e",
+      "tz": "Africa/Cairo",
+      "lang": "Arabic",
+      "phrases": [
+        [
+          "Hello",
+          "Ahlan (أهلاً)"
+        ],
+        [
+          "Thank you",
+          "Shukran (شكراً)"
+        ],
+        [
+          "Excuse me",
+          "Law samaht (لو سمحت)"
+        ]
+      ],
+      "money": "Egyptian pound (E£)",
+      "plugs": "Type C and F",
+      "sos": "122",
+      "code": "LXR",
+      "spots": [
+        {
+          "id": "karnak",
+          "name": "Karnak Temple",
+          "subtitle": "Forest of giant columns",
+          "category": "World Heritage",
+          "type": "sight",
+          "points": 150,
+          "image": "https://images.unsplash.com/photo-1689876405589-666038511bf9?auto=format&fit=crop&w=800&q=80",
+          "lat": 25.7188,
+          "lng": 32.6573
+        },
+        {
+          "id": "luxor-temple",
+          "name": "Luxor Temple",
+          "subtitle": "Lit up beautifully at night",
+          "category": "Temple",
+          "type": "sight",
+          "points": 125,
+          "image": "https://images.unsplash.com/photo-1596130535979-eedea4278d29?auto=format&fit=crop&w=800&q=80",
+          "lat": 25.699525,
+          "lng": 32.639069
+        },
+        {
+          "id": "valley-of-the-kings",
+          "name": "Valley of the Kings",
+          "subtitle": "Painted tombs of the pharaohs",
+          "category": "World Heritage",
+          "type": "sight",
+          "points": 150,
+          "image": "https://images.unsplash.com/photo-1689875935677-ba9d5bf9cf4b?auto=format&fit=crop&w=800&q=80",
+          "lat": 25.74049,
+          "lng": 32.601758
+        },
+        {
+          "id": "hatshepsut-temple",
+          "name": "Temple of Hatshepsut",
+          "subtitle": "Terraced temple under the cliffs",
+          "category": "Temple",
+          "type": "sight",
+          "points": 100,
+          "image": "https://images.unsplash.com/photo-1649800721391-d62c2cdfceca?auto=format&fit=crop&w=800&q=80",
+          "lat": 25.737841,
+          "lng": 32.607672
+        },
+        {
+          "id": "colossi-of-memnon",
+          "name": "Colossi of Memnon",
+          "subtitle": "Two 18-metre stone pharaohs",
+          "category": "Monument",
+          "type": "sight",
+          "points": 75,
+          "image": "https://images.unsplash.com/photo-1677684277297-05a9a8fed0c4?auto=format&fit=crop&w=800&q=80",
+          "lat": 25.720495,
+          "lng": 32.610441
+        },
+        {
+          "id": "luxor-museum",
+          "name": "Luxor Museum",
+          "subtitle": "Small, well-lit museum on the Nile",
+          "category": "Museum",
+          "type": "sight",
+          "points": 75,
+          "image": "",
+          "lat": 25.707663,
+          "lng": 32.644489
+        }
+      ],
+      "sosNote": "Police. Ambulance 123, tourist police 126."
     }
   }
 };

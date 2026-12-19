@@ -1,6 +1,6 @@
 # WanderQuest
 
-A travel journal web app for students studying abroad in Europe, and for older adults
+A travel journal web app for students studying abroad in Europe and North Africa, and for older adults
 who want to document and collage their trips. Users plan landmarks, mark them visited ("I'm here") when they
 get there, collect city stamps, keep a photo journal, and find trains, buses and flights.
 
@@ -13,9 +13,13 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no backend.
 
 - `index.html` – shell: tab bar (Home, Explore, Travel, Passport), bottom sheet, toast
 - `app.js` – everything else: hash router, views, sheets, visits, journal, backup
-- `data.js` – `window.WQ_DATA`: 28 countries (every EU member plus the UK), 52 cities, 408 places
+- `data.js` – `window.WQ_DATA`: 43 countries (all of the EU, the UK, the rest of Europe except Ukraine,
+  Russia, Belarus and the microstates, plus Morocco, Tunisia and Egypt), 80 cities, 613 places
   (coords, points, photo, `type`: sight / nightlife / sports / food).
-  Each city also has `code`, `accent`, `tz`, `lang`, `phrases`, `money`, `plugs`, `sos`.
+  Each city also has `code`, `accent`, `tz`, `lang`, `phrases`, `money`, `plugs`, `sos`, and `sosNote` where
+  112 isn't the one number for everything (e.g. Serbia, Bosnia, Morocco, Egypt; shown on the emergency card).
+  Each country's capital is listed first in its `cities`.
+- `tools/check-data.js` + `tools/major-cities.json` – data check (see Shipping a change)
 - `styles.css` – all styling; design tokens at the top of the file
 - `sw.js` – service worker for offline use
 - `vendor/supabase.js` – Supabase client library; `vendor/leaflet/` – map library (Explore); `supabase/setup.sql` – database setup
@@ -36,13 +40,13 @@ photo "rails" that scroll across the screen.
 - Explore: search box with type-ahead suggestions (countries, cities and places; prefix and
   word-start matches, mid-word only from 3 letters; accents ignored; arrow keys + Enter work;
   a city opens its page, a place opens its sheet, a country opens its sheet) → region chips
-  (All of Europe, British Isles, Western, Southern, Central, Nordic & Baltic, Southeast; `REGIONS`
-  in app.js) → interactive map (Leaflet 1.9.4 in `vendor/leaflet/`, loaded only on Explore; standard
+  (Everywhere, British Isles, Western, Southern, Central, Nordic & Baltic, Balkans & Turkey, North
+  Africa; `REGIONS` in app.js; every country must be in one) → interactive map (Leaflet 1.9.4 in `vendor/leaflet/`, loaded only on Explore; standard
   OpenStreetMap tiles with OSM credit, greyed with a CSS filter. CARTO tiles now need an API
   key, so don't switch back without one). Country outlines come from `countries.geo.json`
-  (Natural Earth 1:50m via world-atlas, public domain, our 28 countries only, simplified to
-  ~40 KB): visited countries are shaded stamp green; tapping a country opens its sheet. A counter
-  on the map shows "N of 28 countries · N cities visited". Every city is a pin in its accent
+  (Natural Earth 1:50m via world-atlas, public domain, our 43 countries only, simplified with
+  mapshaper to ~46 KB; overseas islands left out, except for the African countries and Turkey): visited countries are shaded stamp green; tapping a country opens its sheet. A counter
+  on the map shows "N of 43 countries · N cities visited". Every city is a pin in its accent
   colour (home city bigger, red ring = on your list); a visited city is a bigger stamp-green pin
   with a white check and its name always shown. Pins that would overlap are grouped into a
   numbered bubble (green border + "✓n" badge if it holds visited cities) that zooms in when
@@ -75,7 +79,8 @@ photo "rails" that scroll across the screen.
   it), a round swap button and the km between them on the seam. Plain `#/travel` is the
   suggested trip: from the home city to the closest city on the wishlist (`wishCities`), with a
   "Suggested trip" note (no wishlist: closest city overall). `#/travel/<city>` keeps the From you
-  last chose. The app has no prices, so "cheapest" is answered by linking out: "Which city on your
+  last chose. Routes between another country and Morocco, Tunisia, Egypt, Iceland, Malta or Cyprus drop
+  the Omio and Trainline tiles (`NO_RAIL`): no train across the sea. The app has no prices, so "cheapest" is answered by linking out: "Which city on your
   list is cheapest?" lists wishlist cities from home (by km) with a "Check price" link each (Google
   Flights search) and a Skyscanner "Everywhere" link from the home airport
   (`/transport/flights-from/<iata>/`, cheapest destinations first). Then optional date, "Ways to get to X"
@@ -150,7 +155,9 @@ Data lives on the device and, when logged in, in the user's Supabase account:
 
 ## Shipping a change
 
-1. Edit the files.
+1. Edit the files. If you touched `data.js`, run `node tools/check-data.js`: it fails on a missing capital,
+   missing fields, a bad time zone, a city with no sight photo, a place more than 40 km from its city,
+   or a country with no map outline or region. Fix every problem before shipping.
 2. **Bump the version tag** on the three asset links in `index.html`
    (`styles.css?v=…`, `data.js?v=…`, `app.js?v=…`). Browsers cache these hard;
    without a new tag people keep seeing the old version.
@@ -164,15 +171,20 @@ http://localhost:8000. Location checks need HTTPS or localhost.
 
 ## Known gaps / ideas
 
-- 52 cities: one per EU country, plus Spain (Seville, Valencia, Granada, Salamanca), France
-  (Nice, Lyon, Marseille, Bordeaux), UK (Edinburgh, Manchester, Liverpool, Oxford), Germany
-  (Munich, Hamburg, Cologne, Frankfurt), Italy (Milan, Venice, Naples, Bologna), Porto and
-  Rotterdam. The original 12 cities also have nightlife, bars, food and stadium places now.
-  Cities without a good airport of their own (Salamanca, Oxford, Rotterdam) use the nearest big
-  one in `airport` (MAD, LHR, AMS) and their own 3-letter `code`. Ideas: Seville-style rounds
-  for the other countries (e.g. Kraków-like second cities: Gdańsk, Warsaw, Thessaloniki, Split,
-  Dubrovnik, Gothenburg, Antwerp, Ghent, Brno, Salzburg, Galway).
-  Adding a city means a new entry in `data.js` (airport code, checked coords and photos, `type`
-  on every place) and adding it to its country's `cities` list. Bulgaria uses the euro (2026).
+- 80 cities. Every country's capital is in (Warsaw was missing until Dec 2026, which is why the check
+  exists). Non-EU round (Dec 2026): Oslo, Bergen, Reykjavík, Bern, Zurich, Geneva, Monaco, Tirana, Sarajevo,
+  Mostar, Podgorica, Kotor, Skopje, Ohrid, Belgrade, Novi Sad, Pristina, Chișinău, Ankara, Istanbul, Rabat,
+  Casablanca, Marrakech, Fes, Tunis, Cairo, Luxor. `node tools/check-data.js` lists the major cities still
+  to add (Gdańsk, Wrocław, Thessaloniki, Split, Dubrovnik, Salzburg, Antwerp, Ghent, Gothenburg, Málaga,
+  Turin, Glasgow, Izmir, Tangier, Alexandria and more); `major-cities.json` also notes countries left out
+  and why (microstates, Caucasus, Algeria; Ukraine, Russia, Belarus and Libya because governments advise
+  against travel).
+  Cities without a good airport of their own use the nearest big one in `airport` (Salamanca MAD, Oxford LHR,
+  Rotterdam AMS, Bern ZRH, Monaco NCE, Mostar SJJ, Kotor TIV, Novi Sad BEG) and their own 3-letter `code`.
+  Chișinău's airport is RMO (changed from KIV in 2024).
+  Adding a city: for a new country, first add it to `tools/major-cities.json` with its capital; then add
+  the city to `data.js` (airport code, checked coords and photos, `type` on every place, emergency number
+  checked against an official source) and to its country's `cities` list. A new country also needs an
+  outline in `countries.geo.json` and a `REGIONS` entry. Run the check.
 - The Stride running-club CRM is a separate project still in Antigravity's folder
   (`~/.gemini/antigravity/scratch/stride-running-crm`); it will be moved over later.

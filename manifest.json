@@ -1,7 +1,7 @@
 {
   "name": "WanderQuest",
   "short_name": "WanderQuest",
-  "description": "Plan the landmarks you want to see in Europe, mark them visited when you get there, and keep a passport of where you've been.",
+  "description": "Plan the landmarks you want to see in Europe and North Africa, mark them visited when you get there, and keep a passport of where you've been.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
