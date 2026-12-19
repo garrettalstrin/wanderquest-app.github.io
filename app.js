@@ -262,40 +262,39 @@
     let toC = CITIES[toId] && toId !== fromC.id ? CITIES[toId] : pickTo();
     document.title = `Getting to ${toC.name} · WanderQuest`;
     const swapIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>';
-    const tint = c => `color-mix(in srgb, ${c.accent} 45%, #fff)`;
+    const chev = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
     const near = Object.values(CITIES).filter(x => x.id !== fromC.id && x.id !== toC.id)
       .sort((x, y) => kmBetween(fromC, x) - kmBetween(fromC, y)).slice(0, 8);
+    // One half of the postcard pair: the city's photo, its name, and a native select laid over a "Change" label.
+    const card = (c, side, id, label) => `
+      <div class="pc-half pc-${side}" style="--acc:${c.accent}">
+        <img src="${esc(bigPhoto(cityPhoto(c)))}" alt="">
+        <div class="pc-text">
+          <span class="pc-label">${label}</span>
+          <b>${esc(c.name)}</b>
+          <span class="pc-sub">${esc(c.station)}</span>
+          <span class="pc-change">Change ${chev}<select id="${id}" aria-label="${label}: ${esc(c.name)}. Choose another city">${cityOptions(c.id, "Choose a city")}</select></span>
+        </div>
+      </div>`;
 
     main.innerHTML = `
-      <div class="v2 tpage2" style="--acc:${toC.accent}">
-        <header class="hero hero-travel">
-          <img class="hero-img" src="${esc(bigPhoto(cityPhoto(toC)))}" alt="">
-          <div class="hero-text">
-            <p class="hero-kicker">Getting to</p>
-            <h1>${esc(toC.name)}</h1>
-            <p class="hero-sub">from ${esc(fromC.name)} · ${kmBetween(fromC, toC)} km as the crow flies</p>
-          </div>
+      <div class="v2 tpage3">
+        <header class="xhead">
+          <h1>Travel</h1>
+          <p class="xsub">Compare trains, buses and flights. You book on each site.</p>
         </header>
-        <div class="t-wrap">
-          <section class="pass" aria-label="Your route">
-            <div class="pass-top">
-              <label class="pass-end">
-                <span class="pass-label">From</span>
-                <b class="pass-code" style="color:${tint(fromC)}">${fromC.code}</b>
-                <span class="pass-sel"><select id="t-from" aria-label="Leaving from">${cityOptions(fromC.id, "Choose a city")}</select></span>
-              </label>
-              <button class="pass-swap" id="t-swap" type="button" aria-label="Swap From and To">${swapIcon}</button>
-              <label class="pass-end pass-to">
-                <span class="pass-label">To</span>
-                <b class="pass-code" style="color:${tint(toC)}">${toC.code}</b>
-                <span class="pass-sel"><select id="t-to" aria-label="Going to">${cityOptions(toC.id, "Choose a city")}</select></span>
-              </label>
-            </div>
-            <div class="pass-tear" aria-hidden="true"></div>
-            <label class="pass-date"><span class="pass-label">Travel date (optional)</span>
-              <input type="date" id="t-date" value="${travelDate}" min="${isoDay(0)}"></label>
-          </section>
-          <div class="t-results" id="t-results"></div>
+        <section class="postcards" aria-label="Your trip">
+          ${card(fromC, "from", "t-from", "From")}
+          ${card(toC, "to", "t-to", "To")}
+          <div class="pc-mid">
+            <button class="pc-swap" id="t-swap" type="button" aria-label="Swap: go from ${esc(toC.name)} to ${esc(fromC.name)}">${swapIcon}</button>
+            <span class="pc-km">${kmBetween(fromC, toC)} km</span>
+          </div>
+        </section>
+        <div class="t-wrap3">
+          <label class="t-date"><span>Travel date <small>(optional)</small></span>
+            <input type="date" id="t-date" value="${travelDate}" min="${isoDay(0)}"></label>
+          <div id="t-results"></div>
         </div>
         <section class="row">
           <div class="row-h"><h2>More trips from ${esc(fromC.name)}</h2></div>
@@ -312,20 +311,22 @@
     const out = $("#t-results"), dateIn = $("#t-date");
     const paint = () => {
       const L = travelLinks(fromC, toC, dateIn.value);
-      const icon = k => `<span class="topt-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${TRAVEL_ICON[k]}</svg></span>`;
       out.innerHTML = `
-        <h2 class="t-h">Compare and book</h2>
-        <div class="topts">${L.map(l => `
-          <a class="topt" href="${l.href}" target="_blank" rel="noopener">
-            ${icon(l.icon)}
-            <span class="topt-text"><b>${esc(l.site)}</b><small>${esc(l.title)} · ${esc(l.note)}</small></span>
-            <svg class="topt-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        <h2 class="t-h">Ways to get to ${esc(toC.name)}</h2>
+        <div class="ways">${L.map(l => `
+          <a class="way" href="${l.href}" target="_blank" rel="noopener">
+            <span class="way-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${TRAVEL_ICON[l.icon]}</svg></span>
+            <span class="way-mode">${esc(l.title)}</span>
+            <b>${esc(l.site)}</b>
+            <small>${esc(l.note)}</small>
+            <svg class="way-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            <span class="visually-hidden">(opens in a new tab)</span>
           </a>`).join("")}</div>
         <p class="t-tip"><b>Not ready to book?</b> Google Flights and Skyscanner can email you when this trip's price changes.</p>`;
     };
     dateIn.onchange = () => { travelDate = dateIn.value; paint(); };
-    $("#t-from").onchange = e => { state.travelFrom = e.target.value; save(); go(`#/travel/${toC.id === e.target.value ? "" : toC.id}`); };
-    $("#t-to").onchange = e => go(`#/travel/${e.target.value}`);
+    $("#t-from").onchange = e => { if (!e.target.value) return; state.travelFrom = e.target.value; save(); go(`#/travel/${toC.id === e.target.value ? "" : toC.id}`); };
+    $("#t-to").onchange = e => { if (e.target.value) go(`#/travel/${e.target.value}`); };
     $("#t-swap").onclick = () => { state.travelFrom = toC.id; save(); go(`#/travel/${fromC.id}`); };
     paint();
   }

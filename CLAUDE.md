@@ -50,9 +50,12 @@ photo "rails" that scroll across the screen.
   cities, journal collage.
 - Settings sheet: edit setup, account (create/log in/change password/log out), backup.
   There is no separate Plan page; saving happens on photos.
-- Travel: destination photo hero, boarding pass overlapping it (starts filled in: from your
-  last choice or home city, to a saved or the closest city), "Compare and book" list, and a
-  "More trips from X" rail. Two columns on wide screens.
+- Travel ("postcards", Dec 2026; replaced the boarding pass): title + two city photos side by
+  side (From left, To right) with name, station and a "Change" pill (a native select laid over
+  it), a round swap button and the km between them on the seam. Starts filled in: from your last
+  choice or home city, to a saved or the closest city. Then optional date, "Ways to get to X"
+  tiles (one per booking site, labelled by mode: flights, trains and buses, trains, every way),
+  the price-alert tip, and a "More trips from X" rail.
 - No empty sections: Home with nothing saved shows "Start your list" (home city landmarks with
   bookmarks); no stamps (Passport) shows a "Your first stamp" photo card; empty journal shows a big
   "Add your first memory" button.
@@ -101,8 +104,8 @@ Data lives on the device and, when logged in, in the user's Supabase account:
 - **Design:** clean and minimal, Bricolage Grotesque, navy ink (`--ink #172033`),
   route blue, stamp green. Pages sit on a tinted background (`--tint #eef1f6`) with white
   cards; the current tab has a dark pill. City colors (`accent` in `data.js`) are jewel tones;
-  no browns, oranges or mustard. Stamps use the city's accent. Travel is a dark "boarding
-  pass"; Passport has a dark cover.
+  no browns, oranges or mustard. Stamps use the city's accent. Travel is two city "postcards";
+  Passport has a dark cover.
 - **Photos:** Unsplash only (free licence, no credit needed). Every landmark photo was
   checked by eye to show the right place. If you change one, look at it first. A place with
   no photo that clearly shows it (most bars, clubs, many stadiums) has `image: ""` and shows a

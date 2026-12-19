@@ -1264,3 +1264,49 @@ main:has(> .v2) { max-width: none; }
 .xmap.leaflet-container .leaflet-bar a:last-child { border-bottom-left-radius: 14px; border-bottom-right-radius: 14px; }
 /* OpenStreetMap tiles, softened to a calm grey so the coloured pins stand out */
 .xmap .leaflet-tile-pane { filter: grayscale(0.9) contrast(0.92) brightness(1.04); }
+
+/* ================= Travel v3: postcards ================= */
+.postcards { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 18px var(--edge) 0; height: min(52vh, 360px); min-height: 280px; border-radius: 24px; overflow: hidden; background: #fff; }
+.pc-half { position: relative; overflow: hidden; background: var(--acc); color: #fff; display: flex; flex-direction: column; justify-content: flex-end; }
+.pc-half img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pc-half::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,14,24,.1) 35%, rgba(10,14,24,.82)); }
+.pc-text { position: relative; z-index: 1; padding: 16px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pc-to .pc-text { align-items: flex-end; text-align: right; }
+.pc-label { font-size: 0.875rem; font-weight: 700; opacity: .9; }
+.pc-text b { font-size: clamp(1.5rem, 6vw, 2.4rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1; overflow-wrap: anywhere; }
+.pc-sub { font-size: 0.875rem; opacity: .85; }
+.pc-change { position: relative; margin-top: 10px; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 14px; border-radius: 999px; background: rgba(255,255,255,.94); color: var(--ink); font-size: 0.9375rem; font-weight: 700; }
+.pc-change svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.pc-change select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+.pc-change:focus-within { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px var(--ink); }
+.pc-mid { position: absolute; z-index: 2; left: 50%; top: 42%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.pc-swap { width: 60px; height: 60px; border-radius: 50%; border: 0; background: #fff; color: var(--ink); display: grid; place-items: center; cursor: pointer; box-shadow: 0 6px 18px rgba(10,14,24,.35); }
+.pc-swap svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.pc-swap:focus-visible { outline: 3px solid var(--route); outline-offset: 3px; }
+.pc-km { background: var(--ink); color: #fff; border-radius: 999px; padding: 3px 12px; font-size: 0.875rem; font-weight: 700; white-space: nowrap; }
+
+.t-wrap3 { padding: 18px var(--edge) 0; }
+.t-date { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: #fff; border-radius: 18px; padding: 12px 16px; font-weight: 700; }
+.t-date small { font-weight: 500; color: var(--slate); }
+.t-date input { min-height: 48px; border: 1.5px solid var(--line); border-radius: 12px; padding: 0 12px; font: inherit; font-size: 1rem; color: var(--ink); background: #fff; }
+.tpage3 .t-h { margin: 22px 0 10px; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+.ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.way { position: relative; display: flex; flex-direction: column; gap: 2px; min-height: 150px; padding: 16px; background: #fff; border-radius: 20px; color: var(--ink); text-decoration: none; }
+.way:hover { box-shadow: 0 0 0 2px var(--ink) inset; }
+.way:focus-visible { outline: 3px solid var(--route); outline-offset: 2px; }
+.way-ic { width: 48px; height: 48px; border-radius: 14px; background: var(--route-soft); color: var(--route); display: grid; place-items: center; margin-bottom: 8px; }
+.way-ic svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.way-mode { font-size: 0.875rem; font-weight: 700; color: var(--slate); }
+.way b { font-size: 1.1875rem; font-weight: 800; }
+.way small { font-size: 0.875rem; color: var(--slate); line-height: 1.35; }
+.way-go { position: absolute; top: 16px; right: 16px; width: 22px; height: 22px; fill: none; stroke: var(--route); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.ways .way:last-child:nth-child(odd) { grid-column: 1 / -1; min-height: 0; }
+.tpage3 .t-tip { margin-top: 14px; font-size: 0.9375rem; color: var(--slate); }
+@media (min-width: 760px) {
+  .postcards { height: 440px; }
+  .ways { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ways .way:last-child:nth-child(odd) { grid-column: auto; min-height: 150px; }
+  .t-wrap3 { max-width: none; }
+}
+@media (min-width: 1100px) { .ways { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.pc-from .pc-change { align-self: flex-start; }
