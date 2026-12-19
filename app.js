@@ -15,14 +15,14 @@
   // plan: [spotId], visits: { spotId: { ts, verified, distance, points, memoryId } },
   // memories: [{ id, ts, title, place, cityId, spotId, caption, photoId, verified }]
   // savedAt: when this copy last changed, used to decide which copy is newer when syncing.
-  const emptyState = () => ({ plan: [], visits: {}, memories: [], travelFrom: "", profile: null, wishCities: [], todo: {}, savedAt: 0 });
+  const emptyState = () => ({ plan: [], visits: {}, memories: [], travelFrom: "", profile: null, wishCities: [], visitedCountries: [], todo: {}, savedAt: 0 });
   let state = emptyState();
 
   function normalize(s) {
     s = s || {};
     const profile = s.profile ? Object.assign({}, s.profile) : null;
     if (profile) delete profile.pass; // old on-device password hash: accounts now live in Supabase
-    return { plan: s.plan || [], visits: s.visits || {}, memories: s.memories || [], travelFrom: s.travelFrom || "", profile, wishCities: s.wishCities || [], todo: s.todo || {}, savedAt: s.savedAt || 0 };
+    return { plan: s.plan || [], visits: s.visits || {}, memories: s.memories || [], travelFrom: s.travelFrom || "", profile, wishCities: s.wishCities || [], visitedCountries: s.visitedCountries || [], todo: s.todo || {}, savedAt: s.savedAt || 0 };
   }
   function load() {
     try {
@@ -172,6 +172,13 @@
     Object.keys(state.visits).forEach(id => SPOTS[id] && cities.add(SPOTS[id].cityId));
     state.memories.forEach(m => m.cityId && cities.add(m.cityId));
     return { points, verified, cities };
+  }
+  // Countries count as visited when you tick them off yourself (state.visitedCountries) or when
+  // you've visited a city in them. Ticking a country gives no points or stamps.
+  function visitedCountries() {
+    const set = new Set(state.visitedCountries);
+    totals().cities.forEach(cid => { const co = DATA.countries.find(c => c.cities.includes(cid)); if (co) set.add(co.id); });
+    return set;
   }
 
   /* ---------------- Stamp drawing ---------------- */
@@ -1109,37 +1116,62 @@
   function countryCard(co) {
     const cities = co.cities.map(id => CITIES[id]);
     const lead = cities[0];
-    return `<button class="co-card" data-country="${co.id}" style="--acc:${lead.accent}">
+    const been = visitedCountries().has(co.id);
+    return `<button class="co-card${been ? " is-been" : ""}" data-country="${co.id}" style="--acc:${lead.accent}" aria-label="${esc(co.name)}${been ? ", visited" : ""}">
         <img src="${esc(cityPhoto(lead))}" alt="" loading="lazy">
         <span class="co-flag" aria-hidden="true">${co.flag}</span>
+        ${been ? `<span class="co-been" aria-hidden="true">${ICON.check} Visited</span>` : ""}
         <span class="co-text"><b>${esc(co.name)}</b>
           <small>${cities.length === 1 ? esc(lead.name) : `${cities.length} cities · ${cities.slice(0, 3).map(c => esc(c.name)).join(", ")}${cities.length > 3 ? "…" : ""}`}</small></span>
       </button>`;
   }
 
+  let exploreRefresh = null; // set by Explore so the map and cards update after ticking a country
   function openCountry(id) {
     const co = COUNTRY[id]; if (!co) return;
     const cities = co.cities.map(c => CITIES[c]);
     const places = cities.reduce((n, c) => n + c.spots.length, 0);
     const h = homeCity();
+    const beenCities = totals().cities;
+    const fromVisits = cities.filter(c => beenCities.has(c.id));
+    const tickBtn = () => {
+      if (fromVisits.length) return `<p class="co-tick is-auto">${ICON.check}<span><b>Visited</b> You've been to ${fromVisits.map(c => esc(c.name)).join(", ")}.</span></p>`;
+      const on = state.visitedCountries.includes(id);
+      return `<button class="co-tick" id="co-tick" aria-pressed="${on}">${ICON.check}<span>${on ? `<b>Visited</b> Tap to undo` : `<b>I've been to ${esc(co.name)}</b> Tick it off your map`}</span></button>`;
+    };
     openSheet(`
       <div class="co-sheet">
         <p class="co-sheet-flag" aria-hidden="true">${co.flag}</p>
         <h2>${esc(co.name)}</h2>
         <p class="sheet-sub">${cities.length} ${cities.length === 1 ? "city" : "cities"} · ${places} places</p>
+        <div id="co-tick-wrap">${tickBtn()}</div>
         <ul class="co-cities">${cities.map(c => {
           const seen = c.spots.filter(sp => state.visits[sp.id]).length;
+          const been = beenCities.has(c.id);
           return `<li style="--acc:${c.accent}">
             <a class="co-city" href="#/city/${c.id}">
-              <span class="co-city-img"><img src="${esc(cityPhoto(c))}" alt="" loading="lazy"></span>
-              <span class="co-city-t"><b>${esc(c.name)}</b><small>${c.spots.length} places${seen ? ` · ${seen} visited` : ""}${h && h.id === c.id ? " · Your city" : ""}</small></span>
+              <span class="co-city-img"><img src="${esc(cityPhoto(c))}" alt="" loading="lazy">${been ? `<i class="co-city-been" aria-hidden="true">${ICON.check}</i>` : ""}</span>
+              <span class="co-city-t"><b>${esc(c.name)}</b><small>${been ? `<span class="been-tag">Visited</span> ` : ""}${c.spots.length} places${seen ? ` · ${seen} visited` : ""}${h && h.id === c.id ? " · Your city" : ""}</small></span>
             </a>
             ${h && h.id === c.id ? "" : heartBtn(c)}
           </li>`; }).join("")}
         </ul>
       </div>`, body => {
       body.querySelectorAll(".co-city").forEach(a => a.addEventListener("click", () => closeSheet()));
-      body.querySelectorAll("[data-wish]").forEach(b => b.addEventListener("click", () => toggleWish(b.dataset.wish)));
+      body.querySelectorAll("[data-wish]").forEach(b => b.addEventListener("click", () => { toggleWish(b.dataset.wish); if (exploreRefresh) exploreRefresh(); }));
+      const wire = () => {
+        const b = body.querySelector("#co-tick"); if (!b) return;
+        b.addEventListener("click", () => {
+          const on = state.visitedCountries.includes(id);
+          state.visitedCountries = on ? state.visitedCountries.filter(x => x !== id) : [...state.visitedCountries, id];
+          save();
+          toast(on ? `${co.name} unticked` : `${co.name} ticked off`);
+          body.querySelector("#co-tick-wrap").innerHTML = tickBtn(); wire();
+          body.querySelector("#co-tick").focus();
+          if (exploreRefresh) exploreRefresh();
+        });
+      };
+      wire();
     });
   }
 
@@ -1170,12 +1202,15 @@
 
         <section class="xmap-wrap" aria-label="Map of cities">
           <div id="xmap" class="xmap"><p class="xmap-msg">Loading map…</p></div>
+          <p class="xstats" id="xstats" aria-live="polite"></p>
           <div class="xpeek" id="xpeek" hidden></div>
           <ul class="xlegend" aria-label="Map key">
-            ${h ? `<li><i class="mk-key is-home"></i>Your city</li>` : ""}
+            <li><i class="mk-key is-been">${ICON.check}</i>Visited city</li>
+            <li><i class="mk-key is-country"></i>Visited country</li>
             <li><i class="mk-key is-wish"></i>On your list</li>
-            <li><i class="mk-key is-been"></i>Visited</li>
+            ${h ? `<li><i class="mk-key is-home"></i>Your city</li>` : ""}
           </ul>
+          <p class="xhint">Tap a country on the map or below to tick it off.</p>
         </section>
 
         <div id="x-regions">${REGIONS.map(r => {
@@ -1198,6 +1233,27 @@
     }));
     main.querySelectorAll("[data-country]").forEach(b => b.addEventListener("click", () => openCountry(b.dataset.country)));
 
+    // --- visited counter (also refreshed after ticking a country) ---
+    const paintStats = () => {
+      const nCo = visitedCountries().size, nCi = totals().cities.size;
+      $("#xstats").innerHTML = `<b>${nCo}</b> of ${DATA.countries.length} countries · <b>${nCi}</b> ${nCi === 1 ? "city" : "cities"} visited`;
+    };
+    paintStats();
+    let restyleCountries = () => {};
+    exploreRefresh = () => {
+      if (!document.body.contains($("#xmap") || document.createElement("i"))) { exploreRefresh = null; return; }
+      paintStats(); restyleCountries();
+      const been = visitedCountries();
+      main.querySelectorAll(".co-card").forEach(card => {
+        const on = been.has(card.dataset.country);
+        card.classList.toggle("is-been", on);
+        const tag = card.querySelector(".co-been");
+        if (on && !tag) card.querySelector(".co-flag").insertAdjacentHTML("afterend", `<span class="co-been" aria-hidden="true">${ICON.check} Visited</span>`);
+        if (!on && tag) tag.remove();
+        card.setAttribute("aria-label", COUNTRY[card.dataset.country].name + (on ? ", visited" : ""));
+      });
+    };
+
     // --- map ---
     const peek = $("#xpeek");
     const showPeek = c => {
@@ -1207,7 +1263,7 @@
         <a class="xpeek-img" href="#/city/${c.id}" tabindex="-1" aria-hidden="true"><img src="${esc(cityPhoto(c))}" alt=""></a>
         <div class="xpeek-t">
           <b>${esc(c.name)}</b>
-          <small>${COUNTRY[countryOf(c.id).id].flag} ${esc(c.country)} · ${c.spots.length} places${seen ? ` · ${seen} visited` : ""}</small>
+          <small>${visited.has(c.id) ? `<span class="been-tag">${ICON.check} Visited</span> ` : ""}${COUNTRY[countryOf(c.id).id].flag} ${esc(c.country)} · ${c.spots.length} places${seen ? ` · ${seen} visited` : ""}</small>
           <a class="xpeek-go" href="#/city/${c.id}">Open ${esc(c.name)}</a>
         </div>
         ${h && h.id === c.id ? "" : heartBtn(c)}
@@ -1225,22 +1281,44 @@
         maxZoom: 19,
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
       }).addTo(map);
+      // Country outlines (Natural Earth, public domain; countries.geo.json): visited ones are
+      // shaded green, and tapping any country opens its sheet with the tick-off button.
+      fetch("countries.geo.json").then(r => r.json()).then(geo => {
+        if (xmap !== map) return;
+        const style = f => visitedCountries().has(f.properties.id)
+          ? { fillColor: "#17845b", fillOpacity: 0.3, color: "#17845b", weight: 1.5, opacity: 0.9 }
+          : { fillColor: "#172033", fillOpacity: 0.001, color: "#172033", weight: 1, opacity: 0.12 };
+        const layer = L.geoJSON(geo, {
+          style,
+          onEachFeature: (f, l) => {
+            const co = COUNTRY[f.properties.id]; if (!co) return;
+            l.bindTooltip(co.name, { sticky: true, direction: "top", className: "co-tip" });
+            l.on("click", ev => { L.DomEvent.stopPropagation(ev); peek.hidden = true; openCountry(co.id); });
+            l.on("mouseover", () => l.setStyle({ weight: 2.5, opacity: 0.8 }));
+            l.on("mouseout", () => layer.resetStyle(l));
+          }
+        }).addTo(map);
+        layer.bringToBack();
+        restyleCountries = () => layer.setStyle(style);
+      }).catch(() => {});
       const all = Object.values(CITIES);
       const prio = c => (h && h.id === c.id ? 0 : state.wishCities.includes(c.id) ? 1 : visited.has(c.id) ? 2 : 3);
       const cityMarker = c => {
         const cls = [h && h.id === c.id ? "is-home" : "", visited.has(c.id) ? "is-been" : "", state.wishCities.includes(c.id) ? "is-wish" : ""].join(" ");
         return L.marker([c.lat, c.lng], {
-          title: c.name, alt: c.name, keyboard: true, riseOnHover: true, zIndexOffset: 1000 - prio(c) * 100,
-          icon: L.divIcon({ className: "mk-wrap", iconSize: [36, 36], html: `<span class="mk ${cls}" style="--acc:${c.accent}"><i></i><b>${esc(c.name)}</b></span>` })
+          alt: c.name, keyboard: true, riseOnHover: true, zIndexOffset: 1000 - prio(c) * 100,
+          title: visited.has(c.id) ? `${c.name}, visited` : c.name,
+          icon: L.divIcon({ className: "mk-wrap", iconSize: [36, 36], html: `<span class="mk ${cls}" style="--acc:${c.accent}"><i>${visited.has(c.id) ? ICON.check : ""}</i><b>${visited.has(c.id) ? `${ICON.check} ` : ""}${esc(c.name)}</b></span>` })
         }).on("click", () => showPeek(c));
       };
       // Cities that would overlap on screen are grouped into one numbered bubble; tapping it zooms in.
       const clusterMarker = list => {
         const lat = list.reduce((n, c) => n + c.lat, 0) / list.length, lng = list.reduce((n, c) => n + c.lng, 0) / list.length;
         const names = list.map(c => c.name).join(", ");
+        const nBeen = list.filter(c => visited.has(c.id)).length;
         return L.marker([lat, lng], {
-          title: `${list.length} cities: ${names}`, alt: `${list.length} cities`, keyboard: true, zIndexOffset: 500,
-          icon: L.divIcon({ className: "mk-wrap", iconSize: [44, 44], html: `<span class="mkc"><b>${list.length}</b></span>` })
+          title: `${list.length} cities: ${names}${nBeen ? ` (${nBeen} visited)` : ""}`, alt: `${list.length} cities`, keyboard: true, zIndexOffset: 500,
+          icon: L.divIcon({ className: "mk-wrap", iconSize: [44, 44], html: `<span class="mkc${nBeen ? " has-been" : ""}"><b>${list.length}</b>${nBeen ? `<i>${ICON.check}${nBeen}</i>` : ""}</span>` })
         }).on("click", () => {
           const z = map.getZoom();
           map.fitBounds(L.latLngBounds(list.map(c => [c.lat, c.lng])), { padding: [70, 70], maxZoom: 10, animate: !reduceMotion() });
@@ -1393,8 +1471,9 @@
     }).join("");
     const p = state.profile || {};
     const been = Object.values(CITIES).filter(c => t.cities.has(c.id));
-    const byCountry = DATA.countries.map(co => ({ name: co.name, flag: co.flag, cities: co.cities.filter(id => t.cities.has(id)).map(id => CITIES[id].name) }))
-      .filter(co => co.cities.length);
+    const beenCo = visitedCountries();
+    const byCountry = DATA.countries.filter(co => beenCo.has(co.id))
+      .map(co => ({ name: co.name, flag: co.flag, cities: co.cities.filter(id => t.cities.has(id)).map(id => CITIES[id].name) }));
 
     main.innerHTML = `
       <div class="v2 ppage">

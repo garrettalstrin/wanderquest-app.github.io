@@ -38,12 +38,21 @@ photo "rails" that scroll across the screen.
   (All of Europe, British Isles, Western, Southern, Central, Nordic & Baltic, Southeast; `REGIONS`
   in app.js) → interactive map (Leaflet 1.9.4 in `vendor/leaflet/`, loaded only on Explore; standard
   OpenStreetMap tiles with OSM credit, greyed with a CSS filter. CARTO tiles now need an API
-  key, so don't switch back without one). Every city is a pin in its accent colour (home city
-  bigger, red ring = on your list, green ring = visited); pins that would overlap are grouped
-  into a numbered bubble that zooms in when tapped; names show from zoom 6. Tapping a pin shows
+  key, so don't switch back without one). Country outlines come from `countries.geo.json`
+  (Natural Earth 1:50m via world-atlas, public domain, our 28 countries only, simplified to
+  ~40 KB): visited countries are shaded stamp green; tapping a country opens its sheet. A counter
+  on the map shows "N of 28 countries · N cities visited". Every city is a pin in its accent
+  colour (home city bigger, red ring = on your list); a visited city is a bigger stamp-green pin
+  with a white check and its name always shown. Pins that would overlap are grouped into a
+  numbered bubble (green border + "✓n" badge if it holds visited cities) that zooms in when
+  tapped; other names show from zoom 6. Tapping a pin shows
   a photo preview card with "Open X" and a heart. A region chip flies the map there and shows
-  only that region below. Below the map: one rail of country photo cards per region; tapping a
-  country opens a sheet listing its cities (photo, places, visited, heart).
+  only that region below. Below the map: one rail of country photo cards per region (green
+  "Visited" badge and ring when visited); tapping a country opens a sheet with a big tick-off
+  button ("I've been to X"; stored in `state.visitedCountries`, no points or stamps) and its
+  cities (photo, visited check, places, heart). A country also counts as visited when you've
+  visited one of its cities (`visitedCountries()` in app.js); then the sheet says so instead of
+  showing the button. Passport's country list uses the same set.
 - City: hero with back + heart, one line of facts, "Getting to X" button, filter tabs (All / Sights / Nightlife /
   Sports / Food & markets, only types the city has), places as big photo cards with a bookmark
   button (= saved places, `plan`). Tap a card for the sheet
@@ -75,7 +84,7 @@ card that fills in as you type. It ends on `#/home`.
 The approved design is the Claude design canvas "WanderQuest onboarding".
 
 Data lives on the device and, when logged in, in the user's Supabase account:
-- `localStorage["wanderquest.v3"]` – `{ profile, wishCities, todo, plan, visits, memories, travelFrom, savedAt }`, copied to the account when logged in.
+- `localStorage["wanderquest.v3"]` – `{ profile, wishCities, visitedCountries, todo, plan, visits, memories, travelFrom, savedAt }`, copied to the account when logged in.
   Wishlist places from onboarding go into `plan`.
 - IndexedDB `wanderquest-photos` – photo blobs (downscaled to 1600px JPEG)
 - "Save backup" / "Restore backup" on the Passport screen export/import a JSON file
