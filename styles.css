@@ -1447,3 +1447,7 @@ body.sheet-open .toast { bottom: auto; top: calc(16px + env(safe-area-inset-top)
 .safe-nudge b { font-size: 1.0625rem; }
 .safe-nudge span { color: var(--slate); font-size: 0.9375rem; }
 .safe-nudge:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+/* Intro photos: fixed size so the stack never spills onto the headline */
+.intro-pics { height: 290px; max-width: 420px; margin-left: auto; margin-right: auto; width: calc(100% - 40px); }
+.intro-pic { width: min(56%, 200px); height: 250px; aspect-ratio: auto; }
+.intro-pic.p1 { left: calc(50% - min(28%, 100px)); }
