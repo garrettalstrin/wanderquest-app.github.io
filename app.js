@@ -429,7 +429,7 @@
           <span class="pc-label">${label}</span>
           <b>${esc(c.name)}</b>
           <span class="pc-sub">${esc(c.station)}</span>
-          <span class="pc-change">Change ${chev}<select id="${id}" aria-label="${label}: ${esc(c.name)}. Choose another city">${cityOptions(c.id, "Choose a city")}</select></span>
+          <span class="pc-change">Change ${chev}<select id="${id}" aria-label="${label}: ${esc(c.name)}. Choose another city" data-search="${label}">${cityOptions(c.id, "Choose a city")}</select></span>
         </div>
       </div>`;
 
@@ -953,7 +953,7 @@
         </div>
         <div class="ofield">
           <label for="f-home">Home country</label>
-          <div class="select-wrap"><select id="f-home" class="oselect" aria-describedby="f-home-hint">${homeCountryOptions(d.from)}</select></div>
+          <div class="select-wrap"><select id="f-home" class="oselect" aria-describedby="f-home-hint" data-search="Home country">${homeCountryOptions(d.from)}</select></div>
           <span class="ohint" id="f-home-hint">Where you're from. We use it to show prices in your own money.</span>
         </div>
         ${user ? `<p class="onb-note">Logged in as <b>${esc(user.email)}</b></p>` : ""}
@@ -995,7 +995,7 @@
           <input id="f-q" type="search" value="${esc(d.query || "")}" placeholder="Search cities" autocomplete="off"></label>
         <div class="ofield">
           <label for="f-country">Or choose a country</label>
-          <div class="select-wrap"><select id="f-country" class="oselect">
+          <div class="select-wrap"><select id="f-country" class="oselect" data-search="Choose a country">
             <option value="">Choose a country</option>
             ${DATA.countries.map(co => `<option value="${co.id}" ${d.country === co.id ? "selected" : ""}>${co.flag} ${esc(co.name)}</option>`).join("")}
           </select></div>
@@ -1010,11 +1010,16 @@
     } else {
       const c = CITIES[d.city];
       body = `<h1>Your wishlist</h1>
-        <h2>In ${esc(c.name)}</h2>
-        <div class="ochips">${c.spots.map(sp => { const on = d.places.includes(sp.id); return `<button class="ochip${on ? " is-on" : ""}" data-place="${sp.id}" aria-pressed="${on}">${on ? ICON.check : ICON.plus}${esc(sp.name)}</button>`; }).join("")}</div>
-        <h2>Weekend trips from ${esc(c.name)}</h2>
+        <label class="osearch"><span class="visually-hidden">Search places and cities</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="f-wq" type="search" value="${esc(d.wq || "")}" placeholder="Search places and cities" autocomplete="off"></label>
+        <h2 id="wq-h1">In ${esc(c.name)}</h2>
+        <div class="ochips">${c.spots.map(sp => { const on = d.places.includes(sp.id); return `<button class="ochip${on ? " is-on" : ""}" data-place="${sp.id}" data-find="${esc(sp.name + " " + (sp.subtitle || ""))}" aria-pressed="${on}">${on ? ICON.check : ICON.plus}${esc(sp.name)}</button>`; }).join("")}</div>
+        <p class="onb-note" id="wq-none1" hidden>No places in ${esc(c.name)} match.</p>
+        <h2 id="wq-h2">Weekend trips from ${esc(c.name)}</h2>
         <p class="onb-note">Closest first. Pick a few you'd like to see.</p>
-        <div class="otiles">${CITY_LIST.filter(x => x.id !== c.id).sort((x, y) => kmBetween(c, x) - kmBetween(c, y)).map(x => { const on = d.wishCities.includes(x.id); return `<button class="otile${on ? " is-on" : ""}" data-wish="${x.id}" aria-pressed="${on}" style="--acc:${x.accent}"><span class="ot-ring">${ICON.check}</span><strong>${esc(x.name)}</strong><span>${x.flag} ${kmBetween(c, x)} km</span></button>`; }).join("")}</div>`;
+        <p class="onb-note" id="wq-none2" hidden>No cities match. Try another spelling or a country.</p>
+        <div class="otiles">${CITY_LIST.filter(x => x.id !== c.id).sort((x, y) => kmBetween(c, x) - kmBetween(c, y)).map(x => { const on = d.wishCities.includes(x.id); return `<button class="otile${on ? " is-on" : ""}" data-wish="${x.id}" data-find="${esc(x.name + " " + x.country)}" aria-pressed="${on}" style="--acc:${x.accent}"><span class="ot-ring">${ICON.check}</span><strong>${esc(x.name)}</strong><span>${x.flag} ${kmBetween(c, x)} km</span></button>`; }).join("")}</div>`;
     }
 
     const nextLabel = step === "signup" ? (offersAccount() ? "Create account" : "Continue") :step === "wishlist" ? (d.wishCities.length || d.places.length ? "Done" : "Skip for now") : "Continue";
@@ -1054,6 +1059,14 @@
       d.query = e.target.value; const pos = e.target.selectionStart;
       viewOnboarding(); const q = $("#f-q"); q.focus(); q.setSelectionRange(pos, pos);
     });
+    // Wishlist step: the search box filters both lists in place (keeps what you've typed while you pick).
+    const wqFilter = () => {
+      const f = fold((d.wq || "").trim());
+      const run = (sel, none) => { let n = 0; main.querySelectorAll(sel).forEach(b => { const hit = !f || fold(b.dataset.find).split(/[\s,()'’.-]+/).some(w => w.startsWith(f)) || (f.length >= 3 && fold(b.dataset.find).includes(f)); b.hidden = !hit; n += hit; }); const p = $(none); if (p) p.hidden = n > 0; };
+      run(".ochip", "#wq-none1"); run(".otile", "#wq-none2");
+    };
+    on("f-wq", "input", e => { d.wq = e.target.value; wqFilter(); });
+    if ($("#f-wq")) wqFilter();
     main.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => { d.mode = b.dataset.mode; viewOnboarding(); });
     const pickCity = id => {
       if (d.city !== id) { d.places = d.places.filter(p => SPOTS[p] && SPOTS[p].cityId === id); }
@@ -1344,6 +1357,91 @@
     });
   }
 
+  /* ---------------- Searchable lists ----------------
+     Any <select data-search="Title"> is shown as a button that opens a full-screen list with a search
+     box (long lists are hard to scroll on a phone). The select stays underneath and keeps its value, so
+     the code that reads it and its "change" handlers don't change. */
+  const selValue = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value");
+  const isPlaceholder = o => o.value === "" && /^(choose|where was this)/i.test(o.text.trim());
+  function enhanceSelects(root) {
+    root.querySelectorAll("select[data-search]:not([data-enhanced])").forEach(sel => {
+      sel.dataset.enhanced = "1";
+      const overlay = !!sel.closest(".pc-change, .here-change");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = overlay ? "sel-btn is-overlay" : "sel-btn" + (sel.classList.contains("oselect") ? " is-big" : "");
+      btn.setAttribute("aria-haspopup", "dialog");
+      const lab = sel.id && document.querySelector(`label[for="${sel.id}"]`);
+      const name = sel.getAttribute("aria-label") || (lab && lab.textContent.trim()) || sel.dataset.search;
+      const sync = () => {
+        const o = sel.options[sel.selectedIndex];
+        if (!overlay) btn.textContent = o ? o.text : "";
+        btn.setAttribute("aria-label", overlay ? name : `${name}: ${o ? o.text : ""}. Tap to change`);
+      };
+      // also follow values set from code (sel.value = …)
+      Object.defineProperty(sel, "value", { configurable: true, get() { return selValue.get.call(this); }, set(v) { selValue.set.call(this, v); sync(); } });
+      sel.addEventListener("change", sync);
+      sel.tabIndex = -1; sel.setAttribute("aria-hidden", "true"); sel.classList.add("sel-hidden");
+      sel.after(btn); sync();
+      btn.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); openPicker(sel, btn); });
+    });
+  }
+  new MutationObserver(() => enhanceSelects(document.body)).observe(document.body, { childList: true, subtree: true });
+
+  function openPicker(sel, btn) {
+    const items = [];
+    [...sel.children].forEach(ch => {
+      if (ch.tagName === "OPTGROUP") [...ch.children].forEach(o => items.push({ o, group: ch.label }));
+      else items.push({ o: ch, group: "" });
+    });
+    const list = items.filter(x => !isPlaceholder(x.o) && !x.o.disabled);
+    const title = sel.dataset.search;
+    const box = document.createElement("div");
+    box.className = "lpick";
+    box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", title);
+    box.innerHTML = `
+      <div class="lpick-in">
+        <div class="lpick-head"><h2>${esc(title)}</h2><button type="button" class="lpick-x" aria-label="Close">${ICON.close || "×"}</button></div>
+        <label class="osearch lpick-q"><span class="visually-hidden">Search</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input type="search" placeholder="Search" autocomplete="off" enterkeyhint="go"></label>
+        <div class="lpick-list"></div>
+      </div>`;
+    document.body.appendChild(box);
+    document.body.classList.add("lpick-open");
+    const q = box.querySelector("input"), out = box.querySelector(".lpick-list");
+    const close = () => { box.remove(); document.body.classList.remove("lpick-open"); document.removeEventListener("keydown", onKey, true); btn.focus(); };
+    const onKey = e => { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(); } };
+    document.addEventListener("keydown", onKey, true);
+    const draw = () => {
+      const f = fold(q.value.trim());
+      const hits = list.map(x => ({ x, r: !f ? 0 : matchRank(x.o.text, f) >= 0 ? matchRank(x.o.text, f) : matchRank(x.group, f) >= 0 ? 3 : -1 }))
+        .filter(h => h.r >= 0);
+      if (f) hits.sort((a, b) => a.r - b.r);
+      let last = null, html = "";
+      hits.forEach(({ x }) => {
+        if (!f && x.group !== last) { last = x.group; if (x.group) html += `<p class="lpick-group">${esc(x.group)}</p>`; }
+        const on = x.o.value === sel.value;
+        html += `<button type="button" class="lpick-item${on ? " is-on" : ""}" data-v="${esc(x.o.value)}" aria-pressed="${on}">
+          <span>${esc(x.o.text)}${f && x.group ? `<small>${esc(x.group)}</small>` : ""}</span>${on ? ICON.check : ""}</button>`;
+      });
+      out.innerHTML = html || `<p class="lpick-none">Nothing matches “${esc(q.value.trim())}”. Try another spelling.</p>`;
+    };
+    draw();
+    q.addEventListener("input", draw);
+    q.addEventListener("keydown", e => { if (e.key === "Enter") { const b = out.querySelector(".lpick-item"); if (b) { e.preventDefault(); b.click(); } } });
+    out.addEventListener("click", e => {
+      const b = e.target.closest(".lpick-item"); if (!b) return;
+      const v = b.dataset.v, changed = v !== sel.value;
+      sel.value = v; close();
+      if (changed) { sel.dispatchEvent(new Event("input", { bubbles: true })); sel.dispatchEvent(new Event("change", { bubbles: true })); }
+    });
+    box.querySelector(".lpick-x").addEventListener("click", close);
+    box.addEventListener("click", e => { if (e.target === box) close(); });
+    const cur = out.querySelector(".is-on");
+    setTimeout(() => { q.focus({ preventScroll: true }); if (cur) cur.scrollIntoView({ block: "center" }); }, 30);
+  }
+
   /* ---------- Home ---------- */
   /* ---------------- My city: the city you're in right now ----------------
      Follows the phone's location (once allowed): in a WanderQuest city it shows that city; otherwise
@@ -1411,7 +1509,7 @@
             </div>
             <div class="here-pill">
               ${ICON.pin}<span>${esc(how)}</span>
-              <label class="here-change">Change<select id="here-pick" aria-label="Choose the city you're in">${opts}</select></label>
+              <label class="here-change">Change<select id="here-pick" aria-label="Choose the city you're in" data-search="Which city are you in?">${opts}</select></label>
             </div>
           </div>
         </header>
@@ -1773,12 +1871,12 @@
       // Our own map, drawn from Natural Earth country shapes (public domain): no map tiles, so every
       // name is in English, the borders are one clean set, and moving around never waits on downloads.
       const map = L.map(el, {
-        minZoom: 3, maxZoom: 10, zoomSnap: 0, zoomDelta: 1,
+        minZoom: 1.5, maxZoom: 10, zoomSnap: 0, zoomDelta: 1,
         scrollWheelZoom: false,             // our own wheel handler below: pinch zooms, two-finger swipe pans
         touchZoom: true, doubleClickZoom: true, bounceAtZoomLimits: false,
         inertia: !still, inertiaDeceleration: 2400, easeLinearity: 0.2, worldCopyJump: false,
         zoomAnimation: !still, markerZoomAnimation: !still, fadeAnimation: false,
-        maxBounds: [[8, -45], [80, 72]], maxBoundsViscosity: 0.85,
+        maxBounds: [[-62, -200], [84, 200]], maxBoundsViscosity: 0.85, // the whole world (no Antarctica), so new regions just work
         renderer: L.canvas({ padding: 0.8, tolerance: 6 })
       });
       xmap = map;
@@ -1817,9 +1915,12 @@
           icon: L.divIcon({ className: "map-label " + cls, iconSize: null, html: `<span>${esc(text)}</span>` }) }).addTo(map);
         labels.push({ m, lz });
       };
-      [["Atlantic Ocean", 45, -20, 3], ["Mediterranean Sea", 35.3, 18.5, 3.3], ["Black Sea", 43.3, 34.2, 3.3], ["North Sea", 56.2, 3.4, 4.3],
+      [["Atlantic Ocean", 32, -42, 1.5], ["Mediterranean Sea", 35.3, 18.5, 3.3], ["Black Sea", 43.3, 34.2, 3.3], ["North Sea", 56.2, 3.4, 4.3],
        ["Baltic Sea", 57.6, 19.4, 4.3], ["Norwegian Sea", 67.5, 2, 3.3], ["Adriatic Sea", 42.9, 15.6, 5.3], ["Aegean Sea", 38.9, 25, 5.3],
-       ["Tyrrhenian Sea", 40, 12.3, 5.3], ["Red Sea", 21.5, 37.8, 4.3], ["Caspian Sea", 42, 50.8, 4.3], ["Bay of Biscay", 45.5, -4.6, 5.3]]
+       ["Tyrrhenian Sea", 40, 12.3, 5.3], ["Red Sea", 21.5, 37.8, 4.3], ["Caspian Sea", 42, 50.8, 4.3], ["Bay of Biscay", 45.5, -4.6, 5.3],
+       ["Pacific Ocean", 5, -140, 1.5], ["Pacific Ocean", 10, 165, 2.2], ["South Atlantic", -25, -15, 1.5], ["Indian Ocean", -20, 78, 1.5],
+       ["Arctic Ocean", 80, -10, 2.2], ["Southern Ocean", -55, 60, 2.2], ["Caribbean Sea", 15, -75, 3.3], ["Arabian Sea", 15, 64, 3.3],
+       ["Bay of Bengal", 15, 88, 3.3], ["South China Sea", 14, 114, 3.3], ["Gulf of Mexico", 25, -90, 3.3], ["Sea of Japan", 40, 134, 4.3]]
         .forEach(([t, la, ln, lz]) => addLabel(la, ln, t, "is-sea", lz));
       fetch("countries.geo.json").then(r => r.json()).then(geo => {
         if (xmap !== map) return;
@@ -2430,7 +2531,7 @@
       <label class="field"><span>Title</span><input type="text" id="m-title" maxlength="80" placeholder="Sunset at the harbour" value="${m ? esc(m.title) : ""}"></label>
       <label class="field"><span>Place (optional)</span><input type="text" id="m-place" maxlength="80" placeholder="Lisbon, Portugal" value="${m ? esc(m.place) : ""}"></label>
       <p class="photo-where" id="m-where" hidden></p>
-      <label class="field"><span>Which city?</span><select id="m-city">${cityOpts}</select></label>
+      <label class="field"><span>Which city?</span><select id="m-city" data-search="Which city?">${cityOpts}</select></label>
       <label class="field"><span>Note (optional)</span><textarea id="m-caption" placeholder="What do you want to remember?">${m ? esc(m.caption) : ""}</textarea></label>
       <button class="btn primary block" id="m-save">${m ? "Save changes" : "Add to journal"}</button>`, body => {
       let loc = null; // where the chosen photo was taken, if we can tell
@@ -2745,7 +2846,7 @@
           <div class="rp-main">
             <b>${esc(locLabel(r.loc) || "Place not known")}</b>
             <small>${esc(howLabel(r.loc))}${r.meta.takenAt ? " · " + esc(fmtDate(r.meta.takenAt)) : ""}</small>
-            <select data-row="${i}" aria-label="Where photo ${i + 1} was taken">${choices(r.loc)}</select>
+            <select data-row="${i}" aria-label="Where photo ${i + 1} was taken" data-search="Where was this photo taken?">${choices(r.loc)}</select>
           </div>
         </li>`).join("")}</ul>
       <button class="btn primary block" id="rp-save">Add ${rows.length} ${rows.length === 1 ? "photo" : "photos"} to your journal</button>`;

@@ -1673,3 +1673,33 @@ button.gk:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .money-note { font-size: 1.0625rem; color: var(--ink); }
 .money-sheet .btn { margin-top: 14px; }
 .money-src a { color: var(--route); }
+
+/* ---- Searchable lists (select[data-search] → button + full-screen lpick) ---- */
+.ochip[hidden], .otile[hidden] { display: none !important; }
+select.sel-hidden { position: absolute !important; width: 1px !important; height: 1px !important; opacity: 0 !important; pointer-events: none !important; overflow: hidden; }
+.sel-btn { display: block; width: 100%; margin-top: 6px; min-height: 52px; padding: 0 44px 0 14px; border: 1.5px solid var(--line, #cfd6e2); border-radius: 14px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23172033' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6'/%3E%3Cpath d='M20 20l-4.5-4.5'/%3E%3C/svg%3E") no-repeat right 14px center / 20px; color: var(--ink); font: inherit; font-size: 1rem; font-weight: 600; text-align: left; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sel-btn.is-big { margin-top: 0; min-height: 54px; font-size: var(--step-0, 1.125rem); }
+.select-wrap:has(.sel-btn)::after { display: none; }
+.sel-btn:focus-visible { outline: 3px solid var(--route); outline-offset: 2px; }
+.sel-btn.is-overlay { position: absolute; inset: 0; margin: 0; padding: 0; min-height: 0; width: 100%; height: 100%; border: 0; border-radius: inherit; background: transparent; opacity: 1; color: transparent; }
+.pc-change:has(.sel-btn:focus-visible), .here-change:has(.sel-btn:focus-visible) { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px var(--ink); }
+.sel-btn.is-overlay:focus-visible { outline: none; }
+body.lpick-open { overflow: hidden; }
+.lpick { position: fixed; inset: 0; z-index: 1000; background: rgba(10,14,24,.5); display: flex; justify-content: center; align-items: flex-end; }
+.lpick-in { width: 100%; max-width: 640px; height: min(92vh, 900px); background: #fff; border-radius: 24px 24px 0 0; display: flex; flex-direction: column; padding: 16px 16px 0; box-shadow: 0 -10px 40px rgba(10,14,24,.3); }
+@media (min-width: 700px) { .lpick { align-items: center; } .lpick-in { border-radius: 24px; height: min(80vh, 760px); } }
+.lpick-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.lpick-head h2 { margin: 0; font-size: var(--step-1, 1.375rem); font-weight: 800; }
+.lpick-x { flex: none; width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--tint); color: var(--ink); font-size: 1.75rem; line-height: 1; cursor: pointer; }
+.lpick-x:focus-visible { outline: 3px solid var(--route); outline-offset: 2px; }
+.lpick-q { margin: 12px 0 8px; }
+.lpick-list { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding-bottom: 24px; }
+.lpick-group { margin: 14px 4px 4px; font-size: 0.875rem; font-weight: 800; color: var(--slate); }
+.lpick-item { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; padding: 8px 14px; border: 0; border-radius: 12px; background: none; color: var(--ink); font: inherit; font-size: 1.0625rem; font-weight: 600; text-align: left; cursor: pointer; }
+.lpick-item:hover, .lpick-item:focus-visible { background: var(--tint); outline: none; }
+.lpick-item:focus-visible { box-shadow: inset 0 0 0 3px var(--route); }
+.lpick-item span { display: flex; flex-direction: column; }
+.lpick-item small { font-size: 0.875rem; font-weight: 600; color: var(--slate); }
+.lpick-item.is-on { background: #e6f4ee; }
+.lpick-item svg { flex: none; width: 22px; height: 22px; fill: none; stroke: var(--stamp); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.lpick-none { margin: 18px 6px; color: var(--slate); }

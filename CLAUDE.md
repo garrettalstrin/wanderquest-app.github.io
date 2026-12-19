@@ -16,7 +16,7 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no backend.
 - `catalog.js` – trip catalog maker, loaded only when used: draws pages on a canvas and writes the PDF
   (one JPEG per page, so every script prints) and the photo ZIP by hand; no libraries
 - `data.js` – `window.WQ_DATA`: 43 countries (all of the EU, the UK, the rest of Europe except Ukraine,
-  Russia, Belarus and the microstates, plus Morocco, Tunisia and Egypt), 80 cities, 613 places
+  Russia, Belarus and the microstates, plus Morocco, Tunisia and Egypt), 80 cities, 569 places
   (coords, points, photo, `type`: sight / nightlife / sports / food).
   Each city also has `code`, `accent`, `tz`, `lang`, `phrases`, `money`, `plugs`, `sos`, and `sosNote` where
   112 isn't the one number for everything (e.g. Serbia, Bosnia, Morocco, Egypt; shown on the emergency card).
@@ -48,16 +48,19 @@ photo "rails" that scroll across the screen.
   (Everywhere, British Isles, Western, Southern, Central, Nordic & Baltic, Balkans & Turkey, North
   Africa; `REGIONS` in app.js; every country must be in one) → interactive map (Leaflet 1.9.4 in `vendor/leaflet/`, loaded only on Explore). **No map tiles** (Dec 2026):
   the whole map is drawn on a canvas from `countries.geo.json` (Natural Earth 1:50m via world-atlas,
-  public domain, ~78 KB): our 43 countries (`id`, white, tappable, stamp green when visited) plus every
-  neighbour in the area (`name`, grey, not tappable), clipped to lon −32…60, lat 18…75 and simplified
-  together so shared borders match; Northern Cyprus is drawn as part of Cyprus. Each feature has a
+  public domain, ~196 KB, ~63 KB gzipped): **the whole world** (Dec 2026, so new regions need no map work):
+  our 43 countries (`id`, white, tappable, stamp green when visited) plus every other country (`name`,
+  grey, not tappable); Antarctica left out; simplified together so shared borders match (18% near Europe,
+  6% elsewhere); rings crossing the 180° line (Russia's far east, Fiji) were unwrapped to +360° so no lines
+  run across the map; Northern Cyprus is drawn as part of Cyprus. Built by `/tmp/geo/build3.js` + mapshaper
+  (`-simplify variable percentage='near ? 0.18 : 0.06' keep-shapes -clean`, `-points inner` for labels). Each feature has a
   label point (`lx`, `ly`, from mapshaper `-points inner`) and the zoom its English name appears at
   (`lz`, by size); sea names are fixed in app.js. So every name is English, there's one clean set of
   borders, and nothing downloads while moving. The same file draws the catalog's map. Gestures: our own
   wheel handler (Leaflet's `scrollWheelZoom` is off): trackpad pinch (ctrl + wheel, or Safari
   `gesture*` events) zooms smoothly around the pointer (`zoomSnap: 0`), a two-finger swipe pans, a
-  mouse-wheel notch zooms half a step; touch: one finger pans, pinch zooms; inertia on; `maxBounds`
-  keeps you near Europe. Under + / − are "Show where I am" (blue dot, flies there) and "Make the map
+  mouse-wheel notch zooms half a step; touch: one finger pans, pinch zooms; inertia on; zoom 1.5–10,
+  `maxBounds` is the whole world (lat −62…84); ocean names show when zoomed out. Under + / − are "Show where I am" (blue dot, flies there) and "Make the map
   bigger" (toggles `.xmap-wrap.is-big`). Home is a house pin, never grouped; the pin card shows "N km
   from home". Visited countries are shaded stamp green; tapping a country opens its sheet. A counter
   on the map shows "N of 43 countries · N cities visited". Every city is a pin in its accent
@@ -116,6 +119,15 @@ photo "rails" that scroll across the screen.
   time when away) → Where next (from that city). Wishlist/saved places live on the Passport.
   `homeSections(city)` is shared with the Passport (which always uses the home city). The "Welcome to
   X!" arrival sheet's "Explore X" opens My city.
+- **Searchable lists** (Dec 2026): any `<select data-search="Title">` becomes a button that opens a
+  full-screen list with a search box (`enhanceSelects()` via a MutationObserver, `openPicker()`, CSS
+  `.lpick*`; the select stays underneath, so `.value` and "change" handlers work as before). Used for: home
+  country, setup's country dropdown, My city "Change", Travel From/To, the memory editor's city, and each
+  photo in "Add photos". The setup wishlist step has its own search box that filters the place chips and
+  city tiles in place. Add `data-search` to any new long list.
+- **Sports places**: only internationally known venues are kept (Camp Nou, Bernabéu, San Siro, Wembley,
+  Anfield, Croke Park, the Marakana…); club stadiums in smaller cities and small national stadiums were
+  removed (Dec 2026). Don't add more unless they're famous.
 - **No points in the app** (Dec 2026): exploration, not point-chasing. Nothing shows points; the data
   still has `points` on places and visits (unused). Progress is shown as places visited and tiers.
 - Favorites: `memory.fav`; the heart button is in the photo's sheet ("Add to favorites").

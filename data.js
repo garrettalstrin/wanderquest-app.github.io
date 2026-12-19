@@ -498,7 +498,7 @@ window.WQ_DATA = {
           "category": "Food Market",
           "type": "food",
           "points": 75,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1657201632240-9c653240af3a?auto=format&fit=crop&w=800&q=80",
           "lat": 41.38174,
           "lng": 2.17155
         },
@@ -773,7 +773,7 @@ window.WQ_DATA = {
           "category": "Stadium",
           "type": "sports",
           "points": 100,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1519743375942-b497d66b1e8f?auto=format&fit=crop&w=800&q=80",
           "lat": 41.93394,
           "lng": 12.45477
         },
@@ -784,7 +784,7 @@ window.WQ_DATA = {
           "category": "Market",
           "type": "food",
           "points": 50,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1616362434905-02ee87df771d?auto=format&fit=crop&w=800&q=80",
           "lat": 41.89558,
           "lng": 12.47216
         },
@@ -1191,7 +1191,7 @@ window.WQ_DATA = {
           "category": "Market",
           "type": "food",
           "points": 50,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1605378560280-7e18ae08d9a9?auto=format&fit=crop&w=800&q=80",
           "lat": 52.35573,
           "lng": 4.89436
         },
@@ -1301,7 +1301,7 @@ window.WQ_DATA = {
           "category": "Food Market",
           "type": "food",
           "points": 75,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1705661250872-66faa4b4c0b4?auto=format&fit=crop&w=800&q=80",
           "lat": 43.77658,
           "lng": 11.25321
         },
@@ -1315,17 +1315,6 @@ window.WQ_DATA = {
           "image": "",
           "lat": 43.7665,
           "lng": 11.248
-        },
-        {
-          "id": "stadio-franchi",
-          "name": "Stadio Artemio Franchi",
-          "subtitle": "Home of Fiorentina",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 43.7808,
-          "lng": 11.2822
         }
       ]
     },
@@ -1436,17 +1425,6 @@ window.WQ_DATA = {
           "image": "",
           "lat": 50.07,
           "lng": 14.414
-        },
-        {
-          "id": "letna-stadium",
-          "name": "Sparta Stadium",
-          "subtitle": "Home of Sparta Prague",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 50.09971,
-          "lng": 14.41589
         }
       ]
     },
@@ -1565,7 +1543,7 @@ window.WQ_DATA = {
           "category": "Food Hall",
           "type": "food",
           "points": 75,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1620076068954-210222115565?auto=format&fit=crop&w=800&q=80",
           "lat": 38.70709,
           "lng": -9.1459
         },
@@ -1675,7 +1653,7 @@ window.WQ_DATA = {
           "category": "Stadium",
           "type": "sports",
           "points": 100,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1535902305032-d407eb989543?auto=format&fit=crop&w=800&q=80",
           "lat": 53.36036,
           "lng": -6.25098
         },
@@ -1818,7 +1796,7 @@ window.WQ_DATA = {
           "category": "Food Hall",
           "type": "food",
           "points": 50,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1567750409538-75dfe2feb214?auto=format&fit=crop&w=800&q=80",
           "lat": 52.50217,
           "lng": 13.43149
         },
@@ -1928,7 +1906,7 @@ window.WQ_DATA = {
           "category": "Market",
           "type": "food",
           "points": 75,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1648501910881-b38ffbdff7b9?auto=format&fit=crop&w=800&q=80",
           "lat": 48.19818,
           "lng": 16.36262
         },
@@ -1939,7 +1917,7 @@ window.WQ_DATA = {
           "category": "Café",
           "type": "food",
           "points": 50,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1757534932627-539a974d4b93?auto=format&fit=crop&w=800&q=80",
           "lat": 48.21037,
           "lng": 16.36539
         },
@@ -2173,17 +2151,6 @@ window.WQ_DATA = {
           "image": "",
           "lat": 42.65135,
           "lng": 23.34788
-        },
-        {
-          "id": "vasil-levski-stadium",
-          "name": "Vasil Levski National Stadium",
-          "subtitle": "Bulgaria's national stadium",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 42.68757,
-          "lng": 23.33524
         }
       ]
     },
@@ -2247,7 +2214,7 @@ window.WQ_DATA = {
           "category": "Square",
           "type": "sight",
           "points": 75,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1788929802193-46b7fc0b6bbf?auto=format&fit=crop&w=800&q=80",
           "lat": 45.81309,
           "lng": 15.97717
         },
@@ -2283,17 +2250,6 @@ window.WQ_DATA = {
           "image": "",
           "lat": 45.817,
           "lng": 15.9765
-        },
-        {
-          "id": "stadion-maksimir",
-          "name": "Stadion Maksimir",
-          "subtitle": "Home of Dinamo Zagreb",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 45.81869,
-          "lng": 16.01794
         }
       ]
     },
@@ -2382,17 +2338,6 @@ window.WQ_DATA = {
           "image": "",
           "lat": 35.17348,
           "lng": 33.36251
-        },
-        {
-          "id": "gsp-stadium",
-          "name": "GSP Stadium",
-          "subtitle": "Nicosia's main football stadium",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 35.11455,
-          "lng": 33.36369
         }
       ]
     },
@@ -2514,17 +2459,6 @@ window.WQ_DATA = {
           "image": "",
           "lat": 55.68387,
           "lng": 12.56955
-        },
-        {
-          "id": "parken-stadium",
-          "name": "Parken Stadium",
-          "subtitle": "Denmark's national stadium",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 55.7027,
-          "lng": 12.57226
         }
       ]
     },
@@ -2613,17 +2547,6 @@ window.WQ_DATA = {
           "image": "",
           "lat": 59.43888,
           "lng": 24.72812
-        },
-        {
-          "id": "a-le-coq-arena",
-          "name": "A. Le Coq Arena",
-          "subtitle": "Home of Estonia's national football team",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 59.42079,
-          "lng": 24.73226
         }
       ]
     },
@@ -2855,17 +2778,6 @@ window.WQ_DATA = {
           "image": "",
           "lat": 37.978,
           "lng": 23.712
-        },
-        {
-          "id": "oaka-stadium",
-          "name": "Olympic Stadium (OAKA)",
-          "subtitle": "2004 Olympic stadium",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 38.03618,
-          "lng": 23.78764
         }
       ]
     },
@@ -2951,7 +2863,7 @@ window.WQ_DATA = {
           "category": "Castle",
           "type": "sight",
           "points": 125,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1652001786521-4bb8429eb9eb?auto=format&fit=crop&w=800&q=80",
           "lat": 47.49599,
           "lng": 19.0398
         },
@@ -2984,7 +2896,7 @@ window.WQ_DATA = {
           "category": "Stadium",
           "type": "sports",
           "points": 75,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1794936454323-305f233cba71?auto=format&fit=crop&w=800&q=80",
           "lat": 47.50311,
           "lng": 19.09805
         }
@@ -3061,7 +2973,7 @@ window.WQ_DATA = {
           "category": "Architecture",
           "type": "sight",
           "points": 75,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1654431834098-8157e505b37c?auto=format&fit=crop&w=800&q=80",
           "lat": 56.95901,
           "lng": 24.10985
         },
@@ -3086,17 +2998,6 @@ window.WQ_DATA = {
           "image": "",
           "lat": 56.94994,
           "lng": 24.10908
-        },
-        {
-          "id": "arena-riga",
-          "name": "Arēna Rīga",
-          "subtitle": "Ice hockey and concert arena",
-          "category": "Arena",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 56.96786,
-          "lng": 24.12127
         }
       ]
     },
@@ -3171,7 +3072,7 @@ window.WQ_DATA = {
           "category": "University",
           "type": "sight",
           "points": 75,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1747672355553-77391d2609d2?auto=format&fit=crop&w=800&q=80",
           "lat": 54.68284,
           "lng": 25.28725
         },
@@ -3196,17 +3097,6 @@ window.WQ_DATA = {
           "image": "",
           "lat": 54.67905,
           "lng": 25.28457
-        },
-        {
-          "id": "arena-vilnius",
-          "name": "Arena Vilnius",
-          "subtitle": "Basketball and concert arena",
-          "category": "Arena",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 54.71624,
-          "lng": 25.27993
         }
       ]
     },
@@ -3270,7 +3160,7 @@ window.WQ_DATA = {
           "category": "Viewpoint",
           "type": "sight",
           "points": 100,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1717940900954-77aa9172d342?auto=format&fit=crop&w=800&q=80",
           "lat": 49.60986,
           "lng": 6.13426
         },
@@ -3306,17 +3196,6 @@ window.WQ_DATA = {
           "image": "",
           "lat": 49.6126,
           "lng": 6.14243
-        },
-        {
-          "id": "stade-de-luxembourg",
-          "name": "Stade de Luxembourg",
-          "subtitle": "Luxembourg's national stadium",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 49.57707,
-          "lng": 6.11416
         }
       ]
     },
@@ -3416,17 +3295,6 @@ window.WQ_DATA = {
           "image": "",
           "lat": 35.92207,
           "lng": 14.49002
-        },
-        {
-          "id": "ta-qali-stadium",
-          "name": "National Stadium Ta' Qali",
-          "subtitle": "Malta's national stadium",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 35.89483,
-          "lng": 14.41524
         }
       ]
     },
@@ -3537,17 +3405,6 @@ window.WQ_DATA = {
           "image": "",
           "lat": 50.05174,
           "lng": 19.94462
-        },
-        {
-          "id": "stadion-wisla",
-          "name": "Wisła Kraków Stadium",
-          "subtitle": "Home of Wisła Kraków",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 50.06356,
-          "lng": 19.91162
         }
       ]
     },
@@ -3658,17 +3515,6 @@ window.WQ_DATA = {
           "image": "",
           "lat": 44.432,
           "lng": 26.09811
-        },
-        {
-          "id": "arena-nationala",
-          "name": "Arena Națională",
-          "subtitle": "Romania's national stadium",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 44.43725,
-          "lng": 26.15248
         }
       ]
     },
@@ -3754,7 +3600,7 @@ window.WQ_DATA = {
           "category": "Viewpoint",
           "type": "sight",
           "points": 75,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1719683190398-e0af4d2b5c02?auto=format&fit=crop&w=800&q=80",
           "lat": 48.14073,
           "lng": 17.10435
         },
@@ -3779,17 +3625,6 @@ window.WQ_DATA = {
           "image": "",
           "lat": 48.14157,
           "lng": 17.10861
-        },
-        {
-          "id": "tehelne-pole",
-          "name": "Tehelné pole",
-          "subtitle": "Slovakia's national stadium",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 48.16349,
-          "lng": 17.13679
         }
       ]
     },
@@ -3875,7 +3710,7 @@ window.WQ_DATA = {
           "category": "Food Market",
           "type": "food",
           "points": 50,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1615573744203-4102b7ae566c?auto=format&fit=crop&w=800&q=80",
           "lat": 46.0517,
           "lng": 14.5094
         },
@@ -3889,17 +3724,6 @@ window.WQ_DATA = {
           "image": "",
           "lat": 46.05588,
           "lng": 14.51702
-        },
-        {
-          "id": "stozice-stadium",
-          "name": "Stožice Stadium",
-          "subtitle": "Slovenia's national stadium",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 46.0805,
-          "lng": 14.52493
         }
       ]
     },
@@ -3974,7 +3798,7 @@ window.WQ_DATA = {
           "category": "Palace",
           "type": "sight",
           "points": 100,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1622647503888-2303abf11fb7?auto=format&fit=crop&w=800&q=80",
           "lat": 59.32693,
           "lng": 18.07016
         },
@@ -4010,17 +3834,6 @@ window.WQ_DATA = {
           "image": "",
           "lat": 59.33591,
           "lng": 18.07769
-        },
-        {
-          "id": "strawberry-arena",
-          "name": "Strawberry Arena",
-          "subtitle": "Sweden's national stadium in Solna",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 59.3725,
-          "lng": 18.00167
         }
       ]
     },
@@ -4139,7 +3952,7 @@ window.WQ_DATA = {
           "category": "Stadium",
           "type": "sports",
           "points": 75,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1780950988151-8521c1e928fe?auto=format&fit=crop&w=800&q=80",
           "lat": 37.38409,
           "lng": -5.97063
         }
@@ -4227,7 +4040,7 @@ window.WQ_DATA = {
           "category": "Beach",
           "type": "sight",
           "points": 75,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1736685102538-8be1d40c5eec?auto=format&fit=crop&w=800&q=80",
           "lat": 39.47939,
           "lng": -0.32372
         },
@@ -4326,7 +4139,7 @@ window.WQ_DATA = {
           "category": "Viewpoint",
           "type": "sight",
           "points": 100,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1617653429051-66001fcc1537?auto=format&fit=crop&w=800&q=80",
           "lat": 37.18111,
           "lng": -3.59268
         },
@@ -4362,17 +4175,6 @@ window.WQ_DATA = {
           "image": "",
           "lat": 37.17076,
           "lng": -3.60509
-        },
-        {
-          "id": "nuevo-los-carmenes",
-          "name": "Nuevo Los Cármenes",
-          "subtitle": "Home of Granada CF",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 37.15289,
-          "lng": -3.59589
         }
       ]
     },
@@ -4593,17 +4395,6 @@ window.WQ_DATA = {
           "image": "",
           "lat": 43.6966,
           "lng": 7.2756
-        },
-        {
-          "id": "allianz-riviera",
-          "name": "Allianz Riviera",
-          "subtitle": "Home of OGC Nice",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 43.70515,
-          "lng": 7.1926
         }
       ]
     },
@@ -4703,17 +4494,6 @@ window.WQ_DATA = {
           "image": "",
           "lat": 45.75698,
           "lng": 4.84072
-        },
-        {
-          "id": "groupama-stadium",
-          "name": "Groupama Stadium",
-          "subtitle": "Home of Olympique Lyonnais",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 45.76536,
-          "lng": 4.98205
         }
       ]
     },
@@ -4788,7 +4568,7 @@ window.WQ_DATA = {
           "category": "Neighbourhood",
           "type": "sight",
           "points": 75,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1617408897802-cadc68e63c3e?auto=format&fit=crop&w=800&q=80",
           "lat": 43.29906,
           "lng": 5.36803
         },
@@ -4821,7 +4601,7 @@ window.WQ_DATA = {
           "category": "Stadium",
           "type": "sports",
           "points": 75,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1642171729073-303524bbfb31?auto=format&fit=crop&w=800&q=80",
           "lat": 43.2698,
           "lng": 5.3959
         }
@@ -4923,17 +4703,6 @@ window.WQ_DATA = {
           "image": "",
           "lat": 44.83099,
           "lng": -0.57233
-        },
-        {
-          "id": "matmut-atlantique",
-          "name": "Matmut Atlantique",
-          "subtitle": "Bordeaux's big stadium",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 44.89756,
-          "lng": -0.56163
         }
       ]
     },
@@ -5019,7 +4788,7 @@ window.WQ_DATA = {
           "category": "Palace",
           "type": "sight",
           "points": 100,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1694697413477-b0ea369dbf4f?auto=format&fit=crop&w=800&q=80",
           "lat": 55.95269,
           "lng": -3.17161
         },
@@ -5239,7 +5008,7 @@ window.WQ_DATA = {
           "category": "Cathedral",
           "type": "sight",
           "points": 100,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1596624647497-3501cb866911?auto=format&fit=crop&w=800&q=80",
           "lat": 53.39732,
           "lng": -2.97318
         },
@@ -5481,7 +5250,7 @@ window.WQ_DATA = {
           "category": "Palace",
           "type": "sight",
           "points": 100,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1580563716974-5ba1e0d6eb86?auto=format&fit=crop&w=800&q=80",
           "lat": 48.15833,
           "lng": 11.50329
         },
@@ -5591,7 +5360,7 @@ window.WQ_DATA = {
           "category": "Museum",
           "type": "sight",
           "points": 100,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1716392485162-c1fbc38df7c7?auto=format&fit=crop&w=800&q=80",
           "lat": 53.54382,
           "lng": 9.98894
         },
@@ -5602,7 +5371,7 @@ window.WQ_DATA = {
           "category": "Church",
           "type": "sight",
           "points": 75,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1598884738003-7adaf0773756?auto=format&fit=crop&w=800&q=80",
           "lat": 53.54843,
           "lng": 9.97889
         },
@@ -5624,20 +5393,9 @@ window.WQ_DATA = {
           "category": "Market",
           "type": "food",
           "points": 50,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1743835824867-7757f9df020a?auto=format&fit=crop&w=800&q=80",
           "lat": 53.54447,
           "lng": 9.93836
-        },
-        {
-          "id": "volksparkstadion",
-          "name": "Volksparkstadion",
-          "subtitle": "Home of Hamburger SV",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 53.58715,
-          "lng": 9.89871
         }
       ]
     },
@@ -5737,17 +5495,6 @@ window.WQ_DATA = {
           "image": "",
           "lat": 50.92866,
           "lng": 6.93643
-        },
-        {
-          "id": "rheinenergiestadion",
-          "name": "RheinEnergieStadion",
-          "subtitle": "Home of 1. FC Köln",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 50.93351,
-          "lng": 6.87512
         }
       ]
     },
@@ -5858,17 +5605,6 @@ window.WQ_DATA = {
           "image": "",
           "lat": 50.10571,
           "lng": 8.69095
-        },
-        {
-          "id": "deutsche-bank-park",
-          "name": "Deutsche Bank Park",
-          "subtitle": "Home of Eintracht Frankfurt",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 50.06861,
-          "lng": 8.64542
         }
       ]
     },
@@ -5943,7 +5679,7 @@ window.WQ_DATA = {
           "category": "Art",
           "type": "sight",
           "points": 125,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1706797134942-c1d7972aad22?auto=format&fit=crop&w=800&q=80",
           "lat": 45.46598,
           "lng": 9.17113
         },
@@ -5954,7 +5690,7 @@ window.WQ_DATA = {
           "category": "Neighbourhood",
           "type": "sight",
           "points": 75,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1739826084732-1436a8908f20?auto=format&fit=crop&w=800&q=80",
           "lat": 45.47224,
           "lng": 9.18841
         },
@@ -6100,17 +5836,6 @@ window.WQ_DATA = {
           "image": "",
           "lat": 45.43896,
           "lng": 12.33396
-        },
-        {
-          "id": "stadio-penzo",
-          "name": "Stadio Pier Luigi Penzo",
-          "subtitle": "Home of Venezia FC, reached by boat",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 45.42771,
-          "lng": 12.36402
         }
       ]
     },
@@ -6185,7 +5910,7 @@ window.WQ_DATA = {
           "category": "Castle",
           "type": "sight",
           "points": 100,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1776632988034-042386572226?auto=format&fit=crop&w=800&q=80",
           "lat": 40.82774,
           "lng": 14.24803
         },
@@ -6207,7 +5932,7 @@ window.WQ_DATA = {
           "category": "Pizzeria",
           "type": "food",
           "points": 75,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1670275558808-efd81cb7b71f?auto=format&fit=crop&w=800&q=80",
           "lat": 40.84975,
           "lng": 14.26335
         },
@@ -6295,7 +6020,7 @@ window.WQ_DATA = {
           "category": "Church",
           "type": "sight",
           "points": 100,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1586153981036-934c877e8a93?auto=format&fit=crop&w=800&q=80",
           "lat": 44.4791,
           "lng": 11.29817
         },
@@ -6331,17 +6056,6 @@ window.WQ_DATA = {
           "image": "",
           "lat": 44.49543,
           "lng": 11.33039
-        },
-        {
-          "id": "stadio-dall-ara",
-          "name": "Stadio Renato Dall'Ara",
-          "subtitle": "Home of Bologna FC",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 44.49232,
-          "lng": 11.31
         }
       ]
     },
@@ -6427,7 +6141,7 @@ window.WQ_DATA = {
           "category": "Landmark",
           "type": "sight",
           "points": 75,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1597182960573-113aa81d68e9?auto=format&fit=crop&w=800&q=80",
           "lat": 41.14548,
           "lng": -8.61052
         },
@@ -6449,7 +6163,7 @@ window.WQ_DATA = {
           "category": "Food Market",
           "type": "food",
           "points": 50,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1686828037623-f336bf2e3f55?auto=format&fit=crop&w=800&q=80",
           "lat": 41.14932,
           "lng": -8.60695
         },
@@ -6581,7 +6295,7 @@ window.WQ_DATA = {
           "category": "Stadium",
           "type": "sports",
           "points": 100,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1656247248449-60ba25772897?auto=format&fit=crop&w=800&q=80",
           "lat": 51.89567,
           "lng": 4.52405
         }
@@ -6716,17 +6430,6 @@ window.WQ_DATA = {
           "image": "",
           "lat": 52.233047,
           "lng": 21.020384
-        },
-        {
-          "id": "legia-stadium",
-          "name": "Legia Warsaw Stadium",
-          "subtitle": "Home of Legia Warszawa",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 52.220468,
-          "lng": 21.040746
         }
       ]
     },
@@ -6923,20 +6626,9 @@ window.WQ_DATA = {
           "category": "Market",
           "type": "food",
           "points": 50,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1589490755287-b0fc6605d247?auto=format&fit=crop&w=800&q=80",
           "lat": 60.394678,
           "lng": 5.324236
-        },
-        {
-          "id": "brann-stadion",
-          "name": "Brann Stadion",
-          "subtitle": "Home of SK Brann",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 60.366833,
-          "lng": 5.357426
         }
       ],
       "sosNote": "Police. Ambulance 113, fire 110."
@@ -7037,17 +6729,6 @@ window.WQ_DATA = {
           "image": "",
           "lat": 64.1484,
           "lng": -21.9399
-        },
-        {
-          "id": "laugardalsvollur",
-          "name": "Laugardalsvöllur",
-          "subtitle": "Iceland's national stadium",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 64.143501,
-          "lng": -21.879052
         }
       ]
     },
@@ -7147,17 +6828,6 @@ window.WQ_DATA = {
           "image": "",
           "lat": 46.951968,
           "lng": 7.460298
-        },
-        {
-          "id": "wankdorf",
-          "name": "Stadion Wankdorf",
-          "subtitle": "Young Boys' stadium",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 46.963104,
-          "lng": 7.464864
         }
       ],
       "sosNote": "Police 117, ambulance 144, fire 118 also work."
@@ -7222,7 +6892,7 @@ window.WQ_DATA = {
           "category": "Church",
           "type": "sight",
           "points": 75,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1681129648925-b8e5ef324757?auto=format&fit=crop&w=800&q=80",
           "lat": 47.369715,
           "lng": 8.5412
         },
@@ -7280,17 +6950,6 @@ window.WQ_DATA = {
           "image": "",
           "lat": 47.385302,
           "lng": 8.519136
-        },
-        {
-          "id": "letzigrund",
-          "name": "Letzigrund",
-          "subtitle": "FC Zürich's stadium",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 47.382821,
-          "lng": 8.503739
         }
       ],
       "sosNote": "Police 117, ambulance 144, fire 118 also work."
@@ -7413,17 +7072,6 @@ window.WQ_DATA = {
           "image": "",
           "lat": 46.211448,
           "lng": 6.152766
-        },
-        {
-          "id": "stade-de-geneve",
-          "name": "Stade de Genève",
-          "subtitle": "Servette FC's stadium",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 46.177827,
-          "lng": 6.127409
         }
       ],
       "sosNote": "Police 117, ambulance 144, fire 118 also work."
@@ -7513,17 +7161,6 @@ window.WQ_DATA = {
           "image": "https://images.unsplash.com/photo-1655460622044-4149390f30d7?auto=format&fit=crop&w=800&q=80",
           "lat": 43.735156,
           "lng": 7.426738
-        },
-        {
-          "id": "stade-louis-ii",
-          "name": "Stade Louis II",
-          "subtitle": "AS Monaco's stadium",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 43.727078,
-          "lng": 7.414383
         }
       ]
     },
@@ -7634,17 +7271,6 @@ window.WQ_DATA = {
           "image": "",
           "lat": 41.330246,
           "lng": 19.82435
-        },
-        {
-          "id": "air-albania-stadium",
-          "name": "Air Albania Stadium",
-          "subtitle": "National stadium",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 41.318389,
-          "lng": 19.824576
         }
       ],
       "sosNote": "Works in Tirana. Police 129, ambulance 127, fire 128."
@@ -7720,7 +7346,7 @@ window.WQ_DATA = {
           "category": "Mosque",
           "type": "sight",
           "points": 75,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1684411070429-eef3312bb91d?auto=format&fit=crop&w=800&q=80",
           "lat": 43.859151,
           "lng": 18.429002
         },
@@ -7753,20 +7379,9 @@ window.WQ_DATA = {
           "category": "Viewpoint",
           "type": "sight",
           "points": 50,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1720003924635-096f1cc3e253?auto=format&fit=crop&w=800&q=80",
           "lat": 43.861458,
           "lng": 18.437724
-        },
-        {
-          "id": "kosevo-stadium",
-          "name": "Koševo Stadium",
-          "subtitle": "1984 Olympic stadium",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 43.873714,
-          "lng": 18.408451
         }
       ],
       "sosNote": "Police. Ambulance 124, fire 123."
@@ -7831,7 +7446,7 @@ window.WQ_DATA = {
           "category": "Mosque",
           "type": "sight",
           "points": 75,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1655731501208-54c6250a7154?auto=format&fit=crop&w=800&q=80",
           "lat": 43.338671,
           "lng": 17.81478
         },
@@ -7923,17 +7538,6 @@ window.WQ_DATA = {
           "image": "",
           "lat": 42.452,
           "lng": 19.257
-        },
-        {
-          "id": "podgorica-city-stadium",
-          "name": "Podgorica City Stadium",
-          "subtitle": "Montenegro's national stadium",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 42.44362,
-          "lng": 19.2638
         }
       ]
     },
@@ -8085,7 +7689,7 @@ window.WQ_DATA = {
           "category": "Old Town",
           "type": "sight",
           "points": 100,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1641950075479-9b46d178ee64?auto=format&fit=crop&w=800&q=80",
           "lat": 42.001355,
           "lng": 21.437182
         },
@@ -8096,7 +7700,7 @@ window.WQ_DATA = {
           "category": "Landmark",
           "type": "sight",
           "points": 75,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1770144341085-9622621619fa?auto=format&fit=crop&w=800&q=80",
           "lat": 41.997115,
           "lng": 21.43325
         },
@@ -8107,7 +7711,7 @@ window.WQ_DATA = {
           "category": "Viewpoint",
           "type": "sight",
           "points": 75,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1601478958665-9b4608160f64?auto=format&fit=crop&w=800&q=80",
           "lat": 41.96502,
           "lng": 21.394421
         },
@@ -8132,17 +7736,6 @@ window.WQ_DATA = {
           "image": "",
           "lat": 42.00159,
           "lng": 21.420484
-        },
-        {
-          "id": "tose-proeski-arena",
-          "name": "Toše Proeski Arena",
-          "subtitle": "National stadium",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 42.005725,
-          "lng": 21.425557
         }
       ]
     },
@@ -8374,17 +7967,6 @@ window.WQ_DATA = {
           "image": "",
           "lat": 44.78322,
           "lng": 20.464675
-        },
-        {
-          "id": "partizan-stadium",
-          "name": "Partizan Stadium",
-          "subtitle": "Home of Partizan",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 44.788758,
-          "lng": 20.459092
         }
       ],
       "sosNote": "Police. Ambulance 194, fire 193."
@@ -8474,17 +8056,6 @@ window.WQ_DATA = {
           "image": "",
           "lat": 45.256618,
           "lng": 19.845642
-        },
-        {
-          "id": "karadjordje-stadium",
-          "name": "Karađorđe Stadium",
-          "subtitle": "Vojvodina's stadium",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 45.2469,
-          "lng": 19.8418
         }
       ],
       "sosNote": "Police. Ambulance 194, fire 193."
@@ -8574,17 +8145,6 @@ window.WQ_DATA = {
           "image": "",
           "lat": 42.656474,
           "lng": 21.159437
-        },
-        {
-          "id": "fadil-vokrri-stadium",
-          "name": "Fadil Vokrri Stadium",
-          "subtitle": "National stadium",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 42.662853,
-          "lng": 21.157083
         }
       ]
     },
@@ -8684,17 +8244,6 @@ window.WQ_DATA = {
           "image": "",
           "lat": 47.019517,
           "lng": 28.842825
-        },
-        {
-          "id": "zimbru-stadium",
-          "name": "Zimbru Stadium",
-          "subtitle": "National stadium",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 46.981011,
-          "lng": 28.867203
         }
       ]
     },
@@ -8912,7 +8461,7 @@ window.WQ_DATA = {
           "category": "Mosque",
           "type": "sight",
           "points": 100,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1623439844752-524658b16ce6?auto=format&fit=crop&w=800&q=80",
           "lat": 41.0162,
           "lng": 28.9639
         },
@@ -8923,7 +8472,7 @@ window.WQ_DATA = {
           "category": "Market",
           "type": "food",
           "points": 50,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1766983218159-ad84913e41e4?auto=format&fit=crop&w=800&q=80",
           "lat": 41.016479,
           "lng": 28.970538
         },
@@ -8967,7 +8516,7 @@ window.WQ_DATA = {
           "category": "Stadium",
           "type": "sports",
           "points": 100,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1595978855774-0ba667461733?auto=format&fit=crop&w=800&q=80",
           "lat": 40.987581,
           "lng": 29.03778
         }
@@ -9058,17 +8607,6 @@ window.WQ_DATA = {
           "image": "",
           "lat": 34.025912,
           "lng": -6.836772
-        },
-        {
-          "id": "moulay-abdellah-stadium",
-          "name": "Prince Moulay Abdellah Stadium",
-          "subtitle": "National stadium",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 33.95982,
-          "lng": -6.889071
         }
       ],
       "sosNote": "Police. Ambulance and fire 150."
@@ -9302,17 +8840,6 @@ window.WQ_DATA = {
           "image": "",
           "lat": 31.627915,
           "lng": -7.988092
-        },
-        {
-          "id": "grand-stade-marrakech",
-          "name": "Grand Stade de Marrakech",
-          "subtitle": "City stadium",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 31.70701,
-          "lng": -7.980396
         }
       ],
       "sosNote": "Police. Ambulance and fire 150."
@@ -9399,7 +8926,7 @@ window.WQ_DATA = {
           "category": "Palace",
           "type": "sight",
           "points": 75,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1730581822486-72518b0750ef?auto=format&fit=crop&w=800&q=80",
           "lat": 34.0546,
           "lng": -4.9913
         },
@@ -9499,7 +9026,7 @@ window.WQ_DATA = {
           "category": "Mosque",
           "type": "sight",
           "points": 75,
-          "image": "",
+          "image": "https://images.unsplash.com/photo-1591291614180-7f26d97411a6?auto=format&fit=crop&w=800&q=80",
           "lat": 36.797359,
           "lng": 10.171515
         },
@@ -9524,17 +9051,6 @@ window.WQ_DATA = {
           "image": "",
           "lat": 36.8696,
           "lng": 10.3508
-        },
-        {
-          "id": "stade-rades",
-          "name": "Hammadi Agrebi Stadium",
-          "subtitle": "National stadium in Radès",
-          "category": "Stadium",
-          "type": "sports",
-          "points": 75,
-          "image": "",
-          "lat": 36.747772,
-          "lng": 10.27314
         }
       ],
       "sosNote": "Police. Ambulance 190, fire 198."
