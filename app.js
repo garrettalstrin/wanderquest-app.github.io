@@ -968,10 +968,6 @@
     const next = Object.values(CITIES).filter(x => x.id !== c.id)
       .sort((x, y) => state.wishCities.includes(y.id) - state.wishCities.includes(x.id) || kmBetween(c, x) - kmBetween(c, y))
       .slice(0, 8);
-    const t = totals();
-    const been = Object.values(CITIES).filter(x => t.cities.has(x.id));
-    const byCountry = DATA.countries.map(co => ({ name: co.name, cities: co.cities.filter(id => t.cities.has(id)).map(id => CITIES[id].name) }))
-      .filter(co => co.cities.length);
 
     main.innerHTML = `
       <div class="v2" style="--acc:${c.accent}">
@@ -1011,13 +1007,6 @@
           </div>
         </section>
 
-        <section class="row">
-          <div class="row-h"><h2>Your journey</h2>${been.length ? `<a href="#/journal">Passport</a>` : ""}</div>
-          ${been.length ? `
-            <div class="rail rail-stamps">${been.map(x => `<a class="stamp" href="#/city/${x.id}" aria-label="${esc(x.name)}, visited">${stampSVG(x, true)}</a>`).join("")}</div>
-            <ul class="journey">${byCountry.map(co => `<li><b>${esc(co.name)}</b>${esc(co.cities.join(", "))}</li>`).join("")}</ul>`
-          : `<div class="rail">${goalCard(c)}</div>`}
-        </section>
       </div>`;
     $("#open-settings").onclick = openSettings;
   }
@@ -1357,6 +1346,8 @@
     }).join("");
     const p = state.profile || {};
     const been = Object.values(CITIES).filter(c => t.cities.has(c.id));
+    const byCountry = DATA.countries.map(co => ({ name: co.name, flag: co.flag, cities: co.cities.filter(id => t.cities.has(id)).map(id => CITIES[id].name) }))
+      .filter(co => co.cities.length);
 
     main.innerHTML = `
       <div class="v2 ppage">
@@ -1376,6 +1367,7 @@
           <div class="row-h"><h2>Stamps</h2><span>${been.length} of ${Object.keys(CITIES).length}</span></div>
           ${been.length ? `<div class="rail rail-stamps">${been.map(c => `<a class="stamp" href="#/city/${c.id}" aria-label="${esc(c.name)}, visited">${stampSVG(c, true)}</a>`).join("")}</div>`
             : `<div class="rail">${goalCard(homeCity() || CITIES.paris)}</div>`}
+          ${byCountry.length ? `<ul class="journey">${byCountry.map(co => `<li><b>${co.flag} ${esc(co.name)}</b>${esc(co.cities.join(", "))}</li>`).join("")}</ul>` : ""}
         </section>
         <section class="row">
           <div class="row-h"><h2>Journal</h2><button class="pill-btn" id="add-memory">${ICON.plus} Add</button></div>

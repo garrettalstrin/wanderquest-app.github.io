@@ -29,7 +29,7 @@ photo "rails" that scroll across the screen.
 - Home: hero (city photo, "Hi name", city, dates or "Studying abroad"; initials button opens
   the Settings sheet) → Saved places: one rail of compact city cards (city's best-known photo on top = its first
   sight with a photo, then up to 4 saved places as rows, "N more · See all"), home city first → Where next rail (saved cities first, then closest
-  by straight-line km) → Your journey (stamps rail + countries with their cities).
+  by straight-line km). Home has no journey/stamps section; that lives only in Passport.
 - Explore: search box with type-ahead suggestions (countries, cities and places; prefix and
   word-start matches, mid-word only from 3 letters; accents ignored; arrow keys + Enter work;
   a city opens its page, a place opens its sheet, a country opens its sheet) → region chips
@@ -46,14 +46,15 @@ photo "rails" that scroll across the screen.
   Sports / Food & markets, only types the city has), places as big photo cards with a bookmark
   button (= saved places, `plan`). Tap a card for the sheet
   ("I'm here", Save place, Directions).
-- Passport: dark cover (initials open Settings), stamps rail, journal collage.
+- Passport: dark cover (initials open Settings), stamps rail + visited countries with their
+  cities, journal collage.
 - Settings sheet: edit setup, account (create/log in/change password/log out), backup.
   There is no separate Plan page; saving happens on photos.
 - Travel: destination photo hero, boarding pass overlapping it (starts filled in: from your
   last choice or home city, to a saved or the closest city), "Compare and book" list, and a
   "More trips from X" rail. Two columns on wide screens.
 - No empty sections: Home with nothing saved shows "Start your list" (home city landmarks with
-  bookmarks); no stamps shows a "Your first stamp" photo card; empty journal shows a big
+  bookmarks); no stamps (Passport) shows a "Your first stamp" photo card; empty journal shows a big
   "Add your first memory" button.
 - Wide screens: `main` is full width on v2 pages; content lines up on `--edge` (centred 1200px
   column) while photos run edge to edge; landmarks become a grid.
