@@ -6,7 +6,8 @@ window.WQ_DATA = {
       "flag": "🇦🇱",
       "cities": [
         "tirana"
-      ]
+      ],
+      "color": "#b3123f"
     },
     {
       "id": "austria",
@@ -14,7 +15,8 @@ window.WQ_DATA = {
       "flag": "🇦🇹",
       "cities": [
         "vienna"
-      ]
+      ],
+      "color": "#9f1239"
     },
     {
       "id": "belgium",
@@ -22,7 +24,8 @@ window.WQ_DATA = {
       "flag": "🇧🇪",
       "cities": [
         "brussels"
-      ]
+      ],
+      "color": "#a21caf"
     },
     {
       "id": "bosnia",
@@ -31,7 +34,8 @@ window.WQ_DATA = {
       "cities": [
         "sarajevo",
         "mostar"
-      ]
+      ],
+      "color": "#1d4fa8"
     },
     {
       "id": "bulgaria",
@@ -39,7 +43,8 @@ window.WQ_DATA = {
       "flag": "🇧🇬",
       "cities": [
         "sofia"
-      ]
+      ],
+      "color": "#0369a1"
     },
     {
       "id": "croatia",
@@ -47,7 +52,8 @@ window.WQ_DATA = {
       "flag": "🇭🇷",
       "cities": [
         "zagreb"
-      ]
+      ],
+      "color": "#b3123f"
     },
     {
       "id": "cyprus",
@@ -55,7 +61,8 @@ window.WQ_DATA = {
       "flag": "🇨🇾",
       "cities": [
         "nicosia"
-      ]
+      ],
+      "color": "#1e40af"
     },
     {
       "id": "czechia",
@@ -63,7 +70,8 @@ window.WQ_DATA = {
       "flag": "🇨🇿",
       "cities": [
         "prague"
-      ]
+      ],
+      "color": "#86198f"
     },
     {
       "id": "denmark",
@@ -71,7 +79,8 @@ window.WQ_DATA = {
       "flag": "🇩🇰",
       "cities": [
         "copenhagen"
-      ]
+      ],
+      "color": "#9f1239"
     },
     {
       "id": "egypt",
@@ -80,7 +89,8 @@ window.WQ_DATA = {
       "cities": [
         "cairo",
         "luxor"
-      ]
+      ],
+      "color": "#0b7285"
     },
     {
       "id": "estonia",
@@ -88,7 +98,8 @@ window.WQ_DATA = {
       "flag": "🇪🇪",
       "cities": [
         "tallinn"
-      ]
+      ],
+      "color": "#b3123f"
     },
     {
       "id": "finland",
@@ -96,7 +107,8 @@ window.WQ_DATA = {
       "flag": "🇫🇮",
       "cities": [
         "helsinki"
-      ]
+      ],
+      "color": "#115e59"
     },
     {
       "id": "france",
@@ -108,7 +120,8 @@ window.WQ_DATA = {
         "lyon",
         "marseille",
         "bordeaux"
-      ]
+      ],
+      "color": "#9f1239"
     },
     {
       "id": "germany",
@@ -120,7 +133,8 @@ window.WQ_DATA = {
         "hamburg",
         "cologne",
         "frankfurt"
-      ]
+      ],
+      "color": "#1d4fa8"
     },
     {
       "id": "greece",
@@ -128,7 +142,8 @@ window.WQ_DATA = {
       "flag": "🇬🇷",
       "cities": [
         "athens"
-      ]
+      ],
+      "color": "#6b2fa3"
     },
     {
       "id": "hungary",
@@ -136,7 +151,8 @@ window.WQ_DATA = {
       "flag": "🇭🇺",
       "cities": [
         "budapest"
-      ]
+      ],
+      "color": "#0369a1"
     },
     {
       "id": "iceland",
@@ -144,7 +160,8 @@ window.WQ_DATA = {
       "flag": "🇮🇸",
       "cities": [
         "reykjavik"
-      ]
+      ],
+      "color": "#1e40af"
     },
     {
       "id": "ireland",
@@ -152,7 +169,8 @@ window.WQ_DATA = {
       "flag": "🇮🇪",
       "cities": [
         "dublin"
-      ]
+      ],
+      "color": "#1d4fa8"
     },
     {
       "id": "italy",
@@ -165,7 +183,8 @@ window.WQ_DATA = {
         "venice",
         "naples",
         "bologna"
-      ]
+      ],
+      "color": "#0369a1"
     },
     {
       "id": "kosovo",
@@ -173,7 +192,8 @@ window.WQ_DATA = {
       "flag": "🇽🇰",
       "cities": [
         "pristina"
-      ]
+      ],
+      "color": "#a21caf"
     },
     {
       "id": "latvia",
@@ -181,7 +201,8 @@ window.WQ_DATA = {
       "flag": "🇱🇻",
       "cities": [
         "riga"
-      ]
+      ],
+      "color": "#86198f"
     },
     {
       "id": "lithuania",
@@ -189,7 +210,8 @@ window.WQ_DATA = {
       "flag": "🇱🇹",
       "cities": [
         "vilnius"
-      ]
+      ],
+      "color": "#0b7285"
     },
     {
       "id": "luxembourg",
@@ -197,7 +219,8 @@ window.WQ_DATA = {
       "flag": "🇱🇺",
       "cities": [
         "luxembourg"
-      ]
+      ],
+      "color": "#5b21b6"
     },
     {
       "id": "malta",
@@ -205,7 +228,8 @@ window.WQ_DATA = {
       "flag": "🇲🇹",
       "cities": [
         "valletta"
-      ]
+      ],
+      "color": "#7e22ce"
     },
     {
       "id": "moldova",
@@ -213,7 +237,8 @@ window.WQ_DATA = {
       "flag": "🇲🇩",
       "cities": [
         "chisinau"
-      ]
+      ],
+      "color": "#a21caf"
     },
     {
       "id": "monaco",
@@ -221,7 +246,8 @@ window.WQ_DATA = {
       "flag": "🇲🇨",
       "cities": [
         "monaco"
-      ]
+      ],
+      "color": "#6b2fa3"
     },
     {
       "id": "montenegro",
@@ -230,7 +256,8 @@ window.WQ_DATA = {
       "cities": [
         "podgorica",
         "kotor"
-      ]
+      ],
+      "color": "#115e59"
     },
     {
       "id": "morocco",
@@ -241,7 +268,8 @@ window.WQ_DATA = {
         "casablanca",
         "marrakech",
         "fes"
-      ]
+      ],
+      "color": "#86198f"
     },
     {
       "id": "netherlands",
@@ -250,7 +278,8 @@ window.WQ_DATA = {
       "cities": [
         "amsterdam",
         "rotterdam"
-      ]
+      ],
+      "color": "#0b7285"
     },
     {
       "id": "north-macedonia",
@@ -259,7 +288,8 @@ window.WQ_DATA = {
       "cities": [
         "skopje",
         "ohrid"
-      ]
+      ],
+      "color": "#115e59"
     },
     {
       "id": "norway",
@@ -268,7 +298,8 @@ window.WQ_DATA = {
       "cities": [
         "oslo",
         "bergen"
-      ]
+      ],
+      "color": "#a21caf"
     },
     {
       "id": "poland",
@@ -277,7 +308,8 @@ window.WQ_DATA = {
       "cities": [
         "warsaw",
         "krakow"
-      ]
+      ],
+      "color": "#5b21b6"
     },
     {
       "id": "portugal",
@@ -286,7 +318,8 @@ window.WQ_DATA = {
       "cities": [
         "lisbon",
         "porto"
-      ]
+      ],
+      "color": "#7e22ce"
     },
     {
       "id": "romania",
@@ -294,7 +327,8 @@ window.WQ_DATA = {
       "flag": "🇷🇴",
       "cities": [
         "bucharest"
-      ]
+      ],
+      "color": "#b3123f"
     },
     {
       "id": "serbia",
@@ -303,7 +337,8 @@ window.WQ_DATA = {
       "cities": [
         "belgrade",
         "novi-sad"
-      ]
+      ],
+      "color": "#6b2fa3"
     },
     {
       "id": "slovakia",
@@ -311,7 +346,8 @@ window.WQ_DATA = {
       "flag": "🇸🇰",
       "cities": [
         "bratislava"
-      ]
+      ],
+      "color": "#0b7285"
     },
     {
       "id": "slovenia",
@@ -319,7 +355,8 @@ window.WQ_DATA = {
       "flag": "🇸🇮",
       "cities": [
         "ljubljana"
-      ]
+      ],
+      "color": "#86198f"
     },
     {
       "id": "spain",
@@ -332,7 +369,8 @@ window.WQ_DATA = {
         "valencia",
         "granada",
         "salamanca"
-      ]
+      ],
+      "color": "#1e40af"
     },
     {
       "id": "sweden",
@@ -340,7 +378,8 @@ window.WQ_DATA = {
       "flag": "🇸🇪",
       "cities": [
         "stockholm"
-      ]
+      ],
+      "color": "#5b21b6"
     },
     {
       "id": "switzerland",
@@ -350,7 +389,8 @@ window.WQ_DATA = {
         "bern",
         "zurich",
         "geneva"
-      ]
+      ],
+      "color": "#115e59"
     },
     {
       "id": "tunisia",
@@ -358,7 +398,8 @@ window.WQ_DATA = {
       "flag": "🇹🇳",
       "cities": [
         "tunis"
-      ]
+      ],
+      "color": "#9f1239"
     },
     {
       "id": "turkey",
@@ -367,7 +408,8 @@ window.WQ_DATA = {
       "cities": [
         "ankara",
         "istanbul"
-      ]
+      ],
+      "color": "#a21caf"
     },
     {
       "id": "uk",
@@ -379,7 +421,8 @@ window.WQ_DATA = {
         "manchester",
         "liverpool",
         "oxford"
-      ]
+      ],
+      "color": "#7e22ce"
     }
   ],
   "cities": {
@@ -392,7 +435,7 @@ window.WQ_DATA = {
       "lng": 2.1734,
       "station": "Barcelona Sants",
       "airport": "BCN",
-      "accent": "#0f6e7a",
+      "accent": "#1e40af",
       "tz": "Europe/Madrid",
       "lang": "Spanish & Catalan",
       "phrases": [
@@ -535,7 +578,7 @@ window.WQ_DATA = {
       "lng": -0.1278,
       "station": "London St Pancras",
       "airport": "LHR",
-      "accent": "#3730a3",
+      "accent": "#7e22ce",
       "tz": "Europe/London",
       "lang": "British English",
       "phrases": [
@@ -678,7 +721,7 @@ window.WQ_DATA = {
       "lng": 12.4964,
       "station": "Roma Termini",
       "airport": "FCO",
-      "accent": "#6d28d9",
+      "accent": "#0369a1",
       "tz": "Europe/Rome",
       "lang": "Italian",
       "phrases": [
@@ -810,7 +853,7 @@ window.WQ_DATA = {
       "lng": -3.7038,
       "station": "Madrid Atocha",
       "airport": "MAD",
-      "accent": "#9f1239",
+      "accent": "#1e40af",
       "tz": "Europe/Madrid",
       "lang": "Spanish",
       "phrases": [
@@ -953,7 +996,7 @@ window.WQ_DATA = {
       "lng": 2.3522,
       "station": "Paris Gare de Lyon",
       "airport": "CDG",
-      "accent": "#2f5bea",
+      "accent": "#9f1239",
       "tz": "Europe/Paris",
       "lang": "French",
       "phrases": [
@@ -1096,7 +1139,7 @@ window.WQ_DATA = {
       "lng": 4.9041,
       "station": "Amsterdam Centraal",
       "airport": "AMS",
-      "accent": "#0369a1",
+      "accent": "#0b7285",
       "tz": "Europe/Amsterdam",
       "lang": "Dutch",
       "phrases": [
@@ -1228,7 +1271,7 @@ window.WQ_DATA = {
       "lng": 11.2558,
       "station": "Firenze Santa Maria Novella",
       "airport": "FLR",
-      "accent": "#be185d",
+      "accent": "#0369a1",
       "tz": "Europe/Rome",
       "lang": "Italian",
       "phrases": [
@@ -1327,7 +1370,7 @@ window.WQ_DATA = {
       "lng": 14.4378,
       "station": "Praha Hlavní Nádraží",
       "airport": "PRG",
-      "accent": "#17845b",
+      "accent": "#86198f",
       "tz": "Europe/Prague",
       "lang": "Czech",
       "phrases": [
@@ -1437,7 +1480,7 @@ window.WQ_DATA = {
       "lng": -9.1393,
       "station": "Lisboa Santa Apolónia",
       "airport": "LIS",
-      "accent": "#1e3a8a",
+      "accent": "#7e22ce",
       "tz": "Europe/Lisbon",
       "lang": "Portuguese",
       "phrases": [
@@ -1569,7 +1612,7 @@ window.WQ_DATA = {
       "lng": -6.2603,
       "station": "Dublin Connolly",
       "airport": "DUB",
-      "accent": "#2f6b2f",
+      "accent": "#1d4fa8",
       "tz": "Europe/Dublin",
       "lang": "English & Irish",
       "phrases": [
@@ -1690,7 +1733,7 @@ window.WQ_DATA = {
       "lng": 13.405,
       "station": "Berlin Hauptbahnhof",
       "airport": "BER",
-      "accent": "#3d4657",
+      "accent": "#1d4fa8",
       "tz": "Europe/Berlin",
       "lang": "German",
       "phrases": [
@@ -1822,7 +1865,7 @@ window.WQ_DATA = {
       "lng": 16.3738,
       "station": "Wien Hauptbahnhof",
       "airport": "VIE",
-      "accent": "#86198f",
+      "accent": "#9f1239",
       "tz": "Europe/Vienna",
       "lang": "German",
       "phrases": [
@@ -1954,7 +1997,7 @@ window.WQ_DATA = {
       "lng": 4.3525,
       "station": "Bruxelles-Central",
       "airport": "BRU",
-      "accent": "#7c2d92",
+      "accent": "#a21caf",
       "tz": "Europe/Brussels",
       "lang": "French and Dutch",
       "phrases": [
@@ -2064,7 +2107,7 @@ window.WQ_DATA = {
       "lng": 23.3219,
       "station": "Sofia Central Station",
       "airport": "SOF",
-      "accent": "#0e7490",
+      "accent": "#0369a1",
       "tz": "Europe/Sofia",
       "lang": "Bulgarian",
       "phrases": [
@@ -2163,7 +2206,7 @@ window.WQ_DATA = {
       "lng": 15.9775,
       "station": "Zagreb Glavni kolodvor",
       "airport": "ZAG",
-      "accent": "#b91c1c",
+      "accent": "#b3123f",
       "tz": "Europe/Zagreb",
       "lang": "Croatian",
       "phrases": [
@@ -2262,7 +2305,7 @@ window.WQ_DATA = {
       "lng": 33.3617,
       "station": "Solomou Square bus station (no trains)",
       "airport": "LCA",
-      "accent": "#0f766e",
+      "accent": "#1e40af",
       "tz": "Asia/Nicosia",
       "lang": "Greek",
       "phrases": [
@@ -2350,7 +2393,7 @@ window.WQ_DATA = {
       "lng": 12.5683,
       "station": "København H",
       "airport": "CPH",
-      "accent": "#1d4ed8",
+      "accent": "#9f1239",
       "tz": "Europe/Copenhagen",
       "lang": "Danish",
       "phrases": [
@@ -2471,7 +2514,7 @@ window.WQ_DATA = {
       "lng": 24.7536,
       "station": "Balti jaam",
       "airport": "TLL",
-      "accent": "#155e75",
+      "accent": "#b3123f",
       "tz": "Europe/Tallinn",
       "lang": "Estonian",
       "phrases": [
@@ -2559,7 +2602,7 @@ window.WQ_DATA = {
       "lng": 24.9384,
       "station": "Helsinki Central Station",
       "airport": "HEL",
-      "accent": "#1e40af",
+      "accent": "#115e59",
       "tz": "Europe/Helsinki",
       "lang": "Finnish and Swedish",
       "phrases": [
@@ -2669,7 +2712,7 @@ window.WQ_DATA = {
       "lng": 23.7275,
       "station": "Athens Railway Station (Larissis)",
       "airport": "ATH",
-      "accent": "#2563eb",
+      "accent": "#6b2fa3",
       "tz": "Europe/Athens",
       "lang": "Greek",
       "phrases": [
@@ -2790,7 +2833,7 @@ window.WQ_DATA = {
       "lng": 19.0402,
       "station": "Budapest-Keleti",
       "airport": "BUD",
-      "accent": "#166534",
+      "accent": "#0369a1",
       "tz": "Europe/Budapest",
       "lang": "Hungarian",
       "phrases": [
@@ -2911,7 +2954,7 @@ window.WQ_DATA = {
       "lng": 24.1052,
       "station": "Rīga Central Station",
       "airport": "RIX",
-      "accent": "#881337",
+      "accent": "#86198f",
       "tz": "Europe/Riga",
       "lang": "Latvian",
       "phrases": [
@@ -3010,7 +3053,7 @@ window.WQ_DATA = {
       "lng": 25.2797,
       "station": "Vilnius railway station",
       "airport": "VNO",
-      "accent": "#15803d",
+      "accent": "#0b7285",
       "tz": "Europe/Vilnius",
       "lang": "Lithuanian",
       "phrases": [
@@ -3109,7 +3152,7 @@ window.WQ_DATA = {
       "lng": 6.1319,
       "station": "Gare de Luxembourg",
       "airport": "LUX",
-      "accent": "#0c4a6e",
+      "accent": "#5b21b6",
       "tz": "Europe/Luxembourg",
       "lang": "Luxembourgish, French and German",
       "phrases": [
@@ -3208,7 +3251,7 @@ window.WQ_DATA = {
       "lng": 14.5146,
       "station": "Valletta bus terminus (no trains)",
       "airport": "MLA",
-      "accent": "#a21caf",
+      "accent": "#7e22ce",
       "tz": "Europe/Malta",
       "lang": "Maltese and English",
       "phrases": [
@@ -3307,7 +3350,7 @@ window.WQ_DATA = {
       "lng": 19.945,
       "station": "Kraków Główny",
       "airport": "KRK",
-      "accent": "#991b1b",
+      "accent": "#5b21b6",
       "tz": "Europe/Warsaw",
       "lang": "Polish",
       "phrases": [
@@ -3417,7 +3460,7 @@ window.WQ_DATA = {
       "lng": 26.1025,
       "station": "București Gara de Nord",
       "airport": "OTP",
-      "accent": "#4338ca",
+      "accent": "#b3123f",
       "tz": "Europe/Bucharest",
       "lang": "Romanian",
       "phrases": [
@@ -3527,7 +3570,7 @@ window.WQ_DATA = {
       "lng": 17.1077,
       "station": "Bratislava hlavná stanica",
       "airport": "BTS",
-      "accent": "#047857",
+      "accent": "#0b7285",
       "tz": "Europe/Bratislava",
       "lang": "Slovak",
       "phrases": [
@@ -3637,7 +3680,7 @@ window.WQ_DATA = {
       "lng": 14.5058,
       "station": "Ljubljana railway station",
       "airport": "LJU",
-      "accent": "#065f46",
+      "accent": "#86198f",
       "tz": "Europe/Ljubljana",
       "lang": "Slovenian",
       "phrases": [
@@ -3736,7 +3779,7 @@ window.WQ_DATA = {
       "lng": 18.0686,
       "station": "Stockholm Central",
       "airport": "ARN",
-      "accent": "#3b0764",
+      "accent": "#5b21b6",
       "tz": "Europe/Stockholm",
       "lang": "Swedish",
       "phrases": [
@@ -3846,7 +3889,7 @@ window.WQ_DATA = {
       "lng": -5.9845,
       "station": "Sevilla-Santa Justa",
       "airport": "SVQ",
-      "accent": "#be123c",
+      "accent": "#1e40af",
       "tz": "Europe/Madrid",
       "lang": "Spanish",
       "phrases": [
@@ -3967,7 +4010,7 @@ window.WQ_DATA = {
       "lng": -0.3763,
       "station": "València Joaquín Sorolla",
       "airport": "VLC",
-      "accent": "#0891b2",
+      "accent": "#1e40af",
       "tz": "Europe/Madrid",
       "lang": "Spanish",
       "phrases": [
@@ -4088,7 +4131,7 @@ window.WQ_DATA = {
       "lng": -3.5986,
       "station": "Granada station",
       "airport": "GRX",
-      "accent": "#7e22ce",
+      "accent": "#1e40af",
       "tz": "Europe/Madrid",
       "lang": "Spanish",
       "phrases": [
@@ -4187,7 +4230,7 @@ window.WQ_DATA = {
       "lng": -5.6635,
       "station": "Salamanca station",
       "airport": "MAD",
-      "accent": "#4c1d95",
+      "accent": "#1e40af",
       "tz": "Europe/Madrid",
       "lang": "Spanish",
       "phrases": [
@@ -4297,7 +4340,7 @@ window.WQ_DATA = {
       "lng": 7.262,
       "station": "Nice-Ville",
       "airport": "NCE",
-      "accent": "#0284c7",
+      "accent": "#9f1239",
       "tz": "Europe/Paris",
       "lang": "French",
       "phrases": [
@@ -4407,7 +4450,7 @@ window.WQ_DATA = {
       "lng": 4.8357,
       "station": "Lyon Part-Dieu",
       "airport": "LYS",
-      "accent": "#9d174d",
+      "accent": "#9f1239",
       "tz": "Europe/Paris",
       "lang": "French",
       "phrases": [
@@ -4506,7 +4549,7 @@ window.WQ_DATA = {
       "lng": 5.3698,
       "station": "Marseille Saint-Charles",
       "airport": "MRS",
-      "accent": "#115e59",
+      "accent": "#9f1239",
       "tz": "Europe/Paris",
       "lang": "French",
       "phrases": [
@@ -4616,7 +4659,7 @@ window.WQ_DATA = {
       "lng": -0.5792,
       "station": "Bordeaux Saint-Jean",
       "airport": "BOD",
-      "accent": "#831843",
+      "accent": "#9f1239",
       "tz": "Europe/Paris",
       "lang": "French",
       "phrases": [
@@ -4715,7 +4758,7 @@ window.WQ_DATA = {
       "lng": -3.1883,
       "station": "Edinburgh Waverley",
       "airport": "EDI",
-      "accent": "#312e81",
+      "accent": "#7e22ce",
       "tz": "Europe/London",
       "lang": "British English",
       "phrases": [
@@ -4836,7 +4879,7 @@ window.WQ_DATA = {
       "lng": -2.2426,
       "station": "Manchester Piccadilly",
       "airport": "MAN",
-      "accent": "#9b1c1c",
+      "accent": "#7e22ce",
       "tz": "Europe/London",
       "lang": "British English",
       "phrases": [
@@ -4957,7 +5000,7 @@ window.WQ_DATA = {
       "lng": -2.9916,
       "station": "Liverpool Lime Street",
       "airport": "LPL",
-      "accent": "#e11d48",
+      "accent": "#7e22ce",
       "tz": "Europe/London",
       "lang": "British English",
       "phrases": [
@@ -5067,7 +5110,7 @@ window.WQ_DATA = {
       "lng": -1.2577,
       "station": "Oxford station",
       "airport": "LHR",
-      "accent": "#1e3a8a",
+      "accent": "#7e22ce",
       "tz": "Europe/London",
       "lang": "British English",
       "phrases": [
@@ -5177,7 +5220,7 @@ window.WQ_DATA = {
       "lng": 11.582,
       "station": "München Hauptbahnhof",
       "airport": "MUC",
-      "accent": "#0f4c81",
+      "accent": "#1d4fa8",
       "tz": "Europe/Berlin",
       "lang": "German",
       "phrases": [
@@ -5298,7 +5341,7 @@ window.WQ_DATA = {
       "lng": 9.9937,
       "station": "Hamburg Hauptbahnhof",
       "airport": "HAM",
-      "accent": "#134e4a",
+      "accent": "#1d4fa8",
       "tz": "Europe/Berlin",
       "lang": "German",
       "phrases": [
@@ -5408,7 +5451,7 @@ window.WQ_DATA = {
       "lng": 6.9603,
       "station": "Köln Hauptbahnhof",
       "airport": "CGN",
-      "accent": "#6b21a8",
+      "accent": "#1d4fa8",
       "tz": "Europe/Berlin",
       "lang": "German",
       "phrases": [
@@ -5507,7 +5550,7 @@ window.WQ_DATA = {
       "lng": 8.6821,
       "station": "Frankfurt (Main) Hauptbahnhof",
       "airport": "FRA",
-      "accent": "#14532d",
+      "accent": "#1d4fa8",
       "tz": "Europe/Berlin",
       "lang": "German",
       "phrases": [
@@ -5617,7 +5660,7 @@ window.WQ_DATA = {
       "lng": 9.19,
       "station": "Milano Centrale",
       "airport": "MXP",
-      "accent": "#5b21b6",
+      "accent": "#0369a1",
       "tz": "Europe/Rome",
       "lang": "Italian",
       "phrases": [
@@ -5738,7 +5781,7 @@ window.WQ_DATA = {
       "lng": 12.3155,
       "station": "Venezia Santa Lucia",
       "airport": "VCE",
-      "accent": "#0d9488",
+      "accent": "#0369a1",
       "tz": "Europe/Rome",
       "lang": "Italian",
       "phrases": [
@@ -5848,7 +5891,7 @@ window.WQ_DATA = {
       "lng": 14.2681,
       "station": "Napoli Centrale",
       "airport": "NAP",
-      "accent": "#1d4ed8",
+      "accent": "#0369a1",
       "tz": "Europe/Rome",
       "lang": "Italian",
       "phrases": [
@@ -5969,7 +6012,7 @@ window.WQ_DATA = {
       "lng": 11.3426,
       "station": "Bologna Centrale",
       "airport": "BLQ",
-      "accent": "#b91c1c",
+      "accent": "#0369a1",
       "tz": "Europe/Rome",
       "lang": "Italian",
       "phrases": [
@@ -6068,7 +6111,7 @@ window.WQ_DATA = {
       "lng": -8.6291,
       "station": "Porto Campanhã",
       "airport": "OPO",
-      "accent": "#1e40af",
+      "accent": "#7e22ce",
       "tz": "Europe/Lisbon",
       "lang": "Portuguese",
       "phrases": [
@@ -6200,7 +6243,7 @@ window.WQ_DATA = {
       "lng": 4.4777,
       "station": "Rotterdam Centraal",
       "airport": "AMS",
-      "accent": "#0f766e",
+      "accent": "#0b7285",
       "tz": "Europe/Amsterdam",
       "lang": "Dutch",
       "phrases": [
@@ -6310,7 +6353,7 @@ window.WQ_DATA = {
       "lng": 21.0122,
       "station": "Warszawa Centralna",
       "airport": "WAW",
-      "accent": "#be123c",
+      "accent": "#5b21b6",
       "tz": "Europe/Warsaw",
       "lang": "Polish",
       "phrases": [
@@ -6442,7 +6485,7 @@ window.WQ_DATA = {
       "lng": 10.7522,
       "station": "Oslo S",
       "airport": "OSL",
-      "accent": "#1d4ed8",
+      "accent": "#a21caf",
       "tz": "Europe/Oslo",
       "lang": "Norwegian",
       "phrases": [
@@ -6564,7 +6607,7 @@ window.WQ_DATA = {
       "lng": 5.3221,
       "station": "Bergen stasjon",
       "airport": "BGO",
-      "accent": "#0f766e",
+      "accent": "#a21caf",
       "tz": "Europe/Oslo",
       "lang": "Norwegian",
       "phrases": [
@@ -6642,7 +6685,7 @@ window.WQ_DATA = {
       "lng": -21.9426,
       "station": "BSÍ Bus Terminal",
       "airport": "KEF",
-      "accent": "#0e7490",
+      "accent": "#1e40af",
       "tz": "Atlantic/Reykjavik",
       "lang": "Icelandic",
       "phrases": [
@@ -6741,7 +6784,7 @@ window.WQ_DATA = {
       "lng": 7.4474,
       "station": "Bern",
       "airport": "ZRH",
-      "accent": "#b91c1c",
+      "accent": "#115e59",
       "tz": "Europe/Zurich",
       "lang": "German",
       "phrases": [
@@ -6841,7 +6884,7 @@ window.WQ_DATA = {
       "lng": 8.5417,
       "station": "Zürich HB",
       "airport": "ZRH",
-      "accent": "#1e40af",
+      "accent": "#115e59",
       "tz": "Europe/Zurich",
       "lang": "German",
       "phrases": [
@@ -6963,7 +7006,7 @@ window.WQ_DATA = {
       "lng": 6.1432,
       "station": "Genève Cornavin",
       "airport": "GVA",
-      "accent": "#0369a1",
+      "accent": "#115e59",
       "tz": "Europe/Zurich",
       "lang": "French",
       "phrases": [
@@ -7085,7 +7128,7 @@ window.WQ_DATA = {
       "lng": 7.4246,
       "station": "Monaco-Monte-Carlo",
       "airport": "NCE",
-      "accent": "#be185d",
+      "accent": "#6b2fa3",
       "tz": "Europe/Monaco",
       "lang": "French",
       "phrases": [
@@ -7173,7 +7216,7 @@ window.WQ_DATA = {
       "lng": 19.8187,
       "station": "Tirana bus terminal",
       "airport": "TIA",
-      "accent": "#9f1239",
+      "accent": "#b3123f",
       "tz": "Europe/Tirane",
       "lang": "Albanian",
       "phrases": [
@@ -7284,7 +7327,7 @@ window.WQ_DATA = {
       "lng": 18.4131,
       "station": "Sarajevo station",
       "airport": "SJJ",
-      "accent": "#1e3a8a",
+      "accent": "#1d4fa8",
       "tz": "Europe/Sarajevo",
       "lang": "Bosnian",
       "phrases": [
@@ -7395,7 +7438,7 @@ window.WQ_DATA = {
       "lng": 17.8078,
       "station": "Mostar station",
       "airport": "SJJ",
-      "accent": "#047857",
+      "accent": "#1d4fa8",
       "tz": "Europe/Sarajevo",
       "lang": "Bosnian",
       "phrases": [
@@ -7473,7 +7516,7 @@ window.WQ_DATA = {
       "lng": 19.2594,
       "station": "Podgorica station",
       "airport": "TGD",
-      "accent": "#6d28d9",
+      "accent": "#115e59",
       "tz": "Europe/Podgorica",
       "lang": "Montenegrin",
       "phrases": [
@@ -7550,7 +7593,7 @@ window.WQ_DATA = {
       "lng": 18.7712,
       "station": "Kotor bus station",
       "airport": "TIV",
-      "accent": "#0d9488",
+      "accent": "#115e59",
       "tz": "Europe/Podgorica",
       "lang": "Montenegrin",
       "phrases": [
@@ -7638,7 +7681,7 @@ window.WQ_DATA = {
       "lng": 21.4254,
       "station": "Skopje station",
       "airport": "SKP",
-      "accent": "#b91c1c",
+      "accent": "#115e59",
       "tz": "Europe/Skopje",
       "lang": "Macedonian",
       "phrases": [
@@ -7748,7 +7791,7 @@ window.WQ_DATA = {
       "lng": 20.8016,
       "station": "Ohrid bus station",
       "airport": "OHD",
-      "accent": "#0284c7",
+      "accent": "#115e59",
       "tz": "Europe/Skopje",
       "lang": "Macedonian",
       "phrases": [
@@ -7847,7 +7890,7 @@ window.WQ_DATA = {
       "lng": 20.4612,
       "station": "Beograd Centar",
       "airport": "BEG",
-      "accent": "#4338ca",
+      "accent": "#6b2fa3",
       "tz": "Europe/Belgrade",
       "lang": "Serbian",
       "phrases": [
@@ -7980,7 +8023,7 @@ window.WQ_DATA = {
       "lng": 19.8335,
       "station": "Novi Sad station",
       "airport": "BEG",
-      "accent": "#7c3aed",
+      "accent": "#6b2fa3",
       "tz": "Europe/Belgrade",
       "lang": "Serbian",
       "phrases": [
@@ -8069,7 +8112,7 @@ window.WQ_DATA = {
       "lng": 21.1655,
       "station": "Pristina bus station",
       "airport": "PRN",
-      "accent": "#1d4ed8",
+      "accent": "#a21caf",
       "tz": "Europe/Belgrade",
       "lang": "Albanian & Serbian",
       "phrases": [
@@ -8256,7 +8299,7 @@ window.WQ_DATA = {
       "lng": 32.8597,
       "station": "Ankara Garı",
       "airport": "ESB",
-      "accent": "#be123c",
+      "accent": "#a21caf",
       "tz": "Europe/Istanbul",
       "lang": "Turkish",
       "phrases": [
@@ -8355,7 +8398,7 @@ window.WQ_DATA = {
       "lng": 28.9784,
       "station": "Söğütlüçeşme",
       "airport": "IST",
-      "accent": "#0f766e",
+      "accent": "#a21caf",
       "tz": "Europe/Istanbul",
       "lang": "Turkish",
       "phrases": [
@@ -8531,7 +8574,7 @@ window.WQ_DATA = {
       "lng": -6.8416,
       "station": "Rabat Ville",
       "airport": "RBA",
-      "accent": "#15803d",
+      "accent": "#86198f",
       "tz": "Africa/Casablanca",
       "lang": "Arabic, Amazigh & French",
       "phrases": [
@@ -8620,7 +8663,7 @@ window.WQ_DATA = {
       "lng": -7.5898,
       "station": "Casa-Voyageurs",
       "airport": "CMN",
-      "accent": "#0369a1",
+      "accent": "#86198f",
       "tz": "Africa/Casablanca",
       "lang": "Arabic, Amazigh & French",
       "phrases": [
@@ -8731,7 +8774,7 @@ window.WQ_DATA = {
       "lng": -7.9811,
       "station": "Marrakech station",
       "airport": "RAK",
-      "accent": "#be185d",
+      "accent": "#86198f",
       "tz": "Africa/Casablanca",
       "lang": "Arabic, Amazigh & French",
       "phrases": [
@@ -8853,7 +8896,7 @@ window.WQ_DATA = {
       "lng": -5.0078,
       "station": "Fès station",
       "airport": "FEZ",
-      "accent": "#1e40af",
+      "accent": "#86198f",
       "tz": "Africa/Casablanca",
       "lang": "Arabic, Amazigh & French",
       "phrases": [
@@ -8953,7 +8996,7 @@ window.WQ_DATA = {
       "lng": 10.1815,
       "station": "Tunis Ville",
       "airport": "TUN",
-      "accent": "#0e7490",
+      "accent": "#9f1239",
       "tz": "Africa/Tunis",
       "lang": "Arabic & French",
       "phrases": [
@@ -9064,7 +9107,7 @@ window.WQ_DATA = {
       "lng": 31.2357,
       "station": "Ramses Station",
       "airport": "CAI",
-      "accent": "#4338ca",
+      "accent": "#0b7285",
       "tz": "Africa/Cairo",
       "lang": "Arabic",
       "phrases": [
@@ -9208,7 +9251,7 @@ window.WQ_DATA = {
       "lng": 32.6396,
       "station": "Luxor station",
       "airport": "LXR",
-      "accent": "#0f766e",
+      "accent": "#0b7285",
       "tz": "Africa/Cairo",
       "lang": "Arabic",
       "phrases": [

@@ -152,6 +152,9 @@
     back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
     pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>',
     camera: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+    video: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3z"/></svg>',
+    note: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M8 12h8M8 16h6"/></svg>',
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>',
     plus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
     check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
     share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6"/></svg>',
@@ -360,8 +363,8 @@
         <g class="ink" style="color:${ink}" transform="rotate(${rot} 60 60)">
           <circle class="ring" cx="60" cy="60" r="54" stroke-width="3" ${inked ? "" : 'stroke-dasharray="4 5"'}/>
           <circle class="ring" cx="60" cy="60" r="40" stroke-width="1.5"/>
-          <path id="${id}" d="M 60 60 m -47 0 a 47 47 0 1 1 94 0 a 47 47 0 1 1 -94 0" fill="none"/>
-          <text font-size="${label.length > 9 ? 9.5 : 11}" letter-spacing="1.5">
+          <path id="${id}" d="M 60 60 m -42.5 0 a 42.5 42.5 0 1 1 85 0 a 42.5 42.5 0 1 1 -85 0" fill="none"/>
+          <text font-size="${label.length > 12 ? 7.5 : label.length > 9 ? 8.5 : 10}" letter-spacing="${label.length > 12 ? 0.8 : 1.3}">
             <textPath href="#${id}" startOffset="25%" text-anchor="middle">${esc(label)}</textPath>
           </text>
           <text x="60" y="64" text-anchor="middle" font-size="22">${city.flag}</text>
@@ -1465,6 +1468,90 @@
     setTimeout(() => { q.focus({ preventScroll: true }); if (cur) cur.scrollIntoView({ block: "center" }); }, 30);
   }
 
+  /* ---------------- Places visited (Passport) ----------------
+     Like the stamps: one sideways row of round photo badges, newest first, a green tick when the visit
+     was verified by location. Tapping one opens the place (its photos, video, notes, and "add more"). */
+  function placesVisitedHTML() {
+    const list = [...visitedPlaces()].map(id => {
+      const v = state.visits[id];
+      const mems = state.memories.filter(m => m.spotId === id);
+      const ts = v ? v.ts : Math.min(...mems.map(m => m.ts));
+      const own = mems.filter(m => m.photoId).sort((a, b) => b.ts - a.ts)[0]; // your own photo first
+      const proved = provenPlaces().has(id);
+      return { s: SPOTS[id], ts, own, proved, n: mems.filter(m => m.photoId || m.videoId || m.caption).length };
+    }).sort((a, b) => b.ts - a.ts);
+    if (!list.length) return "";
+    const cities = new Set(list.map(x => x.s.cityId)).size;
+    return `
+      <section class="row">
+        <div class="row-h"><h2>Places visited</h2><span>${list.length} in ${cities} ${cities === 1 ? "city" : "cities"}</span></div>
+        <div class="pv-rail">${list.map(({ s, own, proved, n }) => `
+          <button class="pv" data-spot="${s.id}" style="--acc:${CITIES[s.cityId].accent}" aria-label="${esc(s.name)}, ${esc(CITIES[s.cityId].name)}${proved ? ", verified" : ""}${n ? `, ${n} ${n === 1 ? "memory" : "memories"}` : ""}">
+            <span class="pv-img">${own ? `<img data-photo="${own.photoId}" alt="">` : spotImg(s)}${proved ? `<i class="pv-ok">${ICON.check}</i>` : ""}</span>
+            <b>${esc(s.name)}</b><small>${esc(CITIES[s.cityId].name)}${n ? ` · ${n} ${ICON.camera}` : ""}</small>
+          </button>`).join("")}</div>
+      </section>`;
+  }
+
+  /* "Add places": search every place in the app and save the ones you want to see. Stays open so you
+     can add several; the Passport redraws when it closes. */
+  function openPlaceAdder() {
+    const home = homeCity();
+    const all = Object.values(SPOTS);
+    const box = document.createElement("div");
+    box.className = "lpick";
+    box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Add places to your list");
+    box.innerHTML = `
+      <div class="lpick-in">
+        <div class="lpick-head"><h2>Add places</h2><button type="button" class="btn primary lpick-done">Done</button></div>
+        <label class="osearch lpick-q"><span class="visually-hidden">Search places, cities or countries</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input type="search" placeholder="Search places, cities or countries" autocomplete="off"></label>
+        <div class="lpick-list"></div>
+      </div>`;
+    document.body.appendChild(box); document.body.classList.add("lpick-open");
+    const q = box.querySelector("input"), out = box.querySelector(".lpick-list");
+    const opener = document.activeElement;
+    let changed = false;
+    const close = () => { box.remove(); document.body.classList.remove("lpick-open"); document.removeEventListener("keydown", onKey, true); if (changed) rerender(); if (opener && document.body.contains(opener)) opener.focus(); };
+    const onKey = e => { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(); } };
+    document.addEventListener("keydown", onKey, true);
+    const row = sp => { const on = state.plan.includes(sp.id), c = CITIES[sp.cityId];
+      return `<div class="pa-row"><span class="pa-thumb">${spotImg(sp)}</span><span class="pa-t"><b>${esc(sp.name)}</b><small>${esc(c.name)} · ${esc(TYPES[sp.type].one)}${state.visits[sp.id] ? " · Visited" : ""}</small></span>
+        <button type="button" class="pa-save${on ? " is-on" : ""}" data-pa="${sp.id}" aria-pressed="${on}" aria-label="${on ? "Saved" : "Save"} ${esc(sp.name)}">${on ? ICON.check + " Saved" : ICON.plus + " Save"}</button></div>`; };
+    const draw = () => {
+      const f = fold(q.value.trim());
+      let html;
+      if (!f) {
+        const near = home ? Object.values(CITIES).filter(c => c.id !== home.id).sort((a, b) => kmBetween(home, a) - kmBetween(home, b)).slice(0, 3) : [];
+        html = (home ? `<p class="lpick-group">In ${esc(home.name)}</p>${home.spots.map(sp => row(SPOTS[sp.id])).join("")}` : "")
+          + near.map(c => `<p class="lpick-group">${esc(c.name)} · ${kmBetween(home, c)} km</p>${c.spots.map(sp => row(SPOTS[sp.id])).join("")}`).join("")
+          + `<p class="lpick-none">Search to find places in all ${Object.keys(CITIES).length} cities.</p>`;
+      } else {
+        const hits = all.map(sp => { const c = CITIES[sp.cityId];
+          const r = [matchRank(sp.name, f), matchRank(c.name, f) >= 0 ? 2.5 : -1, matchRank(c.country, f) >= 0 ? 3 : -1].filter(x => x >= 0);
+          return { sp, r: r.length ? Math.min(...r) : -1 }; })
+          .filter(h => h.r >= 0).sort((a, b) => a.r - b.r || a.sp.name.localeCompare(b.sp.name)).slice(0, 80);
+        html = hits.map(h => row(h.sp)).join("") || `<p class="lpick-none">Nothing matches “${esc(q.value.trim())}”. Try a city or another spelling.</p>`;
+      }
+      out.innerHTML = html;
+    };
+    draw();
+    q.addEventListener("input", draw);
+    out.addEventListener("click", e => {
+      const b = e.target.closest("[data-pa]"); if (!b) return;
+      const id = b.dataset.pa, on = state.plan.includes(id);
+      state.plan = on ? state.plan.filter(x => x !== id) : [...state.plan, id];
+      save(); changed = true;
+      b.classList.toggle("is-on", !on); b.setAttribute("aria-pressed", String(!on));
+      b.setAttribute("aria-label", `${!on ? "Saved" : "Save"} ${SPOTS[id].name}`);
+      b.innerHTML = !on ? ICON.check + " Saved" : ICON.plus + " Save";
+    });
+    box.querySelector(".lpick-done").addEventListener("click", close);
+    box.addEventListener("click", e => { if (e.target === box) close(); });
+    setTimeout(() => q.focus({ preventScroll: true }), 30);
+  }
+
   /* ---------- Home ---------- */
   /* ---------------- My city: the city you're in right now ----------------
      Follows the phone's location (once allowed): in a WanderQuest city it shows that city; otherwise
@@ -1628,7 +1715,7 @@
         </section>` : "",
       startList: saved.length ? "" : `
         <section class="row">
-          <div class="row-h"><h2>Start your list</h2></div>
+          <div class="row-h"><h2>Start your list</h2><button class="row-add" data-addplaces>${ICON.plus} Add places</button></div>
           <p class="row-note">Tap the bookmark on places you want to see in ${esc(c.name)}.</p>
           <div class="rail">${c.spots.map(s => `
             <div class="lm lm-rail">
@@ -1646,8 +1733,10 @@
         </section>` : "",
       saved: savedCities.length ? `
         <section class="row">
-          <div class="row-h"><h2>Saved places</h2><span>${saved.length} in ${savedCities.length} ${savedCities.length === 1 ? "city" : "cities"}</span></div>
-          <div class="rail rail-saved">${savedCities.map(savedCityCard).join("")}</div>
+          <div class="row-h"><h2>Saved places</h2><button class="row-add" data-addplaces>${ICON.plus} Add places</button></div>
+          <p class="row-note">${saved.length} in ${savedCities.length} ${savedCities.length === 1 ? "city" : "cities"}</p>
+          <div class="rail rail-saved">${savedCities.map(savedCityCard).join("")}
+            <button class="sc sc-add" data-addplaces>${ICON.plus}<b>Add more places</b><span>Search every city</span></button></div>
         </section>` : "",
       goodToKnow: goodToKnow(c, false),
       whereNext: `
@@ -2225,11 +2314,15 @@
       .map(co => ({ co, got: co.cities.filter(id => stamped.has(id)).sort((a, b) => stamped.get(a) - stamped.get(b)) }))
       .sort((a, b) => (Math.min(...a.got.map(id => stamped.get(id)), Infinity)) - (Math.min(...b.got.map(id => stamped.get(id)), Infinity)) || a.co.name.localeCompare(b.co.name));
     const stampDate = ts => new Date(ts).toLocaleDateString(undefined, { day: "2-digit", month: "short", year: "numeric" }).toUpperCase();
-    // Condensed: one wrap of country chips, then one rail of unlocked stamps (newest first).
-    const stampList = [...stamped.keys()].filter(id => CITIES[id]).sort((a, b) => stamped.get(b) - stamped.get(a));
+    // One sideways row of country groups, each on its country's colour: the country (tap for its sheet,
+    // "2 of 5") and its city stamps. A country ticked without any city stamp shows an empty slot.
     const countryList = countries.length ? `
-        <div class="pc-chips">${countries.map(({ co, got }) => `<button class="pc-chip" data-country="${co.id}" aria-label="${esc(co.name)}: ${got.length} of ${co.cities.length} ${co.cities.length === 1 ? "stamp" : "stamps"}"><span aria-hidden="true">${co.flag}</span>${esc(co.name)}<small>${got.length}/${co.cities.length}</small></button>`).join("")}</div>
-        ${stampList.length ? `<div class="pc-stamps">${stampList.map(id => { const pr = stampInfo.get(id).proved; return `<a class="stamp${pr ? "" : " is-added"}" href="#/city/${id}" aria-label="${esc(CITIES[id].name)} stamp, ${pr ? esc(stampDate(stamped.get(id))) : "added by you"}">${stampSVG(CITIES[id], true, pr ? { date: stampDate(stamped.get(id)) } : {})}</a>`; }).join("")}</div>` : ""}`
+        <div class="pc-stamps">${countries.map(({ co, got }) => `
+          <div class="pc-group" role="group" aria-label="${esc(co.name)}" style="--acc:${co.color || "#172033"}">
+            <button class="pc-group-h" data-country="${co.id}" aria-label="${esc(co.name)}: ${got.length} of ${co.cities.length} ${co.cities.length === 1 ? "city stamp" : "city stamps"}. Open"><span aria-hidden="true">${co.flag}</span>${esc(co.name)}<small>${got.length}/${co.cities.length}</small></button>
+            <div class="pc-group-s">${got.length ? got.map(id => { const pr = stampInfo.get(id).proved; return `<a class="stamp${pr ? "" : " is-added"}" href="#/city/${id}" aria-label="${esc(CITIES[id].name)} stamp, ${pr ? esc(stampDate(stamped.get(id))) : "added by you"}">${stampSVG(CITIES[id], true, pr ? { date: stampDate(stamped.get(id)) } : {})}</a>`; }).join("")
+              : `<button class="pc-empty" data-country="${co.id}">Add a city</button>`}</div>
+          </div>`).join("")}</div>`
       : `<div class="rail">${goalCard(homeCity() || CITIES.paris)}</div>`;
 
     main.innerHTML = `
@@ -2267,6 +2360,7 @@
           <div class="row-h"><h2>Countries and stamps</h2><span>${beenCo.size} of ${DATA.countries.length}</span></div>
           ${countryList}
         </section>
+        ${placesVisitedHTML()}
         ${hs.wishlist}
         ${hs.saved}
         ${hs.startList}
@@ -2297,7 +2391,7 @@
     $("#add-photos").onclick = openAddPhotos;
     const favEmpty = $("#fav-empty"); if (favEmpty) favEmpty.onclick = openAddPhotos;
     const nudge = $("#nudge-acct"); if (nudge) nudge.onclick = openCreateAccount;
-    main.querySelectorAll(".pc-chip").forEach(b => b.addEventListener("click", () => openCountry(b.dataset.country)));
+    main.querySelectorAll(".pc-group [data-country]").forEach(b => b.addEventListener("click", () => openCountry(b.dataset.country)));
     const share = $("#share-pass");
     if (share) share.onclick = async () => {
       const nCo = beenCo.size;
@@ -2334,7 +2428,7 @@
       const tick = m.verified ? `<span class="tick" aria-label="Verified visit">${ICON.check}</span>` : "";
       const fav = m.fav ? `<span class="tile-fav" aria-label="Favorite">${ICON.heart || "♥"}</span>` : "";
       return m.photoId
-        ? `<button class="tile ${size}" data-memory="${m.id}"><img data-photo="${m.photoId}" alt="">${tick}${fav}${cap}</button>`
+        ? `<button class="tile ${size}" data-memory="${m.id}"><img data-photo="${m.photoId}" alt="">${m.videoId ? `<i class="play" aria-label="Video">${ICON.play}</i>` : ""}${tick}${fav}${cap}</button>`
         : `<button class="tile no-photo ${size}" data-memory="${m.id}" style="--acc:${m.cityId && CITIES[m.cityId] ? CITIES[m.cityId].accent : "#172033"}">
             <span class="tile-quote" aria-hidden="true">“</span>
             ${m.caption ? `<span class="tile-note">${esc(m.caption)}</span>` : ""}${tick}${cap}</button>`;
@@ -2356,7 +2450,7 @@
         : `
           <button class="set-row" id="s-make"><b>Create an account</b><small>Keep your journal safe and use it on another phone</small></button>
           <a class="set-row" href="#/login"><b>Log in</b></a>`}
-        <button class="set-row" id="s-export"><b>Save a backup file</b><small>Your journal and photos in one file</small></button>
+        <button class="set-row" id="s-export"><b>Save a backup file</b><small>Your journal, photos and videos in one file</small></button>
         <label class="set-row"><b>Restore from a backup file</b><input type="file" accept="application/json,.json" id="s-import" class="visually-hidden"></label>
       </div>`, body => {
       const on = (id, fn) => { const el = $("#" + id, body); if (el) el.onclick = fn; };
@@ -2409,6 +2503,11 @@
       <p class="lede">${esc(s.subtitle)} — ${esc(c.name)}</p>
       <div class="facts"><span>${esc(s.category)}</span></div>
       ${visitLine}
+      ${v ? (() => {
+        const mems = state.memories.filter(m => m.spotId === spotId && (m.photoId || m.videoId || m.caption)).sort((a, b) => b.ts - a.ts);
+        return `${mems.length ? `<div class="spot-mems">${mems.map(m => `<button class="spot-mem${m.photoId ? "" : " is-note"}" data-mem="${m.id}" aria-label="${esc(m.videoId ? "Video" : m.photoId ? "Photo" : "Note")}: ${esc(m.caption || m.title)}">${m.photoId ? `<img data-photo="${m.photoId}" alt="">` : `<span>${esc(m.caption.slice(0, 60))}</span>`}${m.videoId ? `<i class="play">${ICON.play}</i>` : ""}</button>`).join("")}</div>` : ""}
+          <p class="add-media-h">Add photos, a video or a note</p>${addMediaButtons()}`;
+      })() : ""}
       <div class="stack">
         <button class="btn go block" id="checkin">${ICON.pin} ${v ? "I'm here again" : "I'm here"}</button>
         <div class="btn-row">
@@ -2424,6 +2523,9 @@
         openSpot(spotId);
       };
       $("#checkin", body).onclick = () => startCheckin(spotId);
+      bindAddMedia(body, spotId);
+      body.querySelectorAll("[data-mem]").forEach(b => b.onclick = () => openMemory(b.dataset.mem));
+      hydratePhotos(body);
     });
   }
 
@@ -2503,7 +2605,8 @@
         ${verified ? `<p class="done-progress">${tier.cur.id === "start" ? "" : esc(tier.cur.name) + " tier · "}${tier.next ? `${tier.left} more ${tier.left === 1 ? "place" : "places"} to ${esc(tier.next.name)}` : "Diamond: the top tier"}</p>` : ""}
       </div>
       <div class="stack" style="margin-top:20px">
-        <button class="btn primary block" id="add-extra">${ICON.camera} Add a photo or note</button>
+        <p class="add-media-h">Add to this visit</p>
+        ${addMediaButtons()}
         <div class="btn-row">
           <button class="btn line" id="see-journal">See passport</button>
           <button class="btn line" id="done">Done</button>
@@ -2511,11 +2614,112 @@
       </div>`;
     $("#done", sheetBody).onclick = closeSheet;
     $("#see-journal", sheetBody).onclick = () => { closeSheet(); go("#/journal"); };
-    $("#add-extra", sheetBody).onclick = () => {
-      const m = state.memories.find(x => x.id === memoryId);
-      if (m) openMemoryEditor(m); else closeSheet();
-    };
+    bindAddMedia(sheetBody, spot.id);
     const t = $("#sheet-title", sheetBody); if (t) t.focus({ preventScroll: true });
+  }
+
+  /* ---------------- Photos, videos and notes for a visited place ----------------
+     Offered right after a visit is saved and on the place's sheet once you've been. Photos are shrunk
+     like every other photo; a video is kept as it is, on this phone only (accounts sync photos, not
+     videos), with a still frame from it as its picture so it shows up in the journal and favourites. */
+  const VIDEO_MAX_MB = 300;
+  const addMediaButtons = () => `
+    <div class="add-media">
+      <label class="am-btn">${ICON.camera}<span>Photos</span><input type="file" accept="image/*" multiple class="visually-hidden" data-am="photos"></label>
+      <label class="am-btn">${ICON.video}<span>Video</span><input type="file" accept="video/*" class="visually-hidden" data-am="video"></label>
+      <button type="button" class="am-btn" data-am="note">${ICON.note}<span>Note</span></button>
+    </div>`;
+  function bindAddMedia(root, spotId) {
+    const s = SPOTS[spotId]; if (!s) return;
+    root.querySelectorAll("[data-am]").forEach(el => {
+      const kind = el.dataset.am;
+      if (kind === "note") { el.onclick = () => openMemoryEditor(visitMemory(spotId)); return; }
+      el.addEventListener("change", async () => {
+        const files = [...el.files]; el.value = "";
+        if (!files.length) return;
+        toast(kind === "video" ? "Saving your video…" : `Saving ${files.length} ${files.length === 1 ? "photo" : "photos"}…`);
+        try {
+          const added = kind === "video" ? await saveVideoMemory(files[0], spotId) : await savePlacePhotos(files, spotId);
+          if (!added) return;
+          save(); closeSheet(); rerender();
+          toast(kind === "video" ? `Video added to ${s.name}. It's kept on this phone.` : `${added} ${added === 1 ? "photo" : "photos"} added to ${s.name}`);
+        } catch (e) { toast(kind === "video" ? "Couldn't save that video on this phone." : "Couldn't save those photos."); }
+      });
+    });
+  }
+  // The journal entry of the visit: reused when it's still empty, so the first photo or note fills it.
+  function visitMemory(spotId) {
+    const s = SPOTS[spotId], v = state.visits[spotId];
+    let m = v && v.memoryId && state.memories.find(x => x.id === v.memoryId);
+    if (!m) {
+      m = { id: uid(), ts: v ? v.ts : Date.now(), title: s.name, place: "", cityId: s.cityId, spotId, caption: "", photoId: null, verified: !!(v && v.verified) };
+      state.memories.push(m);
+      if (v) v.memoryId = m.id; else state.visits[spotId] = { ts: m.ts, verified: false, distance: null, points: 0, memoryId: m.id };
+      save();
+    }
+    return m;
+  }
+  const emptyMemory = m => m && !m.photoId && !m.videoId && !m.caption;
+  // Photos chosen for a place belong to that place, whatever their own location says.
+  async function savePlacePhotos(files, spotId) {
+    const s = SPOTS[spotId]; let n = 0;
+    const blank = visitMemory(spotId);
+    for (const f of files.slice(0, 60)) {
+      const meta = await readPhotoMeta(f);
+      const near = meta.lat != null && distanceM(meta.lat, meta.lng, s.lat, s.lng) <= PHOTO_PLACE_M;
+      const loc = { how: near ? "gps" : "you", spotId, cityId: s.cityId, lat: near ? meta.lat : null, lng: near ? meta.lng : null };
+      const mem = await savePhotoMemory(f, meta, loc);
+      if (n === 0 && emptyMemory(blank)) mergeIntoVisit(blank, mem);
+      n++;
+    }
+    return n;
+  }
+  // The first photo or video takes the place of the visit's empty entry (keeping "verified").
+  function mergeIntoVisit(blank, mem) {
+    mem.verified = !!blank.verified;
+    state.memories = state.memories.filter(x => x.id !== blank.id);
+    const v = state.visits[blank.spotId];
+    if (v && v.memoryId === blank.id) v.memoryId = mem.id;
+  }
+  // A still frame from the video (about a second in), as a JPEG, for tiles and favourites.
+  function videoPoster(blob) {
+    return new Promise(res => {
+      const url = URL.createObjectURL(blob), v = document.createElement("video");
+      let done = false;
+      const finish = out => { if (done) return; done = true; URL.revokeObjectURL(url); res(out); };
+      v.muted = true; v.playsInline = true; v.preload = "auto"; v.src = url;
+      v.addEventListener("loadeddata", () => { try { v.currentTime = Math.min(1, (v.duration || 2) / 2); } catch (e) { finish(null); } });
+      v.addEventListener("seeked", () => {
+        try {
+          const k = Math.min(1, 1600 / Math.max(v.videoWidth, v.videoHeight));
+          const c = document.createElement("canvas"); c.width = Math.round(v.videoWidth * k); c.height = Math.round(v.videoHeight * k);
+          c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+          c.toBlob(b => finish(b), "image/jpeg", 0.85);
+        } catch (e) { finish(null); }
+      });
+      v.addEventListener("error", () => finish(null));
+      setTimeout(() => finish(null), 15000);
+    });
+  }
+  async function saveVideoMemory(file, spotId) {
+    const s = SPOTS[spotId];
+    if (file.size > VIDEO_MAX_MB * 1024 * 1024) { toast(`That video is over ${VIDEO_MAX_MB} MB. Trim it on your phone first, then add it.`); return 0; }
+    const id = uid(), videoId = "v_" + id + "_" + Date.now().toString(36);
+    await putLocalPhoto(videoId, file); // videos stay on this phone
+    let photoId = null;
+    const poster = await videoPoster(file);
+    if (poster) { photoId = "p_" + id + "_" + Date.now().toString(36); await putPhoto(photoId, poster); }
+    const blank = visitMemory(spotId);
+    const mem = { id, ts: file.lastModified || Date.now(), title: s.name, place: "", cityId: s.cityId, spotId, caption: "", photoId, videoId, verified: false, located: "you" };
+    state.memories.push(mem);
+    if (emptyMemory(blank)) mergeIntoVisit(blank, mem);
+    return 1;
+  }
+  async function videoURL(id) {
+    if (urlCache.has(id)) return urlCache.get(id);
+    const b = await getLocalPhoto(id).catch(() => null);
+    if (!b) return null;
+    const u = URL.createObjectURL(b); urlCache.set(id, u); return u;
   }
 
   function photoFieldHTML(existingId) {
@@ -2619,7 +2823,8 @@
     if (!m) return;
     const where = [m.place, m.cityId && CITIES[m.cityId] ? `${CITIES[m.cityId].flag} ${CITIES[m.cityId].name}` : ""].filter(Boolean).join(" — ");
     openSheet(`
-      ${m.photoId ? `<img class="memory-photo" data-photo="${m.photoId}" alt="">` : ""}
+      ${m.videoId ? `<video class="memory-photo memory-video" controls playsinline preload="metadata" id="m-video" aria-label="Video from ${esc(m.title)}"></video>`
+        : m.photoId ? `<img class="memory-photo" data-photo="${m.photoId}" alt="">` : ""}
       <h2 id="sheet-title" tabindex="-1">${esc(m.title)}</h2>
       <p class="lede">${esc(fmtDate(m.ts))}${where ? " — " + esc(where) : ""}</p>
       ${m.spotId ? `<div class="facts"><span>${m.verified ? "Verified visit" : "Logged without location"}</span></div>` : ""}
@@ -2627,10 +2832,14 @@
       ${m.photoId ? `<button class="btn ${m.fav ? "fav-on" : "line"} block fav-btn" id="m-fav" aria-pressed="${!!m.fav}">${ICON.heart} ${m.fav ? "In your favorites" : "Add to favorites"}</button>` : ""}
       <div class="btn-row">
         <button class="btn line" id="m-edit">Edit</button>
-        ${m.photoId ? `<button class="btn line" id="m-share">Share photo</button>` : ""}
+        ${m.photoId && !m.videoId ? `<button class="btn line" id="m-share">Share photo</button>` : ""}
       </div>
       <div style="text-align:center;margin-top:14px"><button class="btn danger" id="m-delete">Delete memory</button></div>`, body => {
       $("#m-edit", body).onclick = () => openMemoryEditor(m);
+      if (m.videoId) videoURL(m.videoId).then(u => {
+        const vid = $("#m-video", body); if (!vid) return;
+        if (u) vid.src = u; else vid.outerHTML = `<p class="fineprint">This video is on the phone it was added from.</p>`;
+      });
       const fav = $("#m-fav", body);
       if (fav) fav.onclick = () => {
         m.fav = !m.fav; save();
@@ -2651,6 +2860,7 @@
           else delete state.visits[m.spotId];
         }
         if (m.photoId) { await deletePhoto(m.photoId); urlCache.delete(m.photoId); }
+        if (m.videoId) { await deleteLocalPhoto(m.videoId).catch(() => {}); urlCache.delete(m.videoId); }
         save(); closeSheet(); rerender();
         toast("Memory deleted");
       };
@@ -3143,6 +3353,7 @@
     const photos = {};
     for (const m of state.memories) {
       if (m.photoId) { const b = await getPhoto(m.photoId).catch(() => null); if (b) photos[m.photoId] = await blobToDataURL(b); }
+      if (m.videoId) { const b = await getLocalPhoto(m.videoId).catch(() => null); if (b) photos[m.videoId] = await blobToDataURL(b); }
     }
     const data = JSON.stringify({ app: "wanderquest", version: 3, savedAt: new Date().toISOString(), state, photos });
     const a = document.createElement("a");
@@ -3159,7 +3370,7 @@
       if (!confirm("Replace what's on this device with the backup?")) return;
       for (const [id, url] of Object.entries(data.photos || {})) {
         const blob = await (await fetch(url)).blob();
-        await putPhoto(id, blob);
+        if (/^v_/.test(id)) await putLocalPhoto(id, blob); else await putPhoto(id, blob);
       }
       state = normalize(data.state);
       urlCache.clear();
@@ -3210,6 +3421,8 @@
   main.addEventListener("click", e => {
     const ct = e.target.closest("[data-ctick]");
     if (ct) { e.preventDefault(); toggleCityBeen(ct.dataset.ctick); const w = document.getElementById("city-tick"); if (w) { w.innerHTML = cityTickHTML(CITIES[ct.dataset.ctick]); const b = w.querySelector("button"); if (b) b.focus(); } return; }
+    const ap = e.target.closest("[data-addplaces]");
+    if (ap) { e.preventDefault(); openPlaceAdder(); return; }
     const wn = e.target.closest("[data-wn]");
     if (wn) { e.preventDefault(); openCountry(wn.dataset.wn, CITIES[wn.dataset.near]); return; }
     const gk = e.target.closest("[data-gk]");

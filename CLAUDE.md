@@ -102,8 +102,11 @@ photo "rails" that scroll across the screen.
   you've hearted drift slowly across the screen (CSS belt animation, pauses on hover/focus; with
   reduced motion it's a still, swipeable row); fewer than 4 favorites are topped up with your latest
   photos; none at all → an "Add photos" card → the arrival-stamps card ("Unlock stamps when you
-  arrive", until location is allowed) → **Countries and stamps** (condensed): one sideways row of country chips (flag, name, "2/3" stamps; tap = country sheet)
-  for every visited country (ticked, or a city visited/stamped), then one rail of all unlocked stamps, newest first →
+  arrive", until location is allowed) → **Countries and stamps**: one sideways row of country groups, each tinted
+  in its country's colour: header (flag, name, "2/5"; tap = country sheet) and that country's city stamps (an
+  empty "Add a city" circle for a country ticked without any city) → **Places visited** (`placesVisitedHTML()`):
+  round photo badges like the stamps (your own photo if you added one, else the place photo/tile; green tick =
+  verified; "N in M cities"; tap = place sheet) →
   Your wishlist → Saved places (or Start your list) → Where next → Good to know → account reminder →
   Trip catalogs rail → Journal collage ("Photos" adds many, "Note").
 - **My city stays its own tab** (`viewHome()`, `#/home`); don't remove or merge it. **It follows the
@@ -119,6 +122,21 @@ photo "rails" that scroll across the screen.
   time when away) → Where next (from that city). Wishlist/saved places live on the Passport.
   `homeSections(city)` is shared with the Passport (which always uses the home city). The "Welcome to
   X!" arrival sheet's "Explore X" opens My city.
+- **Country colours** (Dec 2026): each country has `color` in `data.js` and every city in it uses it as its
+  `accent` (pins, cards, stamps, Places-visited rings). Neighbours (shared border or short sea hop) always use
+  a different colour family: blue, red, fuchsia, purple, teal (2–3 shades each; no greens, since stamp green
+  means visited; no browns/oranges/mustard). A new country needs a `color` that differs from its neighbours.
+  Stamps: the city name sits on an arc at r=42.5 (between the two rings) so the outer band never covers it.
+- **Photos, video, note after a visit** (Dec 2026): the visit sheet and a visited place's sheet show three big
+  buttons (`addMediaButtons()`/`bindAddMedia()`): Photos (many; saved to that place, `savePlacePhotos()`), Video
+  (`saveVideoMemory()`: kept on this phone only in IndexedDB as `v_…`, max 300 MB, not synced to the account,
+  included in backup files; a still frame is the memory's `photoId` so tiles/favourites/catalogs work; memory
+  has `videoId`, its sheet plays it) and Note (memory editor). The visit's empty journal entry is filled by the
+  first photo/video/note (`visitMemory()`, `mergeIntoVisit()`), keeping "verified". A visited place's sheet also
+  shows its photos/videos/notes.
+- **Add places** (Dec 2026): "Add places" on Saved places / Start your list, plus an "Add more places" card at
+  the end of the saved rail (`data-addplaces` → `openPlaceAdder()`): full-screen search over every place
+  (name, city or country), Save/Saved toggles, stays open, Passport redraws on Done.
 - **Searchable lists** (Dec 2026): any `<select data-search="Title">` becomes a button that opens a
   full-screen list with a search box (`enhanceSelects()` via a MutationObserver, `openPicker()`, CSS
   `.lpick*`; the select stays underneath, so `.value` and "change" handlers work as before). Used for: home
