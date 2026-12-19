@@ -34,8 +34,9 @@ photo "rails" that scroll across the screen.
   word-start matches, mid-word only from 3 letters; accents ignored; arrow keys + Enter work;
   a city opens its page, a place opens its sheet, a country opens its sheet) → region chips
   (All of Europe, British Isles, Western, Southern, Central, Nordic & Baltic, Southeast; `REGIONS`
-  in app.js) → interactive map (Leaflet 1.9.4 in `vendor/leaflet/`, loaded only on Explore; CARTO
-  "light_all" tiles with OSM/CARTO credit). Every city is a pin in its accent colour (home city
+  in app.js) → interactive map (Leaflet 1.9.4 in `vendor/leaflet/`, loaded only on Explore; standard
+  OpenStreetMap tiles with OSM credit, greyed with a CSS filter. CARTO tiles now need an API
+  key, so don't switch back without one). Every city is a pin in its accent colour (home city
   bigger, red ring = on your list, green ring = visited); pins that would overlap are grouped
   into a numbered bubble that zooms in when tapped; names show from zoom 6. Tapping a pin shows
   a photo preview card with "Open X" and a heart. A region chip flies the map there and shows

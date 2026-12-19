@@ -1185,9 +1185,9 @@
       el.innerHTML = "";
       const map = L.map(el, { scrollWheelZoom: false, minZoom: 3, maxZoom: 17, zoomSnap: 0.5, zoomAnimation: !reduceMotion() });
       xmap = map;
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-        subdomains: "abcd", maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
       }).addTo(map);
       const all = Object.values(CITIES);
       const prio = c => (h && h.id === c.id ? 0 : state.wishCities.includes(c.id) ? 1 : visited.has(c.id) ? 2 : 3);

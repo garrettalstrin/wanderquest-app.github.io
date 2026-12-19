@@ -1262,3 +1262,5 @@ main:has(> .v2) { max-width: none; }
 .xmap.leaflet-container .leaflet-bar a { width: 48px; height: 48px; line-height: 46px; font-size: 26px; color: var(--ink); }
 .xmap.leaflet-container .leaflet-bar a:first-child { border-top-left-radius: 14px; border-top-right-radius: 14px; }
 .xmap.leaflet-container .leaflet-bar a:last-child { border-bottom-left-radius: 14px; border-bottom-right-radius: 14px; }
+/* OpenStreetMap tiles, softened to a calm grey so the coloured pins stand out */
+.xmap .leaflet-tile-pane { filter: grayscale(0.9) contrast(0.92) brightness(1.04); }
