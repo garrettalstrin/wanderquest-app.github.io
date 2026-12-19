@@ -1600,6 +1600,7 @@
             ${m.caption ? `<span class="tile-note">${esc(m.caption)}</span>` : ""}${tick}${cap}</button>`;
     }).join("");
     const p = state.profile || {};
+    const trips = tripsList().filter(x => x.key !== "all" && x.items.some(m => m.photoId));
     const been = Object.values(CITIES).filter(c => t.cities.has(c.id));
     const beenCo = visitedCountries();
     const byCountry = DATA.countries.filter(co => beenCo.has(co.id))
@@ -1632,14 +1633,24 @@
             : `<div class="rail">${goalCard(homeCity() || CITIES.paris)}</div>`}
           ${byCountry.length ? `<ul class="journey">${byCountry.map(co => `<li><b>${co.flag} ${esc(co.name)}</b>${esc(co.cities.join(", "))}</li>`).join("")}</ul>` : ""}
         </section>
+        ${trips.length ? `
         <section class="row">
-          <div class="row-h"><h2>Journal</h2><button class="pill-btn" id="add-memory">${ICON.plus} Add</button></div>
+          <div class="row-h"><h2>Trip catalogs</h2><a class="row-link" href="#/catalog">See all</a></div>
+          <div class="rail">${trips.slice(0, 8).map(x => `
+            <a class="cat-card" href="#/catalog/${x.key}">
+              ${coverOf(x) ? `<img data-photo="${coverOf(x)}" alt="">` : ""}
+              <span class="cat-card-t"><b>${esc(x.title)}</b><small>${esc(tripDates(x))} · ${tripStats(x).photos} ${tripStats(x).photos === 1 ? "photo" : "photos"}</small></span>
+            </a>`).join("")}</div>
+        </section>` : ""}
+        <section class="row">
+          <div class="row-h"><h2>Journal</h2><span class="row-btns"><button class="pill-btn" id="add-photos">${ICON.camera} Photos</button><button class="pill-btn" id="add-memory">${ICON.plus} Note</button></span></div>
           ${mems.length ? `<div class="collage">${tiles}</div>`
-            : `<button class="first-mem" id="first-memory"><span class="first-mem-ic">${ICON.camera}</span><b>Add your first memory</b><span>A photo and a few words — a café, a view, a train ride.</span></button>`}
+            : `<button class="first-mem" id="first-memory"><span class="first-mem-ic">${ICON.camera}</span><b>Add your first photos</b><span>Each photo is placed where it was taken. After a trip, make a catalog to download or share.</span></button>`}
         </section>
       </div>`;
     hydratePhotos(main);
     $("#add-memory").onclick = () => openMemoryEditor();
+    $("#add-photos").onclick = openAddPhotos;
     const nudge = $("#nudge-acct"); if (nudge) nudge.onclick = openCreateAccount;
     const share = $("#share-pass");
     if (share) share.onclick = async () => {
@@ -1652,7 +1663,7 @@
         else { await navigator.clipboard.writeText(text + " " + url); toast("Copied. Paste it into a message."); }
       } catch (e) { if (e && e.name !== "AbortError") toast("Couldn't share right now."); }
     };
-    if ($("#first-memory")) $("#first-memory").onclick = () => openMemoryEditor();
+    if ($("#first-memory")) $("#first-memory").onclick = openAddPhotos;
     $("#open-settings").onclick = openSettings;
   }
 
@@ -1837,18 +1848,21 @@
         </label>
       </div>`;
   }
-  function bindPhotoField(root, existingId) {
-    const holder = { blob: null };
+  function bindPhotoField(root, existingId, onPick) {
+    const holder = { blob: null, meta: null };
     const pick = $("#photo-pick", root), input = $("#photo-input", root);
     if (existingId) photoURL(existingId).then(u => { if (u) pick.style.backgroundImage = `url('${u}')`; });
     input.onchange = async () => {
       const f = input.files && input.files[0];
       if (!f) return;
       try {
+        holder.meta = await readPhotoMeta(f); // before shrinking, which drops the location
+        holder.file = f;
         holder.blob = await shrinkPhoto(f);
         const u = URL.createObjectURL(holder.blob);
         pick.style.backgroundImage = `url('${u}')`;
         pick.classList.add("has-photo");
+        if (onPick) onPick(holder);
       } catch (e) { toast("That file couldn't be opened as a photo."); }
     };
     return holder;
@@ -1864,10 +1878,27 @@
       ${photoFieldHTML(m && m.photoId)}
       <label class="field"><span>Title</span><input type="text" id="m-title" maxlength="80" placeholder="Sunset at the harbour" value="${m ? esc(m.title) : ""}"></label>
       <label class="field"><span>Place (optional)</span><input type="text" id="m-place" maxlength="80" placeholder="Lisbon, Portugal" value="${m ? esc(m.place) : ""}"></label>
+      <p class="photo-where" id="m-where" hidden></p>
       <label class="field"><span>Which city?</span><select id="m-city">${cityOpts}</select></label>
       <label class="field"><span>Note (optional)</span><textarea id="m-caption" placeholder="What do you want to remember?">${m ? esc(m.caption) : ""}</textarea></label>
       <button class="btn primary block" id="m-save">${m ? "Save changes" : "Add to journal"}</button>`, body => {
-      const photo = bindPhotoField(body, m && m.photoId);
+      let loc = null; // where the chosen photo was taken, if we can tell
+      const photo = bindPhotoField(body, m && m.photoId, async h => {
+        loc = locatePhoto(h.meta);
+        if (loc.how === "none" && takenJustNow(h.meta, h.file)) { const here = await hereNow(); if (here) loc = Object.assign(locatePhoto(here), { how: "now" }); }
+        if (loc.lat != null && !loc.cityId) loc.placeName = await placeName(loc.lat, loc.lng);
+        const where = $("#m-where", body);
+        if (loc.how === "none") { where.hidden = true; return; }
+        if (m && m.spotId && loc.spotId !== m.spotId) loc.spotId = null; // a visit's photo stays with that visit
+        where.hidden = false;
+        where.innerHTML = `${ICON.pin}<span><b>${esc(locLabel(loc) || "Location found")}</b>${esc(howLabel(loc))}</span>`;
+        if (!(m && m.spotId)) {
+          if (loc.cityId) $("#m-city", body).value = loc.cityId;
+          const place = $("#m-place", body), title = $("#m-title", body);
+          if (!place.value && !loc.spotId && loc.placeName) place.value = loc.placeName;
+          if (!title.value) title.value = loc.spotId ? SPOTS[loc.spotId].name : (loc.placeName || "").split(",")[0];
+        }
+      });
       $("#m-save", body).onclick = async e => {
         const title = $("#m-title", body).value.trim();
         if (!title) { toast("Add a title so you can find this later."); $("#m-title", body).focus(); return; }
@@ -1882,14 +1913,20 @@
             photoId = newId;
           } catch (err) { toast("Couldn't save the photo on this device."); }
         }
-        const rec = {
-          id, ts: m ? m.ts : Date.now(), title,
+        const rec = Object.assign({}, m || {}, {
+          id, ts: m ? m.ts : (photo.meta && photo.meta.takenAt) || Date.now(), title,
           place: $("#m-place", body).value.trim(),
           cityId: $("#m-city", body).value || null,
           spotId: m ? m.spotId : null,
           caption: $("#m-caption", body).value.trim(),
           photoId, verified: m ? m.verified : false
-        };
+        });
+        if (photo.blob && loc && loc.how !== "none") {
+          if (loc.lat != null) { rec.lat = +loc.lat.toFixed(6); rec.lng = +loc.lng.toFixed(6); }
+          rec.located = loc.how;
+          if (!rec.spotId && loc.spotId && rec.cityId === SPOTS[loc.spotId].cityId) rec.spotId = loc.spotId;
+        }
+        if (!m && rec.spotId && !state.visits[rec.spotId]) state.visits[rec.spotId] = { ts: rec.ts, verified: false, distance: null, points: 0, memoryId: id, fromPhoto: true };
         if (m) state.memories = state.memories.map(x => x.id === id ? rec : x);
         else state.memories.push(rec);
         save(); closeSheet(); rerender();
@@ -1943,6 +1980,471 @@
         setTimeout(() => URL.revokeObjectURL(a.href), 2000);
       }
     } catch (e) { if (e && e.name !== "AbortError") toast("Couldn't share this photo."); }
+  }
+
+  /* ---------------- Photo locations ----------------
+     Phones store where and when a photo was taken in its EXIF data. We read that before the photo is
+     shrunk (shrinking drops it). Not every photo has it: iPhone only passes the location on when
+     "Options → Location" is on in the photo picker, Android's picker often removes it, and a photo
+     taken with the camera from a web page has none. So we fall back to the time the photo was taken
+     (matched against your "I'm here" visits), then to where you are now for a photo taken just now,
+     and otherwise ask. */
+  const PHOTO_PLACE_M = 300, PHOTO_CITY_M = 40000, PHOTO_VISIT_GAP_MS = 3 * 3600 * 1000;
+
+  async function readPhotoMeta(file) {
+    const out = { lat: null, lng: null, takenAt: null };
+    try {
+      const v = new DataView(await file.slice(0, 512 * 1024).arrayBuffer());
+      if (v.byteLength < 4 || v.getUint16(0) !== 0xFFD8) return out;
+      let off = 2;
+      while (off + 10 < v.byteLength) {
+        const marker = v.getUint16(off), len = v.getUint16(off + 2);
+        if ((marker & 0xFF00) !== 0xFF00 || marker === 0xFFDA) break;
+        if (marker === 0xFFE1 && v.getUint32(off + 4) === 0x45786966) { parseExif(v, off + 10, out); break; }
+        off += 2 + len;
+      }
+    } catch (e) { /* unreadable: treat as no data */ }
+    return out;
+  }
+  function parseExif(v, t, out) {
+    const le = v.getUint16(t) === 0x4949;
+    const u16 = o => v.getUint16(o, le), u32 = o => v.getUint32(o, le);
+    const ifd = at => {
+      const tags = {}, n = u16(at);
+      for (let i = 0; i < n; i++) {
+        const e = at + 2 + i * 12, type = u16(e + 2), count = u32(e + 4);
+        const size = ({ 1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 7: 1, 9: 4, 10: 8 }[type] || 1) * count;
+        tags[u16(e)] = { type, count, at: size > 4 ? t + u32(e + 8) : e + 8 };
+      }
+      return tags;
+    };
+    const ascii = tg => { let s = ""; for (let i = 0; i < tg.count && tg.at + i < v.byteLength; i++) { const ch = v.getUint8(tg.at + i); if (!ch) break; s += String.fromCharCode(ch); } return s; };
+    const rationals = tg => Array.from({ length: tg.count }, (_, i) => { const d = u32(tg.at + i * 8 + 4); return d ? u32(tg.at + i * 8) / d : 0; });
+    const root = ifd(t + u32(t + 4));
+    if (root[0x8825]) {
+      const g = ifd(t + u32(root[0x8825].at));
+      if (g[2] && g[4]) {
+        const dms = a => a[0] + (a[1] || 0) / 60 + (a[2] || 0) / 3600;
+        let lat = dms(rationals(g[2])), lng = dms(rationals(g[4]));
+        if (g[1] && ascii(g[1]) === "S") lat = -lat;
+        if (g[3] && ascii(g[3]) === "W") lng = -lng;
+        if (isFinite(lat) && isFinite(lng) && (lat || lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180) { out.lat = lat; out.lng = lng; }
+      }
+    }
+    if (root[0x8769]) {
+      const x = ifd(t + u32(root[0x8769].at));
+      const dt = x[0x9003] ? ascii(x[0x9003]) : root[0x0132] ? ascii(root[0x0132]) : "";
+      const m = dt.match(/^(\d{4}):(\d\d):(\d\d) (\d\d):(\d\d):(\d\d)/);
+      if (m) {
+        const off = x[0x9011] ? ascii(x[0x9011]) : ""; // e.g. "+01:00"
+        const iso = `${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6]}${/^[+-]\d\d:\d\d$/.test(off) ? off : ""}`;
+        const ts = Date.parse(iso); // no offset stored: read as this phone's local time
+        if (isFinite(ts) && ts > 946684800000 && ts < Date.now() + 86400000) out.takenAt = ts;
+      }
+    }
+  }
+
+  // Where was this photo? → { how, spotId?, cityId?, lat?, lng?, label }
+  function locatePhoto(meta) {
+    if (meta.lat != null) {
+      let best = null;
+      for (const s of Object.values(SPOTS)) {
+        const d = distanceM(meta.lat, meta.lng, s.lat, s.lng);
+        if (d <= PHOTO_PLACE_M && (!best || d < best.d)) best = { s, d };
+      }
+      if (best) return { how: "gps", spotId: best.s.id, cityId: best.s.cityId, lat: meta.lat, lng: meta.lng };
+      let city = null;
+      for (const c of Object.values(CITIES)) {
+        const d = distanceM(meta.lat, meta.lng, c.lat, c.lng);
+        if (d <= PHOTO_CITY_M && (!city || d < city.d)) city = { c, d };
+      }
+      return city ? { how: "gps", cityId: city.c.id, lat: meta.lat, lng: meta.lng } : { how: "gps", lat: meta.lat, lng: meta.lng };
+    }
+    if (meta.takenAt) {
+      let best = null;
+      for (const [id, v] of Object.entries(state.visits)) {
+        if (!SPOTS[id] || !v || !v.ts) continue;
+        const gap = Math.abs(v.ts - meta.takenAt);
+        if (gap <= PHOTO_VISIT_GAP_MS && (!best || gap < best.gap)) best = { id, gap, ts: v.ts };
+      }
+      if (best) return { how: "time", spotId: best.id, cityId: SPOTS[best.id].cityId, visitTs: best.ts };
+    }
+    return { how: "none" };
+  }
+  const takenJustNow = (meta, file) => {
+    const t = meta.takenAt || (file && file.lastModified) || 0;
+    return t && Math.abs(Date.now() - t) < 15 * 60 * 1000;
+  };
+  function hereNow() {
+    return new Promise(res => {
+      if (!navigator.geolocation) return res(null);
+      navigator.geolocation.getCurrentPosition(p => res({ lat: p.coords.latitude, lng: p.coords.longitude }), () => res(null),
+        { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+    });
+  }
+  // A readable name for a spot that isn't in the app (OpenStreetMap via Photon). Real data or nothing.
+  const placeNameCache = new Map();
+  async function placeName(lat, lng) {
+    const key = lat.toFixed(3) + "," + lng.toFixed(3);
+    if (placeNameCache.has(key)) return placeNameCache.get(key);
+    let name = "";
+    try {
+      const r = await fetch(`https://photon.komoot.io/reverse?lat=${lat}&lon=${lng}&limit=1&lang=en`);
+      const p = ((await r.json()).features || [])[0];
+      if (p) {
+        const pr = p.properties || {};
+        const town = pr.city || pr.town || pr.village || pr.county || "";
+        const first = pr.name && pr.name !== town ? pr.name : "";
+        name = [first, town, pr.country].filter(Boolean).slice(0, 3).join(", ");
+      }
+    } catch (e) { name = ""; }
+    placeNameCache.set(key, name);
+    return name;
+  }
+  const coordName = (lat, lng) => `Near ${Math.abs(lat).toFixed(3)}° ${lat >= 0 ? "N" : "S"}, ${Math.abs(lng).toFixed(3)}° ${lng >= 0 ? "E" : "W"}`;
+  const locLabel = loc => loc.spotId ? `${SPOTS[loc.spotId].name}, ${CITIES[loc.spotId && SPOTS[loc.spotId].cityId].name}`
+    : loc.cityId ? `Around ${CITIES[loc.cityId].name}` : loc.placeName || (loc.lat != null ? coordName(loc.lat, loc.lng) : "");
+  const howLabel = loc => ({
+    gps: "From the photo's location",
+    time: loc.visitTs ? `Taken during your visit (${new Date(loc.visitTs).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })})` : "Taken during your visit",
+    now: "Where you are now",
+    you: "You chose this",
+    none: "No location in this photo"
+  }[loc.how] || "");
+
+  // Save one photo as a journal entry attached to its place. A photo at a place you haven't
+  // logged yet also logs that visit (no points: only "I'm here" earns points and stamps).
+  async function savePhotoMemory(file, meta, loc, caption = "") {
+    const blob = await shrinkPhoto(file);
+    const id = uid(), photoId = "p_" + id + "_" + Date.now().toString(36);
+    await putPhoto(photoId, blob);
+    const spot = loc.spotId && SPOTS[loc.spotId];
+    const ts = meta.takenAt || file.lastModified || Date.now();
+    if (!spot && !loc.cityId && loc.lat != null && !loc.placeName) loc = Object.assign({}, loc, { placeName: coordName(loc.lat, loc.lng) });
+    const mem = {
+      id, ts, title: spot ? spot.name : loc.cityId ? CITIES[loc.cityId].name : /^Near /.test(loc.placeName || "") ? loc.placeName : (loc.placeName || "Photo").split(",")[0],
+      place: spot ? "" : (loc.placeName || ""), cityId: loc.cityId || (spot && spot.cityId) || null, spotId: spot ? spot.id : null,
+      caption, photoId, verified: false, lat: loc.lat != null ? +loc.lat.toFixed(6) : null, lng: loc.lng != null ? +loc.lng.toFixed(6) : null,
+      located: loc.how
+    };
+    state.memories.push(mem);
+    if (spot && !state.visits[spot.id]) state.visits[spot.id] = { ts, verified: false, distance: null, points: 0, memoryId: id, fromPhoto: true };
+    return mem;
+  }
+
+  /* "Add trip photos": choose many photos, see where each one goes, save them all. */
+  function openAddPhotos() {
+    openSheet(`
+      <h2 id="sheet-title" tabindex="-1">Add photos from your trip</h2>
+      <p class="lede">Choose as many as you like. Each photo is placed where it was taken, using the location saved in the photo or the time of your “I'm here” visits.</p>
+      <label class="btn primary block photo-many">${ICON.camera} Choose photos
+        <input type="file" accept="image/*" multiple id="many-input" class="visually-hidden">
+      </label>
+      <div class="tipbox"><b>On iPhone:</b> in the photo picker, tap <b>Options</b> and turn on <b>Location</b> so your photos keep where they were taken.</div>`, body => {
+      $("#many-input", body).onchange = e => { const files = [...e.target.files]; if (files.length) reviewPhotos(files); };
+    });
+  }
+
+  async function reviewPhotos(files) {
+    files = files.slice(0, 60);
+    sheetBody.innerHTML = `<h2 id="sheet-title" tabindex="-1">Reading your photos…</h2><p class="lede" id="rp-prog">0 of ${files.length}</p>`;
+    const rows = [];
+    for (const f of files) {
+      const meta = await readPhotoMeta(f);
+      rows.push({ f, meta, loc: locatePhoto(meta), url: URL.createObjectURL(f) });
+      const pr = $("#rp-prog", sheetBody); if (pr) pr.textContent = `${rows.length} of ${files.length}`;
+    }
+    // a photo taken in the last few minutes with no location: use where the phone is now (one prompt)
+    if (rows.some(r => r.loc.how === "none" && takenJustNow(r.meta, r.f))) {
+      const pr = $("#rp-prog", sheetBody); if (pr) pr.textContent = "Finding where you are now…";
+      const here = await hereNow();
+      if (here) rows.forEach(r => { if (r.loc.how === "none" && takenJustNow(r.meta, r.f)) r.loc = Object.assign(locatePhoto(here), { how: "now" }); });
+    }
+    // names for spots outside the app's cities
+    for (const r of rows) if (r.loc.lat != null && !r.loc.cityId) r.loc.placeName = await placeName(r.loc.lat, r.loc.lng);
+    rows.sort((a, b) => (a.meta.takenAt || a.f.lastModified) - (b.meta.takenAt || b.f.lastModified));
+
+    const cityIds = [...new Set(rows.map(r => r.loc.cityId).filter(Boolean).concat(homeCity() ? [homeCity().id] : []))];
+    const choices = loc => {
+      const sel = loc.spotId ? "s:" + loc.spotId : loc.cityId ? "c:" + loc.cityId : (loc.placeName || loc.lat != null) ? "k:" : "";
+      const opt = (v, label) => `<option value="${v}"${v === sel ? " selected" : ""}>${esc(label)}</option>`;
+      return (sel === "" ? `<option value="" selected>Where was this? Choose…</option>` : "")
+        + ((loc.placeName || loc.lat != null) && !loc.cityId ? opt("k:", loc.placeName || "Where the photo was taken") : "")
+        + cityIds.map(cid => `<optgroup label="${esc(CITIES[cid].name)}">${opt("c:" + cid, "Around " + CITIES[cid].name)}${CITIES[cid].spots.map(s => opt("s:" + s.id, s.name)).join("")}</optgroup>`).join("")
+        + `<optgroup label="Other cities">${Object.values(CITIES).filter(c => !cityIds.includes(c.id)).sort((a, b) => a.name.localeCompare(b.name)).map(c => opt("c:" + c.id, `${c.name}, ${c.country}`)).join("")}</optgroup>`
+        + opt("x:", "Somewhere else");
+    };
+    const found = rows.filter(r => r.loc.how !== "none").length;
+    sheetBody.innerHTML = `
+      <h2 id="sheet-title" tabindex="-1">${rows.length} ${rows.length === 1 ? "photo" : "photos"}</h2>
+      <p class="lede">${found === rows.length ? "Every photo has a place. Change any that look wrong." : `${found} placed automatically. Choose a place for the other ${rows.length - found}, or leave them as they are.`}</p>
+      <ul class="rp-list">${rows.map((r, i) => `
+        <li class="rp-row">
+          <img src="${r.url}" alt="">
+          <div class="rp-main">
+            <b>${esc(locLabel(r.loc) || "Place not known")}</b>
+            <small>${esc(howLabel(r.loc))}${r.meta.takenAt ? " · " + esc(fmtDate(r.meta.takenAt)) : ""}</small>
+            <select data-row="${i}" aria-label="Where photo ${i + 1} was taken">${choices(r.loc)}</select>
+          </div>
+        </li>`).join("")}</ul>
+      <button class="btn primary block" id="rp-save">Add ${rows.length} ${rows.length === 1 ? "photo" : "photos"} to your journal</button>`;
+    sheetBody.querySelectorAll("select[data-row]").forEach(sel => sel.onchange = () => {
+      const r = rows[+sel.dataset.row], [kind, id] = sel.value.split(":");
+      const keep = { lat: r.loc.lat, lng: r.loc.lng, placeName: r.loc.placeName };
+      r.loc = kind === "s" ? Object.assign(keep, { how: "you", spotId: id, cityId: SPOTS[id].cityId })
+        : kind === "c" ? Object.assign(keep, { how: "you", cityId: id })
+        : kind === "k" ? Object.assign(keep, { how: "gps" })
+        : kind === "x" ? Object.assign(keep, { how: "you", placeName: keep.placeName || "" })
+        : { how: "none" };
+      const li = sel.closest(".rp-row");
+      $("b", li).textContent = locLabel(r.loc) || "Place not known";
+      $("small", li).textContent = howLabel(r.loc) + (r.meta.takenAt ? " · " + fmtDate(r.meta.takenAt) : "");
+    });
+    $("#rp-save", sheetBody).onclick = async e => {
+      e.target.disabled = true; e.target.textContent = "Saving…";
+      let saved = 0;
+      for (const r of rows) {
+        try { await savePhotoMemory(r.f, r.meta, r.loc); saved++; } catch (err) { /* skip a photo that can't be read */ }
+        URL.revokeObjectURL(r.url);
+      }
+      save(); closeSheet(); rerender();
+      toast(saved === rows.length ? `${saved} ${saved === 1 ? "photo" : "photos"} added` : `${saved} of ${rows.length} photos added. Some couldn't be opened.`);
+    };
+  }
+
+  /* ---------------- Trips and catalogs ----------------
+     Trips are found from your journal: entries away from your home city, with no more than two
+     days between them, make one trip. Entries in your home city make "Life in <city>". */
+  const DAY = 86400000;
+  function tripsList() {
+    const home = state.profile && state.profile.city;
+    const mems = state.memories.filter(m => m.photoId || m.caption).slice().sort((a, b) => a.ts - b.ts);
+    const away = mems.filter(m => m.cityId !== home || (!m.cityId && m.lat != null));
+    const trips = [];
+    for (const m of away) {
+      const last = trips[trips.length - 1];
+      if (last && m.ts - last.end <= 2 * DAY + DAY / 2) { last.items.push(m); last.end = m.ts; }
+      else trips.push({ items: [m], start: m.ts, end: m.ts });
+    }
+    const named = trips.map(t => {
+      const cities = [...new Set(t.items.map(m => m.cityId).filter(id => id && CITIES[id]))];
+      // cities in the app, then named places outside them (e.g. "Český Krumlov" from OpenStreetMap)
+      const outside = [...new Set(t.items.filter(m => !m.cityId && m.place && !/^Near /.test(m.place)).map(m => { const parts = m.place.split(",").map(x => x.trim()); return parts.length > 2 ? parts[1] : parts[0]; }))];
+      const names = cities.map(id => CITIES[id].name).concat(outside);
+      const title = names.length > 2 ? `${names[0]}, ${names[1]} & ${names.length - 2} more` : names.length ? names.join(" & ") : "A trip";
+      return { key: "t" + t.start.toString(36), title, start: t.start, end: t.end, items: t.items, cities };
+    });
+    const homeItems = mems.filter(m => home && m.cityId === home);
+    if (homeItems.length && CITIES[home]) named.push({ key: "home", title: `Life in ${CITIES[home].name}`, start: homeItems[0].ts, end: homeItems[homeItems.length - 1].ts, items: homeItems, cities: [home] });
+    named.sort((a, b) => b.end - a.end);
+    if (mems.length) named.push({ key: "all", title: "Everything so far", start: mems[0].ts, end: mems[mems.length - 1].ts, items: mems, cities: [...new Set(mems.map(m => m.cityId).filter(id => id && CITIES[id]))] });
+    return named;
+  }
+  const dayFmt = (ts, withYear) => new Date(ts).toLocaleDateString(undefined, withYear ? { day: "numeric", month: "short", year: "numeric" } : { day: "numeric", month: "short" });
+  const tripDates = t => {
+    const a = new Date(t.start), b = new Date(t.end);
+    if (a.toDateString() === b.toDateString()) return dayFmt(t.start, true);
+    return `${dayFmt(t.start, a.getFullYear() !== b.getFullYear())} – ${dayFmt(t.end, true)}`;
+  };
+  const coverOf = t => { // the most-photographed place's first photo
+    const withPhoto = t.items.filter(m => m.photoId);
+    if (!withPhoto.length) return null;
+    const count = {}; withPhoto.forEach(m => { const k = m.spotId || m.cityId || "x"; count[k] = (count[k] || 0) + 1; });
+    const top = Object.entries(count).sort((a, b) => b[1] - a[1])[0][0];
+    return (withPhoto.find(m => (m.spotId || m.cityId || "x") === top) || withPhoto[0]).photoId;
+  };
+  const tripStats = t => {
+    const places = new Set(t.items.map(m => m.spotId || (m.place && "p:" + m.place)).filter(Boolean));
+    return { photos: t.items.filter(m => m.photoId).length, places: places.size, cities: t.cities.length };
+  };
+
+  // Group a trip's entries: city sections in the order you reached them, places inside in time order.
+  function tripSections(t) {
+    const secs = [];
+    for (const m of t.items) {
+      const key = m.cityId && CITIES[m.cityId] ? m.cityId : "other";
+      let sec = secs.find(s => s.key === key);
+      if (!sec) { sec = { key, cityId: m.cityId && CITIES[m.cityId] ? m.cityId : null, label: m.cityId && CITIES[m.cityId] ? CITIES[m.cityId].name : "Other places", groups: [], start: m.ts, end: m.ts }; secs.push(sec); }
+      sec.end = m.ts;
+      const gkey = m.spotId || (m.place ? "p:" + m.place : "around");
+      let gr = sec.groups.find(x => x.key === gkey);
+      if (!gr) {
+        const spot = m.spotId && SPOTS[m.spotId];
+        gr = { key: gkey, spotId: spot ? spot.id : null, name: spot ? spot.name : m.place ? (m.place.startsWith("Near ") ? m.place : m.place.split(",").slice(0, 2).join(",")) : sec.cityId ? `Around ${sec.label}` : (m.title || "A place"), items: [], start: m.ts,
+               lat: spot ? spot.lat : m.lat, lng: spot ? spot.lng : m.lng };
+        sec.groups.push(gr);
+      }
+      if (gr.lat == null && m.lat != null) { gr.lat = m.lat; gr.lng = m.lng; }
+      gr.items.push(m);
+    }
+    secs.forEach(s => s.groups.forEach(gr => {
+      if (gr.lat == null && s.cityId) { gr.lat = CITIES[s.cityId].lat; gr.lng = CITIES[s.cityId].lng; }
+      const v = gr.spotId && state.visits[gr.spotId];
+      gr.verified = !!(v && v.verified);
+    }));
+    return secs;
+  }
+
+  let catalogLib = null;
+  function loadCatalogLib() {
+    if (window.WQCatalog) return Promise.resolve(window.WQCatalog);
+    if (!catalogLib) catalogLib = new Promise((res, rej) => {
+      const s = document.createElement("script"); s.src = "catalog.js?v=" + ASSET_V;
+      s.onload = () => res(window.WQCatalog); s.onerror = () => { catalogLib = null; rej(new Error("load")); };
+      document.head.appendChild(s);
+    });
+    return catalogLib;
+  }
+  const ASSET_V = (document.querySelector('script[src^="app.js"]') || { src: "" }).src.split("v=")[1] || "1";
+  let geoCache = null;
+  const loadGeo = () => geoCache || (geoCache = fetch("countries.geo.json").then(r => r.json()).catch(() => { geoCache = null; return null; }));
+  const fileSafe = s => String(s).normalize("NFC").replace(/[^\p{L}\p{N} ._-]+/gu, "").replace(/\s+/g, " ").trim().slice(0, 80) || "WanderQuest";
+
+  async function shareOrDownload(blob, name, title) {
+    const file = new File([blob], name, { type: blob.type });
+    try {
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title }); return "shared"; }
+    } catch (e) { if (e && e.name === "AbortError") return "cancelled"; }
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    return "downloaded";
+  }
+
+  async function makeCatalogPDF(t, onProgress) {
+    const [lib, geo] = await Promise.all([loadCatalogLib(), loadGeo()]);
+    const p = state.profile || {};
+    const secs = tripSections(t);
+    const st = tripStats(t);
+    let n = 0;
+    const stops = [];
+    secs.forEach(s => s.groups.forEach(gr => stops.push({ n: ++n, name: gr.name, where: s.label, date: dayFmt(gr.start), lat: gr.lat, lng: gr.lng, color: s.cityId ? CITIES[s.cityId].accent : "#2557d6", ts: gr.start })));
+    stops.sort((a, b) => a.ts - b.ts).forEach((s, i) => { s.n = i + 1; });
+    const stamps = t.cities.filter(id => Object.entries(state.visits).some(([sid, v]) => v.verified && SPOTS[sid] && SPOTS[sid].cityId === id && v.ts >= t.start - DAY && v.ts <= t.end + DAY)).map(id => CITIES[id]);
+    const model = {
+      title: t.title, subtitle: tripDates(t),
+      who: [p.first, p.last].filter(Boolean).join(" ") || "My trip",
+      stats: [[st.photos, st.photos === 1 ? "photo" : "photos"], [st.places, st.places === 1 ? "place" : "places"]].concat(st.cities > 1 ? [[st.cities, "cities"]] : []),
+      coverPhotoId: coverOf(t),
+      stops,
+      sections: secs.map(s => ({
+        city: s.cityId ? CITIES[s.cityId] : null,
+        label: s.cityId ? `${CITIES[s.cityId].flag} ${s.label}` : s.label,
+        dates: tripDates({ start: s.start, end: s.end }),
+        groups: s.groups.map(gr => ({
+          name: gr.name, verified: gr.verified,
+          sub: [dayFmt(gr.start, true), gr.spotId ? SPOTS[gr.spotId].category : ""].filter(Boolean).join(" · "),
+          items: gr.items.map(m => ({ photoId: m.photoId, title: m.title !== gr.name ? m.title : "", caption: m.caption,
+            time: new Date(m.ts).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }) }))
+        }))
+      })),
+      stamps,
+      madeOn: "Made on " + dayFmt(Date.now(), true)
+    };
+    return lib.render(model, getPhoto, geo, onProgress);
+  }
+
+  async function makePhotosZip(t) {
+    const lib = await loadCatalogLib();
+    const files = [], used = new Set();
+    const pad = String(t.items.length).length;
+    let i = 0;
+    for (const m of t.items) {
+      if (!m.photoId) continue;
+      const blob = await getPhoto(m.photoId).catch(() => null);
+      if (!blob) continue;
+      i++;
+      const d = new Date(m.ts), date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      const where = m.spotId ? `${SPOTS[m.spotId].name}, ${CITIES[SPOTS[m.spotId].cityId].name}` : m.cityId ? CITIES[m.cityId].name : (m.place || m.title);
+      let name = `${String(i).padStart(pad, "0")} ${date} ${fileSafe(where)}.jpg`;
+      while (used.has(name)) name = name.replace(/\.jpg$/, " (2).jpg");
+      used.add(name);
+      files.push({ name, data: new Uint8Array(await blob.arrayBuffer()), date: d });
+    }
+    return files.length ? lib.zip(files) : null;
+  }
+
+  function viewCatalog(key) {
+    setTab("journal");
+    const trips = tripsList();
+    const t = trips.find(x => x.key === key) || trips[0];
+    document.title = "Trip catalog · WanderQuest";
+    if (!t) {
+      main.innerHTML = `
+        <div class="v2 cat-page">
+          <header class="cat-head"><a class="cat-back" href="#/journal" aria-label="Back to Passport">${ICON.back || "‹"}</a><h1>Trip catalogs</h1></header>
+          <div class="cat-empty">
+            <b>No photos yet</b>
+            <p>Add photos from a trip and WanderQuest places each one where it was taken. Then make a catalog of the whole trip to download or share.</p>
+            <button class="btn primary" id="cat-add">${ICON.camera} Add trip photos</button>
+          </div>
+        </div>`;
+      $("#cat-add").onclick = openAddPhotos;
+      return;
+    }
+    const secs = tripSections(t), st = tripStats(t), cover = coverOf(t);
+    main.innerHTML = `
+      <div class="v2 cat-page">
+        <header class="cat-head"><a class="cat-back" href="#/journal" aria-label="Back to Passport">${ICON.back || "‹"}</a><h1>Trip catalogs</h1></header>
+        <div class="rail cat-trips" role="list">${trips.map(x => `
+          <a role="listitem" class="cat-trip${x.key === t.key ? " is-on" : ""}" href="#/catalog/${x.key}" aria-current="${x.key === t.key}">
+            ${coverOf(x) ? `<img data-photo="${coverOf(x)}" alt="">` : `<span class="cat-trip-blank"></span>`}
+            <b>${esc(x.title)}</b><small>${esc(tripDates(x))}</small>
+          </a>`).join("")}</div>
+        <section class="cat-hero">
+          ${cover ? `<img data-photo="${cover}" alt="">` : ""}
+          <div class="cat-hero-text">
+            <span>Travel catalog</span>
+            <h2>${esc(t.title)}</h2>
+            <p>${esc(tripDates(t))} · ${st.photos} ${st.photos === 1 ? "photo" : "photos"} · ${st.places} ${st.places === 1 ? "place" : "places"}</p>
+          </div>
+        </section>
+        <div class="cat-actions">
+          <button class="btn primary" id="cat-pdf">${ICON.share || ""} Download the catalog (PDF)</button>
+          <button class="btn line" id="cat-zip"${st.photos ? "" : " disabled"}>Download all ${st.photos} photos</button>
+          <p class="cat-status" id="cat-status" role="status" aria-live="polite"></p>
+        </div>
+        ${secs.map(s => `
+          <section class="cat-sec" style="--acc:${s.cityId ? CITIES[s.cityId].accent : "#172033"}">
+            <div class="cat-sec-h"><h3>${s.cityId ? CITIES[s.cityId].flag + " " : ""}${esc(s.label)}</h3><span>${esc(tripDates({ start: s.start, end: s.end }))}</span></div>
+            ${s.groups.map(gr => `
+              <div class="cat-group">
+                <h4>${esc(gr.name)}${gr.verified ? `<span class="cat-ver">${ICON.check} Verified visit</span>` : ""}</h4>
+                <div class="cat-grid">${gr.items.map(m => m.photoId
+                  ? `<button class="cat-ph" data-memory="${m.id}"><img data-photo="${m.photoId}" alt="${esc(m.title)}"><span>${esc(new Date(m.ts).toLocaleString(undefined, { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }))}${m.caption ? " · " + esc(m.caption) : ""}</span></button>`
+                  : `<button class="cat-note" data-memory="${m.id}">${esc(m.caption || m.title)}</button>`).join("")}</div>
+              </div>`).join("")}
+          </section>`).join("")}
+        <button class="btn line block cat-more" id="cat-add">${ICON.camera} Add more photos</button>
+      </div>`;
+    hydratePhotos(main);
+    $("#cat-add").onclick = openAddPhotos;
+    const status = $("#cat-status");
+    const busy = (btn, on, label) => { btn.disabled = on; if (label) btn.dataset.label = btn.dataset.label || btn.innerHTML; btn.innerHTML = on ? label : btn.dataset.label; };
+    $("#cat-pdf").onclick = async e => {
+      const btn = e.currentTarget;
+      busy(btn, true, "Making your catalog…");
+      try {
+        const blob = await makeCatalogPDF(t, (d, n) => { status.textContent = `Laying out photos: ${d} of ${n}`; });
+        status.textContent = "";
+        const r = await shareOrDownload(blob, `${fileSafe(t.title)} catalog.pdf`, `${t.title} – travel catalog`);
+        if (r === "downloaded") toast("Catalog downloaded");
+      } catch (err) {
+        console.error("catalog", err);
+        status.textContent = navigator.onLine === false ? "Couldn't make the catalog offline the first time. Try again when you're online." : "Couldn't make the catalog. Try again.";
+      }
+      busy(btn, false);
+    };
+    $("#cat-zip").onclick = async e => {
+      const btn = e.currentTarget;
+      busy(btn, true, "Packing photos…");
+      try {
+        const blob = await makePhotosZip(t);
+        if (!blob) status.textContent = "These photos aren't on this phone yet. Open them once while online, then try again.";
+        else { const r = await shareOrDownload(blob, `${fileSafe(t.title)} photos.zip`, `${t.title} – photos`); if (r === "downloaded") toast("Photos downloaded"); }
+      } catch (err) { status.textContent = "Couldn't pack the photos. Try again."; }
+      busy(btn, false);
+    };
   }
 
   /* ---------------- Backup ---------------- */
@@ -2010,6 +2512,7 @@
     else if (page === "plan") return go("#/home"); // the Plan tab was folded into Home and city pages
     else if (page === "travel") viewTravel(arg);
     else if (page === "journal") viewJournal();
+    else if (page === "catalog") viewCatalog(arg);
     else viewHome();
     if (changed) { window.scrollTo(0, 0); }
   }

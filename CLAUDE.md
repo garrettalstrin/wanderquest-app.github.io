@@ -12,7 +12,9 @@ Repo: https://github.com/zalstrin-cell/wanderquest (public, GitHub Pages from `m
 Plain HTML, CSS and JavaScript. No framework, no build step, no backend.
 
 - `index.html` – shell: tab bar (Home, Explore, Travel, Passport), bottom sheet, toast
-- `app.js` – everything else: hash router, views, sheets, visits, journal, backup
+- `app.js` – everything else: hash router, views, sheets, visits, journal, photo locations, trips, backup
+- `catalog.js` – trip catalog maker, loaded only when used: draws pages on a canvas and writes the PDF
+  (one JPEG per page, so every script prints) and the photo ZIP by hand; no libraries
 - `data.js` – `window.WQ_DATA`: 43 countries (all of the EU, the UK, the rest of Europe except Ukraine,
   Russia, Belarus and the microstates, plus Morocco, Tunisia and Egypt), 80 cities, 613 places
   (coords, points, photo, `type`: sight / nightlife / sports / food).
@@ -26,7 +28,7 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no backend.
 - `manifest.json`, `icons/` – install to home screen
 
 Routes: `#/welcome` (onboarding; `#/welcome/edit` to edit), `#/login`, `#/home`, `#/explore`,
-`#/city/<id>`, `#/travel[/<toCityId>]`, `#/journal` (Passport). `#/plan` redirects to Home.
+`#/city/<id>`, `#/travel[/<toCityId>]`, `#/journal` (Passport), `#/catalog[/<tripKey>]`. `#/plan` redirects to Home.
 
 Layout (Dec 2026 overhaul, photo-first, few buttons): full-bleed photo heroes and sideways
 photo "rails" that scroll across the screen.
@@ -71,7 +73,23 @@ photo "rails" that scroll across the screen.
 - Passport: dark cover (initials open Settings; "Share my passport" uses the Web Share API or
   copies text), a reminder card when there's no account but there is data ("Your passport is only
   on this phone" → Create account), stamps rail + visited countries with their
-  cities, journal collage.
+  cities, Trip catalogs rail (when there are photos), journal collage with "Photos" (add many) and
+  "Note" buttons.
+- Photos are placed where they were taken (`readPhotoMeta()` reads EXIF GPS + time before the photo is
+  shrunk, `locatePhoto()` matches it): within 300 m of a place → that place; within 40 km of a city →
+  "Around <city>"; elsewhere → a name from OpenStreetMap (Photon reverse) or "Near <lat>, <lng>".
+  No location in the photo → the "I'm here" visit within 3 h of when it was taken; taken in the last 15
+  minutes → where the phone is now; otherwise the person picks. Browsers often strip GPS (iPhone keeps
+  it only with Options → Location on in the picker; camera shots from a web page and Android's picker
+  lose it), which is why the fallbacks exist. "Add photos from your trip" (`openAddPhotos()`) reviews
+  every photo with a place picker before saving. A photo at a place you haven't logged logs it as
+  visited (no points; `fromPhoto: true`). Memories now may carry `lat`, `lng`, `located`
+  (gps / time / now / you).
+- Trip catalogs (`#/catalog`): trips are found from the journal (entries away from the home city with
+  ≤2.5 days between them; home-city entries are "Life in <city>"; plus "Everything so far"). The page
+  shows the trip grouped by city → place with the verified badge, and makes a PDF (cover, map with
+  numbered route on the Natural Earth outlines, photo pages, stamps page) and a ZIP of the photos named
+  "NN YYYY-MM-DD Place, City.jpg". On phones both go to the share sheet; otherwise they download.
 - Settings sheet: edit setup, account (create/log in/change password/log out), backup.
   There is no separate Plan page; saving happens on photos.
 - Travel ("postcards", Dec 2026; replaced the boarding pass): title + two city photos side by
