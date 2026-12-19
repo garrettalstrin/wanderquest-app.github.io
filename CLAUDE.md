@@ -45,11 +45,20 @@ photo "rails" that scroll across the screen.
   word-start matches, mid-word only from 3 letters; accents ignored; arrow keys + Enter work;
   a city opens its page, a place opens its sheet, a country opens its sheet) → region chips
   (Everywhere, British Isles, Western, Southern, Central, Nordic & Baltic, Balkans & Turkey, North
-  Africa; `REGIONS` in app.js; every country must be in one) → interactive map (Leaflet 1.9.4 in `vendor/leaflet/`, loaded only on Explore; standard
-  OpenStreetMap tiles with OSM credit, greyed with a CSS filter. CARTO tiles now need an API
-  key, so don't switch back without one). Country outlines come from `countries.geo.json`
-  (Natural Earth 1:50m via world-atlas, public domain, our 43 countries only, simplified with
-  mapshaper to ~46 KB; overseas islands left out, except for the African countries and Turkey): visited countries are shaded stamp green; tapping a country opens its sheet. A counter
+  Africa; `REGIONS` in app.js; every country must be in one) → interactive map (Leaflet 1.9.4 in `vendor/leaflet/`, loaded only on Explore). **No map tiles** (Dec 2026):
+  the whole map is drawn on a canvas from `countries.geo.json` (Natural Earth 1:50m via world-atlas,
+  public domain, ~78 KB): our 43 countries (`id`, white, tappable, stamp green when visited) plus every
+  neighbour in the area (`name`, grey, not tappable), clipped to lon −32…60, lat 18…75 and simplified
+  together so shared borders match; Northern Cyprus is drawn as part of Cyprus. Each feature has a
+  label point (`lx`, `ly`, from mapshaper `-points inner`) and the zoom its English name appears at
+  (`lz`, by size); sea names are fixed in app.js. So every name is English, there's one clean set of
+  borders, and nothing downloads while moving. The same file draws the catalog's map. Gestures: our own
+  wheel handler (Leaflet's `scrollWheelZoom` is off): trackpad pinch (ctrl + wheel, or Safari
+  `gesture*` events) zooms smoothly around the pointer (`zoomSnap: 0`), a two-finger swipe pans, a
+  mouse-wheel notch zooms half a step; touch: one finger pans, pinch zooms; inertia on; `maxBounds`
+  keeps you near Europe. Under + / − are "Show where I am" (blue dot, flies there) and "Make the map
+  bigger" (toggles `.xmap-wrap.is-big`). Home is a house pin, never grouped; the pin card shows "N km
+  from home". Visited countries are shaded stamp green; tapping a country opens its sheet. A counter
   on the map shows "N of 43 countries · N cities visited". Every city is a pin in its accent
   colour (home city bigger, red ring = on your list); a visited city is a bigger stamp-green pin
   with a white check and its name always shown. Pins that would overlap are grouped into a

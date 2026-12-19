@@ -270,7 +270,10 @@
     if (!c) { if (ask) { toast("You're not in a WanderQuest city right now. Your next stamp will unlock when you arrive in one."); rerender(); } return; }
     if (stampedCities().has(c.id)) { if (ask) { toast(`You're in ${c.name}. Its stamp is already in your passport.`); rerender(); } return; }
     state.stamps[c.id] = { ts: Date.now(), how: "arrived" };
-    save(); rerender();
+    save();
+    // Redraw the Passport; elsewhere don't reset the page under the person (Explore just recolours).
+    if (/^#\/(journal|passport)?$/.test(location.hash || "#/")) rerender();
+    else if (exploreRefresh) exploreRefresh();
     showArrival(c);
   }
   function showArrival(c) {
@@ -1443,9 +1446,9 @@
             <li><i class="mk-key is-been">${ICON.check}</i>Visited city</li>
             <li><i class="mk-key is-country"></i>Visited country</li>
             <li><i class="mk-key is-wish"></i>On your list</li>
-            ${h ? `<li><i class="mk-key is-home"></i>Your city</li>` : ""}
+            ${h ? `<li><i class="mk-key is-home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5L12 5l8 6.5V20h-5.5v-5h-5v5H4z"/></svg></i>Home</li>` : ""}
           </ul>
-          <p class="xhint">Tap a country on the map or below to tick it off.</p>
+          <p class="xhint">Drag or swipe with two fingers to move, pinch to zoom. Tap a country to tick it off.</p>
         </section>
 
         <div id="x-regions">${REGIONS.map(r => {
@@ -1499,6 +1502,7 @@
         <div class="xpeek-t">
           <b>${esc(c.name)}</b>
           <small>${visited.has(c.id) ? `<span class="been-tag">${ICON.check} Visited</span> ` : ""}${COUNTRY[countryOf(c.id).id].flag} ${esc(c.country)} · ${c.spots.length} places${seen ? ` · ${seen} visited` : ""}</small>
+          <small>${h && h.id === c.id ? "Your home" : h ? `${Math.round(distanceM(h.lat, h.lng, c.lat, c.lng) / 1000).toLocaleString()} km from home` : ""}</small>
           <a class="xpeek-go" href="#/city/${c.id}">Open ${esc(c.name)}</a>
         </div>
         ${h && h.id === c.id ? "" : heartBtn(c)}
@@ -1510,40 +1514,97 @@
     loadLeaflet().then(L => {
       const el = $("#xmap"); if (!el || !document.body.contains(el)) return;
       el.innerHTML = "";
-      const map = L.map(el, { scrollWheelZoom: false, minZoom: 3, maxZoom: 17, zoomSnap: 0.5, zoomAnimation: !reduceMotion() });
+      const still = reduceMotion();
+      // Our own map, drawn from Natural Earth country shapes (public domain): no map tiles, so every
+      // name is in English, the borders are one clean set, and moving around never waits on downloads.
+      const map = L.map(el, {
+        minZoom: 3, maxZoom: 10, zoomSnap: 0, zoomDelta: 1,
+        scrollWheelZoom: false,             // our own wheel handler below: pinch zooms, two-finger swipe pans
+        touchZoom: true, doubleClickZoom: true, bounceAtZoomLimits: false,
+        inertia: !still, inertiaDeceleration: 2400, easeLinearity: 0.2, worldCopyJump: false,
+        zoomAnimation: !still, markerZoomAnimation: !still, fadeAnimation: false,
+        maxBounds: [[8, -45], [80, 72]], maxBoundsViscosity: 0.85,
+        renderer: L.canvas({ padding: 0.8, tolerance: 6 })
+      });
       xmap = map;
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-      }).addTo(map);
-      // Country outlines (Natural Earth, public domain; countries.geo.json): visited ones are
-      // shaded green, and tapping any country opens its sheet with the tick-off button.
+      map.attributionControl.setPrefix(false).addAttribution('Borders: <a href="https://www.naturalearthdata.com/">Natural Earth</a>');
+      map.createPane("labels").style.zIndex = 450;
+      map.getPane("labels").style.pointerEvents = "none";
+
+      // Touchpad and mouse: pinch (ctrl + wheel, or Safari's gesture events) zooms around the pointer,
+      // a two-finger swipe pans, and a mouse wheel zooms in half steps.
+      el.addEventListener("wheel", e => {
+        e.preventDefault();
+        const pt = map.mouseEventToContainerPoint(e);
+        const lineMode = e.deltaMode !== 0;
+        const mouseWheel = lineMode || (!e.ctrlKey && e.deltaX === 0 && Math.abs(e.deltaY) >= 50 && Number.isInteger(e.deltaY));
+        if (e.ctrlKey || mouseWheel) {
+          const dz = mouseWheel ? -Math.sign(e.deltaY) * 0.5 : -e.deltaY * 0.012;
+          const z = Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(), map.getZoom() + dz));
+          map.setZoomAround(pt, z, { animate: mouseWheel && !still });
+        } else {
+          map.panBy([e.deltaX, e.deltaY], { animate: false });
+        }
+      }, { passive: false });
+      let gz = null;
+      el.addEventListener("gesturestart", e => { e.preventDefault(); gz = map.getZoom(); });
+      el.addEventListener("gesturechange", e => {
+        e.preventDefault(); if (gz == null) return;
+        const z = Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(), gz + Math.log2(e.scale)));
+        map.setZoomAround(map.mouseEventToContainerPoint(e), z, { animate: false });
+      });
+      el.addEventListener("gestureend", e => { e.preventDefault(); gz = null; });
+
+      // Countries: ours are white and tappable (green once visited); neighbours are grey.
+      const labels = [];
+      const addLabel = (lat, lng, text, cls, lz) => {
+        const m = L.marker([lat, lng], { pane: "labels", interactive: false, keyboard: false,
+          icon: L.divIcon({ className: "map-label " + cls, iconSize: null, html: `<span>${esc(text)}</span>` }) }).addTo(map);
+        labels.push({ m, lz });
+      };
+      [["Atlantic Ocean", 45, -20, 3], ["Mediterranean Sea", 35.3, 18.5, 3.3], ["Black Sea", 43.3, 34.2, 3.3], ["North Sea", 56.2, 3.4, 4.3],
+       ["Baltic Sea", 57.6, 19.4, 4.3], ["Norwegian Sea", 67.5, 2, 3.3], ["Adriatic Sea", 42.9, 15.6, 5.3], ["Aegean Sea", 38.9, 25, 5.3],
+       ["Tyrrhenian Sea", 40, 12.3, 5.3], ["Red Sea", 21.5, 37.8, 4.3], ["Caspian Sea", 42, 50.8, 4.3], ["Bay of Biscay", 45.5, -4.6, 5.3]]
+        .forEach(([t, la, ln, lz]) => addLabel(la, ln, t, "is-sea", lz));
       fetch("countries.geo.json").then(r => r.json()).then(geo => {
         if (xmap !== map) return;
-        const style = f => visitedCountries().has(f.properties.id)
-          ? { fillColor: "#17845b", fillOpacity: 0.3, color: "#17845b", weight: 1.5, opacity: 0.9 }
-          : { fillColor: "#172033", fillOpacity: 0.001, color: "#172033", weight: 1, opacity: 0.12 };
-        const layer = L.geoJSON(geo, {
+        const mine = f => !!f.properties.id;
+        const style = f => !mine(f)
+          ? { fillColor: "#e9ecf1", fillOpacity: 1, color: "#c4cbd7", weight: 0.8, opacity: 1 }
+          : visitedCountries().has(f.properties.id)
+            ? { fillColor: "#cdeadb", fillOpacity: 1, color: "#17845b", weight: 1.4, opacity: 1 }
+            : { fillColor: "#ffffff", fillOpacity: 1, color: "#9ea9ba", weight: 1, opacity: 1 };
+        L.geoJSON({ type: "FeatureCollection", features: geo.features.filter(f => !mine(f)) }, { style, interactive: false }).addTo(map);
+        const layer = L.geoJSON({ type: "FeatureCollection", features: geo.features.filter(mine) }, {
           style,
           onEachFeature: (f, l) => {
             const co = COUNTRY[f.properties.id]; if (!co) return;
             l.bindTooltip(co.name, { sticky: true, direction: "top", className: "co-tip" });
             l.on("click", ev => { L.DomEvent.stopPropagation(ev); peek.hidden = true; openCountry(co.id); });
-            l.on("mouseover", () => l.setStyle({ weight: 2.5, opacity: 0.8 }));
+            l.on("mouseover", () => { l.setStyle({ weight: 2.4, color: "#172033" }); l.bringToFront(); });
             l.on("mouseout", () => layer.resetStyle(l));
           }
         }).addTo(map);
-        layer.bringToBack();
         restyleCountries = () => layer.setStyle(style);
+        geo.features.forEach(f => {
+          const pr = f.properties; if (pr.lx == null) return;
+          const name = pr.id ? (COUNTRY[pr.id] || {}).name : pr.name;
+          if (name) addLabel(pr.ly, pr.lx, name, pr.id ? "is-ours" : "is-other", pr.lz || 6);
+        });
+        showLabels();
       }).catch(() => {});
+      const showLabels = () => { const z = map.getZoom(); labels.forEach(l => { const e = l.m.getElement(); if (e) e.style.display = z >= l.lz ? "" : "none"; }); };
+
       const all = Object.values(CITIES);
       const prio = c => (h && h.id === c.id ? 0 : state.wishCities.includes(c.id) ? 1 : visited.has(c.id) ? 2 : 3);
+      const HOUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5L12 5l8 6.5V20h-5.5v-5h-5v5H4z"/></svg>';
       const cityMarker = c => {
-        const cls = [h && h.id === c.id ? "is-home" : "", visited.has(c.id) ? "is-been" : "", state.wishCities.includes(c.id) ? "is-wish" : ""].join(" ");
+        const home = h && h.id === c.id;
+        const cls = [home ? "is-home" : "", visited.has(c.id) ? "is-been" : "", state.wishCities.includes(c.id) ? "is-wish" : ""].join(" ");
         return L.marker([c.lat, c.lng], {
           alt: c.name, keyboard: true, riseOnHover: true, zIndexOffset: 1000 - prio(c) * 100,
-          title: visited.has(c.id) ? `${c.name}, visited` : c.name,
-          icon: L.divIcon({ className: "mk-wrap", iconSize: [36, 36], html: `<span class="mk ${cls}" style="--acc:${c.accent}"><i>${visited.has(c.id) ? ICON.check : ""}</i><b>${visited.has(c.id) ? `${ICON.check} ` : ""}${esc(c.name)}</b></span>` })
+          title: home ? `${c.name}, your home` : visited.has(c.id) ? `${c.name}, visited` : c.name,
+          icon: L.divIcon({ className: "mk-wrap", iconSize: [36, 36], html: `<span class="mk ${cls}" style="--acc:${c.accent}"><i>${home ? HOUSE : visited.has(c.id) ? ICON.check : ""}</i><b>${home ? "Home · " : visited.has(c.id) ? `${ICON.check} ` : ""}${esc(c.name)}</b></span>` })
         }).on("click", () => showPeek(c));
       };
       // Cities that would overlap on screen are grouped into one numbered bubble; tapping it zooms in.
@@ -1551,20 +1612,23 @@
         const lat = list.reduce((n, c) => n + c.lat, 0) / list.length, lng = list.reduce((n, c) => n + c.lng, 0) / list.length;
         const names = list.map(c => c.name).join(", ");
         const nBeen = list.filter(c => visited.has(c.id)).length;
+        const hasHome = h && list.some(c => c.id === h.id);
         return L.marker([lat, lng], {
           title: `${list.length} cities: ${names}${nBeen ? ` (${nBeen} visited)` : ""}`, alt: `${list.length} cities`, keyboard: true, zIndexOffset: 500,
-          icon: L.divIcon({ className: "mk-wrap", iconSize: [44, 44], html: `<span class="mkc${nBeen ? " has-been" : ""}"><b>${list.length}</b>${nBeen ? `<i>${ICON.check}${nBeen}</i>` : ""}</span>` })
+          icon: L.divIcon({ className: "mk-wrap", iconSize: [44, 44], html: `<span class="mkc${nBeen ? " has-been" : ""}${hasHome ? " has-home" : ""}">${hasHome ? `<em>${HOUSE}</em>` : ""}<b>${list.length}</b>${nBeen ? `<i>${ICON.check}${nBeen}</i>` : ""}</span>` })
         }).on("click", () => {
           const z = map.getZoom();
-          map.fitBounds(L.latLngBounds(list.map(c => [c.lat, c.lng])), { padding: [70, 70], maxZoom: 10, animate: !reduceMotion() });
-          if (map.getZoom() <= z) map.setView([lat, lng], z + 2, { animate: !reduceMotion() });
+          map.flyToBounds(L.latLngBounds(list.map(c => [c.lat, c.lng])), { padding: [70, 70], maxZoom: 9, duration: still ? 0 : 0.6 });
+          if (still && map.getZoom() <= z) map.setView([lat, lng], z + 2);
         });
       };
       const pins = L.layerGroup().addTo(map);
       const draw = () => {
         pins.clearLayers();
         const z = map.getZoom();
-        const pts = all.map(c => ({ c, p: map.project([c.lat, c.lng], z) })).sort((a, b) => prio(a.c) - prio(b.c));
+        // home is always its own house pin; the other cities are grouped when they'd overlap
+        const pts = all.filter(c => !(h && h.id === c.id)).map(c => ({ c, p: map.project([c.lat, c.lng], z) })).sort((a, b) => prio(a.c) - prio(b.c));
+        if (h) pins.addLayer(cityMarker(h));
         const used = new Set();
         pts.forEach(a => {
           if (used.has(a)) return;
@@ -1574,15 +1638,58 @@
         });
       };
       const names = () => el.classList.toggle("show-names", map.getZoom() >= 6);
-      map.on("zoomend", () => { draw(); names(); });
+      // Pinch zoom fires many zoom events: regroup the pins once it settles.
+      let settle = null;
+      map.on("zoomend", () => { showLabels(); names(); clearTimeout(settle); settle = setTimeout(draw, 90); });
+
+      // Extra buttons under + / −: show where you are, and make the map bigger.
+      const Tools = L.Control.extend({
+        options: { position: "topleft" },
+        onAdd() {
+          const box = L.DomUtil.create("div", "leaflet-bar xtools");
+          box.innerHTML = `
+            <a href="#" role="button" class="xt-me" title="Show where I am" aria-label="Show where I am">${ICON.pin}</a>
+            <a href="#" role="button" class="xt-big" title="Make the map bigger" aria-label="Make the map bigger" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></a>`;
+          L.DomEvent.disableClickPropagation(box);
+          return box;
+        }
+      });
+      map.addControl(new Tools());
+      let meDot = null;
+      $(".xt-me", el).onclick = async e => {
+        e.preventDefault();
+        const btn = e.currentTarget; btn.classList.add("is-busy");
+        const here = await hereNow();
+        btn.classList.remove("is-busy");
+        if (!here) return toast("Couldn't find your location. Check that it's allowed for this site.");
+        if (meDot) meDot.remove();
+        meDot = L.layerGroup([
+          L.circleMarker([here.lat, here.lng], { radius: 16, stroke: false, fillColor: "#2557d6", fillOpacity: 0.18, interactive: false }),
+          L.circleMarker([here.lat, here.lng], { radius: 7, color: "#ffffff", weight: 3, fillColor: "#2557d6", fillOpacity: 1, interactive: false })
+        ]).addTo(map);
+        map.flyTo([here.lat, here.lng], Math.max(map.getZoom(), 6), { duration: still ? 0 : 0.8 });
+        const c = cityAt(here.lat, here.lng);
+        toast(c ? `You're in ${c.name}` : "Here you are");
+      };
+      $(".xt-big", el).onclick = e => {
+        e.preventDefault();
+        const wrap = el.closest(".xmap-wrap"), big = !wrap.classList.contains("is-big");
+        wrap.classList.toggle("is-big", big);
+        e.currentTarget.setAttribute("aria-pressed", String(big));
+        e.currentTarget.setAttribute("aria-label", big ? "Make the map smaller" : "Make the map bigger");
+        e.currentTarget.title = big ? "Make the map smaller" : "Make the map bigger";
+        setTimeout(() => { map.invalidateSize({ pan: false }); if (big) wrap.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" }); }, 60);
+      };
+
       const boundsFor = id => L.latLngBounds((id === "all" ? all : regionCities(REGIONS.find(r => r.id === id))).map(c => [c.lat, c.lng]));
       showRegion = animate => {
         const b = boundsFor(exploreRegion), opts = { padding: [36, 36], maxZoom: 7 };
-        if (animate && !reduceMotion()) map.flyToBounds(b, Object.assign({ duration: 0.8 }, opts)); else map.fitBounds(b, opts);
+        if (animate && !still) map.flyToBounds(b, Object.assign({ duration: 0.8 }, opts)); else map.fitBounds(b, opts);
       };
-      showRegion(false); draw(); names();
+      showRegion(false); draw(); names(); showLabels();
       map.on("click", () => { peek.hidden = true; });
-    }).catch(() => { const el = $("#xmap"); if (el) el.innerHTML = `<p class="xmap-msg">The map needs an internet connection. The countries below still work.</p>`; });
+    }).catch(() => { const el = $("#xmap"); if (el) el.innerHTML = `<p class="xmap-msg">The map couldn't load. The countries below still work.</p>`; });
 
     // --- search with suggestions ---
     const input = $("#x-q"), box = $("#x-sug");

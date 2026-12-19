@@ -1,5 +1,5 @@
 // Keeps the app working with a weak or missing connection.
-const CACHE = "wanderquest-v3-15";
+const CACHE = "wanderquest-v3-17";
 const SHELL = ["./", "index.html", "styles.css", "app.js", "data.js", "vendor/supabase.js", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css", "countries.geo.json", "catalog.js", "manifest.json", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", e => {
