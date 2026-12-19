@@ -1522,3 +1522,60 @@ body.sheet-open .toast { bottom: auto; top: calc(16px + env(safe-area-inset-top)
   .cat-actions .cat-status { width: 100%; text-align: left; }
   .cat-hero { min-height: 380px; }
 }
+
+/* ---------- Passport first: tier ring, favorites belt, countries with stamps ---------- */
+.pcover-av.tier-av { position: relative; width: 96px; height: 96px; border-radius: 50%; background: rgba(255,255,255,.08); padding: 0; }
+.tier-av .tier-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.tier-av .tier-initials { position: relative; font-size: 1.5rem; font-weight: 800; letter-spacing: .02em; }
+.tier-ring .tier-arc { transition: stroke-dasharray .8s ease; }
+.tier-diamond .tier-spark { transform-origin: 60px 11px; animation: sparkle 2.4s ease-in-out infinite; }
+@keyframes sparkle { 0%, 100% { opacity: .3; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.1); } }
+.tier-line { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.tier-line b { font-size: 1.0625rem; font-weight: 800; padding: 3px 12px; border-radius: 999px; background: rgba(255,255,255,.12); }
+.tier-line span { color: #c9d0dd; font-size: var(--step--1); }
+.tier-line.tier-bronze b { background: linear-gradient(135deg, #e8b38a, #9c5a2e); color: #2a1406; }
+.tier-line.tier-silver b { background: linear-gradient(135deg, #f4f6fa, #9ea7b8); color: var(--ink); }
+.tier-line.tier-gold b { background: linear-gradient(135deg, #ffe08a, #c18a12); color: #2b1d00; }
+.tier-line.tier-diamond b { background: linear-gradient(135deg, #ffffff, #8fdcf5 55%, #c9b8ff); color: var(--ink); }
+
+.favs .row-h > span { text-align: right; }
+.fav-track { overflow: hidden; padding: 14px 0 6px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+.fav-belt { display: flex; gap: 12px; width: max-content; animation: belt var(--dur, 40s) linear infinite; }
+.fav-dup { display: flex; gap: 12px; }
+.fav-track:hover .fav-belt, .fav-track:focus-within .fav-belt { animation-play-state: paused; }
+@keyframes belt { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 6px)); } }
+.fav-tile { position: relative; flex: none; width: 200px; height: 260px; padding: 0; border: 0; border-radius: 22px; overflow: hidden; background: var(--ink); cursor: pointer; }
+.fav-tile:nth-child(3n+2) { width: 240px; }
+.fav-tile img { width: 100%; height: 100%; object-fit: cover; }
+.fav-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23,32,51,0) 55%, rgba(23,32,51,.85)); }
+.fav-cap { position: absolute; left: 14px; right: 14px; bottom: 12px; z-index: 1; color: #fff; font-weight: 700; text-align: left; line-height: 1.2; overflow-wrap: anywhere; }
+.fav-heart, .tile-fav { position: absolute; top: 10px; right: 10px; z-index: 1; width: 34px; height: 34px; border-radius: 50%; background: #fff; display: grid; place-items: center; }
+.fav-heart svg, .tile-fav svg { width: 18px; height: 18px; fill: #e0294a; stroke: none; }
+.tile .tile-fav { left: 10px; right: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .fav-track { overflow-x: auto; scroll-snap-type: x mandatory; padding-left: var(--edge, 20px); padding-right: var(--edge, 20px); -webkit-mask-image: none; mask-image: none; }
+  .fav-belt { animation: none; }
+  .fav-dup { display: none; }
+  .fav-tile { scroll-snap-align: start; }
+  .tier-diamond .tier-spark { animation: none; }
+}
+.btn.fav-btn { margin: 14px 0 10px; }
+.btn.fav-on { background: #fde8ec; color: #b3163a; border: 1.5px solid #f5b8c5; }
+.fav-btn svg { fill: currentColor; stroke: none; }
+.btn.line.fav-btn svg { fill: none; stroke: currentColor; stroke-width: 2; }
+
+.arrive-card { margin: 0 var(--edge, 20px); width: calc(100% - 2 * var(--edge, 20px)); display: flex; gap: 14px; align-items: center; text-align: left; padding: 16px 18px; border: 0; border-radius: 22px; background: var(--stamp-soft); color: var(--ink); font: inherit; cursor: pointer; }
+.arrive-card b { display: block; font-size: var(--step-1); font-weight: 800; }
+.arrive-card small { display: block; font-size: var(--step--1); color: var(--slate); line-height: 1.4; }
+.arrive-ic { flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--stamp); display: grid; place-items: center; }
+.arrive-ic svg { width: 26px; height: 26px; fill: none; stroke: #fff; stroke-width: 2; }
+.arrive-off { margin: 0 var(--edge, 20px); font-size: var(--step--1); color: var(--slate); }
+
+.pc-list { display: flex; flex-direction: column; gap: 12px; padding: 14px var(--edge, 20px) 0; }
+.pc-country { background: #fff; border-radius: 22px; padding: 14px 16px 10px; }
+.pc-country-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.pc-country-h b { font-size: var(--step-1); font-weight: 800; overflow-wrap: anywhere; }
+.pc-country-h span { font-size: var(--step--1); font-weight: 700; color: var(--slate); white-space: nowrap; }
+.pc-stamps { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 8px 0 4px; }
+.pc-stamps .stamp { flex: none; width: 104px; height: 104px; }
+.pc-stamps .stamp.is-locked svg { opacity: .28; }

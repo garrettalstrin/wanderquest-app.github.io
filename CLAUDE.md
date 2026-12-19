@@ -11,7 +11,7 @@ Repo: https://github.com/zalstrin-cell/wanderquest (public, GitHub Pages from `m
 
 Plain HTML, CSS and JavaScript. No framework, no build step, no backend.
 
-- `index.html` – shell: tab bar (Home, Explore, Travel, Passport), bottom sheet, toast
+- `index.html` – shell: tab bar (Passport, My city, Explore, Travel), bottom sheet, toast
 - `app.js` – everything else: hash router, views, sheets, visits, journal, photo locations, trips, backup
 - `catalog.js` – trip catalog maker, loaded only when used: draws pages on a canvas and writes the PDF
   (one JPEG per page, so every script prints) and the photo ZIP by hand; no libraries
@@ -28,7 +28,9 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no backend.
 - `manifest.json`, `icons/` – install to home screen
 
 Routes: `#/welcome` (onboarding; `#/welcome/edit` to edit), `#/login`, `#/home`, `#/explore`,
-`#/city/<id>`, `#/travel[/<toCityId>]`, `#/journal` (Passport), `#/catalog[/<tripKey>]`. `#/plan` redirects to Home.
+`#/city/<id>`, `#/travel[/<toCityId>]`, `#/journal` (Passport; `#/passport` works too), `#/catalog[/<tripKey>]`.
+`#/plan` redirects to Home. **The app opens on the Passport** (no hash, after setup, after log in);
+the old Home is the "My city" tab (`#/home`).
 
 Layout (Dec 2026 overhaul, photo-first, few buttons): full-bleed photo heroes and sideways
 photo "rails" that scroll across the screen.
@@ -70,11 +72,26 @@ photo "rails" that scroll across the screen.
   (`recordVisit()`), then the stamp sheet shows "N of M places visited" and offers "Add a photo
   or note" (opens the journal editor for that visit). Too far / no location: "Try location again"
   or "Log visit without points" (saved, no points).
-- Passport: dark cover (initials open Settings; "Share my passport" uses the Web Share API or
-  copies text), a reminder card when there's no account but there is data ("Your passport is only
-  on this phone" → Create account), stamps rail + visited countries with their
-  cities, Trip catalogs rail (when there are photos), journal collage with "Photos" (add many) and
-  "Note" buttons.
+- Passport (the opening page, Dec 2026): dark cover with the initials inside a **tier ring**
+  (`tierRing()`; tapping it opens Settings), the tier line ("Silver traveler · 12 places visited ·
+  13 more to Gold"), stats (stamps, countries, points), "Share my passport" → **Favorites**: photos
+  you've hearted drift slowly across the screen (CSS belt animation, pauses on hover/focus; with
+  reduced motion it's a still, swipeable row); fewer than 4 favorites are topped up with your latest
+  photos; none at all → an "Add photos" card → the arrival-stamps card ("Unlock stamps when you
+  arrive", until location is allowed) → **Countries and stamps**: every visited country (ticked, or a
+  city visited/stamped) with its unlocked city stamps (dated) and up to 2–3 faint locked ones →
+  account reminder → Trip catalogs rail → Journal collage ("Photos" adds many, "Note").
+- Favorites: `memory.fav`; the heart button is in the photo's sheet ("Add to favorites").
+- **Stamps** (`stampedCities()`): a city's stamp unlocks by being there, shown by the phone's
+  location: arriving in the city (`checkArrival()` runs on start-up and when the app comes back on
+  screen, only once location is allowed; within `cityRadiusM()` = its farthest place + 2 km, 8–30 km;
+  saved in `state.stamps[cityId] = { ts, how: "arrived" }`; shows a "Welcome to X!" stamp sheet), a
+  verified "I'm here", or a photo whose stored location is in the city. A web app can't check in the
+  background, so the stamp unlocks the next time the app is opened there.
+- **Tiers** (`TIERS`, `tierFor()`): count of places visited with proof (`provenPlaces()`: verified
+  "I'm here" or a photo located there by its GPS). Bronze from 1, Silver 10, Gold 25, Diamond 50.
+  "Logged without location" doesn't count. The bronze/silver/gold/diamond colours are only used for the
+  ring and tier badge.
 - Photos are placed where they were taken (`readPhotoMeta()` reads EXIF GPS + time before the photo is
   shrunk, `locatePhoto()` matches it): within 300 m of a place → that place; within 40 km of a city →
   "Around <city>"; elsewhere → a name from OpenStreetMap (Photon reverse) or "Near <lat>, <lng>".

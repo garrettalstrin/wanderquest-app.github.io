@@ -15,7 +15,8 @@
   // plan: [spotId], visits: { spotId: { ts, verified, distance, points, memoryId } },
   // memories: [{ id, ts, title, place, cityId, spotId, caption, photoId, verified }]
   // savedAt: when this copy last changed, used to decide which copy is newer when syncing.
-  const emptyState = () => ({ plan: [], visits: {}, memories: [], travelFrom: "", profile: null, wishCities: [], visitedCountries: [], todo: {}, savedAt: 0 });
+  // stamps: { cityId: { ts, how: "arrived" } } – a city's stamp unlocks when the phone's location shows you've arrived.
+  const emptyState = () => ({ plan: [], visits: {}, memories: [], travelFrom: "", profile: null, wishCities: [], visitedCountries: [], stamps: {}, todo: {}, savedAt: 0 });
   let state = emptyState();
 
   function normalize(s) {
@@ -23,7 +24,7 @@
     const profile = s.profile ? Object.assign({}, s.profile) : null;
     if (profile) delete profile.pass; // old on-device password hash: accounts now live in Supabase
     if (profile) { profile.first = String(profile.first || ""); profile.last = String(profile.last || ""); } // edited or partial data
-    return { plan: s.plan || [], visits: s.visits || {}, memories: s.memories || [], travelFrom: s.travelFrom || "", profile, wishCities: s.wishCities || [], visitedCountries: s.visitedCountries || [], todo: s.todo || {}, savedAt: s.savedAt || 0 };
+    return { plan: s.plan || [], visits: s.visits || {}, memories: s.memories || [], travelFrom: s.travelFrom || "", profile, wishCities: s.wishCities || [], visitedCountries: s.visitedCountries || [], stamps: (s.stamps && typeof s.stamps === "object") ? s.stamps : {}, todo: s.todo || {}, savedAt: s.savedAt || 0 };
   }
   function load() {
     try {
@@ -154,7 +155,8 @@
     plus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
     check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
     share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6"/></svg>',
-    bookmark: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg>'
+    bookmark: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg>',
+    heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0112 7.6a4.3 4.3 0 017.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>'
   };
 
   function visitStatus(spotId) {
@@ -184,6 +186,109 @@
     totals().cities.forEach(cid => { const co = DATA.countries.find(c => c.cities.includes(cid)); if (co) set.add(co.id); });
     return set;
   }
+
+  /* ---------------- Stamps and tiers ----------------
+     A city's stamp is unlocked by being there, shown by the phone's location: arriving in the city
+     (checked whenever the app is open), a verified "I'm here", or a photo whose stored location is in
+     the city. → Map cityId → time it was unlocked. */
+  function stampedCities() {
+    const out = new Map();
+    const add = (cid, ts) => { if (CITIES[cid] && (!out.has(cid) || ts < out.get(cid))) out.set(cid, ts || Date.now()); };
+    Object.entries(state.stamps || {}).forEach(([cid, v]) => add(cid, v && v.ts));
+    Object.entries(state.visits).forEach(([id, v]) => { if (SPOTS[id] && v && v.verified) add(SPOTS[id].cityId, v.ts); });
+    state.memories.forEach(m => { if (m.located === "gps" && m.cityId && m.lat != null) add(m.cityId, m.ts); });
+    return out;
+  }
+  // Places you've been to with proof: a verified "I'm here" or a photo taken there (its stored location).
+  function provenPlaces() {
+    const set = new Set();
+    Object.entries(state.visits).forEach(([id, v]) => { if (SPOTS[id] && v && v.verified) set.add(id); });
+    state.memories.forEach(m => { if (m.spotId && SPOTS[m.spotId] && m.located === "gps") set.add(m.spotId); });
+    return set;
+  }
+  const TIERS = [
+    { id: "start", name: "New traveler", at: 0 },
+    { id: "bronze", name: "Bronze", at: 1 },
+    { id: "silver", name: "Silver", at: 10 },
+    { id: "gold", name: "Gold", at: 25 },
+    { id: "diamond", name: "Diamond", at: 50 }
+  ];
+  function tierFor(n) {
+    let i = 0; while (i + 1 < TIERS.length && n >= TIERS[i + 1].at) i++;
+    const cur = TIERS[i], next = TIERS[i + 1] || null;
+    const progress = next ? (n - cur.at) / (next.at - cur.at) : 1;
+    return { cur, next, n, progress: Math.max(0, Math.min(1, progress)), left: next ? next.at - n : 0 };
+  }
+  // The ring around your initials: its colour is your tier, the bright arc is progress to the next.
+  function tierRing(t, initials) {
+    const R = 52, C = 2 * Math.PI * R;
+    const grads = {
+      start: ["#c6ccd8", "#9aa3b5"], bronze: ["#e8b38a", "#9c5a2e"], silver: ["#f4f6fa", "#9ea7b8"],
+      gold: ["#ffe08a", "#c18a12"], diamond: ["#e9fbff", "#7fd3f0"]
+    }[t.cur.id];
+    const nextG = t.next ? { bronze: "#c47a45", silver: "#b9c1cf", gold: "#e0ac2b", diamond: "#5cc8ee" }[t.next.id] : grads[1];
+    const gid = "tg" + (++stampSeq);
+    return `
+      <svg class="tier-ring tier-${t.cur.id}" viewBox="0 0 120 120" aria-hidden="true">
+        <defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${grads[0]}"/><stop offset="1" stop-color="${grads[1]}"/></linearGradient></defs>
+        <circle cx="60" cy="60" r="${R}" fill="none" stroke="url(#${gid})" stroke-width="9"/>
+        ${t.next ? `<circle class="tier-arc" cx="60" cy="60" r="${R}" fill="none" stroke="${nextG}" stroke-width="9" stroke-linecap="round"
+          stroke-dasharray="${(C * t.progress).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 60 60)" opacity="${t.progress ? 1 : 0}"/>` : ""}
+        ${t.cur.id === "diamond" ? `<path class="tier-spark" d="M60 2l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="#ffffff"/>` : ""}
+      </svg>
+      <span class="tier-initials">${esc(initials)}</span>`;
+  }
+
+  // How far from a city's centre still counts as being in it: its places, plus a margin.
+  const cityRadiusM = c => Math.min(30000, Math.max(8000, Math.max(...c.spots.map(s => distanceM(c.lat, c.lng, s.lat, s.lng))) + 2000));
+  function cityAt(lat, lng) {
+    let best = null;
+    for (const c of Object.values(CITIES)) {
+      const d = distanceM(lat, lng, c.lat, c.lng);
+      if (d <= cityRadiusM(c) && (!best || d < best.d)) best = { c, d };
+    }
+    return best && best.c;
+  }
+  async function geoPermission() {
+    try { if (navigator.permissions) return (await navigator.permissions.query({ name: "geolocation" })).state; } catch (e) {}
+    return "prompt";
+  }
+  // Checks where the phone is and unlocks the stamp of a city you've just arrived in. Runs when the
+  // app opens or comes back on screen (a web app can't check in the background), only once location
+  // has been allowed; ask = true is the "Turn on" button, which may show the browser's prompt.
+  let lastArrivalCheck = 0;
+  async function checkArrival(ask = false) {
+    if (!state.profile || !navigator.geolocation) return;
+    if (!ask) {
+      if (Date.now() - lastArrivalCheck < 5 * 60 * 1000) return;
+      if (await geoPermission() !== "granted") return;
+    }
+    lastArrivalCheck = Date.now();
+    const here = await hereNow();
+    if (!here) { if (ask) toast("Location isn't available. Check that it's allowed for this site."); return; }
+    const c = cityAt(here.lat, here.lng);
+    if (!c) { if (ask) { toast("You're not in a WanderQuest city right now. Your next stamp will unlock when you arrive in one."); rerender(); } return; }
+    if (stampedCities().has(c.id)) { if (ask) { toast(`You're in ${c.name}. Its stamp is already in your passport.`); rerender(); } return; }
+    state.stamps[c.id] = { ts: Date.now(), how: "arrived" };
+    save(); rerender();
+    showArrival(c);
+  }
+  function showArrival(c) {
+    const html = `
+      <div class="stamp-land">${stampSVG(c, true, { date: new Date().toLocaleDateString(undefined, { day: "2-digit", month: "short", year: "numeric" }).toUpperCase(), rotate: -8 })}</div>
+      <div class="done-text">
+        <h2 id="sheet-title" tabindex="-1">Welcome to ${esc(c.name)}!</h2>
+        <p>Your ${esc(c.name)} stamp is unlocked.</p>
+        <p class="done-progress">Tap “I'm here” at its ${c.spots.length} places to move your ring toward ${esc((tierFor(provenPlaces().size).next || TIERS[4]).name)}.</p>
+      </div>
+      <div class="stack" style="margin-top:20px">
+        <a class="btn primary block" href="#/city/${c.id}">Explore ${esc(c.name)}</a>
+        <a class="btn line block" href="#/journal">See your passport</a>
+      </div>`;
+    if (!sheet.hidden) { toast(`${c.name} stamp unlocked!`); return; }
+    openSheet(html);
+  }
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") checkArrival(); });
 
   /* ---------------- Stamp drawing ---------------- */
   let stampSeq = 0;
@@ -530,7 +635,7 @@
     try {
       if (syncMeta.uid !== user.id) {
         const next = await adoptAccount();
-        if (next !== "cancel") go(next === "home" ? "#/home" : "#/welcome");
+        if (next !== "cancel") go(next === "home" ? "#/journal" : "#/welcome");
         return;
       }
       const remote = await pullRemote();
@@ -663,7 +768,7 @@
         user = data.user;
         const next = await adoptAccount();
         if (next === "cancel") { btn.disabled = false; btn.textContent = "Log in"; return; }
-        if (next === "home") { go("#/home"); toast(`Welcome back, ${state.profile.first}`); return; }
+        if (next === "home") { go("#/journal"); toast(`Welcome back, ${state.profile.first}`); return; }
         // Account exists but setup was never finished: continue from step 2.
         const meta = user.user_metadata || {};
         startOnboarding(false);
@@ -887,7 +992,7 @@
     const d = draft;
     const on = (id, ev, fn) => { const el = $("#" + id); if (el) el.addEventListener(ev, fn); };
     on("onb-back", "click", () => { onbStep--; viewOnboarding(); });
-    on("onb-cancel", "click", () => { draft = null; go("#/home"); });
+    on("onb-cancel", "click", () => { draft = null; go("#/journal"); });
     on("onb-intro", "click", () => { d.introDone = false; viewOnboarding(); });
     on("onb-skip", "click", () => {
       if (!coreValid()) return;
@@ -985,7 +1090,7 @@
     const editing = d.editing;
     draft = null;
     document.body.classList.remove("onboarding");
-    go("#/home");
+    go("#/journal");
     toast(editing ? "Saved" : `Welcome to WanderQuest, ${state.profile.first}`);
   }
 
@@ -1054,7 +1159,7 @@
     return `<a class="goal" href="#/city/${c.id}" style="--acc:${c.accent}">
         <img src="${esc(cityPhoto(c, 1))}" alt="" loading="lazy">
         <span class="goal-text"><small>Your first stamp</small><b>${esc(c.name)}</b>
-          <span>Go to any of its ${c.spots.length} places and tap “I'm here”.</span></span>
+          <span>Its stamp unlocks the moment you arrive.</span></span>
       </a>`;
   }
 
@@ -1586,53 +1691,83 @@
     setTab("journal");
     document.title = "Passport · WanderQuest";
     const t = totals();
-    const mems = [...state.memories].sort((a, b) => b.ts - a.ts);
-    const tiles = mems.map((m, i) => {
-      let size = i % 5 === 0 ? "wide" : i % 3 === 1 ? "tall" : "";
-      if (!m.photoId) size = m.caption ? "tall" : "";
-      const where = [m.place, m.cityId && CITIES[m.cityId] ? CITIES[m.cityId].name : ""].filter(Boolean).join(", ");
-      const cap = `<span class="cap">${esc(m.title)}<small>${esc(fmtDate(m.ts))}${where && where !== m.title ? " — " + esc(where) : ""}</small></span>`;
-      const tick = m.verified ? `<span class="tick" aria-label="Verified visit">${ICON.check}</span>` : "";
-      return m.photoId
-        ? `<button class="tile ${size}" data-memory="${m.id}"><img data-photo="${m.photoId}" alt="">${tick}${cap}</button>`
-        : `<button class="tile no-photo ${size}" data-memory="${m.id}" style="--acc:${m.cityId && CITIES[m.cityId] ? CITIES[m.cityId].accent : "#172033"}">
-            <span class="tile-quote" aria-hidden="true">“</span>
-            ${m.caption ? `<span class="tile-note">${esc(m.caption)}</span>` : ""}${tick}${cap}</button>`;
-    }).join("");
     const p = state.profile || {};
-    const trips = tripsList().filter(x => x.key !== "all" && x.items.some(m => m.photoId));
-    const been = Object.values(CITIES).filter(c => t.cities.has(c.id));
+    const stamped = stampedCities();
+    const proven = provenPlaces();
+    const tier = tierFor(proven.size);
     const beenCo = visitedCountries();
-    const byCountry = DATA.countries.filter(co => beenCo.has(co.id))
-      .map(co => ({ name: co.name, flag: co.flag, cities: co.cities.filter(id => t.cities.has(id)).map(id => CITIES[id].name) }));
+    const initials = (((p.first || "?")[0] || "") + ((p.last || "")[0] || "")).toUpperCase();
+    const mems = [...state.memories].sort((a, b) => b.ts - a.ts);
+    const photos = mems.filter(m => m.photoId);
+    const favs = photos.filter(m => m.fav);
+    const trips = tripsList().filter(x => x.key !== "all" && x.items.some(m => m.photoId));
+
+    // Favorites drift across the screen (a still, swipeable row when reduced motion is on).
+    // With no favorites yet, show your latest photos and say how to pin them.
+    // Few favorites: fill the belt with your latest photos so one photo isn't repeated over and over.
+    const beltItems = favs.length >= 4 ? favs : favs.concat(photos.filter(m => !m.fav).slice(0, 8 - favs.length));
+    const beltTile = (m, dup) => `<button class="fav-tile" data-memory="${m.id}"${dup ? ' tabindex="-1" aria-hidden="true"' : ""}>
+        <img data-photo="${m.photoId}" alt="${dup ? "" : esc(m.title)}">${m.fav ? `<span class="fav-heart" aria-label="Favorite">${ICON.heart || "♥"}</span>` : ""}
+        <span class="fav-cap">${esc(m.title)}</span></button>`;
+    let reps = 1; while (beltItems.length && beltItems.length * reps < 6) reps++;
+    const beltSet = Array.from({ length: reps }, () => beltItems).flat();
+    const favSection = beltItems.length ? `
+        <section class="row favs">
+          <div class="row-h"><h2>${favs.length ? "Favorites" : "Your photos"}</h2><span>${favs.length ? `${favs.length} ${favs.length === 1 ? "photo" : "photos"}` : "Tap ♥ on a photo to pin it here"}</span></div>
+          <div class="fav-track" style="--dur:${Math.max(24, beltSet.length * 5)}s">
+            <div class="fav-belt">${beltSet.map(m => beltTile(m, false)).join("")}<span class="fav-dup">${beltSet.map(m => beltTile(m, true)).join("")}</span></div>
+          </div>
+        </section>` : `
+        <section class="row">
+          <div class="row-h"><h2>Favorites</h2></div>
+          <button class="first-mem" id="fav-empty"><span class="first-mem-ic">${ICON.camera}</span><b>Add photos from your trips</b><span>Each one is placed where it was taken. Heart your best ones and they'll drift across here.</span></button>
+        </section>`;
+
+    // Countries you've been to, each with the stamps of the cities you've unlocked there.
+    const countries = DATA.countries.filter(co => beenCo.has(co.id) || co.cities.some(id => stamped.has(id)))
+      .map(co => ({ co, got: co.cities.filter(id => stamped.has(id)).sort((a, b) => stamped.get(a) - stamped.get(b)) }))
+      .sort((a, b) => (Math.min(...a.got.map(id => stamped.get(id)), Infinity)) - (Math.min(...b.got.map(id => stamped.get(id)), Infinity)) || a.co.name.localeCompare(b.co.name));
+    const stampDate = ts => new Date(ts).toLocaleDateString(undefined, { day: "2-digit", month: "short", year: "numeric" }).toUpperCase();
+    const countryList = countries.length ? `<div class="pc-list">${countries.map(({ co, got }) => `
+        <div class="pc-country">
+          <div class="pc-country-h"><b>${co.flag} ${esc(co.name)}</b><span>${got.length} of ${co.cities.length} ${co.cities.length === 1 ? "stamp" : "stamps"}</span></div>
+          <div class="pc-stamps">${got.map(id => `<a class="stamp" href="#/city/${id}" aria-label="${esc(CITIES[id].name)} stamp, ${esc(stampDate(stamped.get(id)))}">${stampSVG(CITIES[id], true, { date: stampDate(stamped.get(id)) })}</a>`).join("")}
+            ${co.cities.filter(id => !stamped.has(id)).slice(0, got.length ? 2 : 3).map(id => `<a class="stamp is-locked" href="#/city/${id}" aria-label="${esc(CITIES[id].name)}, not unlocked yet">${stampSVG(CITIES[id], false)}</a>`).join("")}
+          </div>
+        </div>`).join("")}</div>`
+      : `<div class="rail">${goalCard(homeCity() || CITIES.paris)}</div>`;
 
     main.innerHTML = `
       <div class="v2 ppage">
         <header class="pcover">
           <svg class="pcover-rings" viewBox="0 0 260 260" aria-hidden="true"><circle cx="130" cy="130" r="120"/><circle cx="130" cy="130" r="92"/><circle cx="130" cy="130" r="64"/><path d="M10 130h240M130 10v240M45 45l170 170M215 45L45 215"/></svg>
           <div class="pcover-who">
-            <button class="pcover-av" id="open-settings" aria-label="Your account and settings">${esc(((p.first || "?")[0] + ((p.last || "")[0] || "")).toUpperCase())}</button>
+            <button class="pcover-av tier-av" id="open-settings" aria-label="Your account and settings. ${esc(tier.cur.name)} tier.">${tierRing(tier, initials)}</button>
             <div><span>Passport of</span><h1>${esc([p.first, p.last].filter(Boolean).join(" ") || "Traveler")}</h1>
               ${profileAge(p) != null ? `<span class="pcover-age">Age ${profileAge(p)}${p.birthday && p.birthday.slice(5) === new Date().toISOString().slice(5, 10) ? " · Happy birthday!" : ""}</span>` : ""}</div>
           </div>
+          <div class="tier-line tier-${tier.cur.id}">
+            <b>${tier.cur.id === "start" ? "No tier yet" : esc(tier.cur.name) + " traveler"}</b>
+            <span>${tier.n} ${tier.n === 1 ? "place" : "places"} visited${tier.next ? ` · ${tier.left} more to ${esc(tier.next.name)}` : " · the top tier"}</span>
+          </div>
           <div class="pcover-stats">
-            <div><b>${t.cities.size}</b><span>${t.cities.size === 1 ? "city" : "cities"}</span></div>
-            <div><b>${t.verified}</b><span>verified visits</span></div>
+            <div><b>${stamped.size}</b><span>${stamped.size === 1 ? "stamp" : "stamps"}</span></div>
+            <div><b>${beenCo.size}</b><span>${beenCo.size === 1 ? "country" : "countries"}</span></div>
             <div class="is-gold"><b>${t.points}</b><span>points</span></div>
           </div>
-          ${t.cities.size || beenCo.size ? `<button class="pcover-share" id="share-pass">${ICON.share || ""}Share my passport</button>` : ""}
+          ${stamped.size || beenCo.size ? `<button class="pcover-share" id="share-pass">${ICON.share || ""}Share my passport</button>` : ""}
         </header>
+        ${favSection}
+        <div id="arrive-slot"></div>
+        <section class="row">
+          <div class="row-h"><h2>Countries and stamps</h2><span>${beenCo.size} of ${DATA.countries.length}</span></div>
+          ${countryList}
+        </section>
         ${!user && (Object.keys(state.visits).length || state.memories.length) ? `
         <button class="safe-nudge" id="nudge-acct">
           <b>Your passport is only on this phone</b>
           <span>Create a free account so your stamps and photos are safe if you lose it.</span>
         </button>` : ""}
-        <section class="row">
-          <div class="row-h"><h2>Stamps</h2><span>${been.length} of ${Object.keys(CITIES).length}</span></div>
-          ${been.length ? `<div class="rail rail-stamps">${been.map(c => `<a class="stamp" href="#/city/${c.id}" aria-label="${esc(c.name)}, visited">${stampSVG(c, true)}</a>`).join("")}</div>`
-            : `<div class="rail">${goalCard(homeCity() || CITIES.paris)}</div>`}
-          ${byCountry.length ? `<ul class="journey">${byCountry.map(co => `<li><b>${co.flag} ${esc(co.name)}</b>${esc(co.cities.join(", "))}</li>`).join("")}</ul>` : ""}
-        </section>
         ${trips.length ? `
         <section class="row">
           <div class="row-h"><h2>Trip catalogs</h2><a class="row-link" href="#/catalog">See all</a></div>
@@ -1644,19 +1779,21 @@
         </section>` : ""}
         <section class="row">
           <div class="row-h"><h2>Journal</h2><span class="row-btns"><button class="pill-btn" id="add-photos">${ICON.camera} Photos</button><button class="pill-btn" id="add-memory">${ICON.plus} Note</button></span></div>
-          ${mems.length ? `<div class="collage">${tiles}</div>`
+          ${mems.length ? `<div class="collage">${journalTiles(mems)}</div>`
             : `<button class="first-mem" id="first-memory"><span class="first-mem-ic">${ICON.camera}</span><b>Add your first photos</b><span>Each photo is placed where it was taken. After a trip, make a catalog to download or share.</span></button>`}
         </section>
       </div>`;
     hydratePhotos(main);
     $("#add-memory").onclick = () => openMemoryEditor();
     $("#add-photos").onclick = openAddPhotos;
+    const favEmpty = $("#fav-empty"); if (favEmpty) favEmpty.onclick = openAddPhotos;
     const nudge = $("#nudge-acct"); if (nudge) nudge.onclick = openCreateAccount;
     const share = $("#share-pass");
     if (share) share.onclick = async () => {
-      const nCo = beenCo.size, nCi = t.cities.size;
-      const text = `My WanderQuest passport: ${nCi} ${nCi === 1 ? "city" : "cities"} and ${nCo} ${nCo === 1 ? "country" : "countries"} so far${t.points ? `, ${t.points} points` : ""}. ` +
-        (byCountry.length ? byCountry.map(co => `${co.flag} ${co.cities.length ? co.cities.join(", ") : co.name}`).join("  ") : "");
+      const nCo = beenCo.size;
+      const text = `My WanderQuest passport: ${stamped.size} ${stamped.size === 1 ? "stamp" : "stamps"} in ${nCo} ${nCo === 1 ? "country" : "countries"}` +
+        (tier.cur.id !== "start" ? `, ${tier.cur.name} tier (${tier.n} places)` : "") + ". " +
+        countries.map(({ co, got }) => `${co.flag} ${got.length ? got.map(id => CITIES[id].name).join(", ") : co.name}`).join("  ");
       const url = location.origin + location.pathname;
       try {
         if (navigator.share) await navigator.share({ title: "My WanderQuest passport", text, url });
@@ -1665,6 +1802,33 @@
     };
     if ($("#first-memory")) $("#first-memory").onclick = openAddPhotos;
     $("#open-settings").onclick = openSettings;
+    // Offer arrival stamps until location is allowed (or refused: then say where to change it).
+    geoPermission().then(st => {
+      const slot = $("#arrive-slot"); if (!slot || !document.body.contains(slot)) return;
+      if (st === "granted") { checkArrival(); return; }
+      slot.innerHTML = st === "denied"
+        ? `<p class="arrive-off">Arrival stamps are off because location is blocked for this site. Turn it on in your browser's site settings to collect stamps when you arrive.</p>`
+        : `<button class="arrive-card" id="arrive-on">
+            <span class="arrive-ic">${ICON.pin}</span>
+            <span><b>Unlock stamps when you arrive</b><small>Allow your location and a city's stamp unlocks the moment you get there. It's only checked while WanderQuest is open.</small></span>
+          </button>`;
+      const on = $("#arrive-on"); if (on) on.onclick = () => checkArrival(true);
+    });
+  }
+  function journalTiles(mems) {
+    return mems.map((m, i) => {
+      let size = i % 5 === 0 ? "wide" : i % 3 === 1 ? "tall" : "";
+      if (!m.photoId) size = m.caption ? "tall" : "";
+      const where = [m.place, m.cityId && CITIES[m.cityId] ? CITIES[m.cityId].name : ""].filter(Boolean).join(", ");
+      const cap = `<span class="cap">${esc(m.title)}<small>${esc(fmtDate(m.ts))}${where && where !== m.title ? " — " + esc(where) : ""}</small></span>`;
+      const tick = m.verified ? `<span class="tick" aria-label="Verified visit">${ICON.check}</span>` : "";
+      const fav = m.fav ? `<span class="tile-fav" aria-label="Favorite">${ICON.heart || "♥"}</span>` : "";
+      return m.photoId
+        ? `<button class="tile ${size}" data-memory="${m.id}"><img data-photo="${m.photoId}" alt="">${tick}${fav}${cap}</button>`
+        : `<button class="tile no-photo ${size}" data-memory="${m.id}" style="--acc:${m.cityId && CITIES[m.cityId] ? CITIES[m.cityId].accent : "#172033"}">
+            <span class="tile-quote" aria-hidden="true">“</span>
+            ${m.caption ? `<span class="tile-note">${esc(m.caption)}</span>` : ""}${tick}${cap}</button>`;
+    }).join("");
   }
 
   /* ---------- Settings sheet: profile, account, backup ---------- */
@@ -1793,8 +1957,9 @@
   function checkinResult(spotId, r) {
     const s = SPOTS[spotId];
     if (r.verified) { // saved straight away
+      const hadStamp = stampedCities().has(s.cityId);
       const { mem, points } = recordVisit(spotId, true, r.distance);
-      return showStampMoment(CITIES[s.cityId], s, true, points, mem.id);
+      return showStampMoment(CITIES[s.cityId], s, true, points, mem.id, !hadStamp);
     }
     const banner = r.error
       ? `<div class="result far"><strong>Location not available</strong>${esc(r.error)} You can still log this visit, but it won't earn points.</div>`
@@ -1813,8 +1978,9 @@
     };
   }
 
-  function showStampMoment(city, spot, verified, points, memoryId) {
-    const firstInCity = verified && Object.keys(state.visits).filter(id => SPOTS[id] && SPOTS[id].cityId === city.id && state.visits[id].verified).length === 1;
+  function showStampMoment(city, spot, verified, points, memoryId, newStamp) {
+    const firstInCity = verified && newStamp;
+    const tier = tierFor(provenPlaces().size);
     const seen = city.spots.filter(sp => state.visits[sp.id]).length;
     sheetBody.innerHTML = `
       ${verified ? `<div class="stamp-land">${stampSVG(city, true, { date: new Date().toLocaleDateString(undefined, { day: "2-digit", month: "short", year: "numeric" }).toUpperCase(), rotate: -8 })}</div>` : ""}
@@ -1822,6 +1988,7 @@
         <h2 id="sheet-title" tabindex="-1">${verified ? (firstInCity ? `${esc(city.name)} stamp collected!` : "Visit saved") : "Saved to your journal"}</h2>
         <p>${esc(spot.name)}${verified ? ` · +${points} points` : " · logged without location"}</p>
         <p class="done-progress">${seen} of ${city.spots.length} places in ${esc(city.name)} visited</p>
+        ${verified ? `<p class="done-progress">${tier.cur.id === "start" ? "" : esc(tier.cur.name) + " tier · "}${tier.next ? `${tier.left} more ${tier.left === 1 ? "place" : "places"} to ${esc(tier.next.name)}` : "Diamond: the top tier"}</p>` : ""}
       </div>
       <div class="stack" style="margin-top:20px">
         <button class="btn primary block" id="add-extra">${ICON.camera} Add a photo or note</button>
@@ -1945,12 +2112,22 @@
       <p class="lede">${esc(fmtDate(m.ts))}${where ? " — " + esc(where) : ""}</p>
       ${m.spotId ? `<div class="facts"><span>${m.verified ? "Verified visit" : "Logged without location"}</span></div>` : ""}
       ${m.caption ? `<p class="memory-caption">${esc(m.caption)}</p>` : '<div style="height:16px"></div>'}
+      ${m.photoId ? `<button class="btn ${m.fav ? "fav-on" : "line"} block fav-btn" id="m-fav" aria-pressed="${!!m.fav}">${ICON.heart} ${m.fav ? "In your favorites" : "Add to favorites"}</button>` : ""}
       <div class="btn-row">
         <button class="btn line" id="m-edit">Edit</button>
         ${m.photoId ? `<button class="btn line" id="m-share">Share photo</button>` : ""}
       </div>
       <div style="text-align:center;margin-top:14px"><button class="btn danger" id="m-delete">Delete memory</button></div>`, body => {
       $("#m-edit", body).onclick = () => openMemoryEditor(m);
+      const fav = $("#m-fav", body);
+      if (fav) fav.onclick = () => {
+        m.fav = !m.fav; save();
+        fav.className = `btn ${m.fav ? "fav-on" : "line"} block fav-btn`;
+        fav.setAttribute("aria-pressed", String(m.fav));
+        fav.innerHTML = `${ICON.heart} ${m.fav ? "In your favorites" : "Add to favorites"}`;
+        toast(m.fav ? "Added to your favorites" : "Removed from favorites");
+        rerender();
+      };
       const share = $("#m-share", body);
       if (share) share.onclick = () => sharePhoto(m);
       $("#m-delete", body).onclick = async () => {
@@ -2493,14 +2670,14 @@
   function go(hash) { if (location.hash !== hash) location.hash = hash; else route(); }
   let lastRoute = "";
   function route() {
-    const h = location.hash || (state.profile ? "#/home" : "#/welcome");
+    const h = location.hash || (state.profile ? "#/journal" : "#/welcome");
     const [, page, arg] = h.split("/");
     const changed = h !== lastRoute;
     lastRoute = h;
     stopSlides();
     document.body.classList.remove("on-photo");
     if (page !== "welcome") { document.body.classList.remove("onboarding"); draft = null; }
-    if (page === "login") return state.profile && user ? go("#/home") : viewLogin();
+    if (page === "login") return state.profile && user ? go("#/journal") : viewLogin();
     if (!state.profile && page !== "welcome") return go("#/welcome");
     if (page === "welcome") {
       if (!draft || (arg === "edit" && !draft.editing)) startOnboarding(arg === "edit" && !!state.profile);
@@ -2511,9 +2688,9 @@
     else if (page === "city") viewCity(arg);
     else if (page === "plan") return go("#/home"); // the Plan tab was folded into Home and city pages
     else if (page === "travel") viewTravel(arg);
-    else if (page === "journal") viewJournal();
+    else if (page === "journal" || page === "passport") viewJournal();
     else if (page === "catalog") viewCatalog(arg);
-    else viewHome();
+    else viewJournal();
     if (changed) { window.scrollTo(0, 0); }
   }
   window.addEventListener("hashchange", () => { if (!sheet.hidden) closeSheet(); route(); main.focus({ preventScroll: true }); });
@@ -2540,6 +2717,7 @@
 
   load();
   route();
+  checkArrival(); // unlock the stamp of a city you've just arrived in (only if location is already allowed)
   startCloud().then(() => {
     // Logged in but setup not finished: fill in the name from the account.
     if (user && !state.profile && /^#\/welcome/.test(location.hash) && onbStep === 0) { draft = null; rerender(); }
