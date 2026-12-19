@@ -27,10 +27,14 @@ Routes: `#/welcome` (onboarding; `#/welcome/edit` to edit), `#/login`, `#/home`,
 Layout (Dec 2026 overhaul, photo-first, few buttons): full-bleed photo heroes and sideways
 photo "rails" that scroll across the screen.
 - Home: hero (city photo, "Hi name", city, dates or "Studying abroad"; initials button opens
-  the Settings sheet) → saved places grouped by city ("Saved in X" rail per city, home city first) → Where next rail (saved cities first, then closest
+  the Settings sheet) → Saved places: one rail of compact city cards (city's best-known photo on top = its first
+  sight with a photo, then up to 4 saved places as rows, "N more · See all"), home city first → Where next rail (saved cities first, then closest
   by straight-line km) → Your journey (stamps rail + countries with their cities).
-- Explore: search + one rail of tall city cards per country. Heart on a city card = save city
-  (`wishCities`).
+- Explore: search box with type-ahead suggestions (countries, cities and places; prefix and
+  word-start matches, mid-word only from 3 letters; accents ignored; arrow keys + Enter work;
+  a city opens its page, a place opens its sheet, a country opens its dropdown) + every country
+  as a dropdown (`<details>`, home country open) holding a rail of its city cards. Heart on a
+  city card = save city (`wishCities`).
 - City: hero with back + heart, one line of facts, "Getting to X" button, filter tabs (All / Sights / Nightlife /
   Sports / Food & markets, only types the city has), places as big photo cards with a bookmark
   button (= saved places, `plan`). Tap a card for the sheet

@@ -930,6 +930,26 @@
       </a>`;
   }
 
+  // One compact card per city: its best-known photo on top, your saved places listed underneath.
+  const SC_SHOW = 4;
+  function savedCityCard({ city, list }) {
+    const more = list.length - SC_SHOW;
+    return `<article class="sc" style="--acc:${city.accent}">
+        <a class="sc-top" href="#/city/${city.id}">
+          <img src="${esc(cityPhoto(city))}" alt="" loading="lazy">
+          <span class="sc-name"><b>${esc(city.name)}</b><small>${list.length} saved</small></span>
+        </a>
+        <ul class="sc-list">${list.slice(0, SC_SHOW).map(sp => `
+          <li><button class="sc-row" data-spot="${sp.id}">
+            <span class="sc-thumb">${spotImg(sp)}</span>
+            <span class="sc-t"><b>${esc(sp.name)}</b><small>${esc(TYPES[sp.type].one)}</small></span>
+            ${state.visits[sp.id] ? `<i class="sc-done">${ICON.check}<b class="visually-hidden">Visited</b></i>` : ""}
+          </button></li>`).join("")}
+        </ul>
+        <a class="sc-more" href="#/city/${city.id}">${more > 0 ? `${more} more saved · ` : ""}See all in ${esc(city.name)}</a>
+      </article>`;
+  }
+
   /* ---------- Home ---------- */
   function viewHome() {
     const p = state.profile;
@@ -978,19 +998,11 @@
               ${saveBtn(s)}
             </div>`).join("")}</div>
         </section>`}
-        ${savedCities.map(sc => `
+        ${savedCities.length ? `
         <section class="row">
-          <div class="row-h"><h2>Saved in ${esc(sc.city.name)}</h2><a href="#/city/${sc.city.id}">${sc.list.length} ${sc.list.length === 1 ? "place" : "places"}</a></div>
-          <div class="rail">
-            ${sc.list.map(s => `
-              <button class="pc2" data-spot="${s.id}" style="--acc:${sc.city.accent}">
-                ${spotImg(s)}
-                ${state.visits[s.id] ? `<i class="pc2-done">${ICON.check}<b class="visually-hidden">Visited</b></i>` : ""}
-                <span class="pc2-text"><b>${esc(s.name)}</b><small>${esc(TYPES[s.type].one)}</small></span>
-              </button>`).join("")}
-            <a class="pc2 pc2-add" href="#/city/${sc.city.id}"><span class="pc2-plus">${ICON.plus}</span><b>More in ${esc(sc.city.name)}</b></a>
-          </div>
-        </section>`).join("")}
+          <div class="row-h"><h2>Saved places</h2><span>${saved.length} in ${savedCities.length} ${savedCities.length === 1 ? "city" : "cities"}</span></div>
+          <div class="rail rail-saved">${savedCities.map(savedCityCard).join("")}</div>
+        </section>` : ""}
 
         <section class="row">
           <div class="row-h"><h2>Where next</h2><a href="#/explore">All cities</a></div>
@@ -1011,35 +1023,113 @@
   }
 
   /* ---------- Explore ---------- */
+  // Countries are dropdowns (your home country starts open); the search box suggests
+  // countries, cities and places as you type.
+  const exploreOpen = new Set();
+  const fold = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  function matchRank(text, q) {
+    const t = fold(text);
+    if (t.startsWith(q)) return 0;
+    if (t.split(/[\s\-'’().]+/).some(w => w.startsWith(q))) return 1;
+    return q.length >= 3 && t.includes(q) ? 2 : -1;
+  }
+  function suggestions(raw) {
+    const q = fold(raw.trim());
+    if (!q) return [];
+    const out = [];
+    DATA.countries.forEach(co => { const r = matchRank(co.name, q); if (r >= 0) out.push({ kind: "country", r: r + 0.2, co }); });
+    CITY_LIST.forEach(c => { const r = matchRank(c.name, q); if (r >= 0) out.push({ kind: "city", r, c }); });
+    Object.values(SPOTS).forEach(sp => { const r = matchRank(sp.name, q); if (r >= 0) out.push({ kind: "spot", r: r + 0.4, sp }); });
+    return out.sort((x, y) => x.r - y.r).slice(0, 8);
+  }
   function viewExplore() {
     setTab("explore");
     document.title = "Explore · WanderQuest";
+    const h = homeCity();
+    if (!exploreOpen.size && h) exploreOpen.add(countryOf(h.id).id);
     main.innerHTML = `
       <div class="v2 xpage">
         <header class="xhead">
           <h1>Explore</h1>
-          <label class="osearch"><span class="visually-hidden">Search cities or countries</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-            <input id="x-q" type="search" placeholder="Search cities or countries" autocomplete="off"></label>
+          <div class="xsearch">
+            <label class="osearch"><span class="visually-hidden">Search cities and places</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <input id="x-q" type="search" placeholder="Search cities and places" autocomplete="off"
+                role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="x-sug"></label>
+            <ul id="x-sug" class="xsug" role="listbox" aria-label="Suggestions" hidden></ul>
+          </div>
         </header>
-        <div id="x-list"></div>
+        <div class="xcos">${DATA.countries.map(co => {
+          const cities = co.cities.map(id => CITIES[id]);
+          return `<details class="xco" id="co-${co.id}" data-co="${co.id}"${exploreOpen.has(co.id) ? " open" : ""}>
+            <summary>
+              <span class="xco-flag" aria-hidden="true">${co.flag}</span>
+              <span class="xco-name"><b>${esc(co.name)}</b><small>${cities.map(c => esc(c.name)).join(", ")}</small></span>
+              <span class="xco-n">${cities.length} ${cities.length === 1 ? "city" : "cities"}</span>
+              <svg class="xco-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <div class="rail">${cities.map(c => {
+              const seen = c.spots.filter(sp => state.visits[sp.id]).length;
+              return cityCard(c, `${c.spots.length} places${seen ? ` · ${seen} visited` : ""}`);
+            }).join("")}</div>
+          </details>`; }).join("")}
+        </div>
       </div>`;
-    const list = $("#x-list"), input = $("#x-q");
+    main.querySelectorAll(".xco").forEach(d => d.addEventListener("toggle", () => {
+      d.open ? exploreOpen.add(d.dataset.co) : exploreOpen.delete(d.dataset.co);
+    }));
+
+    const input = $("#x-q"), box = $("#x-sug");
+    let items = [], active = -1;
+    const close = () => { box.hidden = true; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); active = -1; };
+    const mark = q => text => {
+      const t = fold(text), i = t.indexOf(fold(q.trim()));
+      if (!q.trim() || i < 0) return esc(text);
+      const n = q.trim().length;
+      return esc(text.slice(0, i)) + "<mark>" + esc(text.slice(i, i + n)) + "</mark>" + esc(text.slice(i + n));
+    };
     const paint = () => {
-      const q = input.value.trim().toLowerCase();
-      const rows = DATA.countries.map(co => ({ co, cities: co.cities.map(id => CITIES[id])
-        .filter(c => !q || (c.name + " " + co.name).toLowerCase().includes(q)) })).filter(r => r.cities.length);
-      list.innerHTML = rows.map(({ co, cities }) => `
-        <section class="row">
-          <div class="row-h"><h2>${esc(co.name)}</h2><span>${cities.length} ${cities.length === 1 ? "city" : "cities"}</span></div>
-          <div class="rail">${cities.map(c => {
-            const seen = c.spots.filter(s => state.visits[s.id]).length;
-            return cityCard(c, `${c.spots.length} places${seen ? ` · ${seen} visited` : ""}`, "is-tall");
-          }).join("")}</div>
-        </section>`).join("") || `<p class="row-note">No cities match “${esc(input.value.trim())}”.</p>`;
+      const q = input.value;
+      items = suggestions(q); active = -1;
+      if (!q.trim()) return close();
+      const hl = mark(q);
+      box.innerHTML = items.length ? items.map((it, i) => {
+        if (it.kind === "country") return `<li role="option" id="sug-${i}" data-i="${i}" class="xs-co">
+            <span class="xs-ic xs-flag">${it.co.flag}</span><span class="xs-t"><b>${hl(it.co.name)}</b><small>Country · ${it.co.cities.length} ${it.co.cities.length === 1 ? "city" : "cities"}</small></span></li>`;
+        if (it.kind === "city") return `<li role="option" id="sug-${i}" data-i="${i}">
+            <span class="xs-ic" style="--acc:${it.c.accent}"><img src="${esc(cityPhoto(it.c))}" alt=""></span><span class="xs-t"><b>${hl(it.c.name)}</b><small>City · ${esc(it.c.country)}</small></span></li>`;
+        const c = CITIES[it.sp.cityId];
+        return `<li role="option" id="sug-${i}" data-i="${i}">
+            <span class="xs-ic" style="--acc:${c.accent}">${spotImg(it.sp)}</span><span class="xs-t"><b>${hl(it.sp.name)}</b><small>${esc(TYPES[it.sp.type].one)} · ${esc(c.name)}</small></span></li>`;
+      }).join("") : `<li class="xs-none" role="option" aria-disabled="true">No cities or places match “${esc(q.trim())}”</li>`;
+      box.hidden = false; input.setAttribute("aria-expanded", "true");
+    };
+    const choose = i => {
+      const it = items[i]; if (!it) return;
+      close();
+      if (it.kind === "city") return go("#/city/" + it.c.id);
+      if (it.kind === "spot") { input.blur(); return openSpot(it.sp.id); }
+      const d = $("#co-" + it.co.id); exploreOpen.add(it.co.id); d.open = true;
+      input.value = ""; d.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    };
+    const setActive = i => {
+      const opts = box.querySelectorAll("[data-i]"); if (!opts.length) return;
+      active = (i + opts.length) % opts.length;
+      opts.forEach((o, k) => o.setAttribute("aria-selected", String(k === active)));
+      input.setAttribute("aria-activedescendant", "sug-" + active);
+      opts[active].scrollIntoView({ block: "nearest" });
     };
     input.addEventListener("input", paint);
-    paint();
+    input.addEventListener("focus", () => { if (input.value.trim()) paint(); });
+    input.addEventListener("keydown", e => {
+      if (e.key === "ArrowDown") { e.preventDefault(); if (box.hidden) paint(); setActive(active + 1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); setActive(active - 1); }
+      else if (e.key === "Enter") { e.preventDefault(); choose(active >= 0 ? active : 0); }
+      else if (e.key === "Escape") close();
+    });
+    box.addEventListener("mousedown", e => e.preventDefault()); // keep focus so the tap lands
+    box.addEventListener("click", e => { const li = e.target.closest("[data-i]"); if (li) choose(+li.dataset.i); });
+    input.addEventListener("blur", () => setTimeout(close, 120));
   }
 
   /* ---------- City ---------- */
