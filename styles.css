@@ -1768,3 +1768,33 @@ i.play svg { width: 20px; height: 20px; fill: #fff; margin-left: 3px; }
 .pc-group-h small { margin-left: 4px; font-weight: 700; opacity: .8; }
 .pc-group-h:focus-visible, .pc-empty:focus-visible { outline: 3px solid var(--route); outline-offset: 2px; border-radius: 10px; }
 .pc-empty { width: 96px; height: 96px; border-radius: 50%; border: 2px dashed color-mix(in srgb, var(--acc) 50%, #fff); background: #fff; color: var(--acc); font: inherit; font-weight: 800; font-size: 0.875rem; cursor: pointer; }
+
+/* ---- "Visited" on places + city progress (Dec 2026) ---- */
+.vtick { position: absolute; z-index: 2; top: 12px; right: 66px; width: 46px; height: 46px; border-radius: 50%; border: 0; background: rgba(255,255,255,.94); display: grid; place-items: center; cursor: pointer; }
+.vtick svg { width: 22px; height: 22px; fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.vtick[aria-pressed="true"] { background: var(--stamp); }
+.vtick[aria-pressed="true"] svg { stroke: #fff; }
+.vtick:focus-visible, .save:focus-visible { outline: 3px solid var(--route); outline-offset: 2px; }
+.visited-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.visited-btn.is-on { background: var(--stamp); color: #fff; border-color: var(--stamp); }
+.visited-undo { margin: 4px 0 0; text-align: center; }
+.verify-btn { margin-top: 12px; }
+.verify-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
+.cbar { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+.cbar-track { display: block; height: 8px; border-radius: 999px; background: color-mix(in srgb, var(--acc, #172033) 16%, #e4e8ef); overflow: hidden; }
+.cbar-track i { display: block; height: 100%; border-radius: inherit; background: var(--acc, var(--ink)); min-width: 8px; }
+.cbar small { font-size: 0.875rem; font-weight: 700; color: var(--slate); }
+.done-text .cbar { max-width: 320px; margin: 10px auto 0; }
+/* map pin: a ring around the pin filled to the share of the city's places you've visited */
+.mk i { position: relative; }
+.mk.has-p i::before { content: ""; position: absolute; inset: -9px; border-radius: 50%;
+  background: conic-gradient(var(--stamp) calc(var(--p) * 1%), rgba(23,32,51,.22) 0);
+  -webkit-mask: radial-gradient(circle, transparent 58%, #000 60%); mask: radial-gradient(circle, transparent 58%, #000 60%); }
+/* passport stamps: the same ring in the country's colour, plus "3/9 places" */
+.stamp-p { flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: var(--ink); }
+.stamp-p small { font-size: 0.8125rem; font-weight: 800; color: var(--acc); }
+.stamp-p:focus-visible { outline: 3px solid var(--route); outline-offset: 2px; border-radius: 12px; }
+.pc-stamps .stamp.has-ring { position: relative; width: 104px; height: 104px; padding: 6px; }
+.stamp.has-ring::before { content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(var(--acc) calc(var(--p) * 1%), color-mix(in srgb, var(--acc) 15%, #fff) 0);
+  -webkit-mask: radial-gradient(circle, transparent 66%, #000 68%); mask: radial-gradient(circle, transparent 66%, #000 68%); }

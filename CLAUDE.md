@@ -90,10 +90,19 @@ photo "rails" that scroll across the screen.
   money card shows "1 USD = 0.86 EUR"; its sheet has both directions, a converter, the rate's date and
   the required credit link. Rates are real, from open.er-api.com (free, no key, daily), cached in
   `localStorage["wanderquest.rates"]` for 12 h. Old profiles without `from` see "Add your home country".
-- "I'm here": a verified visit (GPS within 300 m) is saved the moment the check passes
-  (`recordVisit()`), then the stamp sheet shows "N of M places visited" and offers "Add a photo
-  or note" (opens the journal editor for that visit). Too far / no location: "Try location again"
-  or "Log it without my location" (saved, not verified).
+- **"Visited"** (Dec 2026, replaced "I'm here"): places work like the city/country ticks. One tap (the
+  green "Visited" button in the place sheet, the round check next to the bookmark on every place card,
+  or "Visited" on Next up) saves the visit at once (`markVisited()` → `recordVisit()`), counts it toward
+  the city and its stamp, and shows the visit sheet: stamp, the city's progress bar (`cityBar()`), "Add to
+  this visit" Photos / Video / Note, and "Verify with my location". If the site already has location
+  permission the visit is verified quietly when within 300 m (`verifyVisit()`); otherwise the button does
+  it. Tapping "Visited" again asks to remove the visit (`confirmUnvisit()`; photos/notes stay in the
+  journal, detached from the place). After visiting, the place sheet keeps its photos/notes and the add
+  buttons. `startCheckin()`/`checkinResult()` are no longer reachable from the UI.
+- **City progress** (`cityProgress(c)` = places in the city you've visited, `visitedPlaces()`): one count
+  everywhere (city hero, My city, country sheet, map preview, visit sheet). Shown as a bar (`cityBar()`) in
+  the visit sheet, country sheet rows and map preview; as a ring around each Passport stamp in the
+  country's colour with "2/9 places"; and as a stamp-green ring around the city's map pin.
 - Passport (the opening page, Dec 2026): banner with the **home city's photo behind it** (city name,
   "Spain · Studying abroad", "N of M places in X visited" bar, like My city) over a dark gradient, the
   initials inside a **tier ring** (`tierRing()`; tapping it opens Settings), the tier line ("Silver
@@ -237,7 +246,7 @@ Data lives on the device and, when logged in, in the user's Supabase account:
     SMTP sender (e.g. Resend or Brevo) in Supabase → Auth → Emails, then add a reset flow.
   - Free projects pause after a week with no activity; restore from the dashboard.
 
-- **Wording:** never say "check in" in the app. The button is "I'm here"; everywhere else say "visited".
+- **Wording:** never say "check in" in the app. The button is "Visited" (Dec 2026, was "I'm here"); everywhere else say "visited".
 - **Robust to old or edited data.** Counts (`totals()`) ignore visits/memories that point at
   places or cities the app no longer has; a profile whose city is gone is sent back to the city
   step of setup instead of crashing.

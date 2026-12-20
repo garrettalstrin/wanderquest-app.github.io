@@ -256,7 +256,19 @@
     state.memories.forEach(m => { if (m.spotId && SPOTS[m.spotId]) set.add(m.spotId); });
     return set;
   }
-  // Places you've been to with proof: a verified "I'm here" or a photo taken there (its stored location).
+  // How much of a city you've visited: every place marked Visited (or with a photo or note there) counts.
+  function cityProgress(c) {
+    const vp = visitedPlaces();
+    const n = c.spots.filter(sp => vp.has(sp.id)).length, total = c.spots.length;
+    return { n, total, p: total ? Math.round(n * 100 / total) : 0 };
+  }
+  // The progress bar for a city: "3 of 9 places in Rome visited".
+  function cityBar(c, short) {
+    const { n, total, p } = cityProgress(c);
+    return `<div class="cbar" style="--acc:${c.accent}" role="img" aria-label="${n} of ${total} places in ${esc(c.name)} visited">
+      <span class="cbar-track"><i style="width:${p}%"></i></span><small>${n} of ${total} ${short ? "" : `places in ${esc(c.name)} `}visited</small></div>`;
+  }
+  // Places you've been to with proof: a verified "Visited" (by location) or a photo taken there.
   function provenPlaces() {
     const set = new Set();
     Object.entries(state.visits).forEach(([id, v]) => { if (SPOTS[id] && v && v.verified) set.add(id); });
@@ -339,7 +351,7 @@
       <div class="done-text">
         <h2 id="sheet-title" tabindex="-1">Welcome to ${esc(c.name)}!</h2>
         <p>Your ${esc(c.name)} stamp is unlocked.</p>
-        <p class="done-progress">Tap “I'm here” at its ${c.spots.length} places to move your ring toward ${esc((tierFor(provenPlaces().size).next || TIERS[4]).name)}.</p>
+        <p class="done-progress">Tap “Visited” at its ${c.spots.length} places (with location on) to move your ring toward ${esc((tierFor(provenPlaces().size).next || TIERS[4]).name)}.</p>
       </div>
       <div class="stack" style="margin-top:20px">
         <a class="btn primary block" href="#/home">Explore ${esc(c.name)}</a>
@@ -939,7 +951,7 @@
           <p class="intro-brand">WanderQuest</p>
           <h1>Your time abroad, one stamp at a time</h1>
           <ul class="intro-points">
-            <li><span class="ip-ic">${ICON.pin}</span><span><b>Collect stamps</b>Tap “I'm here” at places in ${Object.keys(CITIES).length} cities across Europe and North Africa.</span></li>
+            <li><span class="ip-ic">${ICON.pin}</span><span><b>Collect stamps</b>Mark places “Visited” in ${Object.keys(CITIES).length} cities across Europe and North Africa.</span></li>
             <li><span class="ip-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${TRAVEL_ICON.train}</svg></span><span><b>Plan weekend trips</b>Compare trains, buses and flights from your city.</span></li>
             <li><span class="ip-ic">${ICON.camera}</span><span><b>Keep a photo journal</b>Every visit and memory in one passport.</span></li>
           </ul>
@@ -1204,8 +1216,9 @@
     return `<button class="heart" data-wish="${c.id}" aria-pressed="${on}" aria-label="Save ${esc(c.name)} to your list">${HEART}</button>`;
   }
   function saveBtn(s) {
-    const on = state.plan.includes(s.id);
-    return `<button class="save" data-save="${s.id}" aria-pressed="${on}" aria-label="Save ${esc(s.name)}">${ICON.bookmark}</button>`;
+    const on = state.plan.includes(s.id), been = !!state.visits[s.id];
+    return `<button class="save" data-save="${s.id}" aria-pressed="${on}" aria-label="Save ${esc(s.name)}">${ICON.bookmark}</button>
+      <button class="vtick" data-visit="${s.id}" aria-pressed="${been}" aria-label="${been ? `Visited ${esc(s.name)}. Open to add photos or a note` : `Mark ${esc(s.name)} visited`}">${ICON.check}</button>`;
   }
   function cityCard(c, sub, size) {
     const h = homeCity();
@@ -1594,7 +1607,7 @@
     const initials = (((p.first || "")[0] || "") + ((p.last || "")[0] || "")).toUpperCase();
     const when = p.mode === "study" ? "Studying abroad"
       : (p.tripFrom ? shortDay(p.tripFrom) + (p.tripTo ? " – " + shortDay(p.tripTo) : "") : "Traveling");
-    const seenHere = c.spots.filter(s => state.visits[s.id]).length;
+    const seenHere = cityProgress(c).n;
     const hs = homeSections(c);
     // Near you: this city's places, closest first when we know where you are in it.
     const posHere = lastPos && Date.now() - lastPos.ts < POS_FRESH_MS && cityAt(lastPos.lat, lastPos.lng) === c ? lastPos : null;
@@ -1708,7 +1721,7 @@
               <span class="nextup-t"><small>On your list in ${esc(c.name)}</small><b>${esc(nextUp.name)}</b><span>${esc(nextUp.subtitle)}</span></span>
             </button>
             <div class="nextup-actions">
-              <button class="btn go" data-here="${nextUp.id}">${ICON.pin} I'm here</button>
+              <button class="btn go" data-here="${nextUp.id}">${ICON.check} Visited</button>
               <a class="btn line" href="https://www.google.com/maps/dir/?api=1&destination=${nextUp.lat},${nextUp.lng}" target="_blank" rel="noopener">Directions</a>
             </div>
           </div>
@@ -1837,12 +1850,12 @@
         <p class="sheet-sub">${cities.length} ${cities.length === 1 ? "city" : "cities"} · ${places} places</p>
         <div id="co-tick-wrap">${tickBtn()}</div>
         <ul class="co-cities">${cities.map(c => {
-          const seen = c.spots.filter(sp => state.visits[sp.id]).length;
+          const seen = cityProgress(c).n;
           const been = beenCities.has(c.id);
           return `<li style="--acc:${c.accent}">
             <a class="co-city" href="#/city/${c.id}">
               <span class="co-city-img"><img src="${esc(cityPhoto(c))}" alt="" loading="lazy">${been ? `<i class="co-city-been" aria-hidden="true">${ICON.check}</i>` : ""}</span>
-              <span class="co-city-t"><b>${esc(c.name)}</b><small>${been ? `<span class="been-tag">Visited</span> ` : ""}${near && near.id !== c.id ? `${kmBetween(near, c)} km away · ` : ""}${c.spots.length} places${seen ? ` · ${seen} visited` : ""}${h && h.id === c.id ? " · Your city" : near && near.id === c.id ? " · You're here" : ""}</small></span>
+              <span class="co-city-t"><b>${esc(c.name)}</b><small>${been ? `<span class="been-tag">Visited</span> ` : ""}${near && near.id !== c.id ? `${kmBetween(near, c)} km away · ` : ""}${c.spots.length} places${h && h.id === c.id ? " · Your city" : near && near.id === c.id ? " · You're here" : ""}</small>${seen ? cityBar(c, true) : ""}</span>
             </a>
             ${h && h.id === c.id ? "" : `${provedCities().has(c.id) ? "" : `<button class="ctick" data-ctick-row="${c.id}" aria-pressed="${state.visitedCities.includes(c.id)}" aria-label="I've been to ${esc(c.name)}">${ICON.check}</button>`}${heartBtn(c)}`}
           </li>`; }).join("")}
@@ -1960,7 +1973,7 @@
     // --- map ---
     const peek = $("#xpeek");
     const showPeek = c => {
-      const seen = c.spots.filter(sp => state.visits[sp.id]).length;
+      const seen = cityProgress(c).n;
       peek.style.setProperty("--acc", c.accent);
       peek.innerHTML = `
         <a class="xpeek-img" href="#/city/${c.id}" tabindex="-1" aria-hidden="true"><img src="${esc(cityPhoto(c))}" alt=""></a>
@@ -1968,6 +1981,7 @@
           <b>${esc(c.name)}</b>
           <small>${visited.has(c.id) ? `<span class="been-tag">${ICON.check} Visited</span> ` : ""}${COUNTRY[countryOf(c.id).id].flag} ${esc(c.country)} · ${c.spots.length} places${seen ? ` · ${seen} visited` : ""}</small>
           <small>${h && h.id === c.id ? "Your home" : h ? `${Math.round(distanceM(h.lat, h.lng, c.lat, c.lng) / 1000).toLocaleString()} km from home` : ""}</small>
+          ${seen ? cityBar(c, true) : ""}
           <a class="xpeek-go" href="#/city/${c.id}">Open ${esc(c.name)}</a>
         </div>
         ${h && h.id === c.id ? "" : heartBtn(c)}
@@ -2072,7 +2086,7 @@
         return L.marker([c.lat, c.lng], {
           alt: c.name, keyboard: true, riseOnHover: true, zIndexOffset: 1000 - prio(c) * 100,
           title: home ? `${c.name}, your home` : visited.has(c.id) ? `${c.name}, visited` : c.name,
-          icon: L.divIcon({ className: "mk-wrap", iconSize: [36, 36], html: `<span class="mk ${cls}" style="--acc:${c.accent}"><i>${home ? HOUSE : visited.has(c.id) ? ICON.check : ""}</i><b>${home ? "Home · " : visited.has(c.id) ? `${ICON.check} ` : ""}${esc(c.name)}</b></span>` })
+          icon: L.divIcon({ className: "mk-wrap", iconSize: [36, 36], html: `<span class="mk ${cls}${cityProgress(c).n ? " has-p" : ""}" style="--acc:${c.accent};--p:${cityProgress(c).p}"><i>${home ? HOUSE : visited.has(c.id) ? ICON.check : ""}</i><b>${home ? "Home · " : visited.has(c.id) ? `${ICON.check} ` : ""}${esc(c.name)}</b></span>` })
         }).on("click", () => showPeek(c));
       };
       // Cities that would overlap on screen are grouped into one numbered bubble; tapping it zooms in.
@@ -2221,7 +2235,7 @@
     setTab("explore");
     document.title = `${c.name} · WanderQuest`;
     const h = homeCity();
-    const seen = c.spots.filter(s => state.visits[s.id]).length;
+    const seen = cityProgress(c).n;
     const types = Object.keys(TYPES).filter(t => c.spots.some(x => x.type === t));
     main.innerHTML = `
       <div class="v2" style="--acc:${c.accent}">
@@ -2273,7 +2287,7 @@
     document.title = "Passport · WanderQuest";
     const home = CITIES[p.city];
     const hs = homeSections(home);
-    const seenHere = home.spots.filter(s => state.visits[s.id]).length;
+    const seenHere = cityProgress(home).n;
     const when = p.mode === "study" ? "Studying abroad"
       : (p.tripFrom ? shortDay(p.tripFrom) + (p.tripTo ? " – " + shortDay(p.tripTo) : "") : "Traveling");
     const stampInfo = allStamps();
@@ -2320,7 +2334,7 @@
         <div class="pc-stamps">${countries.map(({ co, got }) => `
           <div class="pc-group" role="group" aria-label="${esc(co.name)}" style="--acc:${co.color || "#172033"}">
             <button class="pc-group-h" data-country="${co.id}" aria-label="${esc(co.name)}: ${got.length} of ${co.cities.length} ${co.cities.length === 1 ? "city stamp" : "city stamps"}. Open"><span aria-hidden="true">${co.flag}</span>${esc(co.name)}<small>${got.length}/${co.cities.length}</small></button>
-            <div class="pc-group-s">${got.length ? got.map(id => { const pr = stampInfo.get(id).proved; return `<a class="stamp${pr ? "" : " is-added"}" href="#/city/${id}" aria-label="${esc(CITIES[id].name)} stamp, ${pr ? esc(stampDate(stamped.get(id))) : "added by you"}">${stampSVG(CITIES[id], true, pr ? { date: stampDate(stamped.get(id)) } : {})}</a>`; }).join("")
+            <div class="pc-group-s">${got.length ? got.map(id => { const pr = stampInfo.get(id).proved; const cp = cityProgress(CITIES[id]); return `<a class="stamp-p" href="#/city/${id}" aria-label="${esc(CITIES[id].name)} stamp, ${pr ? esc(stampDate(stamped.get(id))) : "added by you"}. ${cp.n} of ${cp.total} places visited"><span class="stamp has-ring${pr ? "" : " is-added"}" style="--p:${cp.p}">${stampSVG(CITIES[id], true, pr ? { date: stampDate(stamped.get(id)) } : {})}</span><small>${cp.n}/${cp.total} places</small></a>`; }).join("")
               : `<button class="pc-empty" data-country="${co.id}">Add a city</button>`}</div>
           </div>`).join("")}</div>`
       : `<div class="rail">${goalCard(homeCity() || CITIES.paris)}</div>`;
@@ -2495,7 +2509,7 @@
     const planned = state.plan.includes(spotId);
     const v = state.visits[spotId];
     const visitLine = v
-      ? `<div class="result ${v.verified ? "ok" : "far"}"><strong>${v.verified ? "You've been here" : "Logged without location"}</strong>${fmtDate(v.ts)}</div>`
+      ? `<div class="result ${v.verified ? "ok" : "far"}"><strong>${v.verified ? "Visited · verified by your location" : "Visited"}</strong>${fmtDate(v.ts)}</div>`
       : "";
     openSheet(`
       ${s.image ? `<img class="sheet-photo" src="${esc(s.image)}" alt="">` : ""}
@@ -2509,7 +2523,8 @@
           <p class="add-media-h">Add photos, a video or a note</p>${addMediaButtons()}`;
       })() : ""}
       <div class="stack">
-        <button class="btn go block" id="checkin">${ICON.pin} ${v ? "I'm here again" : "I'm here"}</button>
+        <button class="btn block visited-btn${v ? " is-on" : " go"}" id="checkin" aria-pressed="${!!v}">${ICON.check} Visited</button>
+        ${v ? `<p class="fineprint visited-undo">Tap “Visited” again to remove this visit. Your photos and notes stay in your journal.</p>` : ""}
         <div class="btn-row">
           <button class="btn line" id="toggle-plan">${planned ? "Remove from saved" : "Save place"}</button>
           <a class="btn line" href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}" target="_blank" rel="noopener">Directions</a>
@@ -2522,10 +2537,72 @@
         toast(planned ? "Removed from saved places" : "Saved");
         openSpot(spotId);
       };
-      $("#checkin", body).onclick = () => startCheckin(spotId);
+      $("#checkin", body).onclick = () => v ? confirmUnvisit(spotId) : markVisited(spotId);
       bindAddMedia(body, spotId);
       body.querySelectorAll("[data-mem]").forEach(b => b.onclick = () => openMemory(b.dataset.mem));
       hydratePhotos(body);
+    });
+  }
+
+  /* ---------------- "Visited" ----------------
+     Works like ticking a city or country: one tap marks the place visited (it counts toward the city's
+     progress and stamp straight away) and offers photos, a video or a note. If the phone already lets
+     this site use location, the visit is quietly verified when you're within 300 m; otherwise there's a
+     "Verify with my location" button. Tapping Visited again removes the visit (memories stay). */
+  function markVisited(spotId) {
+    const s = SPOTS[spotId]; if (!s) return;
+    if (state.visits[spotId]) return openSpot(spotId);
+    const hadStamp = allStamps().has(s.cityId);
+    const { mem } = recordVisit(spotId, false, null);
+    if (sheet.hidden) openSheet("", () => {});
+    showStampMoment(CITIES[s.cityId], s, false, 0, mem.id, !hadStamp);
+    geoPermission().then(st => { if (st === "granted") verifyVisit(spotId, false); });
+  }
+  // Checks the phone's location against the place; upgrades the visit to verified when close enough.
+  function verifyVisit(spotId, loud) {
+    const s = SPOTS[spotId], out = () => document.getElementById("verify-out");
+    const say = t => { const o = out(); if (o) o.textContent = t; };
+    if (!("geolocation" in navigator)) { if (loud) say("This browser can't share your location."); return; }
+    if (loud) say("Finding your location…");
+    navigator.geolocation.getCurrentPosition(pos => {
+      const d = distanceM(pos.coords.latitude, pos.coords.longitude, s.lat, s.lng);
+      const slack = Math.min(pos.coords.accuracy || 0, 100);
+      notePosition({ lat: pos.coords.latitude, lng: pos.coords.longitude });
+      const v = state.visits[spotId];
+      if (!v) return;
+      if (d - slack <= CHECKIN_RADIUS_M) {
+        v.verified = true; v.distance = Math.round(d); v.points = s.points;
+        const m = state.memories.find(x => x.id === v.memoryId); if (m) m.verified = true;
+        save();
+        say("Verified by your location ✓");
+        const b = document.getElementById("verify-btn"); if (b) b.remove();
+        const st = document.getElementById("visit-status"); if (st) st.textContent = `${s.name} · verified visit`;
+        if (!loud) toast(`${s.name}: verified by your location`);
+        if (onPassport() || /^#\/(home|city)/.test(location.hash)) rerender();
+      } else if (loud) say(`You're ${fmtDist(d)} away, so this stays a visit you added. Try again when you're there.`);
+    }, err => { if (loud) say(err.code === 1 ? "Location is turned off for this site. You can allow it in your browser settings." : "Couldn't find your location. Try again outside."); },
+    { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 });
+  }
+  function confirmUnvisit(spotId) {
+    const s = SPOTS[spotId];
+    openSheet(`
+      <h2 id="sheet-title" tabindex="-1">Remove your visit to ${esc(s.name)}?</h2>
+      <p class="lede">It won't count toward ${esc(CITIES[s.cityId].name)} any more. Photos, videos and notes stay in your journal.</p>
+      <div class="stack">
+        <button class="btn danger block" id="unvisit-yes">Remove visit</button>
+        <button class="btn line block" id="unvisit-no">Keep it</button>
+      </div>`, body => {
+      $("#unvisit-no", body).onclick = () => openSpot(spotId);
+      $("#unvisit-yes", body).onclick = () => {
+        const v = state.visits[spotId];
+        delete state.visits[spotId];
+        // drop the visit's own entry only if nothing was added to it
+        if (v && v.memoryId) state.memories = state.memories.filter(m => !(m.id === v.memoryId && emptyMemory(m)));
+        // photos/notes at this place would still count it as visited; detach them from the place
+        state.memories.forEach(m => { if (m.spotId === spotId) { m.spotId = null; m.place = m.place || s.name; } });
+        save(); closeSheet(); rerender();
+        toast(`${s.name} is no longer marked visited`);
+      };
     });
   }
 
@@ -2594,14 +2671,16 @@
   function showStampMoment(city, spot, verified, points, memoryId, newStamp) {
     const firstInCity = verified && newStamp;
     const tier = tierFor(provenPlaces().size);
-    const seen = city.spots.filter(sp => state.visits[sp.id]).length;
+    const seen = cityProgress(city).n;
     sheetBody.innerHTML = `
       ${verified ? `<div class="stamp-land">${stampSVG(city, true, { date: new Date().toLocaleDateString(undefined, { day: "2-digit", month: "short", year: "numeric" }).toUpperCase(), rotate: -8 })}</div>`
         : newStamp ? `<div class="stamp-land">${stampSVG(city, true, { rotate: -8 })}</div>` : ""}
       <div class="done-text">
-        <h2 id="sheet-title" tabindex="-1">${verified ? (firstInCity ? `${esc(city.name)} stamp collected!` : "Visit saved") : newStamp ? `${esc(city.name)} stamp added` : "Saved to your journal"}</h2>
-        <p>${esc(spot.name)}${verified ? " · verified visit" : " · logged without location"}</p>
-        <p class="done-progress">${seen} of ${city.spots.length} places in ${esc(city.name)} visited</p>
+        <h2 id="sheet-title" tabindex="-1">${verified ? (firstInCity ? `${esc(city.name)} stamp collected!` : "Visit saved") : newStamp ? `Visited! ${esc(city.name)} stamp added` : "Visited!"}</h2>
+        <p id="visit-status">${esc(spot.name)}${verified ? " · verified visit" : " · visited"}</p>
+        ${cityBar(city)}
+        ${verified ? "" : `<button class="btn line verify-btn" id="verify-btn">${ICON.pin} Verify with my location</button>`}
+        <p class="fineprint" id="verify-out" aria-live="polite"></p>
         ${verified ? `<p class="done-progress">${tier.cur.id === "start" ? "" : esc(tier.cur.name) + " tier · "}${tier.next ? `${tier.left} more ${tier.left === 1 ? "place" : "places"} to ${esc(tier.next.name)}` : "Diamond: the top tier"}</p>` : ""}
       </div>
       <div class="stack" style="margin-top:20px">
@@ -2615,6 +2694,7 @@
     $("#done", sheetBody).onclick = closeSheet;
     $("#see-journal", sheetBody).onclick = () => { closeSheet(); go("#/journal"); };
     bindAddMedia(sheetBody, spot.id);
+    const vb = $("#verify-btn", sheetBody); if (vb) vb.onclick = () => verifyVisit(spot.id, true);
     const t = $("#sheet-title", sheetBody); if (t) t.focus({ preventScroll: true });
   }
 
@@ -2827,7 +2907,7 @@
         : m.photoId ? `<img class="memory-photo" data-photo="${m.photoId}" alt="">` : ""}
       <h2 id="sheet-title" tabindex="-1">${esc(m.title)}</h2>
       <p class="lede">${esc(fmtDate(m.ts))}${where ? " — " + esc(where) : ""}</p>
-      ${m.spotId ? `<div class="facts"><span>${m.verified ? "Verified visit" : "Logged without location"}</span></div>` : ""}
+      ${m.spotId ? `<div class="facts"><span>${m.verified ? "Verified visit" : "Visited"}</span></div>` : ""}
       ${m.caption ? `<p class="memory-caption">${esc(m.caption)}</p>` : '<div style="height:16px"></div>'}
       ${m.photoId ? `<button class="btn ${m.fav ? "fav-on" : "line"} block fav-btn" id="m-fav" aria-pressed="${!!m.fav}">${ICON.heart} ${m.fav ? "In your favorites" : "Add to favorites"}</button>` : ""}
       <div class="btn-row">
@@ -3035,7 +3115,7 @@
   function openAddPhotos() {
     openSheet(`
       <h2 id="sheet-title" tabindex="-1">Add photos from your trip</h2>
-      <p class="lede">Choose as many as you like. Each photo is placed where it was taken, using the location saved in the photo or the time of your “I'm here” visits.</p>
+      <p class="lede">Choose as many as you like. Each photo is placed where it was taken, using the location saved in the photo or the time of your visits.</p>
       <label class="btn primary block photo-many">${ICON.camera} Choose photos
         <input type="file" accept="image/*" multiple id="many-input" class="visually-hidden">
       </label>
@@ -3434,7 +3514,9 @@
     const from = e.target.closest("[data-from]");
     if (from) { state.travelFrom = from.dataset.from; save(); }
     const here = e.target.closest("[data-here]");
-    if (here) { e.preventDefault(); openSpot(here.dataset.here); startCheckin(here.dataset.here); return; }
+    if (here) { e.preventDefault(); markVisited(here.dataset.here); return; }
+    const vt = e.target.closest("[data-visit]");
+    if (vt) { e.preventDefault(); state.visits[vt.dataset.visit] ? openSpot(vt.dataset.visit) : markVisited(vt.dataset.visit); return; }
     const spot = e.target.closest("[data-spot]");
     if (spot) { e.preventDefault(); openSpot(spot.dataset.spot); return; }
     const mem = e.target.closest("[data-memory]");
