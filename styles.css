@@ -1908,3 +1908,6 @@ i.play svg { width: 20px; height: 20px; fill: #fff; margin-left: 3px; }
 .pcover-acts .pcover-share { margin-top: 0; }
 .pcover-share.pcover-add { background: #fff; color: var(--ink); border-color: #fff; }
 .photo-where[hidden] { display: none; }
+.t-dates { display: grid; gap: 10px; }
+.t-dates-note { margin: 0; color: var(--route); font-weight: 600; font-size: var(--step--1); }
+.t-dates-note:empty { display: none; }

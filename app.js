@@ -391,17 +391,23 @@
       </optgroup>`).join("");
   }
 
-  function travelLinks(a, b, date) {
+  // date: leaving (optional); back: coming back (optional; with a leaving date it makes a round trip).
+  function travelLinks(a, b, date, back) {
     const slug = c => c.name.toLowerCase();
     const enc = encodeURIComponent;
-    const yymmdd = date ? date.slice(2).replace(/-/g, "") : "";
+    const ymd = d => d.slice(2).replace(/-/g, "");
+    const yymmdd = date ? ymd(date) : "";
+    const round = !!(date && back && back >= date);
+    const onDates = round ? "Opens on your dates." : date ? "Opens on your date." : "";
     // No rail link across the sea: Trainline and Omio don't sell trains to North Africa or the islands.
     const overSea = [a, b].some(c => NO_RAIL.has(c.country)) && a.country !== b.country;
     const links = [
-      { title: "Flights", note: date ? "Opens on your date. Tap “Cheapest” to sort by price." : "Tap “Cheapest” to sort by price.", site: "Google Flights",
-        href: `https://www.google.com/travel/flights?q=${enc(`Flights from ${a.name} to ${b.name}${date ? ` on ${date}` : ""} one way`)}&curr=EUR`, icon: "plane" },
-      { title: "Flights", note: date ? `${a.airport} to ${b.airport} on your date` : `${a.airport} to ${b.airport}`, site: "Skyscanner",
-        href: date
+      { title: round ? "Flights, round trip" : "Flights", note: `${onDates ? onDates + " " : ""}Tap “Cheapest” to sort by price.`, site: "Google Flights",
+        href: `https://www.google.com/travel/flights?q=${enc(`Flights from ${a.name} to ${b.name}${date ? ` on ${date}` : ""}${round ? ` through ${back}` : " one way"}`)}&curr=EUR`, icon: "plane" },
+      { title: round ? "Flights, round trip" : "Flights", note: round ? `${a.airport} to ${b.airport} and back, on your dates` : date ? `${a.airport} to ${b.airport} on your date` : `${a.airport} to ${b.airport}`, site: "Skyscanner",
+        href: round
+          ? `https://www.skyscanner.net/transport/flights/${a.airport.toLowerCase()}/${b.airport.toLowerCase()}/${yymmdd}/${ymd(back)}/?adultsv2=1&cabinclass=economy&rtn=1`
+          : date
           ? `https://www.skyscanner.net/transport/flights/${a.airport.toLowerCase()}/${b.airport.toLowerCase()}/${yymmdd}/?adultsv2=1&cabinclass=economy&rtn=0`
           : `https://www.skyscanner.net/routes/${a.airport.toLowerCase()}/${b.airport.toLowerCase()}/${enc(slug(a))}-to-${enc(slug(b))}.html`, icon: "plane" },
       { title: "Trains and buses", note: "Often the cheapest seats", site: "Omio",
@@ -423,7 +429,7 @@
   };
 
   const isoDay = n => { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
-  let travelDate = "";
+  let travelDate = "", travelBack = "";
 
   function viewTravel(toId) {
     setTab("travel");
@@ -473,8 +479,13 @@
           ? `${esc(toC.name)} is the closest city on your list to ${esc(fromC.name)}. Compare prices for your whole list below.`
           : `${esc(toC.name)} is the closest city to ${esc(fromC.name)}. Heart cities in Explore and the closest one on your list shows up here instead.`}</p>` : ""}
         <div class="t-wrap3">
-          <label class="t-date"><span>Travel date <small>(optional)</small></span>
-            <input type="date" id="t-date" value="${travelDate}" min="${isoDay(0)}"></label>
+          <div class="t-dates">
+            <label class="t-date"><span>Leaving <small>(optional)</small></span>
+              <input type="date" id="t-date" value="${travelDate}" min="${isoDay(0)}"></label>
+            <label class="t-date"><span>Coming back <small>(for a round trip)</small></span>
+              <input type="date" id="t-back" value="${travelBack}" min="${travelDate || isoDay(0)}"></label>
+            <p class="t-dates-note" id="t-dates-note" aria-live="polite"></p>
+          </div>
           <div id="t-list"></div>
           <div id="t-results"></div>
         </div>
@@ -490,9 +501,12 @@
         </section>
       </div>`;
 
-    const out = $("#t-results"), dateIn = $("#t-date");
+    const out = $("#t-results"), dateIn = $("#t-date"), backIn = $("#t-back"), datesNote = $("#t-dates-note");
     const paint = () => {
-      const L = travelLinks(fromC, toC, dateIn.value);
+      const d = dateIn.value, r = backIn.value;
+      datesNote.textContent = r && !d ? "Add a leaving date too, so the booking sites can search a round trip."
+        : r && d && r < d ? "The coming-back date is before you leave. Pick a later date." : "";
+      const L = travelLinks(fromC, toC, d, r);
       out.innerHTML = `
         <h2 class="t-h">Ways to get to ${esc(toC.name)}</h2>
         <div class="ways">${L.map(l => `
@@ -526,7 +540,7 @@
               <span class="t-row-img"><img src="${esc(cityPhoto(c))}" alt="" loading="lazy"></span>
               <span class="t-row-t"><b>${esc(c.name)}</b><small>${kmBetween(base, c)} km${c.id === toC.id ? " · shown above" : ""}</small></span>
             </a>
-            <a class="t-price" href="${travelLinks(base, c, dateIn.value)[0].href}" target="_blank" rel="noopener">Check price<span class="visually-hidden"> from ${esc(base.name)} to ${esc(c.name)} on Google Flights (opens in a new tab)</span></a>
+            <a class="t-price" href="${travelLinks(base, c, dateIn.value, backIn.value)[0].href}" target="_blank" rel="noopener">Check price<span class="visually-hidden"> from ${esc(base.name)} to ${esc(c.name)} on Google Flights (opens in a new tab)</span></a>
           </li>`).join("")}
         </ul>
         <a class="t-every" href="https://www.skyscanner.net/transport/flights-from/${base.airport.toLowerCase()}/" target="_blank" rel="noopener">
@@ -536,7 +550,12 @@
         </a>`;
     };
     paintList();
-    dateIn.onchange = () => { travelDate = dateIn.value; paint(); paintList(); };
+    dateIn.onchange = () => {
+      travelDate = dateIn.value; backIn.min = travelDate || isoDay(0);
+      if (backIn.value && travelDate && backIn.value < travelDate) { backIn.value = ""; travelBack = ""; }
+      paint(); paintList();
+    };
+    backIn.onchange = () => { travelBack = backIn.value; paint(); paintList(); };
     $("#t-from").onchange = e => { if (!e.target.value) return; state.travelFrom = e.target.value; save(); go(`#/travel/${toC.id === e.target.value ? "" : toC.id}`); };
     $("#t-to").onchange = e => { if (e.target.value) go(`#/travel/${e.target.value}`); };
     $("#t-swap").onclick = () => { state.travelFrom = toC.id; save(); go(`#/travel/${fromC.id}`); };
