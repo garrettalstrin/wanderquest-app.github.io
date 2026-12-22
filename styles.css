@@ -1876,3 +1876,20 @@ i.play svg { width: 20px; height: 20px; fill: #fff; margin-left: 3px; }
 /* Banner progress: the words on one line, the bar under them (no squeezed bar beside wrapped text) */
 .hero-progress { flex-wrap: wrap; row-gap: 6px; }
 .hero-progress .hp-bar { order: 2; flex: 1 1 100%; max-width: 360px; }
+/* ---- Photo finder (AI place suggestions, Dec 2026) ---- */
+.ai-box { margin: 14px 0 4px; padding: 16px; border-radius: 18px; background: var(--route-soft, #e8efff); display: flex; flex-direction: column; gap: 12px; }
+.ai-box-t b { font-size: 1.0625rem; }
+.ai-box-t p { margin: 4px 0 0; color: #3a4560; font-size: var(--step--1, .9375rem); line-height: 1.45; }
+.ai-status:empty { display: none; }
+.ai-status { margin: 0; font-weight: 600; color: var(--ink); }
+.ai-sug { margin-top: 8px; padding: 10px 12px; border-radius: 14px; background: #f3f6fb; display: flex; flex-direction: column; gap: 8px; }
+.ai-sug p { margin: 0; line-height: 1.35; }
+.ai-sug .btn { min-height: 48px; }
+.ai-or { color: var(--slate); font-size: var(--step--1, .9375rem); }
+.ai-alts { display: flex; flex-wrap: wrap; gap: 8px; }
+.ai-alt { min-height: 48px; padding: 6px 12px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; font: inherit; font-weight: 700; color: var(--ink); text-align: left; cursor: pointer; display: flex; flex-direction: column; line-height: 1.2; }
+.ai-alt small { font-weight: 500; color: var(--slate); font-size: .8125rem; }
+.ai-alt:focus-visible, .ai-sug .btn:focus-visible { outline: 3px solid var(--route); outline-offset: 2px; }
+.ai-done { display: flex; align-items: center; gap: 6px; font-weight: 700; color: var(--stamp); }
+.ai-done svg { width: 20px; height: 20px; flex: none; stroke: currentColor; fill: none; stroke-width: 2.5; }
+.ai-sug[hidden] { display: none; }

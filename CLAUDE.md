@@ -16,6 +16,7 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no backend.
 
 - `index.html` – shell: tab bar (Passport, My city, Explore, Travel), bottom sheet, toast
 - `app.js` – everything else: hash router, views, sheets, visits, journal, photo locations, trips, backup
+- `finder.js` + `place-vectors.json` – AI photo finder, loaded only when used (see Photo finder below)
 - `catalog.js` – trip catalog maker, loaded only when used: draws pages on a canvas and writes the PDF
   (one JPEG per page, so every script prints) and the photo ZIP by hand; no libraries
 - `data.js` – `window.WQ_DATA`: 43 countries (all of the EU, the UK, the rest of Europe except Ukraine,
@@ -156,6 +157,21 @@ photo "rails" that scroll across the screen.
   has `videoId`, its sheet plays it) and Note (memory editor). The visit's empty journal entry is filled by the
   first photo/video/note (`visitMemory()`, `mergeIntoVisit()`), keeping "verified". A visited place's sheet also
   shows its photos/videos/notes.
+- **Photo finder (AI, Dec 22 2026)**: in "Add photos" review, photos with no place (no location, or a location
+  that only gives the city) get a "Find places with AI" box. It runs **on the phone**: the photo is never
+  uploaded. `finder.js` loads transformers.js 4.3.2 from jsdelivr and Apple's MobileCLIP S0 image model
+  (`Xenova/mobileclip_s0`, **fp16**, ~23 MB + ~5 MB wasm from Hugging Face, kept by the browser; the 8-bit "q8"
+  model is broken and gives random answers, don't use it). It compares the photo's fingerprint with
+  `place-vectors.json` (~0.9 MB: for each place, its photo and its "a photo of <name>, <subtitle>, in <city>,
+  <country>" text, made with the same model in the browser; int8 + per-vector scale; score = 0.3·photo +
+  0.7·3·text). Likely cities first (`aiCities()`: the photo's GPS city, else other photos in the batch, journal
+  ±3 days, home, stamped, wishlist), then all cities if not sure. "Sure" = score ≥ 0.6 and 0.05 ahead → "Looks like
+  X · Yes, that's it" + two "Or maybe"; otherwise "Could it be one of these?" (top 3). Always a suggestion the
+  person confirms; confirmed photos get `located: "ai"` (not proof for stamps). Tested on 83 Commons photos that
+  aren't the app's own: city known → right place first 80%, top three 99%; all cities → 59% / 73%.
+  **Rebuild `place-vectors.json` when places are added or photos change** (new places without vectors are
+  never suggested): run the same model in a browser over every place (see the Dec 22 session; the browser
+  pane can download the file). `sw.js` no longer deletes non-WanderQuest caches, so the model stays cached.
 - **Add places** (Dec 2026): "Add places" on Saved places / Start your list, plus an "Add more places" card at
   the end of the saved rail (`data-addplaces` → `openPlaceAdder()`): full-screen search over every place
   (name, city or country), Save/Saved toggles, stays open, Passport redraws on Done.
@@ -193,7 +209,7 @@ photo "rails" that scroll across the screen.
   lose it), which is why the fallbacks exist. "Add photos from your trip" (`openAddPhotos()`) reviews
   every photo with a place picker before saving. A photo at a place you haven't logged logs it as
   visited (`fromPhoto: true`). Memories now may carry `lat`, `lng`, `located`
-  (gps / time / now / you).
+  (gps / time / now / you / ai).
 - Trip catalogs (`#/catalog`): trips are found from the journal (entries away from the home city with
   ≤2.5 days between them; home-city entries are "Life in <city>"; plus "Everything so far"). The page
   shows the trip grouped by city → place with the verified badge, and makes a PDF (cover, map with

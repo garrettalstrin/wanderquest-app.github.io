@@ -3152,6 +3152,7 @@
     time: loc.visitTs ? `Taken during your visit (${new Date(loc.visitTs).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })})` : "Taken during your visit",
     now: "Where you are now",
     you: "You chose this",
+    ai: "Suggested by AI, you confirmed",
     none: "No location in this photo"
   }[loc.how] || "");
 
@@ -3173,6 +3174,22 @@
     state.memories.push(mem);
     if (spot && !state.visits[spot.id]) state.visits[spot.id] = { ts, verified: false, distance: null, memoryId: id, fromPhoto: true };
     return mem;
+  }
+
+  /* Which cities the photo finder looks at first: the city the photo's location shows; otherwise
+     the cities of the other photos in this batch, cities in your journal around the same days, your
+     home city and the cities you've been to or saved. (If none of them fits, it looks everywhere.) */
+  function aiCities(r, rows) {
+    if (r.loc.cityId && CITIES[r.loc.cityId]) return [r.loc.cityId];
+    const t = r.meta.takenAt || r.f.lastModified || 0, out = [];
+    const add = id => { if (id && CITIES[id] && !out.includes(id)) out.push(id); };
+    rows.filter(o => o !== r && o.loc.cityId).sort((a, b) => Math.abs((a.meta.takenAt || 0) - t) - Math.abs((b.meta.takenAt || 0) - t)).forEach(o => add(o.loc.cityId));
+    if (t) state.memories.filter(m => m.cityId && Math.abs(m.ts - t) < 3 * DAY).sort((a, b) => Math.abs(a.ts - t) - Math.abs(b.ts - t)).forEach(m => add(m.cityId));
+    if (t) Object.entries(state.visits).filter(([id, v]) => SPOTS[id] && v && Math.abs(v.ts - t) < 3 * DAY).forEach(([id]) => add(SPOTS[id].cityId));
+    add(state.profile && state.profile.city);
+    [...allStamps().keys()].forEach(add);
+    (state.wishCities || []).forEach(add);
+    return out.slice(0, 6);
   }
 
   /* "Add trip photos": choose many photos, see where each one goes, save them all. */
@@ -3218,15 +3235,25 @@
         + opt("x:", "Somewhere else");
     };
     const found = rows.filter(r => r.loc.how !== "none").length;
+    // Photos the AI can help with: no place yet, and not known to be somewhere outside the app's cities.
+    const aiOK = typeof WebAssembly === "object" && "createImageBitmap" in window;
+    const aiRows = aiOK ? rows.filter(r => !r.loc.spotId && !(r.loc.lat != null && !r.loc.cityId)) : [];
     sheetBody.innerHTML = `
       <h2 id="sheet-title" tabindex="-1">${rows.length} ${rows.length === 1 ? "photo" : "photos"}</h2>
       <p class="lede">${found === rows.length ? "Every photo has a place. Change any that look wrong." : `${found} placed automatically. Choose a place for the other ${rows.length - found}, or leave them as they are.`}</p>
+      ${aiRows.length ? `<div class="ai-box" id="ai-box">
+        <div class="ai-box-t"><b>Find the places with AI</b>
+          <p>For the ${aiRows.length === 1 ? "photo" : `${aiRows.length} photos`} without a place. It looks at ${aiRows.length === 1 ? "it" : "them"} on this phone and compares with the places in WanderQuest, so your photos aren't uploaded. The first time, it downloads about 30 MB.</p></div>
+        <button class="btn go block" id="ai-go">Find places with AI</button>
+        <p class="ai-status" id="ai-status" aria-live="polite"></p>
+      </div>` : ""}
       <ul class="rp-list">${rows.map((r, i) => `
         <li class="rp-row">
           <img src="${r.url}" alt="">
           <div class="rp-main">
             <b>${esc(locLabel(r.loc) || "Place not known")}</b>
             <small>${esc(howLabel(r.loc))}${r.meta.takenAt ? " · " + esc(fmtDate(r.meta.takenAt)) : ""}</small>
+            <div class="ai-sug" data-ai-row="${i}" aria-live="polite" hidden></div>
             <select data-row="${i}" aria-label="Where photo ${i + 1} was taken" data-search="Where was this photo taken?">${choices(r.loc)}</select>
           </div>
         </li>`).join("")}</ul>
@@ -3243,6 +3270,60 @@
       $("b", li).textContent = locLabel(r.loc) || "Place not known";
       $("small", li).textContent = howLabel(r.loc) + (r.meta.takenAt ? " · " + fmtDate(r.meta.takenAt) : "");
     });
+    // Put a photo at a place (from the AI's suggestion) and show it in the row and its picker.
+    const setPlace = (i, spotId, how) => {
+      const r = rows[i], sp = SPOTS[spotId];
+      r.loc = { how, spotId, cityId: sp.cityId, lat: r.loc.lat, lng: r.loc.lng, placeName: r.loc.placeName };
+      if (!cityIds.includes(sp.cityId)) cityIds.push(sp.cityId);
+      const li = sheetBody.querySelector(`select[data-row="${i}"]`).closest(".rp-row");
+      const sel = $("select", li); sel.innerHTML = choices(r.loc); sel.value = "s:" + spotId;
+      $("b", li).textContent = locLabel(r.loc);
+      $("small", li).textContent = howLabel(r.loc) + (r.meta.takenAt ? " · " + fmtDate(r.meta.takenAt) : "");
+    };
+    const aiGo = $("#ai-go", sheetBody);
+    if (aiGo) aiGo.onclick = async () => {
+      const status = $("#ai-status", sheetBody);
+      aiGo.disabled = true; aiGo.textContent = "Getting the photo finder ready…";
+      try {
+        const F = await loadFinderLib();
+        await F.ready(p => { aiGo.textContent = `Getting the photo finder ready… ${Math.round(p * 100)}%`; }, ASSET_V);
+        let sure = 0, k = 0;
+        for (const r of aiRows) {
+          k++; aiGo.textContent = `Looking at photo ${k} of ${aiRows.length}…`;
+          const i = rows.indexOf(r);
+          const v = await F.embed(r.f);
+          // the likely cities first (the photo's own city, or your trips around then); then everywhere
+          const cands = aiCities(r, rows);
+          let top = cands.length ? F.rank(v, cands.flatMap(cid => CITIES[cid].spots.map(s => s.id))).filter(x => SPOTS[x.id]).slice(0, 3) : [];
+          if (!r.loc.cityId && !F.isSure(top)) {
+            const all = F.rank(v, null).filter(x => SPOTS[x.id]).slice(0, 3);
+            if (F.isSure(all) || !top.length) top = all;
+          }
+          const confident = F.isSure(top);
+          if (!top.length) { const box = sheetBody.querySelector(`[data-ai-row="${i}"]`); box.hidden = false; box.innerHTML = "<p>The AI couldn't look at this photo. Choose the place below.</p>"; continue; }
+          if (confident) sure++;
+          const box = sheetBody.querySelector(`[data-ai-row="${i}"]`);
+          const name = id => `${esc(SPOTS[id].name)}<small>${esc(CITIES[SPOTS[id].cityId].name)}</small>`;
+          box.hidden = false;
+          box.innerHTML = confident
+            ? `<p>Looks like <b>${esc(SPOTS[top[0].id].name)}</b>, ${esc(CITIES[SPOTS[top[0].id].cityId].name)}</p>
+               <div class="ai-btns"><button class="btn go" data-ai-pick="${top[0].id}">${ICON.check} Yes, that's it</button></div>
+               ${top.length > 1 ? `<p class="ai-or">Or maybe:</p><div class="ai-alts">${top.slice(1).map(x => `<button class="ai-alt" data-ai-pick="${x.id}">${name(x.id)}</button>`).join("")}</div>` : ""}`
+            : `<p>The AI isn't sure. Could it be one of these?</p><div class="ai-alts">${top.map(x => `<button class="ai-alt" data-ai-pick="${x.id}">${name(x.id)}</button>`).join("")}</div><p class="ai-or">If not, choose the place below.</p>`;
+          box.querySelectorAll("[data-ai-pick]").forEach(b => b.onclick = () => {
+            setPlace(i, b.dataset.aiPick, "ai");
+            box.innerHTML = `<p class="ai-done">${ICON.check} Placed at ${esc(SPOTS[b.dataset.aiPick].name)}</p>`;
+          });
+        }
+        aiGo.hidden = true;
+        status.textContent = sure === aiRows.length ? "Check each suggestion and tap Yes if it's right."
+          : sure ? `Suggestions for ${sure} of ${aiRows.length}. For the others, pick from the ideas or choose below.`
+          : "The AI couldn't recognise these for sure. Pick from its ideas or choose the place below.";
+      } catch (err) {
+        aiGo.disabled = false; aiGo.textContent = "Try again";
+        status.textContent = navigator.onLine === false ? "The photo finder needs the internet the first time. Try again when you're online." : "The photo finder couldn't start on this phone. You can still choose places below.";
+      }
+    };
     $("#rp-save", sheetBody).onclick = async e => {
       e.target.disabled = true; e.target.textContent = "Saving…";
       let saved = 0;
@@ -3337,6 +3418,16 @@
       document.head.appendChild(s);
     });
     return catalogLib;
+  }
+  let finderLib = null;
+  function loadFinderLib() {
+    if (window.WQFinder) return Promise.resolve(window.WQFinder);
+    if (!finderLib) finderLib = new Promise((res, rej) => {
+      const s = document.createElement("script"); s.src = "finder.js?v=" + ASSET_V;
+      s.onload = () => res(window.WQFinder); s.onerror = () => { finderLib = null; rej(new Error("load")); };
+      document.head.appendChild(s);
+    });
+    return finderLib;
   }
   const ASSET_V = (document.querySelector('script[src^="app.js"]') || { src: "" }).src.split("v=")[1] || "1";
   let geoCache = null;

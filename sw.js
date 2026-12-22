@@ -1,12 +1,12 @@
 // Keeps the app working with a weak or missing connection.
-const CACHE = "wanderquest-v3-18";
+const CACHE = "wanderquest-v3-19";
 const SHELL = ["./", "index.html", "styles.css", "app.js", "data.js", "vendor/supabase.js", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css", "countries.geo.json", "catalog.js", "manifest.json", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE && k.startsWith("wanderquest-")).map(k => caches.delete(k)))) /* keep other caches, e.g. the photo finder's model */.then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", e => {
   const req = e.request;
