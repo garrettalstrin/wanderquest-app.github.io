@@ -80,7 +80,8 @@ photo "rails" that scroll across the screen.
   cities (photo, visited check, places, heart). A country also counts as visited when you've
   visited one of its cities (`visitedCountries()` in app.js); then the sheet says so instead of
   showing the button. Passport's country list uses the same set.
-- City: hero with back + heart, one line of facts, "Getting to X" button, filter tabs (All / Sights / Nightlife /
+- City: hero with back + heart (back returns to the page you came from, at the same scroll spot: `prevRoute`,
+  `scrollMem`, `history.back()`; Explore only when you opened the city directly), one line of facts, "Getting to X" button, filter tabs (All / Sights / Nightlife /
   Sports / Food & markets, only types the city has), places as big photo cards with a bookmark
   button (= saved places, `plan`). Tap a card for the sheet
   ("I'm here", Save place, Directions). Under the hero (not for the home city): "I've been to X"
@@ -116,11 +117,15 @@ photo "rails" that scroll across the screen.
   you've hearted drift slowly across the screen (CSS belt animation, pauses on hover/focus; with
   reduced motion it's a still, swipeable row); fewer than 4 favorites are topped up with your latest
   photos; none at all → an "Add photos" card → the arrival-stamps card ("Unlock stamps when you
-  arrive", until location is allowed) → **Countries and stamps**: one sideways row of country groups, each tinted
-  in its country's colour: header (flag, name, "2/5"; tap = country sheet) and that country's city stamps (an
-  empty "Add a city" circle for a country ticked without any city) → **Places visited** (`placesVisitedHTML()`):
-  round photo badges like the stamps (your own photo if you added one, else the place photo/tile; green tick =
-  verified; "N in M cities"; tap = place sheet; places with a photo come first, as in Saved places) →
+  arrive", until location is allowed) → **Countries and stamps** as a passport **stamp book** (Dec 22 2026,
+  `stampBookHTML()`/`initBook()`): one page per country in its colour, up to 4 tilted stamps a page (more stamps =
+  more pages, "1/2"), turned with ‹ › buttons, a sideways swipe or arrow keys, with a page-turn animation (none
+  with reduced motion); the country name opens its sheet; a country ticked without a city shows "Add a city".
+  For comparing, `#/passport/b` shows the owner's other option: one "passport page" with up to 8 stamps
+  scattered and overlapping (`scatterPageHTML()`), "See all N stamps" opens the book in a sheet. Remove the one
+  not chosen. → **Places visited** (`placesVisitedHTML()`): a photo mosaic, one big tile + four small (your own
+  photo if you added one, else the place photo/tile; green tick = verified; places with a photo first, then
+  newest); past five, the last tile is "+N See all" → a sheet listing every place by city (`openPlacesVisited()`) →
   Your wishlist → Saved places (or Start your list) → Where next → Good to know → account reminder (only when
   not logged in; `startCloud()` removes it once a saved login is found, since the page is drawn before that) →
   Trip catalogs rail → Journal collage ("Photos" adds many, "Note"; only entries with a photo, video or note,
