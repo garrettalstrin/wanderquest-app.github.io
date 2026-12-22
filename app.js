@@ -374,6 +374,16 @@
   function stopSlides() { if (slideTimer) { clearInterval(slideTimer); slideTimer = null; } }
   const bigPhoto = url => url.replace(/w=\d+/, "w=1600");
 
+  // Cities and every place in them, for "Where was it?": values "c:<city>" and "s:<place>".
+  // Cities in `first` (home, cities you've been to) come first; the rest follow by name.
+  function placeOptions(selected, placeholder, first) {
+    const lead = (first || []).filter(id => CITIES[id]);
+    const order = lead.concat(Object.values(CITIES).filter(c => !lead.includes(c.id)).sort((a, b) => a.name.localeCompare(b.name)).map(c => c.id));
+    const opt = (v, label) => `<option value="${v}"${v === selected ? " selected" : ""}>${esc(label)}</option>`;
+    return `<option value=""${selected ? "" : " selected"}>${placeholder}</option>`
+      + order.map(cid => `<optgroup label="${esc(CITIES[cid].name)}, ${esc(CITIES[cid].country)}">${opt("c:" + cid, "Around " + CITIES[cid].name)}${CITIES[cid].spots.map(sp => opt("s:" + sp.id, sp.name)).join("")}</optgroup>`).join("");
+  }
+
   function cityOptions(selected, placeholder) {
     return `<option value="" ${selected ? "" : "selected"}>${placeholder}</option>` + DATA.countries.map(country => `
       <optgroup label="${country.flag} ${esc(country.name)}">
@@ -1504,7 +1514,7 @@
         ${tiles.length ? `<div class="pvm" data-n="${tiles.length}">${tiles.map((x, i) => more && i === 4
           ? `<button class="pvm-t pv-more" aria-label="See all ${list.length} places visited (${order.length} photos)">${pvImg(x)}<span class="pvm-more">+${more}<small>See all</small></span></button>`
           : `<button class="pvm-t${i === 0 ? " big" : ""}" data-spot="${x.s.id}" style="--acc:${CITIES[x.s.cityId].accent}" aria-label="${esc(x.s.name)}, ${esc(CITIES[x.s.cityId].name)}${x.proved ? ", verified" : ""}">
-              ${pvImg(x)}${x.proved ? `<i class="pv-ok">${ICON.check}</i>` : ""}
+              ${pvImg(x)}
               <span class="pvm-cap"><b>${esc(x.s.name)}</b>${i === 0 ? `<small>${esc(CITIES[x.s.cityId].name)}</small>` : ""}</span>
             </button>`).join("")}</div>`
         : `<button class="pv-addph" id="pv-addph">${ICON.camera}<b>Add your photos from these places</b><span>They'll show here, and you can make a catalog of your trips.</span></button>`}
@@ -1518,7 +1528,7 @@
     openSheet(`<h2 id="sheet-title" tabindex="-1">Places visited</h2>
       <p class="lede">${list.length} ${list.length === 1 ? "place" : "places"} in ${byCity.size} ${byCity.size === 1 ? "city" : "cities"}</p>
       ${[...byCity].map(([cid, xs]) => `<h3 class="pvl-h" style="--acc:${CITIES[cid].accent}">${esc(CITIES[cid].name)} <small>${xs.length}</small></h3>
-        <div class="pvl">${xs.map(x => `<button class="pvl-row" data-sheet-spot="${x.s.id}"><span class="pvl-img">${pvImg(x)}</span><b>${esc(x.s.name)}</b>${x.proved ? `<i class="pv-ok">${ICON.check}</i>` : ""}</button>`).join("")}</div>`).join("")}`,
+        <div class="pvl">${xs.map(x => `<button class="pvl-row" data-sheet-spot="${x.s.id}"><span class="pvl-img">${pvImg(x)}</span><b>${esc(x.s.name)}</b></button>`).join("")}</div>`).join("")}`,
       body => body.querySelectorAll("[data-sheet-spot]").forEach(b => b.addEventListener("click", () => openSpot(b.dataset.sheetSpot))));
   }
 
@@ -2902,15 +2912,17 @@
   function openMemoryEditor(existing) {
     const m = existing || null;
     const h = homeCity();
-    const cityOpts = cityOptions(m ? (m.cityId || "") : (h ? h.id : ""), "Somewhere not in the app");
+    const sel0 = m ? (m.spotId && SPOTS[m.spotId] ? "s:" + m.spotId : m.cityId ? "c:" + m.cityId : "") : (h ? "c:" + h.id : "");
+    const firstCities = [h && h.id, ...[...allStamps().keys()], ...(state.wishCities || [])].filter(Boolean);
+    const whereOpts = placeOptions(sel0, "Somewhere not in the app", [...new Set(firstCities)]);
     openSheet(`
       <h2 id="sheet-title" tabindex="-1">${m ? "Edit memory" : "Add a memory"}</h2>
       <p class="lede" style="margin-bottom:18px">A photo and a few words about a moment you want to keep.</p>
       ${photoFieldHTML(m && m.photoId)}
       <label class="field"><span>Title</span><input type="text" id="m-title" maxlength="80" placeholder="Sunset at the harbour" value="${m ? esc(m.title) : ""}"></label>
-      <label class="field"><span>Place (optional)</span><input type="text" id="m-place" maxlength="80" placeholder="Lisbon, Portugal" value="${m ? esc(m.place) : ""}"></label>
       <p class="photo-where" id="m-where" hidden></p>
-      <label class="field"><span>Which city?</span><select id="m-city" data-search="Which city?">${cityOpts}</select></label>
+      <label class="field"><span>Where was it?</span><select id="m-city" data-search="Where was it? Search a place or city">${whereOpts}</select></label>
+      <label class="field"><span>Place name (optional, for places not in the app)</span><input type="text" id="m-place" maxlength="80" placeholder="Café on Rua Augusta" value="${m ? esc(m.place) : ""}"></label>
       <label class="field"><span>Note (optional)</span><textarea id="m-caption" placeholder="What do you want to remember?">${m ? esc(m.caption) : ""}</textarea></label>
       <button class="btn primary block" id="m-save">${m ? "Save changes" : "Add to journal"}</button>`, body => {
       let loc = null; // where the chosen photo was taken, if we can tell
@@ -2924,11 +2936,17 @@
         where.hidden = false;
         where.innerHTML = `${ICON.pin}<span><b>${esc(locLabel(loc) || "Location found")}</b>${esc(howLabel(loc))}</span>`;
         if (!(m && m.spotId)) {
-          if (loc.cityId) $("#m-city", body).value = loc.cityId;
+          if (loc.spotId) $("#m-city", body).value = "s:" + loc.spotId;
+          else if (loc.cityId) $("#m-city", body).value = "c:" + loc.cityId;
           const place = $("#m-place", body), title = $("#m-title", body);
           if (!place.value && !loc.spotId && loc.placeName) place.value = loc.placeName;
           if (!title.value) title.value = loc.spotId ? SPOTS[loc.spotId].name : (loc.placeName || "").split(",")[0];
         }
+      });
+      // picking a place fills an empty title with its name
+      $("#m-city", body).addEventListener("change", () => {
+        const v = $("#m-city", body).value, t = $("#m-title", body);
+        if (v.startsWith("s:") && SPOTS[v.slice(2)] && !t.value.trim()) t.value = SPOTS[v.slice(2)].name;
       });
       $("#m-save", body).onclick = async e => {
         const title = $("#m-title", body).value.trim();
@@ -2944,20 +2962,22 @@
             photoId = newId;
           } catch (err) { toast("Couldn't save the photo on this device."); }
         }
+        const [wk, wid] = ($("#m-city", body).value || "").split(":");
+        const pickedSpot = wk === "s" && SPOTS[wid] ? wid : null;
+        const pickedCity = pickedSpot ? SPOTS[pickedSpot].cityId : wk === "c" && CITIES[wid] ? wid : null;
         const rec = Object.assign({}, m || {}, {
           id, ts: m ? m.ts : (photo.meta && photo.meta.takenAt) || Date.now(), title,
-          place: $("#m-place", body).value.trim(),
-          cityId: $("#m-city", body).value || null,
-          spotId: m ? m.spotId : null,
+          place: pickedSpot ? "" : $("#m-place", body).value.trim(),
+          cityId: pickedCity,
+          spotId: pickedSpot,
           caption: $("#m-caption", body).value.trim(),
           photoId, verified: m ? m.verified : false
         });
         if (photo.blob && loc && loc.how !== "none") {
           if (loc.lat != null) { rec.lat = +loc.lat.toFixed(6); rec.lng = +loc.lng.toFixed(6); }
           rec.located = loc.how;
-          if (!rec.spotId && loc.spotId && rec.cityId === SPOTS[loc.spotId].cityId) rec.spotId = loc.spotId;
         }
-        if (!m && rec.spotId && !state.visits[rec.spotId]) state.visits[rec.spotId] = { ts: rec.ts, verified: false, distance: null, memoryId: id, fromPhoto: true };
+        if (rec.spotId && (rec.photoId || rec.caption) && !state.visits[rec.spotId]) state.visits[rec.spotId] = { ts: rec.ts, verified: false, distance: null, memoryId: id, fromPhoto: true };
         if (m) state.memories = state.memories.map(x => x.id === id ? rec : x);
         else state.memories.push(rec);
         save(); closeSheet(); rerender();
@@ -2969,7 +2989,7 @@
   function openMemory(id) {
     const m = state.memories.find(x => x.id === id);
     if (!m) return;
-    const where = [m.place, m.cityId && CITIES[m.cityId] ? `${CITIES[m.cityId].flag} ${CITIES[m.cityId].name}` : ""].filter(Boolean).join(" — ");
+    const where = [m.spotId && SPOTS[m.spotId] ? SPOTS[m.spotId].name : m.place, m.cityId && CITIES[m.cityId] ? `${CITIES[m.cityId].flag} ${CITIES[m.cityId].name}` : ""].filter(Boolean).join(" — ");
     openSheet(`
       ${m.videoId ? `<video class="memory-photo memory-video" controls playsinline preload="metadata" id="m-video" aria-label="Video from ${esc(m.title)}"></video>`
         : m.photoId ? `<img class="memory-photo" data-photo="${m.photoId}" alt="">` : ""}

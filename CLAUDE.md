@@ -126,7 +126,7 @@ photo "rails" that scroll across the screen.
   per place first, then more photos from those places; one big tile + four small, "+N See all" past five; full
   width on desktop; no stock place photos), or an "Add your photos from these places"
   card when there are none; under it "See all N places" (sheet listing every place by city,
-  `openPlacesVisited()`) and "Make a catalog" (→ `#/catalog`, shown once there's a photo) →
+  `openPlacesVisited()`; no checkmarks on Places visited, the owner asked, Dec 22 2026) and "Make a catalog" (→ `#/catalog`, shown once there's a photo) →
   Your wishlist → Saved places (or Start your list) → Where next → Good to know → account reminder (only when
   not logged in; `startCloud()` removes it once a saved login is found, since the page is drawn before that) →
   Trip catalogs rail → Journal collage ("Photos" adds many, "Note"; only entries with a photo, video or note,
@@ -181,6 +181,11 @@ photo "rails" that scroll across the screen.
   point-chasing. No points, scores, levels or Bronze/Silver/Gold/Diamond ranks anywhere: not on screen, not in
   share text, not in the data (`points` was removed from places in `data.js`, and `normalize()` strips it from
   old saved visits). Progress is shown only as places visited, cities, countries and stamps.
+- **Journal memory editor** (`openMemoryEditor()`, used by the Journal's "Note", first memory and Edit): one
+  searchable **"Where was it?"** list (`placeOptions()`: every city as "Around X" plus every place in it; home,
+  stamped and wishlist cities first; values `c:<city>` / `s:<place>`), so a photo links to a place, not just a
+  city. Picking a place fills an empty title; saving a photo/note at a place you haven't logged logs that visit.
+  "Place name" is only for places not in the app.
 - Favorites: `memory.fav`; the heart button is in the photo's sheet ("Add to favorites").
 - **Stamps** (`stampedCities()`): a city's stamp unlocks by being there, shown by the phone's
   location: arriving in the city (`checkArrival()` runs on start-up and when the app comes back on

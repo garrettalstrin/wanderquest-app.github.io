@@ -1907,3 +1907,4 @@ i.play svg { width: 20px; height: 20px; fill: #fff; margin-left: 3px; }
 .pcover-acts { position: relative; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 .pcover-acts .pcover-share { margin-top: 0; }
 .pcover-share.pcover-add { background: #fff; color: var(--ink); border-color: #fff; }
+.photo-where[hidden] { display: none; }
