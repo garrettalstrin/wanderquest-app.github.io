@@ -1018,14 +1018,17 @@
     } else {
       const c = CITIES[d.city];
       body = `<h1>Your wishlist</h1>
-        <label class="osearch"><span class="visually-hidden">Search places and cities</span>
+        <label class="osearch"><span class="visually-hidden">Search places in ${esc(c.name)}</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-          <input id="f-wq" type="search" value="${esc(d.wq || "")}" placeholder="Search places and cities" autocomplete="off"></label>
+          <input id="f-wq" type="search" value="${esc(d.wq || "")}" placeholder="Search places in ${esc(c.name)}" autocomplete="off"></label>
         <h2 id="wq-h1">In ${esc(c.name)}</h2>
         <div class="ochips">${c.spots.map(sp => { const on = d.places.includes(sp.id); return `<button class="ochip${on ? " is-on" : ""}" data-place="${sp.id}" data-find="${esc(sp.name + " " + (sp.subtitle || ""))}" aria-pressed="${on}">${on ? ICON.check : ICON.plus}${esc(sp.name)}</button>`; }).join("")}</div>
         <p class="onb-note" id="wq-none1" hidden>No places in ${esc(c.name)} match.</p>
         <h2 id="wq-h2">Weekend trips from ${esc(c.name)}</h2>
         <p class="onb-note">Closest first. Pick a few you'd like to see.</p>
+        <label class="osearch"><span class="visually-hidden">Search cities or countries</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="f-wc" type="search" value="${esc(d.wc || "")}" placeholder="Search cities or countries" autocomplete="off"></label>
         <p class="onb-note" id="wq-none2" hidden>No cities match. Try another spelling or a country.</p>
         <div class="otiles">${CITY_LIST.filter(x => x.id !== c.id).sort((x, y) => kmBetween(c, x) - kmBetween(c, y)).map(x => { const on = d.wishCities.includes(x.id); return `<button class="otile${on ? " is-on" : ""}" data-wish="${x.id}" data-find="${esc(x.name + " " + x.country)}" aria-pressed="${on}" style="--acc:${x.accent}"><span class="ot-ring">${ICON.check}</span><strong>${esc(x.name)}</strong><span>${x.flag} ${kmBetween(c, x)} km</span></button>`; }).join("")}</div>`;
     }
@@ -1070,11 +1073,11 @@
     });
     // Wishlist step: the search box filters both lists in place (keeps what you've typed while you pick).
     const wqFilter = () => {
-      const f = fold((d.wq || "").trim());
-      const run = (sel, none) => { let n = 0; main.querySelectorAll(sel).forEach(b => { const hit = !f || fold(b.dataset.find).split(/[\s,()'’.-]+/).some(w => w.startsWith(f)) || (f.length >= 3 && fold(b.dataset.find).includes(f)); b.hidden = !hit; n += hit; }); const p = $(none); if (p) p.hidden = n > 0; };
-      run(".ochip", "#wq-none1"); run(".otile", "#wq-none2");
+      const run = (sel, none, text) => { const f = fold((text || "").trim()); let n = 0; main.querySelectorAll(sel).forEach(b => { const hit = !f || fold(b.dataset.find).split(/[\s,()'’.-]+/).some(w => w.startsWith(f)) || (f.length >= 3 && fold(b.dataset.find).includes(f)); b.hidden = !hit; n += hit; }); const p = $(none); if (p) p.hidden = n > 0; };
+      run(".ochip", "#wq-none1", d.wq); run(".otile", "#wq-none2", d.wc);
     };
     on("f-wq", "input", e => { d.wq = e.target.value; wqFilter(); });
+    on("f-wc", "input", e => { d.wc = e.target.value; wqFilter(); });
     if ($("#f-wq")) wqFilter();
     main.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => { d.mode = b.dataset.mode; viewOnboarding(); });
     const pickCity = id => {
@@ -2406,7 +2409,7 @@
             <div><b>${beenCo.size}</b><span>${beenCo.size === 1 ? "country" : "countries"}</span></div>
             <div><b>${placesN}</b><span>${placesN === 1 ? "place" : "places"}</span></div>
           </div>
-          ${stamped.size || beenCo.size ? `<button class="pcover-share" id="share-pass">${ICON.share || ""}Share my passport</button>` : ""}
+          <div class="pcover-acts"><button class="pcover-share pcover-add" id="cover-photos">${ICON.camera}Add photos</button>${stamped.size || beenCo.size ? `<button class="pcover-share" id="share-pass">${ICON.share || ""}Share my passport</button>` : ""}</div>
         </header>
         ${hs.nextUp}
         ${favSection}
@@ -2451,6 +2454,7 @@
     main.querySelectorAll(".cstack[data-stack]").forEach(b => b.addEventListener("click", () => openStack(b.dataset.stack)));
     main.querySelectorAll(".pv-more").forEach(b => b.addEventListener("click", openPlacesVisited));
     const pvAdd = $("#pv-addph"); if (pvAdd) pvAdd.onclick = openAddPhotos;
+    const coverPhotos = $("#cover-photos"); if (coverPhotos) coverPhotos.onclick = openAddPhotos;
     const share = $("#share-pass");
     if (share) share.onclick = async () => {
       const nCo = beenCo.size;
@@ -3152,7 +3156,7 @@
     time: loc.visitTs ? `Taken during your visit (${new Date(loc.visitTs).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })})` : "Taken during your visit",
     now: "Where you are now",
     you: "You chose this",
-    ai: "Suggested by AI, you confirmed",
+    ai: "Placed by you",
     none: "No location in this photo"
   }[loc.how] || "");
 
@@ -3176,43 +3180,43 @@
     return mem;
   }
 
-  /* Which cities the photo finder looks at first: the city the photo's location shows; otherwise
-     the cities of the other photos in this batch, cities in your journal around the same days, your
-     home city and the cities you've been to or saved. (If none of them fits, it looks everywhere.) */
-  function aiCities(r, rows) {
-    if (r.loc.cityId && CITIES[r.loc.cityId]) return [r.loc.cityId];
-    const t = r.meta.takenAt || r.f.lastModified || 0, out = [];
-    const add = id => { if (id && CITIES[id] && !out.includes(id)) out.push(id); };
-    rows.filter(o => o !== r && o.loc.cityId).sort((a, b) => Math.abs((a.meta.takenAt || 0) - t) - Math.abs((b.meta.takenAt || 0) - t)).forEach(o => add(o.loc.cityId));
-    if (t) state.memories.filter(m => m.cityId && Math.abs(m.ts - t) < 3 * DAY).sort((a, b) => Math.abs(a.ts - t) - Math.abs(b.ts - t)).forEach(m => add(m.cityId));
-    if (t) Object.entries(state.visits).filter(([id, v]) => SPOTS[id] && v && Math.abs(v.ts - t) < 3 * DAY).forEach(([id]) => add(SPOTS[id].cityId));
-    add(state.profile && state.profile.city);
-    [...allStamps().keys()].forEach(add);
-    (state.wishCities || []).forEach(add);
-    return out.slice(0, 6);
-  }
-
-  /* "Add trip photos": choose many photos, see where each one goes, save them all. */
+  /* "Add photos": choose many photos at once (or drop them on a computer), see them grouped by day,
+     set a place for a whole day in one go, tap a photo to change just that one, save them all. */
   function openAddPhotos() {
-    openSheet(`
-      <h2 id="sheet-title" tabindex="-1">Add photos from your trip</h2>
-      <p class="lede">Choose as many as you like. Each photo is placed where it was taken, using the location saved in the photo or the time of your visits.</p>
-      <label class="btn primary block photo-many">${ICON.camera} Choose photos
+    openSheet(`<div class="rp-start" id="rp-start">
+      <h2 id="sheet-title" tabindex="-1">Add photos</h2>
+      <p class="lede">Choose as many as you like at once. Photos are placed where they were taken when they carry a location, and you can set a place for a whole day in one tap.</p>
+      <label class="btn primary block photo-many" id="many-label">${ICON.camera} Choose photos
         <input type="file" accept="image/*" multiple id="many-input" class="visually-hidden">
       </label>
-      <div class="tipbox"><b>On iPhone:</b> in the photo picker, tap <b>Options</b> and turn on <b>Location</b> so your photos keep where they were taken.</div>`, body => {
+      <p class="rp-drop">On a computer, you can also drop photos here.</p>
+      <div class="tipbox"><b>On iPhone:</b> in the photo picker, tap <b>Options</b> and turn on <b>Location</b> so your photos keep where they were taken.</div></div>`, body => {
       $("#many-input", body).onchange = e => { const files = [...e.target.files]; if (files.length) reviewPhotos(files); };
+      // drag and drop (computers)
+      const zone = $("#rp-start", body);
+      const over = e => { e.preventDefault(); zone.classList.add("is-drop"); };
+      zone.addEventListener("dragover", over); zone.addEventListener("dragenter", over);
+      zone.addEventListener("dragleave", e => { if (!zone.contains(e.relatedTarget)) zone.classList.remove("is-drop"); });
+      zone.addEventListener("drop", e => {
+        e.preventDefault(); zone.classList.remove("is-drop");
+        const files = [...(e.dataTransfer && e.dataTransfer.files || [])].filter(f => /^image\//.test(f.type));
+        if (files.length) reviewPhotos(files);
+      });
     });
   }
 
+  const PHOTO_BATCH_MAX = 200;
   async function reviewPhotos(files) {
-    files = files.slice(0, 60);
-    sheetBody.innerHTML = `<h2 id="sheet-title" tabindex="-1">Reading your photos…</h2><p class="lede" id="rp-prog">0 of ${files.length}</p>`;
+    const tooMany = files.length > PHOTO_BATCH_MAX;
+    files = files.slice(0, PHOTO_BATCH_MAX);
+    sheetBody.innerHTML = `<h2 id="sheet-title" tabindex="-1">Reading your photos…</h2><p class="lede" id="rp-prog">0 of ${files.length}</p><div class="rp-bar"><i id="rp-bar" style="width:0"></i></div>`;
     const rows = [];
     for (const f of files) {
       const meta = await readPhotoMeta(f);
-      rows.push({ f, meta, loc: locatePhoto(meta), url: URL.createObjectURL(f) });
+      const loc = locatePhoto(meta);
+      rows.push({ f, meta, loc, own: loc.how === "gps" || loc.how === "time", url: URL.createObjectURL(f) });
       const pr = $("#rp-prog", sheetBody); if (pr) pr.textContent = `${rows.length} of ${files.length}`;
+      const bar = $("#rp-bar", sheetBody); if (bar) bar.style.width = (rows.length / files.length * 100) + "%";
     }
     // a photo taken in the last few minutes with no location: use where the phone is now (one prompt)
     if (rows.some(r => r.loc.how === "none" && takenJustNow(r.meta, r.f))) {
@@ -3222,115 +3226,103 @@
     }
     // names for spots outside the app's cities
     for (const r of rows) if (r.loc.lat != null && !r.loc.cityId) r.loc.placeName = await placeName(r.loc.lat, r.loc.lng);
-    rows.sort((a, b) => (a.meta.takenAt || a.f.lastModified) - (b.meta.takenAt || b.f.lastModified));
+    const when = r => r.meta.takenAt || r.f.lastModified || 0;
+    rows.sort((a, b) => when(a) - when(b));
 
     const cityIds = [...new Set(rows.map(r => r.loc.cityId).filter(Boolean).concat(homeCity() ? [homeCity().id] : []))];
-    const choices = loc => {
-      const sel = loc.spotId ? "s:" + loc.spotId : loc.cityId ? "c:" + loc.cityId : (loc.placeName || loc.lat != null) ? "k:" : "";
+    const choices = (loc, forGroup) => {
+      const sel = !loc ? "" : loc.spotId ? "s:" + loc.spotId : loc.cityId ? "c:" + loc.cityId : (loc.placeName || loc.lat != null) ? "k:" : "";
       const opt = (v, label) => `<option value="${v}"${v === sel ? " selected" : ""}>${esc(label)}</option>`;
       return (sel === "" ? `<option value="" selected>Where was this? Choose…</option>` : "")
-        + ((loc.placeName || loc.lat != null) && !loc.cityId ? opt("k:", loc.placeName || "Where the photo was taken") : "")
-        + cityIds.map(cid => `<optgroup label="${esc(CITIES[cid].name)}">${opt("c:" + cid, "Around " + CITIES[cid].name)}${CITIES[cid].spots.map(s => opt("s:" + s.id, s.name)).join("")}</optgroup>`).join("")
-        + `<optgroup label="Other cities">${Object.values(CITIES).filter(c => !cityIds.includes(c.id)).sort((a, b) => a.name.localeCompare(b.name)).map(c => opt("c:" + c.id, `${c.name}, ${c.country}`)).join("")}</optgroup>`
-        + opt("x:", "Somewhere else");
+        + (!forGroup && loc && (loc.placeName || loc.lat != null) && !loc.cityId ? opt("k:", loc.placeName || "Where the photo was taken") : "")
+        // cities from these photos and your home first, then every other city: all places can be searched
+        + cityIds.concat(Object.values(CITIES).filter(c => !cityIds.includes(c.id)).sort((a, b) => a.name.localeCompare(b.name)).map(c => c.id))
+          .map(cid => `<optgroup label="${esc(CITIES[cid].name)}, ${esc(CITIES[cid].country)}">${opt("c:" + cid, "Around " + CITIES[cid].name)}${CITIES[cid].spots.map(s => opt("s:" + s.id, s.name)).join("")}</optgroup>`).join("")
+        + (forGroup ? "" : opt("x:", "Somewhere else"));
     };
-    const found = rows.filter(r => r.loc.how !== "none").length;
-    // Photos the AI can help with: no place yet, and not known to be somewhere outside the app's cities.
-    const aiOK = typeof WebAssembly === "object" && "createImageBitmap" in window;
-    const aiRows = aiOK ? rows.filter(r => !r.loc.spotId && !(r.loc.lat != null && !r.loc.cityId)) : [];
-    sheetBody.innerHTML = `
-      <h2 id="sheet-title" tabindex="-1">${rows.length} ${rows.length === 1 ? "photo" : "photos"}</h2>
-      <p class="lede">${found === rows.length ? "Every photo has a place. Change any that look wrong." : `${found} placed automatically. Choose a place for the other ${rows.length - found}, or leave them as they are.`}</p>
-      ${aiRows.length ? `<div class="ai-box" id="ai-box">
-        <div class="ai-box-t"><b>Find the places with AI</b>
-          <p>For the ${aiRows.length === 1 ? "photo" : `${aiRows.length} photos`} without a place. It looks at ${aiRows.length === 1 ? "it" : "them"} on this phone and compares with the places in WanderQuest, so your photos aren't uploaded. The first time, it downloads about 30 MB.</p></div>
-        <button class="btn go block" id="ai-go">Find places with AI</button>
-        <p class="ai-status" id="ai-status" aria-live="polite"></p>
-      </div>` : ""}
-      <ul class="rp-list">${rows.map((r, i) => `
-        <li class="rp-row">
-          <img src="${r.url}" alt="">
-          <div class="rp-main">
-            <b>${esc(locLabel(r.loc) || "Place not known")}</b>
-            <small>${esc(howLabel(r.loc))}${r.meta.takenAt ? " · " + esc(fmtDate(r.meta.takenAt)) : ""}</small>
-            <div class="ai-sug" data-ai-row="${i}" aria-live="polite" hidden></div>
-            <select data-row="${i}" aria-label="Where photo ${i + 1} was taken" data-search="Where was this photo taken?">${choices(r.loc)}</select>
-          </div>
-        </li>`).join("")}</ul>
-      <button class="btn primary block" id="rp-save">Add ${rows.length} ${rows.length === 1 ? "photo" : "photos"} to your journal</button>`;
-    sheetBody.querySelectorAll("select[data-row]").forEach(sel => sel.onchange = () => {
-      const r = rows[+sel.dataset.row], [kind, id] = sel.value.split(":");
+    const applyVal = (r, v) => {
+      const [kind, id] = v.split(":");
       const keep = { lat: r.loc.lat, lng: r.loc.lng, placeName: r.loc.placeName };
       r.loc = kind === "s" ? Object.assign(keep, { how: "you", spotId: id, cityId: SPOTS[id].cityId })
         : kind === "c" ? Object.assign(keep, { how: "you", cityId: id })
         : kind === "k" ? Object.assign(keep, { how: "gps" })
         : kind === "x" ? Object.assign(keep, { how: "you", placeName: keep.placeName || "" })
         : { how: "none" };
-      const li = sel.closest(".rp-row");
-      $("b", li).textContent = locLabel(r.loc) || "Place not known";
-      $("small", li).textContent = howLabel(r.loc) + (r.meta.takenAt ? " · " + fmtDate(r.meta.takenAt) : "");
+    };
+    const short = loc => loc.spotId ? SPOTS[loc.spotId].name : loc.cityId ? `Around ${CITIES[loc.cityId].name}` : loc.placeName ? loc.placeName.split(",")[0] : loc.lat != null ? "Near where it was taken" : "";
+    const needs = r => r.loc.how === "none";
+
+    // Group by day (the day each photo was taken)
+    const dayKey = ts => { const d = new Date(ts); return d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate(); };
+    const days = [];
+    rows.forEach((r, i) => { r.i = i; const k = dayKey(when(r)); let g = days[days.length - 1]; if (!g || g.key !== k) { g = { key: k, ts: when(r), rows: [] }; days.push(g); } g.rows.push(r); });
+    const dayName = ts => new Date(ts).toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+    const tile = r => `<button type="button" class="rp-tile${needs(r) ? " needs" : ""}" data-row="${r.i}" aria-label="Photo ${r.i + 1}: ${esc(locLabel(r.loc) || "needs a place")}. Change place">
+        <img src="${r.url}" alt="" loading="lazy">${r.own ? `<i class="rp-pin" title="From the photo">${ICON.pin}</i>` : ""}
+        <span class="rp-cap">${esc(short(r.loc) || "Choose a place")}</span></button>`;
+    const dayInfo = g => { const n = g.rows.filter(needs).length; return `${g.rows.length} ${g.rows.length === 1 ? "photo" : "photos"}${n ? ` · ${n} without a place` : ""}`; };
+    const summary = () => {
+      const n = rows.filter(needs).length;
+      return n ? `${rows.length - n} placed automatically. ${n} still need a place: set one for a whole day below, or tap a photo.` : "Every photo has a place. Tap any photo to change it.";
+    };
+    sheetBody.innerHTML = `
+      <h2 id="sheet-title" tabindex="-1">${rows.length} ${rows.length === 1 ? "photo" : "photos"}</h2>
+      <p class="lede" id="rp-sum">${summary()}${tooMany ? ` (The first ${PHOTO_BATCH_MAX}; add the rest after.)` : ""}</p>
+      ${days.length > 1 && rows.some(needs) ? `<div class="rp-all"><label for="rp-allsel">All photos without a place</label>
+        <select id="rp-allsel" data-search="Where were these photos taken?">${choices(null, true).replace("Where was this? Choose…", "Put them all at…")}</select></div>` : ""}
+      ${days.map((g, gi) => `
+        <section class="rp-day" data-day="${gi}">
+          <div class="rp-day-h"><b>${esc(dayName(g.ts))}</b><span class="rp-day-n">${dayInfo(g)}</span></div>
+          <select data-daysel="${gi}" aria-label="Place for the photos from ${esc(dayName(g.ts))}" data-search="Where were this day's photos taken?">${choices(null, true).replace("Where was this? Choose…", g.rows.length === 1 ? "Set the place…" : `Set the place for these ${g.rows.length}…`)}</select>
+          <p class="rp-note" aria-live="polite"></p>
+          <div class="rp-grid">${g.rows.map(tile).join("")}</div>
+        </section>`).join("")}
+      <div class="rp-foot"><button class="btn primary block" id="rp-save">Add ${rows.length} ${rows.length === 1 ? "photo" : "photos"} to your journal</button></div>
+      <select id="rp-one" data-enhanced="1" hidden></select>`;
+
+    const redraw = () => {
+      sheetBody.querySelectorAll(".rp-tile").forEach(t => { const r = rows[+t.dataset.row]; t.outerHTML = tile(r); });
+      days.forEach((g, gi) => { const n = sheetBody.querySelector(`[data-day="${gi}"] .rp-day-n`); if (n) n.textContent = dayInfo(g); });
+      $("#rp-sum", sheetBody).textContent = summary();
+    };
+    // a whole day (or every photo) at once: photos that know their place from their own location keep it
+    const applyMany = (list, v, note) => {
+      let n = 0, kept = 0;
+      list.forEach(r => { if (r.own) { kept++; return; } applyVal(r, v); n++; });
+      if (v.startsWith("c:") && !cityIds.includes(v.slice(2))) cityIds.push(v.slice(2));
+      if (v.startsWith("s:")) { const c = SPOTS[v.slice(2)].cityId; if (!cityIds.includes(c)) cityIds.push(c); }
+      redraw();
+      if (note) note.textContent = n ? `Set for ${n} ${n === 1 ? "photo" : "photos"}${kept ? `. ${kept} kept the place from their own location` : ""}.` : "These photos already have a place from their own location. Tap one to change it.";
+    };
+    sheetBody.querySelectorAll("select[data-daysel]").forEach(sel => sel.onchange = () => {
+      if (!sel.value) return;
+      applyMany(days[+sel.dataset.daysel].rows, sel.value, sel.closest(".rp-day").querySelector(".rp-note"));
     });
-    // Put a photo at a place (from the AI's suggestion) and show it in the row and its picker.
-    const setPlace = (i, spotId, how) => {
-      const r = rows[i], sp = SPOTS[spotId];
-      r.loc = { how, spotId, cityId: sp.cityId, lat: r.loc.lat, lng: r.loc.lng, placeName: r.loc.placeName };
-      if (!cityIds.includes(sp.cityId)) cityIds.push(sp.cityId);
-      const li = sheetBody.querySelector(`select[data-row="${i}"]`).closest(".rp-row");
-      const sel = $("select", li); sel.innerHTML = choices(r.loc); sel.value = "s:" + spotId;
-      $("b", li).textContent = locLabel(r.loc);
-      $("small", li).textContent = howLabel(r.loc) + (r.meta.takenAt ? " · " + fmtDate(r.meta.takenAt) : "");
-    };
-    const aiGo = $("#ai-go", sheetBody);
-    if (aiGo) aiGo.onclick = async () => {
-      const status = $("#ai-status", sheetBody);
-      aiGo.disabled = true; aiGo.textContent = "Getting the photo finder ready…";
-      try {
-        const F = await loadFinderLib();
-        await F.ready(p => { aiGo.textContent = `Getting the photo finder ready… ${Math.round(p * 100)}%`; }, ASSET_V);
-        let sure = 0, k = 0;
-        for (const r of aiRows) {
-          k++; aiGo.textContent = `Looking at photo ${k} of ${aiRows.length}…`;
-          const i = rows.indexOf(r);
-          const v = await F.embed(r.f);
-          // the likely cities first (the photo's own city, or your trips around then); then everywhere
-          const cands = aiCities(r, rows);
-          let top = cands.length ? F.rank(v, cands.flatMap(cid => CITIES[cid].spots.map(s => s.id))).filter(x => SPOTS[x.id]).slice(0, 3) : [];
-          if (!r.loc.cityId && !F.isSure(top)) {
-            const all = F.rank(v, null).filter(x => SPOTS[x.id]).slice(0, 3);
-            if (F.isSure(all) || !top.length) top = all;
-          }
-          const confident = F.isSure(top);
-          if (!top.length) { const box = sheetBody.querySelector(`[data-ai-row="${i}"]`); box.hidden = false; box.innerHTML = "<p>The AI couldn't look at this photo. Choose the place below.</p>"; continue; }
-          if (confident) sure++;
-          const box = sheetBody.querySelector(`[data-ai-row="${i}"]`);
-          const name = id => `${esc(SPOTS[id].name)}<small>${esc(CITIES[SPOTS[id].cityId].name)}</small>`;
-          box.hidden = false;
-          box.innerHTML = confident
-            ? `<p>Looks like <b>${esc(SPOTS[top[0].id].name)}</b>, ${esc(CITIES[SPOTS[top[0].id].cityId].name)}</p>
-               <div class="ai-btns"><button class="btn go" data-ai-pick="${top[0].id}">${ICON.check} Yes, that's it</button></div>
-               ${top.length > 1 ? `<p class="ai-or">Or maybe:</p><div class="ai-alts">${top.slice(1).map(x => `<button class="ai-alt" data-ai-pick="${x.id}">${name(x.id)}</button>`).join("")}</div>` : ""}`
-            : `<p>The AI isn't sure. Could it be one of these?</p><div class="ai-alts">${top.map(x => `<button class="ai-alt" data-ai-pick="${x.id}">${name(x.id)}</button>`).join("")}</div><p class="ai-or">If not, choose the place below.</p>`;
-          box.querySelectorAll("[data-ai-pick]").forEach(b => b.onclick = () => {
-            setPlace(i, b.dataset.aiPick, "ai");
-            box.innerHTML = `<p class="ai-done">${ICON.check} Placed at ${esc(SPOTS[b.dataset.aiPick].name)}</p>`;
-          });
-        }
-        aiGo.remove();
-        status.textContent = sure === aiRows.length ? "Check each suggestion and tap Yes if it's right."
-          : sure ? `Suggestions for ${sure} of ${aiRows.length}. For the others, pick from the ideas or choose below.`
-          : "The AI couldn't recognise these for sure. Pick from its ideas or choose the place below.";
-      } catch (err) {
-        aiGo.disabled = false; aiGo.textContent = "Try again";
-        status.textContent = navigator.onLine === false ? "The photo finder needs the internet the first time. Try again when you're online." : "The photo finder couldn't start on this phone. You can still choose places below.";
-      }
-    };
+    const allSel = $("#rp-allsel", sheetBody);
+    if (allSel) allSel.onchange = () => { if (allSel.value) { const v = allSel.value; applyMany(rows.filter(needs), v, null); sheetBody.querySelectorAll("select[data-daysel]").forEach(s => s.value = ""); } };
+    // one photo: tap it, pick from the searchable list
+    const one = $("#rp-one", sheetBody);
+    sheetBody.querySelectorAll(".rp-grid").forEach(grid => grid.addEventListener("click", e => {
+      const t = e.target.closest(".rp-tile"); if (!t) return;
+      const r = rows[+t.dataset.row];
+      one.innerHTML = choices(r.loc); one.dataset.search = "Where was this photo taken?";
+      one.onchange = () => { applyVal(r, one.value); if (r.loc.cityId && !cityIds.includes(r.loc.cityId)) cityIds.push(r.loc.cityId); r.own = false; redraw(); const nt = sheetBody.querySelector(`.rp-tile[data-row="${r.i}"]`); if (nt) nt.focus(); };
+      openPicker(one, t);
+    }));
     $("#rp-save", sheetBody).onclick = async e => {
-      e.target.disabled = true; e.target.textContent = "Saving…";
-      let saved = 0;
-      for (const r of rows) {
-        try { await savePhotoMemory(r.f, r.meta, r.loc); saved++; } catch (err) { /* skip a photo that can't be read */ }
-        URL.revokeObjectURL(r.url);
-      }
+      const btn = e.target; btn.disabled = true;
+      let saved = 0, done = 0;
+      const queue = rows.slice();
+      const work = async () => {
+        while (queue.length) {
+          const r = queue.shift();
+          try { await savePhotoMemory(r.f, r.meta, r.loc); saved++; } catch (err) { /* skip a photo that can't be read */ }
+          done++; btn.textContent = `Saving ${done} of ${rows.length}…`;
+          URL.revokeObjectURL(r.url);
+        }
+      };
+      btn.textContent = `Saving 0 of ${rows.length}…`;
+      await Promise.all([work(), work(), work()]);
       save(); closeSheet(); rerender();
       toast(saved === rows.length ? `${saved} ${saved === 1 ? "photo" : "photos"} added` : `${saved} of ${rows.length} photos added. Some couldn't be opened.`);
     };
@@ -3418,16 +3410,6 @@
       document.head.appendChild(s);
     });
     return catalogLib;
-  }
-  let finderLib = null;
-  function loadFinderLib() {
-    if (window.WQFinder) return Promise.resolve(window.WQFinder);
-    if (!finderLib) finderLib = new Promise((res, rej) => {
-      const s = document.createElement("script"); s.src = "finder.js?v=" + ASSET_V;
-      s.onload = () => res(window.WQFinder); s.onerror = () => { finderLib = null; rej(new Error("load")); };
-      document.head.appendChild(s);
-    });
-    return finderLib;
   }
   const ASSET_V = (document.querySelector('script[src^="app.js"]') || { src: "" }).src.split("v=")[1] || "1";
   let geoCache = null;

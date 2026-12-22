@@ -1876,20 +1876,34 @@ i.play svg { width: 20px; height: 20px; fill: #fff; margin-left: 3px; }
 /* Banner progress: the words on one line, the bar under them (no squeezed bar beside wrapped text) */
 .hero-progress { flex-wrap: wrap; row-gap: 6px; }
 .hero-progress .hp-bar { order: 2; flex: 1 1 100%; max-width: 360px; }
-/* ---- Photo finder (AI place suggestions, Dec 2026) ---- */
-.ai-box { margin: 14px 0 4px; padding: 16px; border-radius: 18px; background: var(--route-soft, #e8efff); display: flex; flex-direction: column; gap: 12px; }
-.ai-box-t b { font-size: 1.0625rem; }
-.ai-box-t p { margin: 4px 0 0; color: #3a4560; font-size: var(--step--1, .9375rem); line-height: 1.45; }
-.ai-status:empty { display: none; }
-.ai-status { margin: 0; font-weight: 600; color: var(--ink); }
-.ai-sug { margin-top: 8px; padding: 10px 12px; border-radius: 14px; background: #f3f6fb; display: flex; flex-direction: column; gap: 8px; }
-.ai-sug p { margin: 0; line-height: 1.35; }
-.ai-sug .btn { min-height: 48px; }
-.ai-or { color: var(--slate); font-size: var(--step--1, .9375rem); }
-.ai-alts { display: flex; flex-wrap: wrap; gap: 8px; }
-.ai-alt { min-height: 48px; padding: 6px 12px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; font: inherit; font-weight: 700; color: var(--ink); text-align: left; cursor: pointer; display: flex; flex-direction: column; line-height: 1.2; }
-.ai-alt small { font-weight: 500; color: var(--slate); font-size: .8125rem; }
-.ai-alt:focus-visible, .ai-sug .btn:focus-visible { outline: 3px solid var(--route); outline-offset: 2px; }
-.ai-done { display: flex; align-items: center; gap: 6px; font-weight: 700; color: var(--stamp); }
-.ai-done svg { width: 20px; height: 20px; flex: none; stroke: currentColor; fill: none; stroke-width: 2.5; }
-.ai-sug[hidden] { display: none; }
+/* ---- Add photos: day groups, whole-day place, photo grid (Dec 2026) ---- */
+.rp-start { border-radius: 18px; transition: background .15s, box-shadow .15s; }
+.rp-start.is-drop { background: var(--route-soft); box-shadow: 0 0 0 3px var(--route) inset; }
+.rp-drop { margin: 8px 0 0; text-align: center; color: var(--slate); font-size: var(--step--1); }
+@media (hover: none) { .rp-drop { display: none; } }
+.rp-bar { height: 8px; border-radius: 999px; background: var(--mist, #e5e9f0); overflow: hidden; }
+.rp-bar i { display: block; height: 100%; background: var(--route); transition: width .2s; }
+.rp-all { margin: 12px 0 4px; padding: 14px; border-radius: 16px; background: var(--route-soft); display: flex; flex-direction: column; gap: 8px; }
+.rp-all label { font-weight: 800; }
+.rp-day { margin: 18px 0 0; padding-top: 14px; border-top: 1.5px solid var(--line); }
+.rp-day-h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; margin-bottom: 8px; }
+.rp-day-h b { font-size: 1.0625rem; }
+.rp-day-n { color: var(--slate); font-size: var(--step--1); }
+.rp-day select, .rp-all select { width: 100%; min-height: 48px; }
+.rp-note { margin: 6px 0 0; font-size: var(--step--1); color: var(--stamp); font-weight: 600; }
+.rp-note:empty { display: none; }
+.rp-grid { margin-top: 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 6px; }
+.rp-tile { position: relative; aspect-ratio: 1; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: var(--mist, #e5e9f0); cursor: pointer; color: #fff; text-align: left; }
+.rp-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.rp-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.7)); }
+.rp-cap { position: absolute; z-index: 1; left: 6px; right: 6px; bottom: 5px; font-size: .8125rem; font-weight: 700; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.rp-tile.needs { box-shadow: 0 0 0 3px var(--route) inset; }
+.rp-tile.needs::after { background: linear-gradient(180deg, rgba(23,32,51,.15), rgba(23,32,51,.8)); }
+.rp-tile.needs .rp-cap { color: #fff; }
+.rp-pin { position: absolute; z-index: 1; top: 5px; right: 5px; width: 24px; height: 24px; border-radius: 50%; background: rgba(255,255,255,.92); display: grid; place-items: center; }
+.rp-pin svg { width: 15px; height: 15px; fill: none; stroke: var(--ink); stroke-width: 2; }
+.rp-tile:focus-visible { outline: 3px solid var(--route); outline-offset: 2px; }
+.rp-foot { position: sticky; bottom: -1px; margin: 18px -4px 0; padding: 12px 4px 4px; background: linear-gradient(180deg, rgba(255,255,255,0), #fff 30%); }
+.pcover-acts { position: relative; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.pcover-acts .pcover-share { margin-top: 0; }
+.pcover-share.pcover-add { background: #fff; color: var(--ink); border-color: #fff; }

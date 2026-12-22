@@ -16,7 +16,6 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no backend.
 
 - `index.html` – shell: tab bar (Passport, My city, Explore, Travel), bottom sheet, toast
 - `app.js` – everything else: hash router, views, sheets, visits, journal, photo locations, trips, backup
-- `finder.js` + `place-vectors.json` – AI photo finder, loaded only when used (see Photo finder below)
 - `catalog.js` – trip catalog maker, loaded only when used: draws pages on a canvas and writes the PDF
   (one JPEG per page, so every script prints) and the photo ZIP by hand; no libraries
 - `data.js` – `window.WQ_DATA`: 43 countries (all of the EU, the UK, the rest of Europe except Ukraine,
@@ -157,21 +156,15 @@ photo "rails" that scroll across the screen.
   has `videoId`, its sheet plays it) and Note (memory editor). The visit's empty journal entry is filled by the
   first photo/video/note (`visitMemory()`, `mergeIntoVisit()`), keeping "verified". A visited place's sheet also
   shows its photos/videos/notes.
-- **Photo finder (AI, Dec 22 2026)**: in "Add photos" review, photos with no place (no location, or a location
-  that only gives the city) get a "Find places with AI" box. It runs **on the phone**: the photo is never
-  uploaded. `finder.js` loads transformers.js 4.3.2 from jsdelivr and Apple's MobileCLIP S0 image model
-  (`Xenova/mobileclip_s0`, **fp16**, ~23 MB + ~5 MB wasm from Hugging Face, kept by the browser; the 8-bit "q8"
-  model is broken and gives random answers, don't use it). It compares the photo's fingerprint with
-  `place-vectors.json` (~0.9 MB: for each place, its photo and its "a photo of <name>, <subtitle>, in <city>,
-  <country>" text, made with the same model in the browser; int8 + per-vector scale; score = 0.3·photo +
-  0.7·3·text). Likely cities first (`aiCities()`: the photo's GPS city, else other photos in the batch, journal
-  ±3 days, home, stamped, wishlist), then all cities if not sure. "Sure" = score ≥ 0.6 and 0.05 ahead → "Looks like
-  X · Yes, that's it" + two "Or maybe"; otherwise "Could it be one of these?" (top 3). Always a suggestion the
-  person confirms; confirmed photos get `located: "ai"` (not proof for stamps). Tested on 83 Commons photos that
-  aren't the app's own: city known → right place first 80%, top three 99%; all cities → 59% / 73%.
-  **Rebuild `place-vectors.json` when places are added or photos change** (new places without vectors are
-  never suggested): run the same model in a browser over every place (see the Dec 22 session; the browser
-  pane can download the file). `sw.js` no longer deletes non-WanderQuest caches, so the model stays cached.
+- **Add photos in bulk** (Dec 22 2026; replaced an on-phone AI "photo finder" the owner tried the same day and
+  rejected as not working well: don't bring back AI place recognition): `openAddPhotos()` opens from the Passport
+  banner's **Add photos** button, the Journal's Photos button and the Places visited card. Choose many at once (up to
+  200) or drop them on a computer. `reviewPhotos()` places what it can (photo location, visit time, "just now"),
+  then shows the photos **grouped by day** as a grid: each day has one "Set the place for these N…" picker, and an
+  "All photos without a place" picker sits on top when there's more than one day. Those set every photo in the
+  group that doesn't have its own place (photos placed by their location or a visit keep theirs; a pin badge marks
+  them). Tap a photo to change just that one. Every picker is the searchable list and holds every place in every
+  city (cities from the batch and home first). Saving runs three at a time with "Saving N of M…".
 - **Add places** (Dec 2026): "Add places" on Saved places / Start your list, plus an "Add more places" card at
   the end of the saved rail (`data-addplaces` → `openPlaceAdder()`): full-screen search over every place
   (name, city or country), Save/Saved toggles, stays open, Passport redraws on Done.
@@ -179,8 +172,8 @@ photo "rails" that scroll across the screen.
   full-screen list with a search box (`enhanceSelects()` via a MutationObserver, `openPicker()`, CSS
   `.lpick*`; the select stays underneath, so `.value` and "change" handlers work as before). Used for: home
   country, setup's country dropdown, My city "Change", Travel From/To, the memory editor's city, and each
-  photo in "Add photos". The setup wishlist step has its own search box that filters the place chips and
-  city tiles in place. Add `data-search` to any new long list.
+  photo in "Add photos". The setup wishlist step has two search boxes: one over the places in your city, and one
+  ("Search cities or countries") in Weekend trips over the city tiles; both filter in place. Add `data-search` to any new long list.
 - **Sports places**: only internationally known venues are kept (Camp Nou, Bernabéu, San Siro, Wembley,
   Anfield, Croke Park, the Marakana…); club stadiums in smaller cities and small national stadiums were
   removed (Dec 2026). Don't add more unless they're famous.
@@ -209,7 +202,7 @@ photo "rails" that scroll across the screen.
   lose it), which is why the fallbacks exist. "Add photos from your trip" (`openAddPhotos()`) reviews
   every photo with a place picker before saving. A photo at a place you haven't logged logs it as
   visited (`fromPhoto: true`). Memories now may carry `lat`, `lng`, `located`
-  (gps / time / now / you / ai).
+  (gps / time / now / you; a few test photos may say ai).
 - Trip catalogs (`#/catalog`): trips are found from the journal (entries away from the home city with
   ≤2.5 days between them; home-city entries are "Life in <city>"; plus "Everything so far"). The page
   shows the trip grouped by city → place with the verified badge, and makes a PDF (cover, map with
