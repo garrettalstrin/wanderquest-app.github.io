@@ -480,10 +480,11 @@
           : `${esc(toC.name)} is the closest city to ${esc(fromC.name)}. Heart cities in Explore and the closest one on your list shows up here instead.`}</p>` : ""}
         <div class="t-wrap3">
           <div class="t-dates">
-            <label class="t-date"><span>Leaving <small>(optional)</small></span>
-              <input type="date" id="t-date" value="${travelDate}" min="${isoDay(0)}"></label>
-            <label class="t-date"><span>Coming back <small>(for a round trip)</small></span>
-              <input type="date" id="t-back" value="${travelBack}" min="${travelDate || isoDay(0)}"></label>
+            <span class="t-dates-h">Travel dates <small>(optional)</small></span>
+            <div class="t-dates-row">
+              <label><small>Leaving</small><input type="date" id="t-date" value="${travelDate}" min="${isoDay(0)}"></label>
+              <label><small>Coming back</small><input type="date" id="t-back" value="${travelBack}" min="${travelDate || isoDay(0)}"></label>
+            </div>
             <p class="t-dates-note" id="t-dates-note" aria-live="polite"></p>
           </div>
           <div id="t-list"></div>

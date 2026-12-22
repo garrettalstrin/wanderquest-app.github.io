@@ -224,8 +224,8 @@ photo "rails" that scroll across the screen.
   the Omio and Trainline tiles (`NO_RAIL`): no train across the sea. The app has no prices, so "cheapest" is answered by linking out: "Which city on your
   list is cheapest?" lists wishlist cities from home (by km) with a "Check price" link each (Google
   Flights search) and a Skyscanner "Everywhere" link from the home airport
-  (`/transport/flights-from/<iata>/`, cheapest destinations first). Then optional dates: "Leaving" and "Coming back
-  (for a round trip)" (Dec 22 2026; `travelDate`/`travelBack`; both → Google Flights "on D through R" and Skyscanner
+  (`/transport/flights-from/<iata>/`, cheapest destinations first). Then optional "Travel dates" in **one bar**: "Leaving" and "Coming back" side by side (owner's ask: not two
+  bars; Dec 22 2026; `travelDate`/`travelBack`; both → Google Flights "on D through R" and Skyscanner
   `/D/R/?rtn=1`, checked to open as a round trip; a return date alone or before leaving shows a note), "Ways to get to X"
   tiles (one per booking site, labelled by mode: flights, trains and buses, trains, every way),
   the price-alert tip, and a "More trips from X" rail.

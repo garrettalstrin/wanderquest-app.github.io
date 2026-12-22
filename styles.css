@@ -1908,6 +1908,12 @@ i.play svg { width: 20px; height: 20px; fill: #fff; margin-left: 3px; }
 .pcover-acts .pcover-share { margin-top: 0; }
 .pcover-share.pcover-add { background: #fff; color: var(--ink); border-color: #fff; }
 .photo-where[hidden] { display: none; }
-.t-dates { display: grid; gap: 10px; }
+.t-dates { display: grid; gap: 8px; background: #fff; border-radius: 18px; padding: 12px 16px; }
+.t-dates-h { font-weight: 700; }
+.t-dates-h small { font-weight: 500; color: var(--slate); }
+.t-dates-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.t-dates-row label { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.t-dates-row small { font-size: var(--step--1); color: var(--slate); font-weight: 600; }
+.t-dates-row input { width: 100%; min-width: 0; min-height: 48px; border: 1.5px solid var(--line); border-radius: 12px; padding: 0 10px; font: inherit; font-size: 1rem; color: var(--ink); background: #fff; }
 .t-dates-note { margin: 0; color: var(--route); font-weight: 600; font-size: var(--step--1); }
 .t-dates-note:empty { display: none; }
