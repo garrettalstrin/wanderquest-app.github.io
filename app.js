@@ -2287,6 +2287,9 @@
     const beenCo = visitedCountries();
     const initials = (((p.first || "?")[0] || "") + ((p.last || "")[0] || "")).toUpperCase();
     const mems = [...state.memories].sort((a, b) => b.ts - a.ts);
+    // Journal: only entries with something in them (a photo, video or note), photos first, newest first.
+    // Visits logged without anything added stay out; they still show under Places visited.
+    const jMems = mems.filter(m => m.photoId || m.videoId || (m.caption || "").trim()).sort((a, b) => !!(b.photoId || b.videoId) - !!(a.photoId || a.videoId) || b.ts - a.ts);
     const photos = mems.filter(m => m.photoId);
     const favs = photos.filter(m => m.fav);
     const trips = tripsList().filter(x => x.key !== "all" && x.items.some(m => m.photoId));
@@ -2380,7 +2383,7 @@
         </section>` : ""}
         <section class="row">
           <div class="row-h"><h2>Journal</h2><span class="row-btns"><button class="pill-btn" id="add-photos">${ICON.camera} Photos</button><button class="pill-btn" id="add-memory">${ICON.plus} Note</button></span></div>
-          ${mems.length ? `<div class="collage">${journalTiles(mems)}</div>`
+          ${jMems.length ? `<div class="collage">${journalTiles(jMems)}</div>`
             : `<button class="first-mem" id="first-memory"><span class="first-mem-ic">${ICON.camera}</span><b>Add your first photos</b><span>Each photo is placed where it was taken. After a trip, make a catalog to download or share.</span></button>`}
         </section>
       </div>`;

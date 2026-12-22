@@ -122,7 +122,8 @@ photo "rails" that scroll across the screen.
   round photo badges like the stamps (your own photo if you added one, else the place photo/tile; green tick =
   verified; "N in M cities"; tap = place sheet; places with a photo come first, as in Saved places) →
   Your wishlist → Saved places (or Start your list) → Where next → Good to know → account reminder →
-  Trip catalogs rail → Journal collage ("Photos" adds many, "Note").
+  Trip catalogs rail → Journal collage ("Photos" adds many, "Note"; only entries with a photo, video or note,
+  photos first, newest first; empty visit entries are left out and still show under Places visited).
 - **My city stays its own tab** (`viewHome()`, `#/home`); don't remove or merge it. **It follows the
   city you're in** (Dec 2026): `currentCity()` from `localStorage["wanderquest.here"]` (this device only,
   not synced: `{ cityId, how: "gps" | "chosen" | "away", ts }`, valid 3 days). `notePosition()` sets it from
