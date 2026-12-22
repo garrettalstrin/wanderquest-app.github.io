@@ -653,7 +653,6 @@ body.onboarding main { padding-bottom: 0; }
 .ofield { display: flex; flex-direction: column; gap: 6px; font-size: var(--step--1); font-weight: 650; }
 .ofield input { width: 100%; min-height: 54px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--paper); font-size: var(--step-0); font-weight: 500; }
 .ofield input:focus { border-color: var(--ink); outline: none; }
-.ofield-age { max-width: 150px; }
 .pw-wrap { position: relative; }
 .pw-wrap input { padding-right: 76px; }
 .pw-wrap button { position: absolute; right: 6px; top: 5px; height: 44px; padding: 0 12px; border: 0; background: none; color: var(--route); font-weight: 700; font-size: var(--step--1); cursor: pointer; }
@@ -1451,8 +1450,6 @@ body.sheet-open .toast { bottom: auto; top: calc(16px + env(safe-area-inset-top)
 .intro-pics { height: 290px; max-width: 420px; margin-left: auto; margin-right: auto; width: calc(100% - 40px); }
 .intro-pic { width: min(56%, 200px); height: 250px; aspect-ratio: auto; }
 .intro-pic.p1 { left: calc(50% - min(28%, 100px)); }
-.pcover-age { display: block; margin-top: 2px; font-size: 0.9375rem; font-weight: 600; opacity: .85; }
-.ofield-age { max-width: 300px; width: 100%; } .ofield-age input { width: 100%; }
 
 /* ---------- Photos placed where they were taken + trip catalogs ---------- */
 .row-btns { display: flex; gap: 8px; }
@@ -1791,3 +1788,7 @@ i.play svg { width: 20px; height: 20px; fill: #fff; margin-left: 3px; }
 
 .pcover.has-home .pcover-av { width: 72px; height: 72px; border-radius: 50%; background: rgba(255,255,255,.16); border: 2px solid rgba(255,255,255,.55); font-size: 1.5rem; }
 .pcover-av:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.ocheck { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 6px 16px; margin-top: 4px; border: 2px solid #d5dbe6; border-radius: 14px; background: #fff; font-weight: 700; cursor: pointer; }
+.ocheck input { width: 26px; height: 26px; margin: 0; accent-color: var(--stamp); flex: none; cursor: pointer; }
+.ocheck:has(input:checked) { border-color: var(--stamp); background: #eef8f2; }
+.ocheck:focus-within { outline: 3px solid var(--route); outline-offset: 2px; }

@@ -19,10 +19,15 @@
   const emptyState = () => ({ plan: [], visits: {}, memories: [], travelFrom: "", profile: null, wishCities: [], visitedCountries: [], visitedCities: [], tickedAt: {}, stamps: {}, todo: {}, savedAt: 0 });
   let state = emptyState();
 
+  let hadBirthday = false; // set when old data still held a birthday, so the account copy is cleaned too
   function normalize(s) {
     s = s || {};
     const profile = s.profile ? Object.assign({}, s.profile) : null;
     if (profile) delete profile.pass; // old on-device password hash: accounts now live in Supabase
+    if (profile && ("birthday" in profile || "age" in profile)) {
+      // We no longer keep birthdays or ages (Dec 2026). Older profiles were checked for 13+ when made.
+      delete profile.birthday; delete profile.age; profile.over13 = true; hadBirthday = true;
+    }
     if (profile) { profile.first = String(profile.first || ""); profile.last = String(profile.last || ""); } // edited or partial data
     const visits = s.visits || {};
     Object.values(visits).forEach(v => { if (v && typeof v === "object") delete v.points; }); // the app keeps no points
@@ -31,7 +36,7 @@
   function load() {
     try {
       const raw = localStorage.getItem(STORE_KEY);
-      if (raw) state = normalize(JSON.parse(raw));
+      if (raw) { state = normalize(JSON.parse(raw)); if (hadBirthday) localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
     } catch (e) { /* storage unavailable: start empty */ }
   }
   // Saves on this device, then (when logged in) to the account a moment later.
@@ -666,6 +671,17 @@
     return "onboard";
   }
 
+  // Older accounts kept the birthday with the account and in the journal. Remove both.
+  async function forgetBirthday() {
+    if (!user || !sbc) return;
+    const meta = user.user_metadata || {};
+    if (meta.birthday != null || meta.age != null) {
+      const { data } = await sbc.auth.updateUser({ data: { birthday: null, age: null } }).catch(() => ({}));
+      if (data && data.user) user = data.user;
+    }
+    if (hadBirthday && state.profile) { hadBirthday = false; state.savedAt = Date.now(); save(true); await pushState(); }
+  }
+
   // On start: show this device's copy right away, then bring it up to date with the account.
   async function startCloud() {
     if (!sbc) return;
@@ -676,7 +692,7 @@
     try {
       if (syncMeta.uid !== user.id) {
         const next = await adoptAccount();
-        if (next !== "cancel") go(next === "home" ? "#/journal" : "#/welcome");
+        if (next !== "cancel") { go(next === "home" ? "#/journal" : "#/welcome"); forgetBirthday(); }
         return;
       }
       const remote = await pullRemote();
@@ -688,6 +704,7 @@
         await pushState();
       } else setSyncStatus("saved");
       uploadPendingPhotos();
+      forgetBirthday();
     } catch (e) { setSyncStatus("offline"); }
   }
   window.addEventListener("online", () => { if (user) { if (unsynced()) pushState(); uploadPendingPhotos(); } });
@@ -810,11 +827,11 @@
         user = data.user;
         const next = await adoptAccount();
         if (next === "cancel") { btn.disabled = false; btn.textContent = "Log in"; return; }
-        if (next === "home") { go("#/journal"); toast(`Welcome back, ${state.profile.first}`); return; }
+        if (next === "home") { go("#/journal"); toast(`Welcome back, ${state.profile.first}`); forgetBirthday(); return; }
         // Account exists but setup was never finished: continue from step 2.
         const meta = user.user_metadata || {};
         startOnboarding(false);
-        Object.assign(draft, { first: meta.first || "", last: meta.last || "", birthday: meta.birthday || "", email: user.email });
+        Object.assign(draft, { first: meta.first || "", last: meta.last || "", email: user.email });
         onbStep = draftValid(0) ? 1 : 0;
         go("#/welcome");
       } catch (x) {
@@ -835,27 +852,15 @@
   const coIdOf = c => c && CITY_CO[c.id];
   const countryOf = cityId => DATA.countries.find(co => co.cities.includes(cityId));
   // A new account is made at step 1 unless someone is already logged in or is editing an older on-device journal.
-  // Age comes from the birthday, so it stays right as time goes on. Older profiles only have a
-  // fixed `age`; that is used until a birthday is added.
-  function ageFrom(bday, now = new Date()) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(bday || "")) return null;
-    const [y, m, d] = bday.split("-").map(Number);
-    let a = now.getFullYear() - y;
-    if (now.getMonth() + 1 < m || (now.getMonth() + 1 === m && now.getDate() < d)) a--;
-    return a;
-  }
-  const profileAge = p => (p ? (ageFrom(p.birthday) ?? (p.age ? parseInt(p.age, 10) : null)) : null);
-  const isoYearsAgo = n => { const d = new Date(); d.setFullYear(d.getFullYear() - n); return d.toISOString().slice(0, 10); };
-  const draftAge = d => ageFrom(d.birthday) ?? (!d.birthday && d.age ? parseInt(d.age, 10) : null);
   const needsAccount = () => !user && !draft.editing && !draft.skip;
   const offersAccount = () => !user && !draft.editing; // the email + password fields are shown
-  const coreValid = () => { const d = draft, age = draftAge(d); return !!(d.first.trim() && age != null && age >= 13 && age <= 110 && HOME_CUR[d.from]); };
+  const coreValid = () => { const d = draft; return !!(d.first.trim() && d.over13 && HOME_CUR[d.from]); };
 
   function startOnboarding(editing) {
     const p = state.profile;
     const meta = (user && user.user_metadata) || {};
-    draft = p ? { birthday: "", ...p, pw: "", editing: !!editing, wishCities: [...state.wishCities], places: [...state.plan] }
-              : { first: meta.first || "", last: meta.last || "", email: user ? user.email : "", pw: "", age: "", birthday: meta.birthday || "", mode: null, city: null, tripFrom: "", tripTo: "", editing: false, wishCities: [], places: [], query: "" };
+    draft = p ? { ...p, over13: true, pw: "", editing: !!editing, wishCities: [...state.wishCities], places: [...state.plan] }
+              : { first: meta.first || "", last: meta.last || "", email: user ? user.email : "", pw: "", over13: false, mode: null, city: null, tripFrom: "", tripTo: "", editing: false, wishCities: [], places: [], query: "" };
     draft.query = "";
     if (!HOME_CUR[draft.from]) draft.from = guessHomeCountry(); // home country: a best guess from the phone's language, which they confirm
     if (draft.city && !CITIES[draft.city]) { draft.city = null; draft.country = null; } // city no longer in the app
@@ -880,9 +885,7 @@
     const d = draft;
     const name = [d.first.trim(), d.last.trim()].filter(Boolean).join(" ");
     const initials = ((d.first.trim()[0] || "") + (d.last.trim()[0] || "")).toUpperCase() || "WQ";
-    const age = draftAge(d);
     const bits = [];
-    if (age != null && age >= 13 && age <= 110) bits.push("Age " + age);
     if (HOME_CUR[d.from]) bits.push(flagOf(d.from) + " " + regionName(d.from));
     if (d.mode) bits.push(d.mode === "study" ? "Student abroad" : "Traveler");
     if (d.city) bits.push(CITIES[d.city].name);
@@ -904,9 +907,6 @@
     const btn = $("#onb-next"); if (btn) btn.disabled = !draftValid(onbStep);
     d.skip = wasSkip;
     const skip = $("#onb-skip"); if (skip) skip.disabled = !coreValid();
-    const hint = $("#f-bday-hint"), a = draftAge(d);
-    if (hint && d.birthday) hint.textContent = a != null && a < 13 ? "You need to be 13 or older to use WanderQuest."
-      : a != null && a > 110 ? "Check the year. That looks too far back." : `Age ${a}. It shows on your passport and isn't shared.`;
   }
 
   // First screen for someone new: what WanderQuest is, before any form.
@@ -954,16 +954,13 @@
           <label class="ofield">First name<input id="f-first" autocomplete="given-name" value="${esc(d.first)}"></label>
           <label class="ofield">Last name<input id="f-last" autocomplete="family-name" placeholder="Optional" value="${esc(d.last)}"></label>
         </div>
-        <div class="ofield ofield-age">
-          <label for="f-bday">Birthday</label>
-          <input id="f-bday" type="date" min="${isoYearsAgo(110)}" max="${isoYearsAgo(13)}" value="${esc(d.birthday || "")}" aria-describedby="f-bday-hint">
-          <span class="ohint" id="f-bday-hint">${d.birthday && draftAge(d) != null && draftAge(d) < 13 ? "You need to be 13 or older to use WanderQuest." : !d.birthday && d.age ? `Add it so your age stays up to date (now ${esc(String(d.age))}).` : "Your age shows on your passport. It isn't shared."}</span>
-        </div>
+
         <div class="ofield">
           <label for="f-home">Home country</label>
           <div class="select-wrap"><select id="f-home" class="oselect" aria-describedby="f-home-hint" data-search="Home country">${homeCountryOptions(d.from)}</select></div>
           <span class="ohint" id="f-home-hint">Where you're from. We use it to show exchange rates into your own money.</span>
         </div>
+        ${d.editing ? "" : `<label class="ocheck"><input type="checkbox" id="f-13" ${d.over13 ? "checked" : ""}><span>I'm 13 or older</span></label>`}
         ${user ? `<p class="onb-note">Logged in as <b>${esc(user.email)}</b></p>` : ""}
         ${offersAccount() ? `
         <div class="acct-box" role="group" aria-labelledby="acct-h">
@@ -1055,7 +1052,8 @@
       d.skip = true; d.pw = "";
       onbStep++; viewOnboarding(); window.scrollTo(0, 0);
     });
-    [["f-first", "first"], ["f-last", "last"], ["f-email", "email"], ["f-bday", "birthday"], ["f-home", "from"], ["f-from", "tripFrom"], ["f-to", "tripTo"]]
+    on("f-13", "change", e => { d.over13 = e.target.checked; refreshCard(); });
+    [["f-first", "first"], ["f-last", "last"], ["f-email", "email"], ["f-home", "from"], ["f-from", "tripFrom"], ["f-to", "tripTo"]]
       .forEach(([id, key]) => ["input", "change"].forEach(ev => on(id, ev, e => { d[key] = e.target.value; refreshCard(); })));
     on("f-pw", "input", e => {
       d.pw = e.target.value; refreshCard();
@@ -1097,7 +1095,7 @@
       if (ONB_STEPS[onbStep] === "signup" && offersAccount()) d.skip = false;
       if (!draftValid(onbStep)) {
         const err = $("#onb-err");
-        if (err && ONB_STEPS[onbStep] === "signup") err.textContent = !coreValid() ? "Add your first name, your birthday (you need to be 13 or older) and your home country." : "Add an email and a password of 8+ characters, or continue without an account.";
+        if (err && ONB_STEPS[onbStep] === "signup") err.textContent = !coreValid() ? "Add your first name and your home country, and tick “I'm 13 or older”." : "Add an email and a password of 8+ characters, or continue without an account.";
         return;
       }
       if (ONB_STEPS[onbStep] === "signup" && needsAccount()) {
@@ -1116,7 +1114,7 @@
     try {
       const { data, error } = await sbc.auth.signUp({
         email: d.email.trim(), password: d.pw,
-        options: { data: { first: d.first.trim(), last: d.last.trim(), birthday: d.birthday || null } }
+        options: { data: { first: d.first.trim(), last: d.last.trim() } }
       });
       if (error) throw error;
       if (!data.session) throw new Error("no session");
@@ -1140,7 +1138,7 @@
     const prev = state.profile || {};
     state.profile = {
       first: d.first.trim(), last: d.last.trim(), email: user ? user.email : d.email.trim(),
-      ...(d.birthday ? { birthday: d.birthday } : { age: parseInt(d.age, 10) }),
+      over13: true,
       from: d.from,
       mode: d.mode, city: d.city,
       tripFrom: d.mode === "travel" ? d.tripFrom : "", tripTo: d.mode === "travel" ? d.tripTo : "",
@@ -2312,7 +2310,7 @@
           <div class="pcover-who">
             <button class="pcover-av" id="open-settings" aria-label="Your account and settings">${esc(initials)}</button>
             <div><span>Passport of</span><h1>${esc([p.first, p.last].filter(Boolean).join(" ") || "Traveler")}</h1>
-              ${profileAge(p) != null ? `<span class="pcover-age">Age ${profileAge(p)}${p.birthday && p.birthday.slice(5) === new Date().toISOString().slice(5, 10) ? " · Happy birthday!" : ""}</span>` : ""}</div>
+</div>
           </div>
           <div class="pcover-home">
             <h2>${esc(home.name)}</h2>
