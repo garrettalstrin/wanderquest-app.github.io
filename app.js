@@ -3315,7 +3315,7 @@
             box.innerHTML = `<p class="ai-done">${ICON.check} Placed at ${esc(SPOTS[b.dataset.aiPick].name)}</p>`;
           });
         }
-        aiGo.hidden = true;
+        aiGo.remove();
         status.textContent = sure === aiRows.length ? "Check each suggestion and tap Yes if it's right."
           : sure ? `Suggestions for ${sure} of ${aiRows.length}. For the others, pick from the ideas or choose below.`
           : "The AI couldn't recognise these for sure. Pick from its ideas or choose the place below.";
