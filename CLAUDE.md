@@ -4,8 +4,11 @@ A travel journal web app for students studying abroad in Europe and North Africa
 who want to document and collage their trips. Users plan landmarks, mark them visited ("I'm here") when they
 get there, collect city stamps, keep a photo journal, and find trains, buses and flights.
 
-Live site: https://zalstrin-cell.github.io/wanderquest/
-Repo: https://github.com/zalstrin-cell/wanderquest (public, GitHub Pages from `main`, root)
+Live site: https://wanderquest-app.github.io/ (moved Dec 22, 2026 from zalstrin-cell.github.io/wanderquest,
+so the link carries no personal name; that old address no longer works)
+Repo: https://github.com/wanderquest-app/wanderquest-app.github.io (public; owned by the free GitHub
+organization `wanderquest-app`, whose owner is zalstrin-cell; GitHub Pages from `main`, root). The repo name
+must stay `wanderquest-app.github.io`, which is what serves it at the root address.
 
 ## How it's built
 
