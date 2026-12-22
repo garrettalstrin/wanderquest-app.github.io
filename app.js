@@ -992,7 +992,7 @@
         <div class="ofield">
           <label for="f-home">Home country</label>
           <div class="select-wrap"><select id="f-home" class="oselect" aria-describedby="f-home-hint" data-search="Home country">${homeCountryOptions(d.from)}</select></div>
-          <span class="ohint" id="f-home-hint">Where you're from. We use it to show prices in your own money.</span>
+          <span class="ohint" id="f-home-hint">Where you're from. We use it to show exchange rates into your own money.</span>
         </div>
         ${user ? `<p class="onb-note">Logged in as <b>${esc(user.email)}</b></p>` : ""}
         ${offersAccount() ? `
@@ -1721,7 +1721,7 @@
               <span class="nextup-t"><small>On your list in ${esc(c.name)}</small><b>${esc(nextUp.name)}</b><span>${esc(nextUp.subtitle)}</span></span>
             </button>
             <div class="nextup-actions">
-              <button class="btn go" data-here="${nextUp.id}">${ICON.check} Visited</button>
+              <button class="btn visited-btn" data-here="${nextUp.id}" aria-pressed="false"><i class="vcircle" aria-hidden="true"></i> Visited</button>
               <a class="btn line" href="https://www.google.com/maps/dir/?api=1&destination=${nextUp.lat},${nextUp.lng}" target="_blank" rel="noopener">Directions</a>
             </div>
           </div>
@@ -2313,7 +2313,8 @@
     const beltSet = Array.from({ length: reps }, () => beltItems).flat();
     const favSection = beltItems.length ? `
         <section class="row favs">
-          <div class="row-h"><h2>${favs.length ? "Favorites" : "Your photos"}</h2><span>${favs.length ? `${favs.length} ${favs.length === 1 ? "photo" : "photos"}` : "Tap ♥ on a photo to pin it here"}</span></div>
+          <div class="row-h"><h2>${favs.length ? "Favorites" : "Your photos"}</h2>${favs.length ? `<span>${favs.length} ${favs.length === 1 ? "photo" : "photos"}</span>` : ""}</div>
+          ${favs.length ? "" : `<p class="row-note">Open a photo and tap ♥ to keep it here.</p>`}
           <div class="fav-track" style="--dur:${Math.max(24, beltSet.length * 5)}s">
             <div class="fav-belt">${beltSet.map(m => beltTile(m, false)).join("")}<span class="fav-dup">${beltSet.map(m => beltTile(m, true)).join("")}</span></div>
           </div>
@@ -2384,6 +2385,7 @@
         <button class="safe-nudge" id="nudge-acct">
           <b>Your passport is only on this phone</b>
           <span>Create a free account so your stamps and photos are safe if you lose it.</span>
+          <em class="safe-go">Create a free account ›</em>
         </button>` : ""}
         ${trips.length ? `
         <section class="row">
@@ -2523,7 +2525,7 @@
           <p class="add-media-h">Add photos, a video or a note</p>${addMediaButtons()}`;
       })() : ""}
       <div class="stack">
-        <button class="btn block visited-btn${v ? " is-on" : " go"}" id="checkin" aria-pressed="${!!v}">${ICON.check} Visited</button>
+        <button class="btn block visited-btn${v ? " is-on" : ""}" id="checkin" aria-pressed="${!!v}">${v ? ICON.check : '<i class="vcircle" aria-hidden="true"></i>'} Visited</button>
         ${v ? `<p class="fineprint visited-undo">Tap “Visited” again to remove this visit. Your photos and notes stay in your journal.</p>` : ""}
         <div class="btn-row">
           <button class="btn line" id="toggle-plan">${planned ? "Remove from saved" : "Save place"}</button>
@@ -3499,6 +3501,7 @@
   window.addEventListener("hashchange", () => { if (!sheet.hidden) closeSheet(); route(); main.focus({ preventScroll: true }); });
 
   main.addEventListener("click", e => {
+    if (e.target.closest(".onb")) return; // setup handles its own taps (its city tiles also use data-wish)
     const ct = e.target.closest("[data-ctick]");
     if (ct) { e.preventDefault(); toggleCityBeen(ct.dataset.ctick); const w = document.getElementById("city-tick"); if (w) { w.innerHTML = cityTickHTML(CITIES[ct.dataset.ctick]); const b = w.querySelector("button"); if (b) b.focus(); } return; }
     const ap = e.target.closest("[data-addplaces]");

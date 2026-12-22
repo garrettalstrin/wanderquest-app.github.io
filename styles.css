@@ -1798,3 +1798,8 @@ i.play svg { width: 20px; height: 20px; fill: #fff; margin-left: 3px; }
 .stamp.has-ring::before { content: ""; position: absolute; inset: 0; border-radius: 50%;
   background: conic-gradient(var(--acc) calc(var(--p) * 1%), color-mix(in srgb, var(--acc) 15%, #fff) 0);
   -webkit-mask: radial-gradient(circle, transparent 66%, #000 68%); mask: radial-gradient(circle, transparent 66%, #000 68%); }
+/* launch polish (Dec 2026) */
+.visited-btn:not(.is-on) { background: #fff; color: var(--stamp); border: 2px solid var(--stamp); }
+.visited-btn:not(.is-on):hover { background: #eaf6f0; }
+.vcircle { display: inline-block; width: 20px; height: 20px; border-radius: 50%; border: 2.5px solid currentColor; flex: none; }
+.safe-go { margin-top: 6px; font-style: normal; font-weight: 800; color: var(--route); }
