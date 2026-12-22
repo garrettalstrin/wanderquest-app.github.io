@@ -117,15 +117,14 @@ photo "rails" that scroll across the screen.
   you've hearted drift slowly across the screen (CSS belt animation, pauses on hover/focus; with
   reduced motion it's a still, swipeable row); fewer than 4 favorites are topped up with your latest
   photos; none at all → an "Add photos" card → the arrival-stamps card ("Unlock stamps when you
-  arrive", until location is allowed) → **Countries and stamps** as a passport **stamp book** (Dec 22 2026,
-  `stampBookHTML()`/`initBook()`): one page per country in its colour, up to 4 tilted stamps a page (more stamps =
-  more pages, "1/2"), turned with ‹ › buttons, a sideways swipe or arrow keys, with a page-turn animation (none
-  with reduced motion); the country name opens its sheet; a country ticked without a city shows "Add a city".
-  For comparing, `#/passport/b` shows the owner's other option: one "passport page" with up to 8 stamps
-  scattered and overlapping (`scatterPageHTML()`), "See all N stamps" opens the book in a sheet. Remove the one
-  not chosen. → **Places visited** (`placesVisitedHTML()`): a photo mosaic, one big tile + four small (your own
-  photo if you added one, else the place photo/tile; green tick = verified; places with a photo first, then
-  newest); past five, the last tile is "+N See all" → a sheet listing every place by city (`openPlacesVisited()`) →
+  arrive", until location is allowed) → **Countries and stamps**: one sideways row of country groups, each tinted
+  in its country's colour: header (flag, name, "2/5"; tap = country sheet) and that country's city stamps (an
+  empty "Add a city" circle for a country ticked without any city). (A page-per-country "stamp book" and a
+  scattered "passport page" were tried on Dec 22 2026 and rejected by the owner; a new design is being chosen.)
+  → **Places visited** (`placesVisitedHTML()`): a mosaic of the user's OWN photos from their visits only (one big
+  tile + four small, "+N See all" past five; no stock place photos), or an "Add your photos from these places"
+  card when there are none; under it "See all N places" (sheet listing every place by city,
+  `openPlacesVisited()`) and "Make a catalog" (→ `#/catalog`, shown once there's a photo) →
   Your wishlist → Saved places (or Start your list) → Where next → Good to know → account reminder (only when
   not logged in; `startCloud()` removes it once a saved login is found, since the page is drawn before that) →
   Trip catalogs rail → Journal collage ("Photos" adds many, "Note"; only entries with a photo, video or note,

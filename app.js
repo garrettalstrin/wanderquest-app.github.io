@@ -1476,22 +1476,30 @@
     }).filter(x => x.s).sort((a, b) => (!!(b.own || b.s.image) - !!(a.own || a.s.image)) || b.ts - a.ts);
   }
   const pvImg = x => x.own ? `<img data-photo="${x.own.photoId}" alt="">` : spotImg(x.s);
-  // A photo mosaic: one big tile and four small; past five places the last tile opens the full list.
+  // Places visited: a mosaic of YOUR photos from your visits (one big, four small); "See all" lists every
+  // place by city, and "Make a catalog" turns your trips into a PDF or photo ZIP.
   function placesVisitedHTML() {
     const list = visitedList();
     if (!list.length) return "";
     const cities = new Set(list.map(x => x.s.cityId)).size;
-    const more = list.length > 5 ? list.length - 4 : 0;
-    const tiles = list.slice(0, 5);
+    const withPhoto = list.filter(x => x.own);
+    const tiles = withPhoto.slice(0, 5);
+    const more = withPhoto.length > 5 ? withPhoto.length - 4 : 0;
+    const actions = `<div class="pv-actions">
+        <button class="btn line pv-more">See all ${list.length} ${list.length === 1 ? "place" : "places"}</button>
+        ${withPhoto.length ? `<a class="btn line" href="#/catalog">${ICON.book || ""}Make a catalog</a>` : ""}
+      </div>`;
     return `
       <section class="row">
         <div class="row-h"><h2>Places visited</h2><span>${list.length} in ${cities} ${cities === 1 ? "city" : "cities"}</span></div>
-        <div class="pvm" data-n="${tiles.length}">${tiles.map((x, i) => more && i === 4
+        ${tiles.length ? `<div class="pvm" data-n="${tiles.length}">${tiles.map((x, i) => more && i === 4
           ? `<button class="pvm-t pv-more" aria-label="See all ${list.length} places visited">${pvImg(x)}<span class="pvm-more">+${more}<small>See all</small></span></button>`
           : `<button class="pvm-t${i === 0 ? " big" : ""}" data-spot="${x.s.id}" style="--acc:${CITIES[x.s.cityId].accent}" aria-label="${esc(x.s.name)}, ${esc(CITIES[x.s.cityId].name)}${x.proved ? ", verified" : ""}">
               ${pvImg(x)}${x.proved ? `<i class="pv-ok">${ICON.check}</i>` : ""}
               <span class="pvm-cap"><b>${esc(x.s.name)}</b>${i === 0 ? `<small>${esc(CITIES[x.s.cityId].name)}</small>` : ""}</span>
-            </button>`).join("")}</div>
+            </button>`).join("")}</div>`
+        : `<button class="pv-addph" id="pv-addph">${ICON.camera}<b>Add your photos from these places</b><span>They'll show here, and you can make a catalog of your trips.</span></button>`}
+        ${actions}
       </section>`;
   }
   function openPlacesVisited() {
@@ -2287,77 +2295,7 @@
   }
 
   /* ---------- Passport ---------- */
-  // Passport stamp book: one page per country (up to 4 stamps each); turn pages with the arrows or a swipe.
-  let passportVariant = "a";
-  function stampBookHTML(pages, stampOne) {
-    return `<div class="sbook" data-i="0">
-      <div class="sbook-pages">${pages.map((pg, i) => `
-        <section class="sbook-page" style="--acc:${pg.co.color || "#172033"}" aria-label="${esc(pg.co.name)}, page ${i + 1} of ${pages.length}"${i ? " hidden" : ""}>
-          <header class="sbook-h">
-            <button class="sbook-co" data-country="${pg.co.id}"><span aria-hidden="true">${pg.co.flag}</span>${esc(pg.co.name)}</button>
-            <small>${pg.got.length} of ${pg.co.cities.length} ${pg.co.cities.length === 1 ? "city" : "cities"}${pg.parts > 1 ? ` · ${pg.part}/${pg.parts}` : ""}</small>
-          </header>
-          <div class="sbook-grid" data-n="${pg.ids.length}">${pg.ids.length ? pg.ids.map(stampOne).join("") : `<button class="pc-empty" data-country="${pg.co.id}">Add a city</button>`}</div>
-          <span class="sbook-num" aria-hidden="true">${i + 1}</span>
-        </section>`).join("")}</div>
-      ${pages.length > 1 ? `<div class="sbook-nav">
-        <button class="sbook-btn" data-turn="-1" aria-label="Previous page" disabled>${ICON.back}</button>
-        <span class="sbook-count" aria-live="polite">Page 1 of ${pages.length}</span>
-        <button class="sbook-btn is-next" data-turn="1" aria-label="Next page">${ICON.back}</button>
-      </div>` : ""}
-    </div>`;
-  }
-  function initBook(book) {
-    if (!book) return;
-    const pages = [...book.querySelectorAll(".sbook-page")];
-    const count = book.querySelector(".sbook-count");
-    let i = 0, busy = false;
-    const turn = dir => {
-      const j = i + dir; if (busy || j < 0 || j >= pages.length) return;
-      const from = pages[i], to = pages[j];
-      const done = () => { from.hidden = true; from.classList.remove("turn-out", "back"); to.classList.remove("turn-in", "back"); busy = false; };
-      i = j; book.dataset.i = i;
-      count.textContent = `Page ${i + 1} of ${pages.length}`;
-      book.querySelector('[data-turn="-1"]').disabled = i === 0;
-      book.querySelector('[data-turn="1"]').disabled = i === pages.length - 1;
-      to.hidden = false;
-      if (reduceMotion()) return done();
-      busy = true;
-      from.classList.add("turn-out"); to.classList.add("turn-in");
-      if (dir < 0) { from.classList.add("back"); to.classList.add("back"); }
-      setTimeout(done, 420);
-    };
-    book.querySelectorAll("[data-turn]").forEach(b => b.addEventListener("click", () => turn(+b.dataset.turn)));
-    book.querySelectorAll(".sbook-co, .pc-empty").forEach(b => b.addEventListener("click", () => openCountry(b.dataset.country)));
-    // swipe sideways to turn the page (up and down still scrolls)
-    let x0 = null, y0 = 0;
-    const area = book.querySelector(".sbook-pages");
-    area.querySelectorAll("a, img, svg").forEach(el => el.setAttribute("draggable", "false"));
-    area.addEventListener("dragstart", e => e.preventDefault());
-    area.addEventListener("pointerdown", e => { x0 = e.clientX; y0 = e.clientY; });
-    area.addEventListener("pointercancel", () => { x0 = null; });
-    area.addEventListener("pointerup", e => {
-      if (x0 == null) return; const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
-      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) { book.dataset.swiped = "1"; setTimeout(() => delete book.dataset.swiped, 400); turn(dx < 0 ? 1 : -1); }
-    });
-    area.addEventListener("click", e => { if (book.dataset.swiped) { e.preventDefault(); delete book.dataset.swiped; } }, true);
-    book.addEventListener("keydown", e => { if (e.key === "ArrowRight") turn(1); if (e.key === "ArrowLeft") turn(-1); });
-  }
-  // The other idea, for comparing (#/passport/b): one passport page with up to 8 stamps scattered and
-  // overlapping like real ink stamps; "See all" opens the book.
-  const SCATTER = [[4, 6, -9], [30, 2, 6], [56, 8, -4], [76, 0, 10], [10, 46, 7], [36, 50, -6], [60, 44, 4], [80, 52, -10]];
-  function scatterPageHTML(countries, stampOne) {
-    const ids = countries.flatMap(x => x.got);
-    const shown = ids.slice(-8).reverse(); // the most recent first
-    return `<div class="spage">
-      <span class="spage-title" aria-hidden="true">PASSPORT · VISAS</span>
-      <div class="spage-field">${shown.map((id, k) => `<span class="spage-slot" style="left:${SCATTER[k][0]}%;top:${SCATTER[k][1]}%;--tilt:${SCATTER[k][2]}deg">${stampOne(id, k)}</span>`).join("")}</div>
-      <button class="btn line spage-all" id="spage-all">See all ${ids.length} ${ids.length === 1 ? "stamp" : "stamps"} by country</button>
-    </div>`;
-  }
-
-  function viewJournal(variant) {
-    passportVariant = variant === "b" ? "b" : "a";
+  function viewJournal() {
     const p = state.profile || {};
     if (!CITIES[p.city]) { // saved city isn't in the app (old backup): ask for it again, keep everything else
       startOnboarding(true); onbStep = ONB_STEPS.indexOf("destination");
@@ -2407,15 +2345,15 @@
       .map(co => ({ co, got: co.cities.filter(id => stamped.has(id)).sort((a, b) => stamped.get(a) - stamped.get(b)) }))
       .sort((a, b) => (Math.min(...a.got.map(id => stamped.get(id)), Infinity)) - (Math.min(...b.got.map(id => stamped.get(id)), Infinity)) || a.co.name.localeCompare(b.co.name));
     const stampDate = ts => new Date(ts).toLocaleDateString(undefined, { day: "2-digit", month: "short", year: "numeric" }).toUpperCase();
-    // The stamps as a little passport book: a page per country, up to 4 stamps a page, flipped like a book.
-    const stampOne = (id, k) => { const pr = stampInfo.get(id).proved; const cp = cityProgress(CITIES[id]);
-      return `<a class="stamp-p" href="#/city/${id}" style="--tilt:${[-7, 5, -3, 8, -5, 4, -8, 6][k % 8]}deg" aria-label="${esc(CITIES[id].name)} stamp, ${pr ? esc(stampDate(stamped.get(id))) : "added by you"}. ${cp.n} of ${cp.total} places visited"><span class="stamp has-ring${pr ? "" : " is-added"}" style="--p:${cp.p}">${stampSVG(CITIES[id], true, pr ? { date: stampDate(stamped.get(id)) } : {})}</span><small>${cp.n}/${cp.total} places</small></a>`; };
-    const bookPages = countries.flatMap(({ co, got }) => {
-      if (!got.length) return [{ co, ids: [], part: 1, parts: 1, got }];
-      const parts = Math.ceil(got.length / 4);
-      return Array.from({ length: parts }, (_, k) => ({ co, ids: got.slice(k * 4, k * 4 + 4), part: k + 1, parts, got }));
-    });
-    const countryList = countries.length ? (passportVariant === "b" ? scatterPageHTML(countries, stampOne) : stampBookHTML(bookPages, stampOne))
+    // One sideways row of country groups, each on its country's colour: the country (tap for its sheet,
+    // "2 of 5") and its city stamps. A country ticked without any city stamp shows an empty slot.
+    const countryList = countries.length ? `
+        <div class="pc-stamps">${countries.map(({ co, got }) => `
+          <div class="pc-group" role="group" aria-label="${esc(co.name)}" style="--acc:${co.color || "#172033"}">
+            <button class="pc-group-h" data-country="${co.id}" aria-label="${esc(co.name)}: ${got.length} of ${co.cities.length} ${co.cities.length === 1 ? "city stamp" : "city stamps"}. Open"><span aria-hidden="true">${co.flag}</span>${esc(co.name)}<small>${got.length}/${co.cities.length}</small></button>
+            <div class="pc-group-s">${got.length ? got.map(id => { const pr = stampInfo.get(id).proved; const cp = cityProgress(CITIES[id]); return `<a class="stamp-p" href="#/city/${id}" aria-label="${esc(CITIES[id].name)} stamp, ${pr ? esc(stampDate(stamped.get(id))) : "added by you"}. ${cp.n} of ${cp.total} places visited"><span class="stamp has-ring${pr ? "" : " is-added"}" style="--p:${cp.p}">${stampSVG(CITIES[id], true, pr ? { date: stampDate(stamped.get(id)) } : {})}</span><small>${cp.n}/${cp.total} places</small></a>`; }).join("")
+              : `<button class="pc-empty" data-country="${co.id}">Add a city</button>`}</div>
+          </div>`).join("")}</div>`
       : `<div class="rail">${goalCard(homeCity() || CITIES.paris)}</div>`;
 
     main.innerHTML = `
@@ -2482,10 +2420,9 @@
     $("#add-photos").onclick = openAddPhotos;
     const favEmpty = $("#fav-empty"); if (favEmpty) favEmpty.onclick = openAddPhotos;
     const nudge = $("#nudge-acct"); if (nudge) nudge.onclick = openCreateAccount;
-    initBook(main.querySelector(".sbook"));
-    const spAll = $("#spage-all");
-    if (spAll) spAll.onclick = () => openSheet(`<h2 id="sheet-title" tabindex="-1">Your stamps</h2>${stampBookHTML(bookPages, stampOne)}`, body => initBook(body.querySelector(".sbook")));
+    main.querySelectorAll(".pc-group [data-country]").forEach(b => b.addEventListener("click", () => openCountry(b.dataset.country)));
     main.querySelectorAll(".pv-more").forEach(b => b.addEventListener("click", openPlacesVisited));
+    const pvAdd = $("#pv-addph"); if (pvAdd) pvAdd.onclick = openAddPhotos;
     const share = $("#share-pass");
     if (share) share.onclick = async () => {
       const nCo = beenCo.size;
@@ -3594,7 +3531,7 @@
     else if (page === "city") viewCity(arg);
     else if (page === "plan") return go("#/home"); // the Plan tab was folded into Home and city pages
     else if (page === "travel") viewTravel(arg);
-    else if (page === "journal" || page === "passport") viewJournal(arg);
+    else if (page === "journal" || page === "passport") viewJournal();
     else if (page === "catalog") viewCatalog(arg);
     else viewJournal();
     if (changed) {
