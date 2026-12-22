@@ -2345,16 +2345,37 @@
       .map(co => ({ co, got: co.cities.filter(id => stamped.has(id)).sort((a, b) => stamped.get(a) - stamped.get(b)) }))
       .sort((a, b) => (Math.min(...a.got.map(id => stamped.get(id)), Infinity)) - (Math.min(...b.got.map(id => stamped.get(id)), Infinity)) || a.co.name.localeCompare(b.co.name));
     const stampDate = ts => new Date(ts).toLocaleDateString(undefined, { day: "2-digit", month: "short", year: "numeric" }).toUpperCase();
-    // One sideways row of country groups, each on its country's colour: the country (tap for its sheet,
-    // "2 of 5") and its city stamps. A country ticked without any city stamp shows an empty slot.
+    // Country stacks: one small pile per country (newest stamp on top, up to two peeking out behind it),
+    // newest country first. Tap a pile to fan its stamps out in a sheet. A country ticked without a city
+    // stamp shows a dashed "Add a city" pile that opens the country sheet.
+    const stampLink = id => { const pr = stampInfo.get(id).proved; const cp = cityProgress(CITIES[id]); return `<a class="stamp-p" href="#/city/${id}" aria-label="${esc(CITIES[id].name)} stamp, ${pr ? esc(stampDate(stamped.get(id))) : "added by you"}. ${cp.n} of ${cp.total} places visited"><span class="stamp has-ring${pr ? "" : " is-added"}" style="--p:${cp.p}">${stampSVG(CITIES[id], true, pr ? { date: stampDate(stamped.get(id)) } : {})}</span><small>${cp.n}/${cp.total} places</small></a>`; };
+    const newest = got => got.length ? Math.max(...got.map(id => stamped.get(id))) : 0;
+    const stacks = countries.slice().sort((a, b) => newest(b.got) - newest(a.got) || a.co.name.localeCompare(b.co.name));
     const countryList = countries.length ? `
-        <div class="pc-stamps">${countries.map(({ co, got }) => `
-          <div class="pc-group" role="group" aria-label="${esc(co.name)}" style="--acc:${co.color || "#172033"}">
-            <button class="pc-group-h" data-country="${co.id}" aria-label="${esc(co.name)}: ${got.length} of ${co.cities.length} ${co.cities.length === 1 ? "city stamp" : "city stamps"}. Open"><span aria-hidden="true">${co.flag}</span>${esc(co.name)}<small>${got.length}/${co.cities.length}</small></button>
-            <div class="pc-group-s">${got.length ? got.map(id => { const pr = stampInfo.get(id).proved; const cp = cityProgress(CITIES[id]); return `<a class="stamp-p" href="#/city/${id}" aria-label="${esc(CITIES[id].name)} stamp, ${pr ? esc(stampDate(stamped.get(id))) : "added by you"}. ${cp.n} of ${cp.total} places visited"><span class="stamp has-ring${pr ? "" : " is-added"}" style="--p:${cp.p}">${stampSVG(CITIES[id], true, pr ? { date: stampDate(stamped.get(id)) } : {})}</span><small>${cp.n}/${cp.total} places</small></a>`; }).join("")
-              : `<button class="pc-empty" data-country="${co.id}">Add a city</button>`}</div>
-          </div>`).join("")}</div>`
+        <div class="cstacks">${stacks.map(({ co, got }) => {
+          const top = got.slice().sort((a, b) => stamped.get(b) - stamped.get(a));
+          const pile = top.slice(0, 3).reverse(); // drawn back to front, newest last (on top)
+          return `
+          <button class="cstack" ${got.length ? `data-stack="${co.id}"` : `data-country="${co.id}"`} style="--acc:${co.color || "#172033"}" aria-label="${esc(co.name)}: ${got.length} of ${co.cities.length} ${co.cities.length === 1 ? "city stamp" : "city stamps"}. ${got.length ? "Show stamps" : "Add a city"}">
+            <span class="cstack-pile" data-n="${pile.length}" aria-hidden="true">${pile.length ? pile.map((id, k) => `<span class="cstack-s">${stampSVG(CITIES[id], true, stampInfo.get(id).proved ? { date: stampDate(stamped.get(id)) } : {})}</span>`).join("")
+              : `<span class="cstack-empty">Add a city</span>`}</span>
+            <span class="cstack-name"><span aria-hidden="true">${co.flag}</span> ${esc(co.name)}</span>
+            <small>${got.length} of ${co.cities.length} ${co.cities.length === 1 ? "city" : "cities"}</small>
+          </button>`; }).join("")}</div>`
       : `<div class="rail">${goalCard(homeCity() || CITIES.paris)}</div>`;
+    const openStack = coId => {
+      const e = countries.find(x => x.co.id === coId); if (!e) return;
+      const { co, got } = e;
+      const list = got.slice().sort((a, b) => stamped.get(b) - stamped.get(a));
+      openSheet(`<div class="cfan" style="--acc:${co.color || "#172033"}">
+          <h2 id="sheet-title" tabindex="-1"><span aria-hidden="true">${co.flag}</span> ${esc(co.name)}</h2>
+          <p class="cfan-sub">${got.length} of ${co.cities.length} ${co.cities.length === 1 ? "city" : "cities"} stamped</p>
+          <div class="cfan-grid">${list.map((id, k) => `<div class="cfan-i" style="--k:${k}">${stampLink(id)}</div>`).join("")}</div>
+          <button class="btn line cfan-open" data-cfan-country="${co.id}">See all of ${esc(co.name)}</button>
+        </div>`, body => {
+        const b = body.querySelector("[data-cfan-country]"); if (b) b.onclick = () => openCountry(b.dataset.cfanCountry);
+      });
+    };
 
     main.innerHTML = `
       <div class="v2 ppage" style="--acc:${home.accent}">
@@ -2420,7 +2441,8 @@
     $("#add-photos").onclick = openAddPhotos;
     const favEmpty = $("#fav-empty"); if (favEmpty) favEmpty.onclick = openAddPhotos;
     const nudge = $("#nudge-acct"); if (nudge) nudge.onclick = openCreateAccount;
-    main.querySelectorAll(".pc-group [data-country]").forEach(b => b.addEventListener("click", () => openCountry(b.dataset.country)));
+    main.querySelectorAll(".cstack[data-country]").forEach(b => b.addEventListener("click", () => openCountry(b.dataset.country)));
+    main.querySelectorAll(".cstack[data-stack]").forEach(b => b.addEventListener("click", () => openStack(b.dataset.stack)));
     main.querySelectorAll(".pv-more").forEach(b => b.addEventListener("click", openPlacesVisited));
     const pvAdd = $("#pv-addph"); if (pvAdd) pvAdd.onclick = openAddPhotos;
     const share = $("#share-pass");

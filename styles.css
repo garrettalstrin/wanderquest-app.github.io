@@ -1846,3 +1846,28 @@ i.play svg { width: 20px; height: 20px; fill: #fff; margin-left: 3px; }
 .pv-addph svg { width: 28px; height: 28px; color: var(--route); }
 .pv-addph b { font-size: 1.0625rem; }
 .pv-addph span { color: #5a6478; }
+
+/* ---- Passport: country stacks (Dec 2026) ---- */
+.cstacks { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; padding: 12px var(--edge, 20px) 4px; }
+.cstack { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px 8px 12px; border-radius: 20px; background: color-mix(in srgb, var(--acc) 8%, #fff); border: 2px solid color-mix(in srgb, var(--acc) 26%, #fff); font: inherit; color: var(--ink); cursor: pointer; min-height: 56px; }
+.cstack:focus-visible { outline: 3px solid var(--route); outline-offset: 2px; }
+.cstack-pile { position: relative; width: 140px; height: 112px; margin-bottom: 6px; }
+.cstack-s { position: absolute; left: 22px; top: 8px; width: 96px; height: 96px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(23,32,51,.16); transition: transform .25s ease; }
+.cstack-s svg { width: 100%; height: 100%; display: block; }
+.cstack-pile[data-n="2"] .cstack-s:nth-child(1), .cstack-pile[data-n="3"] .cstack-s:nth-child(1) { transform: translate(-24px, 6px) scale(.86) rotate(-12deg); }
+.cstack-pile[data-n="3"] .cstack-s:nth-child(2) { transform: translate(24px, 6px) scale(.86) rotate(11deg); }
+.cstack-s:last-child { transform: none; }
+.cstack:hover .cstack-pile[data-n="2"] .cstack-s:nth-child(1), .cstack:hover .cstack-pile[data-n="3"] .cstack-s:nth-child(1) { transform: translate(-32px, 4px) scale(.88) rotate(-18deg); }
+.cstack:hover .cstack-pile[data-n="3"] .cstack-s:nth-child(2) { transform: translate(32px, 4px) scale(.88) rotate(17deg); }
+.cstack-empty { position: absolute; left: 22px; top: 8px; width: 96px; height: 96px; border-radius: 50%; border: 2px dashed color-mix(in srgb, var(--acc) 50%, #fff); background: #fff; color: var(--acc); display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 800; font-size: 0.875rem; }
+.cstack-name { font-weight: 800; font-size: 1rem; color: var(--acc); text-align: center; line-height: 1.25; }
+.cstack small { font-size: 0.875rem; font-weight: 700; color: #5a6478; }
+.cfan-sub { margin: 2px 0 14px; color: #5a6478; }
+.cfan h2 { color: var(--acc); }
+.cfan-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 14px 10px; justify-items: center; margin-bottom: 16px; }
+.cfan-grid .stamp.has-ring { position: relative; width: 108px; height: 108px; padding: 6px; }
+.cfan-grid .stamp-p small { color: var(--acc); }
+.cfan-i { animation: cfanIn .38s cubic-bezier(.2,.8,.3,1.2) both; animation-delay: calc(var(--k) * 45ms); }
+@keyframes cfanIn { from { opacity: 0; transform: translateY(-30px) rotate(-14deg) scale(.7); } }
+.cfan-open { width: 100%; }
+@media (prefers-reduced-motion: reduce) { .cfan-i { animation: none; } .cstack-s { transition: none; } }

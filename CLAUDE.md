@@ -117,10 +117,11 @@ photo "rails" that scroll across the screen.
   you've hearted drift slowly across the screen (CSS belt animation, pauses on hover/focus; with
   reduced motion it's a still, swipeable row); fewer than 4 favorites are topped up with your latest
   photos; none at all → an "Add photos" card → the arrival-stamps card ("Unlock stamps when you
-  arrive", until location is allowed) → **Countries and stamps**: one sideways row of country groups, each tinted
-  in its country's colour: header (flag, name, "2/5"; tap = country sheet) and that country's city stamps (an
-  empty "Add a city" circle for a country ticked without any city). (A page-per-country "stamp book" and a
-  scattered "passport page" were tried on Dec 22 2026 and rejected by the owner; a new design is being chosen.)
+  arrive", until location is allowed) → **Countries and stamps** as **country stacks** (chosen by the owner Dec 22 2026, after a stamp book and a
+  scattered passport page were rejected): a grid of piles, one per country in its colour, newest country first;
+  the newest stamp sits on top with up to two more peeking out behind it; flag, name, "2 of 6 cities". Tapping a
+  pile (`openStack()`) fans its stamps out in a sheet (each links to its city, with "N/M places") plus "See all
+  of X" (country sheet). A country ticked without any city stamp shows a dashed "Add a city" pile → country sheet.
   → **Places visited** (`placesVisitedHTML()`): a mosaic of the user's OWN photos from their visits only (one big
   tile + four small, "+N See all" past five; no stock place photos), or an "Add your photos from these places"
   card when there are none; under it "See all N places" (sheet listing every place by city,
