@@ -518,6 +518,126 @@ window.WQ_DATA = {
           "type": "sight"
         },
         {
+          "id": "casa-batllo",
+          "name": "Casa Batlló",
+          "subtitle": "Gaudí's dragon-roofed house",
+          "category": "Gaudí",
+          "lat": 41.39154,
+          "lng": 2.1647,
+          "type": "sight",
+          "image": "https://images.unsplash.com/photo-1650822554329-6afb33a837b4?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          "id": "casa-mila",
+          "name": "Casa Milà (La Pedrera)",
+          "subtitle": "Gaudí's wavy stone apartment block",
+          "category": "Gaudí",
+          "lat": 41.3954,
+          "lng": 2.16176,
+          "type": "sight",
+          "image": "https://images.unsplash.com/photo-1638969535357-01e525eb00bd?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          "id": "barceloneta-beach",
+          "name": "Barceloneta Beach",
+          "subtitle": "The city beach, a walk from the old town",
+          "category": "Beach",
+          "lat": 41.37933,
+          "lng": 2.19297,
+          "type": "sight",
+          "image": "https://images.unsplash.com/photo-1791449810902-c648b924d26f?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          "id": "gothic-quarter",
+          "name": "Gothic Quarter",
+          "subtitle": "Medieval lanes around the cathedral",
+          "category": "Old Town",
+          "lat": 41.38384,
+          "lng": 2.17451,
+          "type": "sight",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Carrer_del_la_Pietat,_El_Barri_G%C3%B2tic,_Barcelona,_Catalunya,_Spain_-_panoramio.jpg/960px-Carrer_del_la_Pietat,_El_Barri_G%C3%B2tic,_Barcelona,_Catalunya,_Spain_-_panoramio.jpg",
+          "credit": {
+            "by": "trolvag",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Carrer_del_la_Pietat,_El_Barri_G%C3%B2tic,_Barcelona,_Catalunya,_Spain_-_panoramio.jpg"
+          }
+        },
+        {
+          "id": "la-rambla",
+          "name": "La Rambla",
+          "subtitle": "Tree-lined promenade to the sea",
+          "category": "Street",
+          "lat": 41.38133,
+          "lng": 2.17335,
+          "type": "sight",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/La_Rambla_Barcelona_bird_stall_1991.jpg/960px-La_Rambla_Barcelona_bird_stall_1991.jpg",
+          "credit": {
+            "by": "JopkeB",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:La_Rambla_Barcelona_bird_stall_1991.jpg"
+          }
+        },
+        {
+          "id": "picasso-museum",
+          "name": "Picasso Museum",
+          "subtitle": "Picasso's early work in medieval palaces",
+          "category": "Museum",
+          "lat": 41.3851,
+          "lng": 2.1812,
+          "type": "sight",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Museu_Picasso_Barcelona-_queues.jpg/960px-Museu_Picasso_Barcelona-_queues.jpg",
+          "credit": {
+            "by": "Kippelboy",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Museu_Picasso_Barcelona-_queues.jpg"
+          }
+        },
+        {
+          "id": "palau-musica",
+          "name": "Palau de la Música Catalana",
+          "subtitle": "Concert hall with a stained-glass skylight",
+          "category": "Concert Hall",
+          "lat": 41.38758,
+          "lng": 2.17523,
+          "type": "sight",
+          "image": "https://images.unsplash.com/photo-1704006778951-45041772d2e6?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          "id": "ciutadella-park",
+          "name": "Parc de la Ciutadella",
+          "subtitle": "Park with the grand Cascada fountain",
+          "category": "Park",
+          "lat": 41.38842,
+          "lng": 2.18625,
+          "type": "sight",
+          "image": "https://images.unsplash.com/photo-1699449723625-3b3eb2861dd2?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          "id": "magic-fountain",
+          "name": "Magic Fountain of Montjuïc",
+          "subtitle": "Evening light-and-music fountain show",
+          "category": "Fountain",
+          "lat": 41.37116,
+          "lng": 2.15174,
+          "type": "sight",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Font_M%C3%A0gica_de_Montju%C3%AFc_04.JPG/960px-Font_M%C3%A0gica_de_Montju%C3%AFc_04.JPG",
+          "credit": {
+            "by": "Ronny Siegel",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Font_M%C3%A0gica_de_Montju%C3%AFc_04.JPG"
+          }
+        },
+        {
+          "id": "tibidabo",
+          "name": "Tibidabo",
+          "subtitle": "Hilltop funfair with views over the city",
+          "category": "Viewpoint",
+          "lat": 41.42315,
+          "lng": 2.11994,
+          "type": "sight",
+          "image": "https://images.unsplash.com/photo-1643919589297-f51e18a7dd76?auto=format&fit=crop&w=800&q=80"
+        },
+        {
           "id": "camp-nou",
           "name": "Spotify Camp Nou",
           "subtitle": "Home of FC Barcelona",
@@ -536,6 +656,21 @@ window.WQ_DATA = {
           "image": "https://images.unsplash.com/photo-1657201632240-9c653240af3a?auto=format&fit=crop&w=800&q=80",
           "lat": 41.38174,
           "lng": 2.17155
+        },
+        {
+          "id": "mercat-sant-antoni",
+          "name": "Mercat de Sant Antoni",
+          "subtitle": "Restored 1880s market hall",
+          "category": "Market",
+          "lat": 41.37863,
+          "lng": 2.16205,
+          "type": "food",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/134_Mercat_de_Sant_Antoni_(Barcelona),_fa%C3%A7ana_del_c._Comte_Borrell.jpg/960px-134_Mercat_de_Sant_Antoni_(Barcelona),_fa%C3%A7ana_del_c._Comte_Borrell.jpg",
+          "credit": {
+            "by": "Enric",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:134_Mercat_de_Sant_Antoni_(Barcelona),_fa%C3%A7ana_del_c._Comte_Borrell.jpg"
+          }
         },
         {
           "id": "el-born",
@@ -565,6 +700,61 @@ window.WQ_DATA = {
             "by": "Enric",
             "lic": "CC BY 4.0",
             "page": "https://commons.wikimedia.org/wiki/File:004_Bar_Marsella,_c._Sant_Pau_65_(Barcelona),_interior.jpg"
+          }
+        },
+        {
+          "id": "opium-barcelona",
+          "name": "Opium Barcelona",
+          "subtitle": "Beach club and nightclub on the sand",
+          "category": "Beach Club",
+          "lat": 41.38528,
+          "lng": 2.19671,
+          "type": "nightlife",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Opium_Mar.jpg/960px-Opium_Mar.jpg",
+          "credit": {
+            "by": "Costa Este",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Opium_Mar.jpg"
+          }
+        },
+        {
+          "id": "shoko-barcelona",
+          "name": "Shôko Barcelona",
+          "subtitle": "Beachfront terrace that turns into a club",
+          "category": "Beach Club",
+          "lat": 41.3855,
+          "lng": 2.19697,
+          "type": "nightlife",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Terraza_Sh%C3%B4ko.jpg/960px-Terraza_Sh%C3%B4ko.jpg",
+          "credit": {
+            "by": "Shokobarcelona",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Terraza_Sh%C3%B4ko.jpg"
+          }
+        },
+        {
+          "id": "wet-deck-w-barcelona",
+          "name": "W Barcelona (Wet Deck)",
+          "subtitle": "Sail-shaped hotel with sunset pool parties",
+          "category": "Beach Club",
+          "lat": 41.36879,
+          "lng": 2.19005,
+          "type": "nightlife",
+          "image": "https://images.unsplash.com/photo-1573413534184-6aa47a50d3ec?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          "id": "razzmatazz",
+          "name": "Razzmatazz",
+          "subtitle": "Five-room club and concert venue",
+          "category": "Nightclub",
+          "lat": 41.39759,
+          "lng": 2.19125,
+          "type": "nightlife",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Barcelona_-_Sala_Razzmatazz.jpg/960px-Barcelona_-_Sala_Razzmatazz.jpg",
+          "credit": {
+            "by": "Zarateman",
+            "lic": "CC0",
+            "page": "https://commons.wikimedia.org/wiki/File:Barcelona_-_Sala_Razzmatazz.jpg"
           }
         }
       ]
@@ -661,6 +851,101 @@ window.WQ_DATA = {
           "type": "sight"
         },
         {
+          "id": "tower-of-london",
+          "name": "Tower of London",
+          "subtitle": "Medieval fortress and the Crown Jewels",
+          "category": "Castle",
+          "lat": 51.50822,
+          "lng": -0.07619,
+          "type": "sight",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Tower_of_London_viewed_from_the_River_Thames.jpg/960px-Tower_of_London_viewed_from_the_River_Thames.jpg",
+          "credit": {
+            "by": "Bob Collowan",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Tower_of_London_viewed_from_the_River_Thames.jpg"
+          }
+        },
+        {
+          "id": "st-pauls-cathedral",
+          "name": "St Paul's Cathedral",
+          "subtitle": "Wren's domed cathedral",
+          "category": "Cathedral",
+          "lat": 51.51379,
+          "lng": -0.09845,
+          "type": "sight",
+          "image": "https://images.unsplash.com/photo-1575227092814-b3087ab73fc8?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          "id": "westminster-abbey",
+          "name": "Westminster Abbey",
+          "subtitle": "Coronation church since 1066",
+          "category": "Abbey",
+          "lat": 51.4994,
+          "lng": -0.12739,
+          "type": "sight",
+          "image": "https://images.unsplash.com/photo-1633094625975-1b70f1ccf1df?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          "id": "natural-history-museum",
+          "name": "Natural History Museum",
+          "subtitle": "Dinosaurs in a cathedral of science, free",
+          "category": "Museum",
+          "lat": 51.49651,
+          "lng": -0.176,
+          "type": "sight",
+          "image": "https://images.unsplash.com/photo-1768854524252-56da66d30b14?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          "id": "tate-modern",
+          "name": "Tate Modern",
+          "subtitle": "Modern art in a power station, free",
+          "category": "Museum",
+          "lat": 51.50743,
+          "lng": -0.09934,
+          "type": "sight",
+          "image": "https://images.unsplash.com/photo-1571657387796-ebb71f8b8d00?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          "id": "covent-garden",
+          "name": "Covent Garden",
+          "subtitle": "Market hall and street performers",
+          "category": "Market Square",
+          "lat": 51.51174,
+          "lng": -0.12268,
+          "type": "sight",
+          "image": "https://images.unsplash.com/photo-1616418010562-e29f4678a1d8?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          "id": "hyde-park",
+          "name": "Hyde Park",
+          "subtitle": "Royal park with the Serpentine lake",
+          "category": "Park",
+          "lat": 51.50749,
+          "lng": -0.16221,
+          "type": "sight",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/London_Hyde_Park_riders-20130715-RM-130028.jpg/960px-London_Hyde_Park_riders-20130715-RM-130028.jpg",
+          "credit": {
+            "by": "Ermell",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:London_Hyde_Park_riders-20130715-RM-130028.jpg"
+          }
+        },
+        {
+          "id": "sky-garden",
+          "name": "Sky Garden",
+          "subtitle": "Free rooftop garden on the 35th floor",
+          "category": "Viewpoint",
+          "lat": 51.51127,
+          "lng": -0.08354,
+          "type": "sight",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/The_Sky_Garden.jpg/960px-The_Sky_Garden.jpg",
+          "credit": {
+            "by": "Colin",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:The_Sky_Garden.jpg"
+          }
+        },
+        {
           "id": "wembley",
           "name": "Wembley Stadium",
           "subtitle": "England's national stadium",
@@ -679,6 +964,31 @@ window.WQ_DATA = {
           "image": "https://images.unsplash.com/photo-1599033183537-54ff77f58f75?auto=format&fit=crop&w=800&q=80",
           "lat": 51.50558,
           "lng": -0.0902
+        },
+        {
+          "id": "portobello-road",
+          "name": "Portobello Road Market",
+          "subtitle": "Antiques and street food in Notting Hill",
+          "category": "Market",
+          "lat": 51.51833,
+          "lng": -0.20645,
+          "type": "food",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Portobello_Road_Market_-_geograph.org.uk_-_4264976.jpg/960px-Portobello_Road_Market_-_geograph.org.uk_-_4264976.jpg",
+          "credit": {
+            "by": "Roger Cornfoot",
+            "lic": "CC BY-SA 2.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Portobello_Road_Market_-_geograph.org.uk_-_4264976.jpg"
+          }
+        },
+        {
+          "id": "camden-market",
+          "name": "Camden Market",
+          "subtitle": "Stalls and street food by the canal",
+          "category": "Market",
+          "lat": 51.54238,
+          "lng": -0.14719,
+          "type": "food",
+          "image": "https://images.unsplash.com/photo-1563792169197-822d0655ef3d?auto=format&fit=crop&w=800&q=80"
         },
         {
           "id": "shoreditch",
@@ -708,6 +1018,21 @@ window.WQ_DATA = {
             "by": "Peter Trimming",
             "lic": "CC BY-SA 2.0",
             "page": "https://commons.wikimedia.org/wiki/File:Ye_Olde_Cheshire_Cheese,_London_-_geograph.org.uk_-_4517142.jpg"
+          }
+        },
+        {
+          "id": "fabric-london",
+          "name": "Fabric",
+          "subtitle": "Legendary club in an old meat cellar",
+          "category": "Nightclub",
+          "lat": 51.51961,
+          "lng": -0.1025,
+          "type": "nightlife",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Fabric_Club_London_2020.jpg/960px-Fabric_Club_London_2020.jpg",
+          "credit": {
+            "by": "Lolita Montana",
+            "lic": "CC BY-SA 2.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Fabric_Club_London_2020.jpg"
           }
         }
       ]
@@ -804,6 +1129,71 @@ window.WQ_DATA = {
           "type": "sight"
         },
         {
+          "id": "vatican-museums",
+          "name": "Vatican Museums",
+          "subtitle": "Papal art collections and the Sistine Chapel",
+          "category": "Museum",
+          "lat": 41.90496,
+          "lng": 12.45466,
+          "type": "sight",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Vatican_Museums_Spiral_Staircase_Looking_Up_2012.jpg/960px-Vatican_Museums_Spiral_Staircase_Looking_Up_2012.jpg",
+          "credit": {
+            "by": "Colin",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Vatican_Museums_Spiral_Staircase_Looking_Up_2012.jpg"
+          }
+        },
+        {
+          "id": "piazza-navona",
+          "name": "Piazza Navona",
+          "subtitle": "Baroque square with Bernini's fountain",
+          "category": "Square",
+          "lat": 41.89893,
+          "lng": 12.47312,
+          "type": "sight",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Piazza_Navona_1.jpg/960px-Piazza_Navona_1.jpg",
+          "credit": {
+            "by": "Myrabella",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Piazza_Navona_1.jpg"
+          }
+        },
+        {
+          "id": "castel-santangelo",
+          "name": "Castel Sant'Angelo",
+          "subtitle": "Hadrian's tomb turned papal fortress",
+          "category": "Castle",
+          "lat": 41.90312,
+          "lng": 12.46634,
+          "type": "sight",
+          "image": "https://images.unsplash.com/photo-1618475667510-bd1315b1388a?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          "id": "villa-borghese",
+          "name": "Galleria Borghese",
+          "subtitle": "Bernini sculptures in a villa park",
+          "category": "Museum",
+          "lat": 41.91411,
+          "lng": 12.49211,
+          "type": "sight",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Galleria_borghese_facade.jpg/960px-Galleria_borghese_facade.jpg",
+          "credit": {
+            "by": "Alessio Damato",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Galleria_borghese_facade.jpg"
+          }
+        },
+        {
+          "id": "altare-della-patria",
+          "name": "Altare della Patria",
+          "subtitle": "White marble monument with rooftop views",
+          "category": "Monument",
+          "lat": 41.89469,
+          "lng": 12.48307,
+          "type": "sight",
+          "image": "https://images.unsplash.com/photo-1596627116762-bb01a46c233b?auto=format&fit=crop&w=800&q=80"
+        },
+        {
           "id": "stadio-olimpico",
           "name": "Stadio Olimpico",
           "subtitle": "Home of Roma and Lazio",
@@ -824,6 +1214,21 @@ window.WQ_DATA = {
           "lng": 12.47216
         },
         {
+          "id": "testaccio-market",
+          "name": "Mercato di Testaccio",
+          "subtitle": "Locals' market with Roman street food",
+          "category": "Market",
+          "lat": 41.8776,
+          "lng": 12.47358,
+          "type": "food",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Testaccio_-_nuovo_mercato_P1040527.JPG/960px-Testaccio_-_nuovo_mercato_P1040527.JPG",
+          "credit": {
+            "by": "Lalupa",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Testaccio_-_nuovo_mercato_P1040527.JPG"
+          }
+        },
+        {
           "id": "trastevere",
           "name": "Trastevere",
           "subtitle": "Cobbled lanes of trattorias and bars",
@@ -836,6 +1241,21 @@ window.WQ_DATA = {
             "by": "Gobbler",
             "lic": "CC BY-SA 3.0",
             "page": "https://commons.wikimedia.org/wiki/File:Roma_Trastevere_vicolo_del_Cinque_uno.jpg"
+          }
+        },
+        {
+          "id": "monti-rome",
+          "name": "Monti",
+          "subtitle": "Ivy-covered lanes of wine bars",
+          "category": "Neighbourhood",
+          "lat": 41.89483,
+          "lng": 12.4929,
+          "type": "nightlife",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Rione_I_Monti,_Rome,_Lazio,_Italy_-_panoramio.jpg/960px-Rione_I_Monti,_Rome,_Lazio,_Italy_-_panoramio.jpg",
+          "credit": {
+            "by": "trolvag",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Rione_I_Monti,_Rome,_Lazio,_Italy_-_panoramio.jpg"
           }
         }
       ]
@@ -932,6 +1352,76 @@ window.WQ_DATA = {
           "type": "sight"
         },
         {
+          "id": "gran-via",
+          "name": "Gran Vía",
+          "subtitle": "Madrid's Broadway of theatres and shops",
+          "category": "Avenue",
+          "lat": 40.42019,
+          "lng": -3.70416,
+          "type": "sight",
+          "image": "https://images.unsplash.com/photo-1543783207-ec64e4d95325?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          "id": "reina-sofia",
+          "name": "Museo Reina Sofía",
+          "subtitle": "Home of Picasso's Guernica",
+          "category": "Museum",
+          "lat": 40.40746,
+          "lng": -3.69361,
+          "type": "sight",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Sabatini_Building,_Museo_Nacional_Centro_de_Arte_Reina_Sof%C3%ADa_1.jpg/960px-Sabatini_Building,_Museo_Nacional_Centro_de_Arte_Reina_Sof%C3%ADa_1.jpg",
+          "credit": {
+            "by": "Joseolgon",
+            "lic": "CC BY 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Sabatini_Building,_Museo_Nacional_Centro_de_Arte_Reina_Sof%C3%ADa_1.jpg"
+          }
+        },
+        {
+          "id": "thyssen-museum",
+          "name": "Museo Thyssen-Bornemisza",
+          "subtitle": "Seven centuries of European painting",
+          "category": "Museum",
+          "lat": 40.41622,
+          "lng": -3.69493,
+          "type": "sight",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Museo_Thyssen-Bornemisza_(Madrid)_06a.jpg/960px-Museo_Thyssen-Bornemisza_(Madrid)_06a.jpg",
+          "credit": {
+            "by": "Luis García (Zaqarbal)",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Museo_Thyssen-Bornemisza_(Madrid)_06a.jpg"
+          }
+        },
+        {
+          "id": "puerta-del-sol",
+          "name": "Puerta del Sol",
+          "subtitle": "Kilometre zero and New Year's clock",
+          "category": "Square",
+          "lat": 40.41686,
+          "lng": -3.70388,
+          "type": "sight",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Puerta_del_Sol_(Madrid)_03.jpg/960px-Puerta_del_Sol_(Madrid)_03.jpg",
+          "credit": {
+            "by": "tnarik",
+            "lic": "CC BY-SA 2.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Puerta_del_Sol_(Madrid)_03.jpg"
+          }
+        },
+        {
+          "id": "almudena-cathedral",
+          "name": "Almudena Cathedral",
+          "subtitle": "Cathedral facing the Royal Palace",
+          "category": "Cathedral",
+          "lat": 40.41571,
+          "lng": -3.71459,
+          "type": "sight",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Catedral_de_la_Almudena_-_130826_211731.jpg/960px-Catedral_de_la_Almudena_-_130826_211731.jpg",
+          "credit": {
+            "by": "Barcex",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Catedral_de_la_Almudena_-_130826_211731.jpg"
+          }
+        },
+        {
           "id": "santiago-bernabeu",
           "name": "Santiago Bernabéu",
           "subtitle": "Home of Real Madrid",
@@ -962,6 +1452,21 @@ window.WQ_DATA = {
           "lng": -3.7068
         },
         {
+          "id": "mercado-san-anton",
+          "name": "Mercado de San Antón",
+          "subtitle": "Market hall with a rooftop terrace",
+          "category": "Market",
+          "lat": 40.42194,
+          "lng": -3.69758,
+          "type": "food",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Mercado_de_San_Anton_during_World_Pride.jpg/960px-Mercado_de_San_Anton_during_World_Pride.jpg",
+          "credit": {
+            "by": "Earlyspatz",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Mercado_de_San_Anton_during_World_Pride.jpg"
+          }
+        },
+        {
           "id": "malasana",
           "name": "Malasaña",
           "subtitle": "Indie bars around Dos de Mayo",
@@ -974,6 +1479,36 @@ window.WQ_DATA = {
             "by": "Zarateman",
             "lic": "CC0",
             "page": "https://commons.wikimedia.org/wiki/File:Madrid_-_Malasa%C3%B1a_82.jpg"
+          }
+        },
+        {
+          "id": "la-latina",
+          "name": "La Latina",
+          "subtitle": "Cava Baja's tapas bars",
+          "category": "Neighbourhood",
+          "lat": 40.41236,
+          "lng": -3.70925,
+          "type": "nightlife",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Fiestas_de_la_Paloma_2023_-_Calle_de_la_Cava_Baja_-_Madrid_04.jpg/960px-Fiestas_de_la_Paloma_2023_-_Calle_de_la_Cava_Baja_-_Madrid_04.jpg",
+          "credit": {
+            "by": "Javier Pérez Montes",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Fiestas_de_la_Paloma_2023_-_Calle_de_la_Cava_Baja_-_Madrid_04.jpg"
+          }
+        },
+        {
+          "id": "teatro-kapital",
+          "name": "Teatro Kapital",
+          "subtitle": "Seven-floor nightclub in an old theatre",
+          "category": "Nightclub",
+          "lat": 40.40977,
+          "lng": -3.69322,
+          "type": "nightlife",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Teatro_Kapital_Madrid.jpg/960px-Teatro_Kapital_Madrid.jpg",
+          "credit": {
+            "by": "Ruben Ortega",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Teatro_Kapital_Madrid.jpg"
           }
         }
       ]
@@ -1070,6 +1605,96 @@ window.WQ_DATA = {
           "type": "sight"
         },
         {
+          "id": "musee-dorsay",
+          "name": "Musée d'Orsay",
+          "subtitle": "Impressionists in a Beaux-Arts station",
+          "category": "Museum",
+          "lat": 48.85992,
+          "lng": 2.32658,
+          "type": "sight",
+          "image": "https://images.unsplash.com/photo-1689861363528-b5e764412104?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          "id": "sainte-chapelle",
+          "name": "Sainte-Chapelle",
+          "subtitle": "Walls of 13th-century stained glass",
+          "category": "Chapel",
+          "lat": 48.85539,
+          "lng": 2.34499,
+          "type": "sight",
+          "image": "https://images.unsplash.com/photo-1546444809-d64eccd9fb88?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          "id": "le-marais",
+          "name": "Le Marais",
+          "subtitle": "Old mansions, boutiques and falafel",
+          "category": "Neighbourhood",
+          "lat": 48.86038,
+          "lng": 2.36074,
+          "type": "sight",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/H%C3%B4tel_H%C3%A9rouet,_Le_Marais,_Paris_May_2017.jpg/960px-H%C3%B4tel_H%C3%A9rouet,_Le_Marais,_Paris_May_2017.jpg",
+          "credit": {
+            "by": "Guilhem Vellut",
+            "lic": "CC BY 2.0",
+            "page": "https://commons.wikimedia.org/wiki/File:H%C3%B4tel_H%C3%A9rouet,_Le_Marais,_Paris_May_2017.jpg"
+          }
+        },
+        {
+          "id": "luxembourg-gardens",
+          "name": "Jardin du Luxembourg",
+          "subtitle": "Palace gardens loved by students",
+          "category": "Park",
+          "lat": 48.84672,
+          "lng": 2.33641,
+          "type": "sight",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Palais_du_Luxembourg,_South_View_140116_1.jpg/960px-Palais_du_Luxembourg,_South_View_140116_1.jpg",
+          "credit": {
+            "by": "DXR",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Palais_du_Luxembourg,_South_View_140116_1.jpg"
+          }
+        },
+        {
+          "id": "champs-elysees",
+          "name": "Champs-Élysées",
+          "subtitle": "The grand avenue to the Arc de Triomphe",
+          "category": "Avenue",
+          "lat": 48.87076,
+          "lng": 2.30533,
+          "type": "sight",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Avenue_des_Champs-Elys%C3%A9es,_Paris_12_December_2020.jpg/960px-Avenue_des_Champs-Elys%C3%A9es,_Paris_12_December_2020.jpg",
+          "credit": {
+            "by": "Pierre Blaché",
+            "lic": "CC0",
+            "page": "https://commons.wikimedia.org/wiki/File:Avenue_des_Champs-Elys%C3%A9es,_Paris_12_December_2020.jpg"
+          }
+        },
+        {
+          "id": "versailles",
+          "name": "Palace of Versailles",
+          "subtitle": "Louis XIV's palace and gardens",
+          "category": "Palace",
+          "lat": 48.80443,
+          "lng": 2.12029,
+          "type": "sight",
+          "image": "https://images.unsplash.com/photo-1706192878987-f893eb8cd632?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          "id": "galeries-lafayette",
+          "name": "Galeries Lafayette",
+          "subtitle": "Department store under a glass dome",
+          "category": "Shopping",
+          "lat": 48.87365,
+          "lng": 2.33213,
+          "type": "sight",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Galerie_Lafayette_Haussmann_Dome.jpg/960px-Galerie_Lafayette_Haussmann_Dome.jpg",
+          "credit": {
+            "by": "Benh Lieu Song",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Galerie_Lafayette_Haussmann_Dome.jpg"
+          }
+        },
+        {
           "id": "parc-des-princes",
           "name": "Parc des Princes",
           "subtitle": "Home of Paris Saint-Germain",
@@ -1102,6 +1727,21 @@ window.WQ_DATA = {
             "by": "Patrick Nouhailler",
             "lic": "CC BY-SA 3.0",
             "page": "https://commons.wikimedia.org/wiki/File:Paris_-_Rue_Oberkampf_-_panoramio_(38).jpg"
+          }
+        },
+        {
+          "id": "canal-saint-martin",
+          "name": "Canal Saint-Martin",
+          "subtitle": "Locks, bridges and canal-side bars",
+          "category": "Canal",
+          "lat": 48.86896,
+          "lng": 2.36717,
+          "type": "nightlife",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Paris_Canal_St-Martin_%C3%A9cluses_R%C3%A9collets_2013.jpg/960px-Paris_Canal_St-Martin_%C3%A9cluses_R%C3%A9collets_2013.jpg",
+          "credit": {
+            "by": "JLPC",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Paris_Canal_St-Martin_%C3%A9cluses_R%C3%A9collets_2013.jpg"
           }
         },
         {
@@ -1203,6 +1843,71 @@ window.WQ_DATA = {
           "type": "sight"
         },
         {
+          "id": "van-gogh-museum",
+          "name": "Van Gogh Museum",
+          "subtitle": "The world's largest Van Gogh collection",
+          "category": "Museum",
+          "lat": 52.35837,
+          "lng": 4.88109,
+          "type": "sight",
+          "image": "https://images.unsplash.com/photo-1589869571832-6db8facdad09?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          "id": "jordaan",
+          "name": "Jordaan",
+          "subtitle": "Quiet canals, brown cafés and markets",
+          "category": "Neighbourhood",
+          "lat": 52.37542,
+          "lng": 4.8811,
+          "type": "sight",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/4/42/Canals_of_Amsterdam_-_Jordaan_area.jpg",
+          "credit": {
+            "by": "Jonik",
+            "lic": "CC BY-SA 2.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Canals_of_Amsterdam_-_Jordaan_area.jpg"
+          }
+        },
+        {
+          "id": "nine-streets",
+          "name": "De 9 Straatjes",
+          "subtitle": "Nine little shopping streets across the canals",
+          "category": "Shopping",
+          "lat": 52.36885,
+          "lng": 4.88499,
+          "type": "sight",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Amsterdam_Negen_Straatjes_(55028715990).jpg/960px-Amsterdam_Negen_Straatjes_(55028715990).jpg",
+          "credit": {
+            "by": "Jorge Franganillo",
+            "lic": "CC BY 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Amsterdam_Negen_Straatjes_(55028715990).jpg"
+          }
+        },
+        {
+          "id": "nemo-science-museum",
+          "name": "NEMO Science Museum",
+          "subtitle": "Hands-on science with a roof terrace",
+          "category": "Museum",
+          "lat": 52.37385,
+          "lng": 4.91211,
+          "type": "sight",
+          "image": "https://images.unsplash.com/photo-1687073356123-5dc01b4cedaf?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          "id": "adam-lookout",
+          "name": "A'DAM Lookout",
+          "subtitle": "Tower with a swing over the edge",
+          "category": "Viewpoint",
+          "lat": 52.38386,
+          "lng": 4.9021,
+          "type": "sight",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/View_of_the_Ij_river_in_Amsterdam_from_the_A'DAM_lookout_tower_in_September_2026,_facing_south.jpg/960px-View_of_the_Ij_river_in_Amsterdam_from_the_A'DAM_lookout_tower_in_September_2026,_facing_south.jpg",
+          "credit": {
+            "by": "Alexis Jazz",
+            "lic": "CC BY 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:View_of_the_Ij_river_in_Amsterdam_from_the_A'DAM_lookout_tower_in_September_2026,_facing_south.jpg"
+          }
+        },
+        {
           "id": "johan-cruijff-arena",
           "name": "Johan Cruijff ArenA",
           "subtitle": "Home of Ajax",
@@ -1246,6 +1951,36 @@ window.WQ_DATA = {
           "image": "https://images.unsplash.com/photo-1741290722612-37f163e18121?auto=format&fit=crop&w=800&q=80",
           "lat": 52.35784,
           "lng": 4.89178
+        },
+        {
+          "id": "paradiso",
+          "name": "Paradiso",
+          "subtitle": "Concerts and club nights in an old church",
+          "category": "Music Venue",
+          "lat": 52.36216,
+          "lng": 4.88378,
+          "type": "nightlife",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Paradiso,_Amsterdam_7239.jpg/960px-Paradiso,_Amsterdam_7239.jpg",
+          "credit": {
+            "by": "C messier",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Paradiso,_Amsterdam_7239.jpg"
+          }
+        },
+        {
+          "id": "rembrandtplein",
+          "name": "Rembrandtplein",
+          "subtitle": "Square of bars and clubs",
+          "category": "Square",
+          "lat": 52.36599,
+          "lng": 4.89661,
+          "type": "nightlife",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Amsterdam,_Rembrandtplein_2007-05-04_14.13.JPG/960px-Amsterdam,_Rembrandtplein_2007-05-04_14.13.JPG",
+          "credit": {
+            "by": "Michielverbeek",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Amsterdam,_Rembrandtplein_2007-05-04_14.13.JPG"
+          }
         }
       ]
     },
@@ -1547,6 +2282,81 @@ window.WQ_DATA = {
           "type": "sight"
         },
         {
+          "id": "alfama",
+          "name": "Alfama",
+          "subtitle": "Oldest quarter, fado and steep alleys",
+          "category": "Neighbourhood",
+          "lat": 38.71177,
+          "lng": -9.12838,
+          "type": "sight",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Alfama,_Lisbon_(DSC03367).jpg/960px-Alfama,_Lisbon_(DSC03367).jpg",
+          "credit": {
+            "by": "Matti Blume",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Alfama,_Lisbon_(DSC03367).jpg"
+          }
+        },
+        {
+          "id": "sao-jorge-castle",
+          "name": "São Jorge Castle",
+          "subtitle": "Moorish castle above the old town",
+          "category": "Castle",
+          "lat": 38.71393,
+          "lng": -9.13348,
+          "type": "sight",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Castelo_de_Sao_Jorge_-_Lisbon_-_01.jpg/960px-Castelo_de_Sao_Jorge_-_Lisbon_-_01.jpg",
+          "credit": {
+            "by": "NorbertNagel",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Castelo_de_Sao_Jorge_-_Lisbon_-_01.jpg"
+          }
+        },
+        {
+          "id": "senhora-do-monte",
+          "name": "Miradouro da Senhora do Monte",
+          "subtitle": "The highest viewpoint over the city",
+          "category": "Viewpoint",
+          "lat": 38.71908,
+          "lng": -9.13291,
+          "type": "sight",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Miradouro_Nossa_Senhora_do_Monte_II.jpg/960px-Miradouro_Nossa_Senhora_do_Monte_II.jpg",
+          "credit": {
+            "by": "Filipe Rocha",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Miradouro_Nossa_Senhora_do_Monte_II.jpg"
+          }
+        },
+        {
+          "id": "lisbon-oceanarium",
+          "name": "Lisbon Oceanarium",
+          "subtitle": "One of Europe's largest aquariums",
+          "category": "Aquarium",
+          "lat": 38.76352,
+          "lng": -9.09372,
+          "type": "sight",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Ocean%C3%A1rio_de_Lisboa_(53870803219).jpg/960px-Ocean%C3%A1rio_de_Lisboa_(53870803219).jpg",
+          "credit": {
+            "by": "Jorge Franganillo",
+            "lic": "CC BY 2.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Ocean%C3%A1rio_de_Lisboa_(53870803219).jpg"
+          }
+        },
+        {
+          "id": "maat-lisbon",
+          "name": "MAAT",
+          "subtitle": "Wave-shaped art museum on the river",
+          "category": "Museum",
+          "lat": 38.69574,
+          "lng": -9.1954,
+          "type": "sight",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Panorama_view_of_the_outside_of_MAAT_museum_in_Lisbon.jpg/960px-Panorama_view_of_the_outside_of_MAAT_museum_in_Lisbon.jpg",
+          "credit": {
+            "by": "Leeturtle",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Panorama_view_of_the_outside_of_MAAT_museum_in_Lisbon.jpg"
+          }
+        },
+        {
           "id": "bairro-alto",
           "name": "Bairro Alto",
           "subtitle": "Hilltop lanes packed with bars",
@@ -1572,6 +2382,21 @@ window.WQ_DATA = {
           "lng": -9.14341
         },
         {
+          "id": "lux-fragil",
+          "name": "Lux Frágil",
+          "subtitle": "Riverside club with a rooftop terrace",
+          "category": "Nightclub",
+          "lat": 38.71499,
+          "lng": -9.12062,
+          "type": "nightlife",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/3/3b/03.LuxFragil.jpg",
+          "credit": {
+            "by": "Fssmgn arquitectos",
+            "lic": "CC BY 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:03.LuxFragil.jpg"
+          }
+        },
+        {
           "id": "time-out-market",
           "name": "Time Out Market",
           "subtitle": "Food hall in Mercado da Ribeira",
@@ -1580,6 +2405,36 @@ window.WQ_DATA = {
           "image": "https://images.unsplash.com/photo-1620076068954-210222115565?auto=format&fit=crop&w=800&q=80",
           "lat": 38.70709,
           "lng": -9.1459
+        },
+        {
+          "id": "lx-factory",
+          "name": "LX Factory",
+          "subtitle": "Old mill of shops, cafés and street art",
+          "category": "Market",
+          "lat": 38.7026,
+          "lng": -9.17866,
+          "type": "food",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Lisboa_LX_Factory_1.jpg/960px-Lisboa_LX_Factory_1.jpg",
+          "credit": {
+            "by": "Andrzej Otrębski",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Lisboa_LX_Factory_1.jpg"
+          }
+        },
+        {
+          "id": "pasteis-de-belem",
+          "name": "Pastéis de Belém",
+          "subtitle": "The original custard tarts since 1837",
+          "category": "Bakery",
+          "lat": 38.69748,
+          "lng": -9.20332,
+          "type": "food",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Past%C3%A9is_de_Bel%C3%A9m_-_Lisbon.jpg/960px-Past%C3%A9is_de_Bel%C3%A9m_-_Lisbon.jpg",
+          "credit": {
+            "by": "Ø11",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Past%C3%A9is_de_Bel%C3%A9m_-_Lisbon.jpg"
+          }
         },
         {
           "id": "estadio-da-luz",
@@ -5966,6 +6821,61 @@ window.WQ_DATA = {
           "lng": 9.18841
         },
         {
+          "id": "la-scala",
+          "name": "Teatro alla Scala",
+          "subtitle": "The world's most famous opera house",
+          "category": "Opera House",
+          "lat": 45.4676,
+          "lng": 9.18911,
+          "type": "sight",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Teatro_alla_Scala_interior_Milan.jpg/960px-Teatro_alla_Scala_interior_Milan.jpg",
+          "credit": {
+            "by": "Wolfgang Moroder",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Teatro_alla_Scala_interior_Milan.jpg"
+          }
+        },
+        {
+          "id": "bosco-verticale",
+          "name": "Bosco Verticale",
+          "subtitle": "Two towers covered in trees",
+          "category": "Architecture",
+          "lat": 45.48674,
+          "lng": 9.19126,
+          "type": "sight",
+          "image": "https://images.unsplash.com/photo-1659103874401-279c2c316afc?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          "id": "piazza-gae-aulenti",
+          "name": "Piazza Gae Aulenti",
+          "subtitle": "Skyscraper square of Porta Nuova",
+          "category": "Square",
+          "lat": 45.48348,
+          "lng": 9.19022,
+          "type": "sight",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Piazza_Gae_Aulenti.jpg/960px-Piazza_Gae_Aulenti.jpg",
+          "credit": {
+            "by": "Dexterino86",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Piazza_Gae_Aulenti.jpg"
+          }
+        },
+        {
+          "id": "fondazione-prada",
+          "name": "Fondazione Prada",
+          "subtitle": "Art centre with a gold-leaf tower",
+          "category": "Museum",
+          "lat": 45.44392,
+          "lng": 9.20432,
+          "type": "sight",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Fondazione_Prada,_Milan.jpg/960px-Fondazione_Prada,_Milan.jpg",
+          "credit": {
+            "by": "Jay Dixit",
+            "lic": "CC BY 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Fondazione_Prada,_Milan.jpg"
+          }
+        },
+        {
           "id": "navigli",
           "name": "Navigli",
           "subtitle": "Canal-side aperitivo bars",
@@ -5974,6 +6884,21 @@ window.WQ_DATA = {
           "image": "https://images.unsplash.com/photo-1595193284747-a1e41bae7746?auto=format&fit=crop&w=800&q=80",
           "lat": 45.452,
           "lng": 9.175
+        },
+        {
+          "id": "corso-como",
+          "name": "Corso Como",
+          "subtitle": "Pedestrian street of bars and clubs",
+          "category": "Bar Street",
+          "lat": 45.48174,
+          "lng": 9.18725,
+          "type": "nightlife",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Corso_Como,_Milan_(63894339).jpg/960px-Corso_Como,_Milan_(63894339).jpg",
+          "credit": {
+            "by": "Luca Canepa",
+            "lic": "CC BY 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Corso_Como,_Milan_(63894339).jpg"
+          }
         },
         {
           "id": "san-siro",
@@ -8889,6 +9814,81 @@ window.WQ_DATA = {
           "lng": 28.9639
         },
         {
+          "id": "dolmabahce-palace",
+          "name": "Dolmabahçe Palace",
+          "subtitle": "Ottoman palace on the Bosphorus",
+          "category": "Palace",
+          "lat": 41.03896,
+          "lng": 28.99977,
+          "type": "sight",
+          "image": "https://images.unsplash.com/photo-1673292737020-1edf60fa989c?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          "id": "ortakoy-mosque",
+          "name": "Ortaköy Mosque",
+          "subtitle": "Waterside mosque under the Bosphorus Bridge",
+          "category": "Mosque",
+          "lat": 41.04729,
+          "lng": 29.02677,
+          "type": "sight",
+          "image": "https://images.unsplash.com/photo-1763965368246-5e89755e4455?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          "id": "maidens-tower",
+          "name": "Maiden's Tower",
+          "subtitle": "Tower on an islet in the Bosphorus",
+          "category": "Landmark",
+          "lat": 41.02114,
+          "lng": 29.00406,
+          "type": "sight",
+          "image": "https://images.unsplash.com/photo-1579724435699-334f2e01a496?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          "id": "balat",
+          "name": "Balat",
+          "subtitle": "Colourful old houses on the Golden Horn",
+          "category": "Neighbourhood",
+          "lat": 41.032,
+          "lng": 28.94829,
+          "type": "sight",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Balat_houses.jpg/960px-Balat_houses.jpg",
+          "credit": {
+            "by": "Antoloji",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Balat_houses.jpg"
+          }
+        },
+        {
+          "id": "taksim-square",
+          "name": "Taksim Square",
+          "subtitle": "The city's main square",
+          "category": "Square",
+          "lat": 41.03783,
+          "lng": 28.98502,
+          "type": "sight",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Taksim_Square_(2)_-_Istanbul_(2022).jpg/960px-Taksim_Square_(2)_-_Istanbul_(2022).jpg",
+          "credit": {
+            "by": "ImanFakhri",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Taksim_Square_(2)_-_Istanbul_(2022).jpg"
+          }
+        },
+        {
+          "id": "istanbul-modern",
+          "name": "Istanbul Modern",
+          "subtitle": "Modern art museum on the waterfront",
+          "category": "Museum",
+          "lat": 41.02591,
+          "lng": 28.98281,
+          "type": "sight",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Outside_view_of_the_Istanbul_Modern,_2022.jpg/960px-Outside_view_of_the_Istanbul_Modern,_2022.jpg",
+          "credit": {
+            "by": "vlyalcin",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Outside_view_of_the_Istanbul_Modern,_2022.jpg"
+          }
+        },
+        {
           "id": "spice-bazaar",
           "name": "Spice Bazaar",
           "subtitle": "Spices, sweets and teas",
@@ -8922,6 +9922,36 @@ window.WQ_DATA = {
           "image": "",
           "lat": 40.986833,
           "lng": 29.026761
+        },
+        {
+          "id": "karakoy",
+          "name": "Karaköy",
+          "subtitle": "Waterfront bars and cafés by the ferries",
+          "category": "Neighbourhood",
+          "lat": 41.02344,
+          "lng": 28.97722,
+          "type": "nightlife",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Karak%C3%B6y_Mars_2013_02.jpg/960px-Karak%C3%B6y_Mars_2013_02.jpg",
+          "credit": {
+            "by": "Arild Vågen",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Karak%C3%B6y_Mars_2013_02.jpg"
+          }
+        },
+        {
+          "id": "nevizade-sokak",
+          "name": "Nevizade Sokak",
+          "subtitle": "Lane of meyhanes off İstiklal",
+          "category": "Bar Street",
+          "lat": 41.03481,
+          "lng": 28.97779,
+          "type": "nightlife",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Nevizade_Sokak_-_panoramio_(2).jpg/960px-Nevizade_Sokak_-_panoramio_(2).jpg",
+          "credit": {
+            "by": "Jorge Franganillo",
+            "lic": "CC BY 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Nevizade_Sokak_-_panoramio_(2).jpg"
+          }
         },
         {
           "id": "besiktas-stadium",

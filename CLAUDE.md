@@ -19,7 +19,7 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no backend.
 - `catalog.js` – trip catalog maker, loaded only when used: draws pages on a canvas and writes the PDF
   (one JPEG per page, so every script prints) and the photo ZIP by hand; no libraries
 - `data.js` – `window.WQ_DATA`: 43 countries (all of the EU, the UK, the rest of Europe except Ukraine,
-  Russia, Belarus and the microstates, plus Morocco, Tunisia and Egypt), 80 cities, 569 places
+  Russia, Belarus and the microstates, plus Morocco, Tunisia and Egypt), 80 cities, 646 places
   (coords, photo, `type`: sight / nightlife / sports / food).
   Each city also has `code`, `accent`, `tz`, `lang`, `phrases`, `money`, `plugs`, `sos`, and `sosNote` where
   112 isn't the one number for everything (e.g. Serbia, Bosnia, Morocco, Egypt; shown on the emergency card).
@@ -306,6 +306,11 @@ http://localhost:8000. Location checks need HTTPS or localhost.
 
 ## Known gaps / ideas
 
+- **Top cities expanded** (Dec 22 2026): the most-visited cities in the app (Euromonitor 2025 arrivals: London,
+  Istanbul, Paris; plus Rome, Barcelona, Madrid, Lisbon, Amsterdam, Milan from the same index and booking data)
+  got 77 more places (Barcelona now 25, incl. beach clubs Opium, Shôko, W Barcelona/Wet Deck). New places are
+  added with `tools/add_places.py <list>` (coords from OSM/Photon, photo Unsplash or credited Commons, checked by
+  eye). Left out for lack of a real photo: CDLC, Rex Club, Pigneto, Foodhallen, Isola, Eataly Smeraldo.
 - 80 cities. Every country's capital is in (Warsaw was missing until Dec 2026, which is why the check
   exists). Non-EU round (Dec 2026): Oslo, Bergen, Reykjavík, Bern, Zurich, Geneva, Monaco, Tirana, Sarajevo,
   Mostar, Podgorica, Kotor, Skopje, Ohrid, Belgrade, Novi Sad, Pristina, Chișinău, Ankara, Istanbul, Rabat,

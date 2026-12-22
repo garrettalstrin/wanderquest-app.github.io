@@ -201,3 +201,55 @@ laze-teleckog|Laze_Telečkog_-_panoramio.jpg|4000|CC BY 3.0|Mister No
 besiktas-stadium|Vodafone_Park.jpg|4032|CC BY-SA 4.0|Matt Growcoot
 bou-inania-madrasa|Prayer_Hall_Bou_Inania_Fez_Nov25_A7CR_09148-52_HDR0.jpg|7620|CC BY-SA 4.0|Timothy A. Gonsalves
 merenid-tombs|Marinid_Tombs_in_April_2016_1.jpg|2592|CC0|Mx. Granger
+gothic-quarter|Carrer_del_la_Pietat,_El_Barri_Gòtic,_Barcelona,_Catalunya,_Spain_-_panoramio.jpg|2835|CC BY-SA 3.0|trolvag
+la-rambla|La_Rambla_Barcelona_bird_stall_1991.jpg|6968|CC BY-SA 4.0|JopkeB
+picasso-museum|Museu_Picasso_Barcelona-_queues.jpg|2592|CC BY-SA 3.0|Kippelboy
+magic-fountain|Font_Màgica_de_Montjuïc_04.JPG|2400|CC BY-SA 4.0|Ronny Siegel
+mercat-sant-antoni|134_Mercat_de_Sant_Antoni_(Barcelona),_façana_del_c._Comte_Borrell.jpg|2816|CC BY-SA 4.0|Enric
+opium-barcelona|Opium_Mar.jpg|1024|CC BY-SA 3.0|Costa Este
+shoko-barcelona|Terraza_Shôko.jpg|2976|CC BY-SA 4.0|Shokobarcelona
+razzmatazz|Barcelona_-_Sala_Razzmatazz.jpg|1977|CC0|Zarateman
+tower-of-london|Tower_of_London_viewed_from_the_River_Thames.jpg|3948|CC BY-SA 3.0|Bob Collowan
+hyde-park|London_Hyde_Park_riders-20130715-RM-130028.jpg|4608|CC BY-SA 4.0|Ermell
+sky-garden|The_Sky_Garden.jpg|4791|CC BY-SA 4.0|Colin
+portobello-road|Portobello_Road_Market_-_geograph.org.uk_-_4264976.jpg|1024|CC BY-SA 2.0|Roger Cornfoot
+fabric-london|Fabric_Club_London_2020.jpg|1200|CC BY-SA 2.0|Lolita Montana
+balat|Balat_houses.jpg|4032|CC BY-SA 4.0|Antoloji
+taksim-square|Taksim_Square_(2)_-_Istanbul_(2022).jpg|3024|CC BY-SA 4.0|ImanFakhri
+istanbul-modern|Outside_view_of_the_Istanbul_Modern,_2022.jpg|6000|CC BY-SA 4.0|vlyalcin
+karakoy|Karaköy_Mars_2013_02.jpg|5454|CC BY-SA 3.0|Arild Vågen
+nevizade-sokak|Nevizade_Sokak_-_panoramio_(2).jpg|1620|CC BY 3.0|Jorge Franganillo
+le-marais|Hôtel_Hérouet,_Le_Marais,_Paris_May_2017.jpg|3648|CC BY 2.0|Guilhem Vellut
+luxembourg-gardens|Palais_du_Luxembourg,_South_View_140116_1.jpg|7294|CC BY-SA 3.0|DXR
+champs-elysees|Avenue_des_Champs-Elysées,_Paris_12_December_2020.jpg|3502|CC0|Pierre Blaché
+galeries-lafayette|Galerie_Lafayette_Haussmann_Dome.jpg|5678|CC BY-SA 3.0|Benh Lieu Song
+canal-saint-martin|Paris_Canal_St-Martin_écluses_Récollets_2013.jpg|4774|CC BY-SA 3.0|JLPC
+vatican-museums|Vatican_Museums_Spiral_Staircase_Looking_Up_2012.jpg|4246|CC BY-SA 3.0|Colin
+piazza-navona|Piazza_Navona_1.jpg|3504|CC BY-SA 3.0|Myrabella
+villa-borghese|Galleria_borghese_facade.jpg|4378|CC BY-SA 3.0|Alessio Damato
+testaccio-market|Testaccio_-_nuovo_mercato_P1040527.JPG|2048|CC BY-SA 4.0|Lalupa
+monti-rome|Rione_I_Monti,_Rome,_Lazio,_Italy_-_panoramio.jpg|2835|CC BY-SA 3.0|trolvag
+reina-sofia|Sabatini_Building,_Museo_Nacional_Centro_de_Arte_Reina_Sofía_1.jpg|5472|CC BY 4.0|Joseolgon
+thyssen-museum|Museo_Thyssen-Bornemisza_(Madrid)_06a.jpg|3842|CC BY-SA 3.0|Luis García (Zaqarbal)
+puerta-del-sol|Puerta_del_Sol_(Madrid)_03.jpg|1280|CC BY-SA 2.0|tnarik
+almudena-cathedral|Catedral_de_la_Almudena_-_130826_211731.jpg|3555|CC BY-SA 3.0|Barcex
+mercado-san-anton|Mercado_de_San_Anton_during_World_Pride.jpg|5184|CC BY-SA 4.0|Earlyspatz
+la-latina|Fiestas_de_la_Paloma_2023_-_Calle_de_la_Cava_Baja_-_Madrid_04.jpg|4912|CC BY-SA 4.0|Javier Pérez Montes
+teatro-kapital|Teatro_Kapital_Madrid.jpg|5472|CC BY-SA 4.0|Ruben Ortega
+alfama|Alfama,_Lisbon_(DSC03367).jpg|3872|CC BY-SA 4.0|Matti Blume
+sao-jorge-castle|Castelo_de_Sao_Jorge_-_Lisbon_-_01.jpg|4128|CC BY-SA 4.0|NorbertNagel
+senhora-do-monte|Miradouro_Nossa_Senhora_do_Monte_II.jpg|2576|CC BY-SA 3.0|Filipe Rocha
+lisbon-oceanarium|Oceanário_de_Lisboa_(53870803219).jpg|6016|CC BY 2.0|Jorge Franganillo
+maat-lisbon|Panorama_view_of_the_outside_of_MAAT_museum_in_Lisbon.jpg|2850|CC BY-SA 4.0|Leeturtle
+lx-factory|Lisboa_LX_Factory_1.jpg|6000|CC BY-SA 4.0|Andrzej Otrębski
+pasteis-de-belem|Pastéis_de_Belém_-_Lisbon.jpg|5152|CC BY-SA 4.0|Ø11
+lux-fragil|03.LuxFragil.jpg|552|CC BY 3.0|Fssmgn arquitectos
+jordaan|Canals_of_Amsterdam_-_Jordaan_area.jpg|750|CC BY-SA 2.0|Jonik
+nine-streets|Amsterdam_Negen_Straatjes_(55028715990).jpg|6002|CC BY 4.0|Jorge Franganillo
+adam-lookout|View_of_the_Ij_river_in_Amsterdam_from_the_A'DAM_lookout_tower_in_September_2026,_facing_south.jpg|3892|CC BY 4.0|Alexis Jazz
+paradiso|Paradiso,_Amsterdam_7239.jpg|3955|CC BY-SA 4.0|C messier
+rembrandtplein|Amsterdam,_Rembrandtplein_2007-05-04_14.13.JPG|2272|CC BY-SA 3.0|Michielverbeek
+la-scala|Teatro_alla_Scala_interior_Milan.jpg|10375|CC BY-SA 3.0|Wolfgang Moroder
+piazza-gae-aulenti|Piazza_Gae_Aulenti.jpg|4160|CC BY-SA 4.0|Dexterino86
+fondazione-prada|Fondazione_Prada,_Milan.jpg|3000|CC BY 4.0|Jay Dixit
+corso-como|Corso_Como,_Milan_(63894339).jpg|2048|CC BY 3.0|Luca Canepa
