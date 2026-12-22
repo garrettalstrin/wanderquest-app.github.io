@@ -543,9 +543,14 @@ window.WQ_DATA = {
           "subtitle": "Cocktail bars in the old quarter",
           "category": "Nightlife District",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/La_calle_Carrer_dels_Carders_en_La_Ribera,_Ciutat_Vella,_Barcelona.jpg/960px-La_calle_Carrer_dels_Carders_en_La_Ribera,_Ciutat_Vella,_Barcelona.jpg",
           "lat": 41.38465,
-          "lng": 2.18275
+          "lng": 2.18275,
+          "credit": {
+            "by": "JaflaumS05",
+            "lic": "CC BY 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:La_calle_Carrer_dels_Carders_en_La_Ribera,_Ciutat_Vella,_Barcelona.jpg"
+          }
         },
         {
           "id": "bar-marsella",
@@ -553,9 +558,14 @@ window.WQ_DATA = {
           "subtitle": "Absinthe bar open since 1820",
           "category": "Famous Bar",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/004_Bar_Marsella,_c._Sant_Pau_65_(Barcelona),_interior.jpg/960px-004_Bar_Marsella,_c._Sant_Pau_65_(Barcelona),_interior.jpg",
           "lat": 41.37824,
-          "lng": 2.17124
+          "lng": 2.17124,
+          "credit": {
+            "by": "Enric",
+            "lic": "CC BY 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:004_Bar_Marsella,_c._Sant_Pau_65_(Barcelona),_interior.jpg"
+          }
         }
       ]
     },
@@ -676,9 +686,14 @@ window.WQ_DATA = {
           "subtitle": "Bars, clubs and street art",
           "category": "Nightlife District",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Shoreditch_High_Street_stn_entrance2_April2010.jpg/960px-Shoreditch_High_Street_stn_entrance2_April2010.jpg",
           "lat": 51.52325,
-          "lng": -0.07447
+          "lng": -0.07447,
+          "credit": {
+            "by": "Sunil060902",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Shoreditch_High_Street_stn_entrance2_April2010.jpg"
+          }
         },
         {
           "id": "ye-olde-cheshire-cheese",
@@ -686,9 +701,14 @@ window.WQ_DATA = {
           "subtitle": "Pub rebuilt after the Great Fire",
           "category": "Famous Bar",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Ye_Olde_Cheshire_Cheese,_London_-_geograph.org.uk_-_4517142.jpg/960px-Ye_Olde_Cheshire_Cheese,_London_-_geograph.org.uk_-_4517142.jpg",
           "lat": 51.51434,
-          "lng": -0.10718
+          "lng": -0.10718,
+          "credit": {
+            "by": "Peter Trimming",
+            "lic": "CC BY-SA 2.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Ye_Olde_Cheshire_Cheese,_London_-_geograph.org.uk_-_4517142.jpg"
+          }
         }
       ]
     },
@@ -809,9 +829,14 @@ window.WQ_DATA = {
           "subtitle": "Cobbled lanes of trattorias and bars",
           "category": "Nightlife District",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Roma_Trastevere_vicolo_del_Cinque_uno.jpg/960px-Roma_Trastevere_vicolo_del_Cinque_uno.jpg",
           "lat": 41.88953,
-          "lng": 12.47052
+          "lng": 12.47052,
+          "credit": {
+            "by": "Gobbler",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Roma_Trastevere_vicolo_del_Cinque_uno.jpg"
+          }
         }
       ]
     },
@@ -942,9 +967,14 @@ window.WQ_DATA = {
           "subtitle": "Indie bars around Dos de Mayo",
           "category": "Nightlife District",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Madrid_-_Malasa%C3%B1a_82.jpg/960px-Madrid_-_Malasa%C3%B1a_82.jpg",
           "lat": 40.42697,
-          "lng": -3.70409
+          "lng": -3.70409,
+          "credit": {
+            "by": "Zarateman",
+            "lic": "CC0",
+            "page": "https://commons.wikimedia.org/wiki/File:Madrid_-_Malasa%C3%B1a_82.jpg"
+          }
         }
       ]
     },
@@ -1065,9 +1095,14 @@ window.WQ_DATA = {
           "subtitle": "Bar street in the 11th",
           "category": "Nightlife",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Paris_-_Rue_Oberkampf_-_panoramio_(38).jpg/960px-Paris_-_Rue_Oberkampf_-_panoramio_(38).jpg",
           "lat": 48.86505,
-          "lng": 2.37467
+          "lng": 2.37467,
+          "credit": {
+            "by": "Patrick Nouhailler",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Paris_-_Rue_Oberkampf_-_panoramio_(38).jpg"
+          }
         },
         {
           "id": "marche-des-enfants-rouges",
@@ -1075,9 +1110,14 @@ window.WQ_DATA = {
           "subtitle": "Oldest covered market in Paris",
           "category": "Food Market",
           "type": "food",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Paris_III-March%C3%A9_des_Enfants-Rouges.jpg/960px-Paris_III-March%C3%A9_des_Enfants-Rouges.jpg",
           "lat": 48.8628,
-          "lng": 2.36197
+          "lng": 2.36197,
+          "credit": {
+            "by": "Popolon",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Paris_III-March%C3%A9_des_Enfants-Rouges.jpg"
+          }
         }
       ]
     },
@@ -1188,9 +1228,14 @@ window.WQ_DATA = {
           "subtitle": "Square of bars, clubs and Paradiso",
           "category": "Nightlife",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Amsterdam_-_Leidseplein_-_Leidsestraat_-_View_North.jpg/960px-Amsterdam_-_Leidseplein_-_Leidsestraat_-_View_North.jpg",
           "lat": 52.36396,
-          "lng": 4.88276
+          "lng": 4.88276,
+          "credit": {
+            "by": "Txllxt TxllxT",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Amsterdam_-_Leidseplein_-_Leidsestraat_-_View_North.jpg"
+          }
         },
         {
           "id": "heineken-experience",
@@ -1291,9 +1336,14 @@ window.WQ_DATA = {
           "subtitle": "Laid-back square with bars",
           "category": "Nightlife",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Firenze,_piazza_santo_spirito,_view.JPG/960px-Firenze,_piazza_santo_spirito,_view.JPG",
           "lat": 43.7665,
-          "lng": 11.248
+          "lng": 11.248,
+          "credit": {
+            "by": "sailko",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Firenze,_piazza_santo_spirito,_view.JPG"
+          }
         }
       ]
     },
@@ -1374,9 +1424,14 @@ window.WQ_DATA = {
           "subtitle": "Brewery tavern since 1499",
           "category": "Beer Hall",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/CZE_Prague,_U_Fleku_001.jpg/960px-CZE_Prague,_U_Fleku_001.jpg",
           "lat": 50.07874,
-          "lng": 14.41702
+          "lng": 14.41702,
+          "credit": {
+            "by": "-wuppertaler",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:CZE_Prague,_U_Fleku_001.jpg"
+          }
         },
         {
           "id": "cross-club",
@@ -1384,9 +1439,14 @@ window.WQ_DATA = {
           "subtitle": "Club built of scrap-metal sculptures",
           "category": "Club",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Cross_Club_Prague,_Praha_7_-_Hole%C5%A1ovice.jpg/960px-Cross_Club_Prague,_Praha_7_-_Hole%C5%A1ovice.jpg",
           "lat": 50.10829,
-          "lng": 14.44323
+          "lng": 14.44323,
+          "credit": {
+            "by": "Fry72",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Cross_Club_Prague,_Praha_7_-_Hole%C5%A1ovice.jpg"
+          }
         },
         {
           "id": "naplavka",
@@ -1394,9 +1454,14 @@ window.WQ_DATA = {
           "subtitle": "Riverside farmers' market and bars",
           "category": "Market",
           "type": "food",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Ra%C5%A1%C3%ADnovo_n%C3%A1b%C5%99e%C5%BE%C3%AD,_n%C3%A1plavka,_z_V%C3%BDton%C4%9B.jpg/960px-Ra%C5%A1%C3%ADnovo_n%C3%A1b%C5%99e%C5%BE%C3%AD,_n%C3%A1plavka,_z_V%C3%BDton%C4%9B.jpg",
           "lat": 50.07,
-          "lng": 14.414
+          "lng": 14.414,
+          "credit": {
+            "by": "ŠJů",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Ra%C5%A1%C3%ADnovo_n%C3%A1b%C5%99e%C5%BE%C3%AD,_n%C3%A1plavka,_z_V%C3%BDton%C4%9B.jpg"
+          }
         }
       ]
     },
@@ -1487,9 +1552,14 @@ window.WQ_DATA = {
           "subtitle": "Hilltop lanes packed with bars",
           "category": "Nightlife District",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Steep_street_in_Bairro_Alto,_Lisbon,_Portugal.jpg/960px-Steep_street_in_Bairro_Alto,_Lisbon,_Portugal.jpg",
           "lat": 38.71339,
-          "lng": -9.14555
+          "lng": -9.14555,
+          "credit": {
+            "by": "Dudva",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Steep_street_in_Bairro_Alto,_Lisbon,_Portugal.jpg"
+          }
         },
         {
           "id": "pink-street",
@@ -1630,9 +1700,14 @@ window.WQ_DATA = {
           "subtitle": "Ireland's oldest pub",
           "category": "Famous Bar",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/The_Brazen_Head_-_geograph.org.uk_-_4597698.jpg/960px-The_Brazen_Head_-_geograph.org.uk_-_4597698.jpg",
           "lat": 53.34494,
-          "lng": -6.27631
+          "lng": -6.27631,
+          "credit": {
+            "by": "Michael Dibb",
+            "lic": "CC BY-SA 2.0",
+            "page": "https://commons.wikimedia.org/wiki/File:The_Brazen_Head_-_geograph.org.uk_-_4597698.jpg"
+          }
         }
       ]
     },
@@ -1723,9 +1798,14 @@ window.WQ_DATA = {
           "subtitle": "World-famous techno club",
           "category": "Club",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/1_Berlin_Berghain_NYE_01.jpg/960px-1_Berlin_Berghain_NYE_01.jpg",
           "lat": 52.51117,
-          "lng": 13.44304
+          "lng": 13.44304,
+          "credit": {
+            "by": "Lear 21",
+            "lic": "CC BY 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:1_Berlin_Berghain_NYE_01.jpg"
+          }
         },
         {
           "id": "prater-garten",
@@ -1733,9 +1813,14 @@ window.WQ_DATA = {
           "subtitle": "Berlin's oldest beer garden",
           "category": "Beer Garden",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Pratergarten_Berlin_Kastanienallee.JPG/960px-Pratergarten_Berlin_Kastanienallee.JPG",
           "lat": 52.5398,
-          "lng": 13.41
+          "lng": 13.41,
+          "credit": {
+            "by": "Superbass",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Pratergarten_Berlin_Kastanienallee.JPG"
+          }
         },
         {
           "id": "markthalle-neun",
@@ -1866,9 +1951,14 @@ window.WQ_DATA = {
           "subtitle": "Bar district in the old town",
           "category": "Nightlife District",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Judenviertel_Wien.JPG/960px-Judenviertel_Wien.JPG",
           "lat": 48.21171,
-          "lng": 16.37466
+          "lng": 16.37466,
+          "credit": {
+            "by": "KF at English Wikipedia",
+            "lic": "Public domain",
+            "page": "https://commons.wikimedia.org/wiki/File:Judenviertel_Wien.JPG"
+          }
         },
         {
           "id": "ernst-happel-stadion",
@@ -1876,9 +1966,14 @@ window.WQ_DATA = {
           "subtitle": "Austria's national stadium",
           "category": "Stadium",
           "type": "sports",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Ernst-happel-stadion_vienna.jpg/960px-Ernst-happel-stadion_vienna.jpg",
           "lat": 48.20719,
-          "lng": 16.42092
+          "lng": 16.42092,
+          "credit": {
+            "by": "Arne Müseler",
+            "lic": "CC BY-SA 3.0 de",
+            "page": "https://commons.wikimedia.org/wiki/File:Ernst-happel-stadion_vienna.jpg"
+          }
         }
       ]
     },
@@ -1959,9 +2054,14 @@ window.WQ_DATA = {
           "subtitle": "Beer bar with thousands of Belgian beers",
           "category": "Famous Bar",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Delirium_Cafe_in_Brussels_-_4592083699.jpg/960px-Delirium_Cafe_in_Brussels_-_4592083699.jpg",
           "lat": 50.84845,
-          "lng": 4.35383
+          "lng": 4.35383,
+          "credit": {
+            "by": "Nicolas Vigier",
+            "lic": "CC0",
+            "page": "https://commons.wikimedia.org/wiki/File:Delirium_Cafe_in_Brussels_-_4592083699.jpg"
+          }
         },
         {
           "id": "a-la-mort-subite",
@@ -1969,9 +2069,14 @@ window.WQ_DATA = {
           "subtitle": "Classic 1920s café known for its lambic beer",
           "category": "Historic Bar",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/A_la_Mort_Subite_2011-11.JPG/960px-A_la_Mort_Subite_2011-11.JPG",
           "lat": 50.84862,
-          "lng": 4.35627
+          "lng": 4.35627,
+          "credit": {
+            "by": "Zinneke",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:A_la_Mort_Subite_2011-11.JPG"
+          }
         },
         {
           "id": "king-baudouin-stadium",
@@ -1979,9 +2084,14 @@ window.WQ_DATA = {
           "subtitle": "Belgium's national stadium",
           "category": "Stadium",
           "type": "sports",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Stade_Roi_Baudouin.JPG/960px-Stade_Roi_Baudouin.JPG",
           "lat": 50.89572,
-          "lng": 4.33413
+          "lng": 4.33413,
+          "credit": {
+            "by": "Joni-Fuego",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Stade_Roi_Baudouin.JPG"
+          }
         }
       ]
     },
@@ -2032,9 +2142,14 @@ window.WQ_DATA = {
           "subtitle": "Medieval church with UNESCO-listed frescoes",
           "category": "Church",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Sofia,_Bulgaria,_5378_Boyana_Church.jpg/960px-Sofia,_Bulgaria,_5378_Boyana_Church.jpg",
           "lat": 42.64462,
-          "lng": 23.26619
+          "lng": 23.26619,
+          "credit": {
+            "by": "XeresNelro",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Sofia,_Bulgaria,_5378_Boyana_Church.jpg"
+          }
         },
         {
           "id": "national-palace-of-culture",
@@ -2042,9 +2157,14 @@ window.WQ_DATA = {
           "subtitle": "Concert and congress hall with a fountain park",
           "category": "Culture",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Panorama_of_Sofia_with_the_National_Palace_of_Culture,_the_National_Stadium,_Sofia_University_Rectorate_and_the_Cathedral_of_St._Alexander_Nevsky.jpg/960px-Panorama_of_Sofia_with_the_National_Palace_of_Culture,_the_National_Stadium,_Sofia_University_Rectorate_and_the_Cathedral_of_St._Alexander_Nevsky.jpg",
           "lat": 42.68476,
-          "lng": 23.31894
+          "lng": 23.31894,
+          "credit": {
+            "by": "Ivano Giambattista",
+            "lic": "CC0",
+            "page": "https://commons.wikimedia.org/wiki/File:Panorama_of_Sofia_with_the_National_Palace_of_Culture,_the_National_Stadium,_Sofia_University_Rectorate_and_the_Cathedral_of_St._Alexander_Nevsky.jpg"
+          }
         },
         {
           "id": "sofia-university",
@@ -2052,9 +2172,14 @@ window.WQ_DATA = {
           "subtitle": "Bulgaria's oldest university",
           "category": "University",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Sofia_University_panorama_2.jpg/960px-Sofia_University_panorama_2.jpg",
           "lat": 42.69354,
-          "lng": 23.33528
+          "lng": 23.33528,
+          "credit": {
+            "by": "MrPanyGoff",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Sofia_University_panorama_2.jpg"
+          }
         },
         {
           "id": "vitosha-boulevard",
@@ -2062,9 +2187,14 @@ window.WQ_DATA = {
           "subtitle": "Sofia's main street for cafés and shops",
           "category": "Shopping Street",
           "type": "food",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Vitosha_Boulevard_in_Sofia.JPG/960px-Vitosha_Boulevard_in_Sofia.JPG",
           "lat": 42.69,
-          "lng": 23.319
+          "lng": 23.319,
+          "credit": {
+            "by": "Rudolph.A.furtado",
+            "lic": "CC0",
+            "page": "https://commons.wikimedia.org/wiki/File:Vitosha_Boulevard_in_Sofia.JPG"
+          }
         },
         {
           "id": "studentski-grad",
@@ -2072,9 +2202,14 @@ window.WQ_DATA = {
           "subtitle": "Student district, busy with bars and clubs at night",
           "category": "Nightlife District",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Bulgaria-Sofia-Students-town.jpg/960px-Bulgaria-Sofia-Students-town.jpg",
           "lat": 42.65135,
-          "lng": 23.34788
+          "lng": 23.34788,
+          "credit": {
+            "by": "Vassia Atanassova - Spiritia",
+            "lic": "Public domain",
+            "page": "https://commons.wikimedia.org/wiki/File:Bulgaria-Sofia-Students-town.jpg"
+          }
         }
       ]
     },
@@ -2145,9 +2280,14 @@ window.WQ_DATA = {
           "subtitle": "Objects left behind by past loves",
           "category": "Museum",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Zagreb_'s_Museum_of_Broken_Relationships_entrance_interior.jpg/960px-Zagreb_'s_Museum_of_Broken_Relationships_entrance_interior.jpg",
           "lat": 45.81497,
-          "lng": 15.97353
+          "lng": 15.97353,
+          "credit": {
+            "by": "Prosopee",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Zagreb_'s_Museum_of_Broken_Relationships_entrance_interior.jpg"
+          }
         },
         {
           "id": "dolac-market",
@@ -2155,9 +2295,14 @@ window.WQ_DATA = {
           "subtitle": "Open-air market under red umbrellas",
           "category": "Market",
           "type": "food",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Zagreb_trznica_Dolac_2006_g.jpg/960px-Zagreb_trznica_Dolac_2006_g.jpg",
           "lat": 45.81429,
-          "lng": 15.97724
+          "lng": 15.97724,
+          "credit": {
+            "by": "Miroslav.vajdic",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Zagreb_trznica_Dolac_2006_g.jpg"
+          }
         },
         {
           "id": "tkalciceva-street",
@@ -2165,9 +2310,14 @@ window.WQ_DATA = {
           "subtitle": "Street lined with cafés and bars",
           "category": "Bar Street",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Zagreb_Ulica_Ivana_Tkal%C4%8Di%C4%87a_53_bicycles.jpg/960px-Zagreb_Ulica_Ivana_Tkal%C4%8Di%C4%87a_53_bicycles.jpg",
           "lat": 45.817,
-          "lng": 15.9765
+          "lng": 15.9765,
+          "credit": {
+            "by": "Isiwal",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Zagreb_Ulica_Ivana_Tkal%C4%8Di%C4%87a_53_bicycles.jpg"
+          }
         }
       ]
     },
@@ -2218,9 +2368,14 @@ window.WQ_DATA = {
           "subtitle": "Shopping street to the crossing into the north",
           "category": "Shopping Street",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/0/04/Nicosia_Ledra_street_ending_summer_afternoon_Nicosia_Cyprus.jpg",
           "lat": 35.172,
-          "lng": 33.361
+          "lng": 33.361,
+          "credit": {
+            "by": "Nicosiaduringnight1",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Nicosia_Ledra_street_ending_summer_afternoon_Nicosia_Cyprus.jpg"
+          }
         },
         {
           "id": "famagusta-gate",
@@ -2228,9 +2383,14 @@ window.WQ_DATA = {
           "subtitle": "Venetian gate in the old city walls",
           "category": "Historic Gate",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Nicosia_01-2017_img08_Famagusta_Gate.jpg/960px-Nicosia_01-2017_img08_Famagusta_Gate.jpg",
           "lat": 35.17424,
-          "lng": 33.37119
+          "lng": 33.37119,
+          "credit": {
+            "by": "A.Savin",
+            "lic": "FAL",
+            "page": "https://commons.wikimedia.org/wiki/File:Nicosia_01-2017_img08_Famagusta_Gate.jpg"
+          }
         },
         {
           "id": "cyprus-museum",
@@ -2238,9 +2398,14 @@ window.WQ_DATA = {
           "subtitle": "Island's main archaeology museum",
           "category": "Museum",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Nicosia_01-2017_img28_Cyprus_Museum.jpg/960px-Nicosia_01-2017_img28_Cyprus_Museum.jpg",
           "lat": 35.17173,
-          "lng": 33.35575
+          "lng": 33.35575,
+          "credit": {
+            "by": "A.Savin",
+            "lic": "FAL",
+            "page": "https://commons.wikimedia.org/wiki/File:Nicosia_01-2017_img28_Cyprus_Museum.jpg"
+          }
         },
         {
           "id": "faneromeni-square",
@@ -2248,9 +2413,14 @@ window.WQ_DATA = {
           "subtitle": "Old-town square with bars and evening crowds",
           "category": "Nightlife",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Lefkosia-faneromeni-church.jpg/960px-Lefkosia-faneromeni-church.jpg",
           "lat": 35.17348,
-          "lng": 33.36251
+          "lng": 33.36251,
+          "credit": {
+            "by": "Mboesch",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Lefkosia-faneromeni-church.jpg"
+          }
         }
       ]
     },
@@ -2351,9 +2521,14 @@ window.WQ_DATA = {
           "subtitle": "Meatpacking district of bars and restaurants",
           "category": "Nightlife District",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Copenhagen,_K%C3%B8dbyen_by_night,_September_2022.jpg/960px-Copenhagen,_K%C3%B8dbyen_by_night,_September_2022.jpg",
           "lat": 55.66768,
-          "lng": 12.55953
+          "lng": 12.55953,
+          "credit": {
+            "by": "Terragio67",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Copenhagen,_K%C3%B8dbyen_by_night,_September_2022.jpg"
+          }
         },
         {
           "id": "torvehallerne",
@@ -2361,9 +2536,14 @@ window.WQ_DATA = {
           "subtitle": "Glass food halls with Danish produce",
           "category": "Food Market",
           "type": "food",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Torvehallerne_2011-09-09.jpg/960px-Torvehallerne_2011-09-09.jpg",
           "lat": 55.68387,
-          "lng": 12.56955
+          "lng": 12.56955,
+          "credit": {
+            "by": "Knud Winckelmann",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Torvehallerne_2011-09-09.jpg"
+          }
         }
       ]
     },
@@ -2444,9 +2624,14 @@ window.WQ_DATA = {
           "subtitle": "Creative city of street art, bars and food",
           "category": "Creative Hub",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Fotografiska_tallinn_telliskivi_exterior1_-_2019.jpg/960px-Fotografiska_tallinn_telliskivi_exterior1_-_2019.jpg",
           "lat": 59.43888,
-          "lng": 24.72812
+          "lng": 24.72812,
+          "credit": {
+            "by": "Sinikka Halme",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Fotografiska_tallinn_telliskivi_exterior1_-_2019.jpg"
+          }
         }
       ]
     },
@@ -2537,9 +2722,14 @@ window.WQ_DATA = {
           "subtitle": "Harbourside hall of Finnish food",
           "category": "Food Market",
           "type": "food",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Old_market_hall_in_Helsinki_in_Kaartinkaupunki,_Helsinki,_Finland,_2024_June.jpg/960px-Old_market_hall_in_Helsinki_in_Kaartinkaupunki,_Helsinki,_Finland,_2024_June.jpg",
           "lat": 60.16616,
-          "lng": 24.95279
+          "lng": 24.95279,
+          "credit": {
+            "by": "Scott Edmunds",
+            "lic": "CC BY 2.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Old_market_hall_in_Helsinki_in_Kaartinkaupunki,_Helsinki,_Finland,_2024_June.jpg"
+          }
         },
         {
           "id": "kallio",
@@ -2547,9 +2737,14 @@ window.WQ_DATA = {
           "subtitle": "Laid-back district full of bars",
           "category": "Nightlife District",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Helsinki_Kallio_Church_-_2.jpg/960px-Helsinki_Kallio_Church_-_2.jpg",
           "lat": 60.18398,
-          "lng": 24.95245
+          "lng": 24.95245,
+          "credit": {
+            "by": "Wiki Asmah",
+            "lic": "CC BY 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Helsinki_Kallio_Church_-_2.jpg"
+          }
         }
       ]
     },
@@ -2620,9 +2815,14 @@ window.WQ_DATA = {
           "subtitle": "Treasures of the Acropolis",
           "category": "Museum",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Acropolis_Museum_Athens,_looking_ouwards_towards_the_Panthenon.jpg/960px-Acropolis_Museum_Athens,_looking_ouwards_towards_the_Panthenon.jpg",
           "lat": 37.96853,
-          "lng": 23.72847
+          "lng": 23.72847,
+          "credit": {
+            "by": "Bob Jenkin",
+            "lic": "CC BY 2.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Acropolis_Museum_Athens,_looking_ouwards_towards_the_Panthenon.jpg"
+          }
         },
         {
           "id": "plaka",
@@ -2630,9 +2830,14 @@ window.WQ_DATA = {
           "subtitle": "Old neighbourhood below the Acropolis",
           "category": "Neighbourhood",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Building_in_Plaka,_Athens,_Greece.jpg/960px-Building_in_Plaka,_Athens,_Greece.jpg",
           "lat": 37.97285,
-          "lng": 23.73006
+          "lng": 23.73006,
+          "credit": {
+            "by": "Julian Lupyan",
+            "lic": "CC0",
+            "page": "https://commons.wikimedia.org/wiki/File:Building_in_Plaka,_Athens,_Greece.jpg"
+          }
         },
         {
           "id": "panathenaic-stadium",
@@ -2650,9 +2855,14 @@ window.WQ_DATA = {
           "subtitle": "Lanes of bars, tavernas and street art",
           "category": "Nightlife District",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Athens,_Odos_Pittaki.JPG/960px-Athens,_Odos_Pittaki.JPG",
           "lat": 37.97842,
-          "lng": 23.72494
+          "lng": 23.72494,
+          "credit": {
+            "by": "Palickap",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Athens,_Odos_Pittaki.JPG"
+          }
         },
         {
           "id": "gazi",
@@ -2660,9 +2870,14 @@ window.WQ_DATA = {
           "subtitle": "Old gasworks district, now clubs and bars",
           "category": "Nightlife District",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/4/49/The_Gazi_Technopolis_cultural_center,_Athens,_Greece_-_panoramio.jpg",
           "lat": 37.978,
-          "lng": 23.712
+          "lng": 23.712,
+          "credit": {
+            "by": "G Da",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:The_Gazi_Technopolis_cultural_center,_Athens,_Greece_-_panoramio.jpg"
+          }
         }
       ]
     },
@@ -2763,9 +2978,14 @@ window.WQ_DATA = {
           "subtitle": "The original ruin bar",
           "category": "Famous Bar",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Budapest_Szimpla_Kert_(54328707747).jpg/960px-Budapest_Szimpla_Kert_(54328707747).jpg",
           "lat": 47.49693,
-          "lng": 19.06331
+          "lng": 19.06331,
+          "credit": {
+            "by": "Jorge Franganillo",
+            "lic": "CC BY 2.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Budapest_Szimpla_Kert_(54328707747).jpg"
+          }
         },
         {
           "id": "puskas-arena",
@@ -2856,9 +3076,14 @@ window.WQ_DATA = {
           "subtitle": "Market in old Zeppelin hangars",
           "category": "Food Market",
           "type": "food",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Mercado_Central,_Riga,_Letonia,_2012-08-07,_DD_01.JPG/960px-Mercado_Central,_Riga,_Letonia,_2012-08-07,_DD_01.JPG",
           "lat": 56.94396,
-          "lng": 24.11673
+          "lng": 24.11673,
+          "credit": {
+            "by": "Diego Delso",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Mercado_Central,_Riga,_Letonia,_2012-08-07,_DD_01.JPG"
+          }
         },
         {
           "id": "livu-square",
@@ -2866,9 +3091,14 @@ window.WQ_DATA = {
           "subtitle": "Old-town square with summer terraces and bars",
           "category": "Nightlife",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Riga.-_Livu_square_Rockabilly_house.JPG/960px-Riga.-_Livu_square_Rockabilly_house.JPG",
           "lat": 56.94994,
-          "lng": 24.10908
+          "lng": 24.10908,
+          "credit": {
+            "by": "Pierre André Leclercq",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Riga.-_Livu_square_Rockabilly_house.JPG"
+          }
         }
       ]
     },
@@ -2929,9 +3159,14 @@ window.WQ_DATA = {
           "subtitle": "Last surviving city gate, with a chapel",
           "category": "Historic Gate",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Vilnius,_Lithuania_(April_5,_2014)_Gate_of_Dawn_-_3.jpg/960px-Vilnius,_Lithuania_(April_5,_2014)_Gate_of_Dawn_-_3.jpg",
           "lat": 54.67431,
-          "lng": 25.28956
+          "lng": 25.28956,
+          "credit": {
+            "by": "Sharon Hahn Darlin",
+            "lic": "CC BY 2.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Vilnius,_Lithuania_(April_5,_2014)_Gate_of_Dawn_-_3.jpg"
+          }
         },
         {
           "id": "vilnius-university",
@@ -2949,9 +3184,14 @@ window.WQ_DATA = {
           "subtitle": "Self-declared artists' republic",
           "category": "Neighbourhood",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/U%C5%BEupis_Vilnius_(5993949314).jpg/960px-U%C5%BEupis_Vilnius_(5993949314).jpg",
           "lat": 54.68128,
-          "lng": 25.29938
+          "lng": 25.29938,
+          "credit": {
+            "by": "FaceMePLS",
+            "lic": "CC BY 2.0",
+            "page": "https://commons.wikimedia.org/wiki/File:U%C5%BEupis_Vilnius_(5993949314).jpg"
+          }
         },
         {
           "id": "vokieciu-street",
@@ -2959,9 +3199,14 @@ window.WQ_DATA = {
           "subtitle": "Wide old-town street of bars and restaurants",
           "category": "Bar Street",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Vilnius,_Vokie%C4%8Di%C5%B3_gatv%C4%97.jpg/960px-Vilnius,_Vokie%C4%8Di%C5%B3_gatv%C4%97.jpg",
           "lat": 54.67905,
-          "lng": 25.28457
+          "lng": 25.28457,
+          "credit": {
+            "by": "Terminator216",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Vilnius,_Vokie%C4%8Di%C5%B3_gatv%C4%97.jpg"
+          }
         }
       ]
     },
@@ -3012,9 +3257,14 @@ window.WQ_DATA = {
           "subtitle": "Tunnels in the rock of the old fortress",
           "category": "Fortress",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Luxembourg_City_from_the_Bock_Casements.jpg/960px-Luxembourg_City_from_the_Bock_Casements.jpg",
           "lat": 49.61166,
-          "lng": 6.13669
+          "lng": 6.13669,
+          "credit": {
+            "by": "P. Hughes",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Luxembourg_City_from_the_Bock_Casements.jpg"
+          }
         },
         {
           "id": "chemin-de-la-corniche",
@@ -3032,9 +3282,14 @@ window.WQ_DATA = {
           "subtitle": "Official home of the Grand Duke",
           "category": "Palace",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Grand_Ducal_Palace_in_Luxembourg_City_06.jpg/960px-Grand_Ducal_Palace_in_Luxembourg_City_06.jpg",
           "lat": 49.61094,
-          "lng": 6.13287
+          "lng": 6.13287,
+          "credit": {
+            "by": "Krzysztof Golik",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Grand_Ducal_Palace_in_Luxembourg_City_06.jpg"
+          }
         },
         {
           "id": "grund",
@@ -3052,9 +3307,14 @@ window.WQ_DATA = {
           "subtitle": "Old brewery turned bars and clubs",
           "category": "Nightlife",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Rives_de_Clausen_2012.JPG/960px-Rives_de_Clausen_2012.JPG",
           "lat": 49.6126,
-          "lng": 6.14243
+          "lng": 6.14243,
+          "credit": {
+            "by": "Rombou",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Rives_de_Clausen_2012.JPG"
+          }
         }
       ]
     },
@@ -3115,9 +3375,14 @@ window.WQ_DATA = {
           "subtitle": "Palace of the Knights of Malta",
           "category": "Palace",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Grandmaster's_Palace,_Valletta_043.jpg/960px-Grandmaster's_Palace,_Valletta_043.jpg",
           "lat": 35.89856,
-          "lng": 14.5145
+          "lng": 14.5145,
+          "credit": {
+            "by": "Simon Burchell",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Grandmaster's_Palace,_Valletta_043.jpg"
+          }
         },
         {
           "id": "fort-st-elmo",
@@ -3125,9 +3390,14 @@ window.WQ_DATA = {
           "subtitle": "Star fort at the tip of Valletta",
           "category": "Fortress",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Malta_-_Valletta_-_St._Elmo_Place_-_Fort_St._Elmo_01.jpg/960px-Malta_-_Valletta_-_St._Elmo_Place_-_Fort_St._Elmo_01.jpg",
           "lat": 35.90198,
-          "lng": 14.51881
+          "lng": 14.51881,
+          "credit": {
+            "by": "Txllxt TxllxT",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Malta_-_Valletta_-_St._Elmo_Place_-_Fort_St._Elmo_01.jpg"
+          }
         },
         {
           "id": "strait-street",
@@ -3135,9 +3405,14 @@ window.WQ_DATA = {
           "subtitle": "Narrow street of historic bars",
           "category": "Bar Street",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Strait_Street,_Valletta,_June_2018.jpg/960px-Strait_Street,_Valletta,_June_2018.jpg",
           "lat": 35.89901,
-          "lng": 14.5126
+          "lng": 14.5126,
+          "credit": {
+            "by": "No Swan So Fine",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Strait_Street,_Valletta,_June_2018.jpg"
+          }
         },
         {
           "id": "paceville",
@@ -3145,9 +3420,14 @@ window.WQ_DATA = {
           "subtitle": "Malta's main clubbing district",
           "category": "Nightlife District",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Paceville,_Malta.JPG/960px-Paceville,_Malta.JPG",
           "lat": 35.92207,
-          "lng": 14.49002
+          "lng": 14.49002,
+          "credit": {
+            "by": "UrbanMalta",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Paceville,_Malta.JPG"
+          }
         }
       ]
     },
@@ -3228,9 +3508,14 @@ window.WQ_DATA = {
           "subtitle": "Museum of Kraków under occupation",
           "category": "Museum",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Fabryka_Schindlera_w_Krakowie_2019.jpg/960px-Fabryka_Schindlera_w_Krakowie_2019.jpg",
           "lat": 50.04746,
-          "lng": 19.96171
+          "lng": 19.96171,
+          "credit": {
+            "by": "Adrian Grycuk",
+            "lic": "CC BY-SA 3.0 pl",
+            "page": "https://commons.wikimedia.org/wiki/File:Fabryka_Schindlera_w_Krakowie_2019.jpg"
+          }
         },
         {
           "id": "kazimierz",
@@ -3238,9 +3523,14 @@ window.WQ_DATA = {
           "subtitle": "Old Jewish quarter, now full of bars",
           "category": "Nightlife District",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Szeroka_street,_view_to_S,_.Kazimierz,_Krak%C3%B3w,_Poland.jpg/960px-Szeroka_street,_view_to_S,_.Kazimierz,_Krak%C3%B3w,_Poland.jpg",
           "lat": 50.05186,
-          "lng": 19.94495
+          "lng": 19.94495,
+          "credit": {
+            "by": "Igor123121",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Szeroka_street,_view_to_S,_.Kazimierz,_Krak%C3%B3w,_Poland.jpg"
+          }
         },
         {
           "id": "plac-nowy",
@@ -3248,9 +3538,14 @@ window.WQ_DATA = {
           "subtitle": "Square famous for zapiekanka snacks",
           "category": "Street Food",
           "type": "food",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Krak%C3%B3w_-_Endzior_(Zapiekanki).jpg/960px-Krak%C3%B3w_-_Endzior_(Zapiekanki).jpg",
           "lat": 50.05174,
-          "lng": 19.94462
+          "lng": 19.94462,
+          "credit": {
+            "by": "Fred Romero",
+            "lic": "CC BY 2.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_-_Endzior_(Zapiekanki).jpg"
+          }
         }
       ]
     },
@@ -3321,9 +3616,14 @@ window.WQ_DATA = {
           "subtitle": "Domed concert hall",
           "category": "Concert Hall",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Ateneul_Rom%C3%A2n_1.jpg/960px-Ateneul_Rom%C3%A2n_1.jpg",
           "lat": 44.44136,
-          "lng": 26.09736
+          "lng": 26.09736,
+          "credit": {
+            "by": "Pudelek (Marcin Szala)",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Ateneul_Rom%C3%A2n_1.jpg"
+          }
         },
         {
           "id": "herastrau-park",
@@ -3331,9 +3631,14 @@ window.WQ_DATA = {
           "subtitle": "Lakeside park, also called King Michael I Park",
           "category": "Park",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Bucharest_Herastrau_Park_autumn.jpg/960px-Bucharest_Herastrau_Park_autumn.jpg",
           "lat": 44.47,
-          "lng": 26.081
+          "lng": 26.081,
+          "credit": {
+            "by": "Rula Sibai",
+            "lic": "CC0",
+            "page": "https://commons.wikimedia.org/wiki/File:Bucharest_Herastrau_Park_autumn.jpg"
+          }
         },
         {
           "id": "lipscani",
@@ -3341,9 +3646,14 @@ window.WQ_DATA = {
           "subtitle": "Old-town streets packed with bars",
           "category": "Nightlife District",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Bucharest_-_looking_west_on_Strada_Lipscani_from_roughly_in_front_of_no._70.jpg/960px-Bucharest_-_looking_west_on_Strada_Lipscani_from_roughly_in_front_of_no._70.jpg",
           "lat": 44.43181,
-          "lng": 26.10158
+          "lng": 26.10158,
+          "credit": {
+            "by": "Joe Mabel",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Bucharest_-_looking_west_on_Strada_Lipscani_from_roughly_in_front_of_no._70.jpg"
+          }
         },
         {
           "id": "caru-cu-bere",
@@ -3351,9 +3661,14 @@ window.WQ_DATA = {
           "subtitle": "Historic beer hall from 1879",
           "category": "Historic Bar",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/5,_Strada_Stavropoleos,_Bucharest_(Romania).jpg/960px-5,_Strada_Stavropoleos,_Bucharest_(Romania).jpg",
           "lat": 44.432,
-          "lng": 26.09811
+          "lng": 26.09811,
+          "credit": {
+            "by": "Neoclassicism Enthusiast",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:5,_Strada_Stavropoleos,_Bucharest_(Romania).jpg"
+          }
         }
       ]
     },
@@ -3424,9 +3739,14 @@ window.WQ_DATA = {
           "subtitle": "Old-town square with the Old Town Hall",
           "category": "Historic Square",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Bratislava_-_Hlavn%C3%A9_n%C3%A1mestie_(radnica).jpg/960px-Bratislava_-_Hlavn%C3%A9_n%C3%A1mestie_(radnica).jpg",
           "lat": 48.14347,
-          "lng": 17.10824
+          "lng": 17.10824,
+          "credit": {
+            "by": "Pudelek (Marcin Szala)",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Bratislava_-_Hlavn%C3%A9_n%C3%A1mestie_(radnica).jpg"
+          }
         },
         {
           "id": "ufo-bridge",
@@ -3444,9 +3764,14 @@ window.WQ_DATA = {
           "subtitle": "Castle ruin where two rivers meet",
           "category": "Castle",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Dev%C3%ADn_Castle,_Bratislava,_July_2019.jpg/960px-Dev%C3%ADn_Castle,_Bratislava,_July_2019.jpg",
           "lat": 48.17311,
-          "lng": 16.98037
+          "lng": 16.98037,
+          "credit": {
+            "by": "Kawon Kez Sel",
+            "lic": "CC0",
+            "page": "https://commons.wikimedia.org/wiki/File:Dev%C3%ADn_Castle,_Bratislava,_July_2019.jpg"
+          }
         },
         {
           "id": "hviezdoslav-square",
@@ -3454,9 +3779,14 @@ window.WQ_DATA = {
           "subtitle": "Long square with cafés and evening life",
           "category": "Nightlife",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Hviezdoslav_Square.jpg/960px-Hviezdoslav_Square.jpg",
           "lat": 48.14157,
-          "lng": 17.10861
+          "lng": 17.10861,
+          "credit": {
+            "by": "Slyronit",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Hviezdoslav_Square.jpg"
+          }
         }
       ]
     },
@@ -3527,9 +3857,14 @@ window.WQ_DATA = {
           "subtitle": "City's largest park",
           "category": "Park",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Tivoli_City_Park,_Ljubljana_(2013).jpg/960px-Tivoli_City_Park,_Ljubljana_(2013).jpg",
           "lat": 46.05515,
-          "lng": 14.49573
+          "lng": 14.49573,
+          "credit": {
+            "by": "Dedo70",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Tivoli_City_Park,_Ljubljana_(2013).jpg"
+          }
         },
         {
           "id": "ljubljana-central-market",
@@ -3547,9 +3882,14 @@ window.WQ_DATA = {
           "subtitle": "Former barracks turned art and club scene",
           "category": "Nightlife",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Ljubljana_Metelkova_ulica_29.JPG/960px-Ljubljana_Metelkova_ulica_29.JPG",
           "lat": 46.05588,
-          "lng": 14.51702
+          "lng": 14.51702,
+          "credit": {
+            "by": "Zairon",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Ljubljana_Metelkova_ulica_29.JPG"
+          }
         }
       ]
     },
@@ -3630,9 +3970,14 @@ window.WQ_DATA = {
           "subtitle": "Open-air museum of Swedish life",
           "category": "Museum",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Skansen,_Djurg%C3%A5rden_Island,_Stockholm,_Sweden_2011_-_Murat_%C3%96zsoy_13.jpg/960px-Skansen,_Djurg%C3%A5rden_Island,_Stockholm,_Sweden_2011_-_Murat_%C3%96zsoy_13.jpg",
           "lat": 59.32662,
-          "lng": 18.10528
+          "lng": 18.10528,
+          "credit": {
+            "by": "Murat Özsoy",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Skansen,_Djurg%C3%A5rden_Island,_Stockholm,_Sweden_2011_-_Murat_%C3%96zsoy_13.jpg"
+          }
         },
         {
           "id": "stureplan",
@@ -3640,9 +3985,14 @@ window.WQ_DATA = {
           "subtitle": "Stockholm's upscale club district",
           "category": "Nightlife District",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Stureplan,_sept_2019.jpg/960px-Stureplan,_sept_2019.jpg",
           "lat": 59.33637,
-          "lng": 18.0725
+          "lng": 18.0725,
+          "credit": {
+            "by": "Holger.Ellgaard",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Stureplan,_sept_2019.jpg"
+          }
         },
         {
           "id": "ostermalms-saluhall",
@@ -3650,9 +4000,14 @@ window.WQ_DATA = {
           "subtitle": "Historic food hall",
           "category": "Food Market",
           "type": "food",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/%C3%96stermalms_Saluhall,_Stockholm,_Sweden_(14144416677).jpg/960px-%C3%96stermalms_Saluhall,_Stockholm,_Sweden_(14144416677).jpg",
           "lat": 59.33591,
-          "lng": 18.07769
+          "lng": 18.07769,
+          "credit": {
+            "by": "Sharon Hahn Darlin",
+            "lic": "CC BY 2.0",
+            "page": "https://commons.wikimedia.org/wiki/File:%C3%96stermalms_Saluhall,_Stockholm,_Sweden_(14144416677).jpg"
+          }
         }
       ]
     },
@@ -3733,9 +4088,14 @@ window.WQ_DATA = {
           "subtitle": "Riverside bars in Triana",
           "category": "Bar Street",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Triana_embankment_Seville_Spain.jpg/960px-Triana_embankment_Seville_Spain.jpg",
           "lat": 37.3833,
-          "lng": -5.99969
+          "lng": -5.99969,
+          "credit": {
+            "by": "Jebulon",
+            "lic": "CC0",
+            "page": "https://commons.wikimedia.org/wiki/File:Triana_embankment_Seville_Spain.jpg"
+          }
         },
         {
           "id": "alameda-de-hercules",
@@ -3743,9 +4103,14 @@ window.WQ_DATA = {
           "subtitle": "Long plaza lined with bars and terraces",
           "category": "Nightlife",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Sculptures_along_Alameda_de_Hercules_-_Seville_-_Spain.jpg/960px-Sculptures_along_Alameda_de_Hercules_-_Seville_-_Spain.jpg",
           "lat": 37.39888,
-          "lng": -5.99374
+          "lng": -5.99374,
+          "credit": {
+            "by": "Adam Jones",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Sculptures_along_Alameda_de_Hercules_-_Seville_-_Spain.jpg"
+          }
         },
         {
           "id": "mercado-de-triana",
@@ -3753,9 +4118,14 @@ window.WQ_DATA = {
           "subtitle": "Market with tapas bars by the bridge",
           "category": "Food Market",
           "type": "food",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Halles_March%C3%A9_Triana_-_S%C3%A9ville_(ES61)_-_2023-04-24_-_1.jpg/960px-Halles_March%C3%A9_Triana_-_S%C3%A9ville_(ES61)_-_2023-04-24_-_1.jpg",
           "lat": 37.38575,
-          "lng": -6.00355
+          "lng": -6.00355,
+          "credit": {
+            "by": "Chabe01",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Halles_March%C3%A9_Triana_-_S%C3%A9ville_(ES61)_-_2023-04-24_-_1.jpg"
+          }
         },
         {
           "id": "ramon-sanchez-pizjuan",
@@ -3836,9 +4206,14 @@ window.WQ_DATA = {
           "subtitle": "Gothic silk exchange",
           "category": "Historic Building",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/La_Lonja_de_la_Seda_-_Right_Side_Exterior_-_Ciutat_Vella,_Valencia,_Spain.jpg/960px-La_Lonja_de_la_Seda_-_Right_Side_Exterior_-_Ciutat_Vella,_Valencia,_Spain.jpg",
           "lat": 39.4744,
-          "lng": -0.3785
+          "lng": -0.3785,
+          "credit": {
+            "by": "MCAE Consulting",
+            "lic": "CC0",
+            "page": "https://commons.wikimedia.org/wiki/File:La_Lonja_de_la_Seda_-_Right_Side_Exterior_-_Ciutat_Vella,_Valencia,_Spain.jpg"
+          }
         },
         {
           "id": "malvarrosa-beach",
@@ -3876,9 +4251,14 @@ window.WQ_DATA = {
           "subtitle": "Old quarter full of bars",
           "category": "Nightlife District",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Valencia-_Barrio_del_Carmen_(25095338261).jpg/960px-Valencia-_Barrio_del_Carmen_(25095338261).jpg",
           "lat": 39.47816,
-          "lng": -0.38017
+          "lng": -0.38017,
+          "credit": {
+            "by": "Jorge Franganillo",
+            "lic": "CC BY 2.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Valencia-_Barrio_del_Carmen_(25095338261).jpg"
+          }
         }
       ]
     },
@@ -3949,9 +4329,14 @@ window.WQ_DATA = {
           "subtitle": "Cave houses known for flamenco",
           "category": "Neighbourhood",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Sacromonte_Nasrid_wall_Granada_Spain.jpg/960px-Sacromonte_Nasrid_wall_Granada_Spain.jpg",
           "lat": 37.18187,
-          "lng": -3.58499
+          "lng": -3.58499,
+          "credit": {
+            "by": "Jebulon",
+            "lic": "CC0",
+            "page": "https://commons.wikimedia.org/wiki/File:Sacromonte_Nasrid_wall_Granada_Spain.jpg"
+          }
         },
         {
           "id": "calle-navas",
@@ -3959,9 +4344,14 @@ window.WQ_DATA = {
           "subtitle": "Street of tapas bars",
           "category": "Tapas Street",
           "type": "food",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Calle_Navas_-_Grenade_(ES61)_-_2023-04-27_-_2.jpg/960px-Calle_Navas_-_Grenade_(ES61)_-_2023-04-27_-_2.jpg",
           "lat": 37.17346,
-          "lng": -3.59784
+          "lng": -3.59784,
+          "credit": {
+            "by": "Chabe01",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Calle_Navas_-_Grenade_(ES61)_-_2023-04-27_-_2.jpg"
+          }
         },
         {
           "id": "pedro-antonio-de-alarcon",
@@ -3969,9 +4359,14 @@ window.WQ_DATA = {
           "subtitle": "Student bar street",
           "category": "Nightlife",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Granada_Calle_Pedro_Antonio_de_Alarcon_a.jpg/960px-Granada_Calle_Pedro_Antonio_de_Alarcon_a.jpg",
           "lat": 37.17076,
-          "lng": -3.60509
+          "lng": -3.60509,
+          "credit": {
+            "by": "JiriMatejicek",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Granada_Calle_Pedro_Antonio_de_Alarcon_a.jpg"
+          }
         }
       ]
     },
@@ -4052,9 +4447,14 @@ window.WQ_DATA = {
           "subtitle": "Roman bridge over the Tormes",
           "category": "Bridge",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Salamanca_-_Puente_romano_sobre_el_Tormes_4.jpg/960px-Salamanca_-_Puente_romano_sobre_el_Tormes_4.jpg",
           "lat": 40.95792,
-          "lng": -5.67007
+          "lng": -5.67007,
+          "credit": {
+            "by": "Zarateman",
+            "lic": "CC0",
+            "page": "https://commons.wikimedia.org/wiki/File:Salamanca_-_Puente_romano_sobre_el_Tormes_4.jpg"
+          }
         },
         {
           "id": "mercado-central-salamanca",
@@ -4062,9 +4462,14 @@ window.WQ_DATA = {
           "subtitle": "Covered market by the Plaza Mayor",
           "category": "Food Market",
           "type": "food",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Mercado_Central_de_Salamanca.jpg/960px-Mercado_Central_de_Salamanca.jpg",
           "lat": 40.96463,
-          "lng": -5.6631
+          "lng": -5.6631,
+          "credit": {
+            "by": "Erizzo",
+            "lic": "Public domain",
+            "page": "https://commons.wikimedia.org/wiki/File:Mercado_Central_de_Salamanca.jpg"
+          }
         },
         {
           "id": "calle-prior",
@@ -4072,9 +4477,14 @@ window.WQ_DATA = {
           "subtitle": "Student bars and clubs",
           "category": "Nightlife",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Calle_Prior_(4233899964).jpg/960px-Calle_Prior_(4233899964).jpg",
           "lat": 40.9648,
-          "lng": -5.66458
+          "lng": -5.66458,
+          "credit": {
+            "by": "jcsogo",
+            "lic": "CC BY 2.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Calle_Prior_(4233899964).jpg"
+          }
         }
       ]
     },
@@ -4145,9 +4555,14 @@ window.WQ_DATA = {
           "subtitle": "Narrow lanes of the old town",
           "category": "Old Town",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Nice_from_Castle_Hill_01.jpg/960px-Nice_from_Castle_Hill_01.jpg",
           "lat": 43.69718,
-          "lng": 7.27628
+          "lng": 7.27628,
+          "credit": {
+            "by": "Spike",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Nice_from_Castle_Hill_01.jpg"
+          }
         },
         {
           "id": "matisse-museum",
@@ -4155,9 +4570,14 @@ window.WQ_DATA = {
           "subtitle": "Matisse's work in a Cimiez villa",
           "category": "Museum",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Nizza-Matisse-Museum-4060732.jpg/960px-Nizza-Matisse-Museum-4060732.jpg",
           "lat": 43.71945,
-          "lng": 7.27597
+          "lng": 7.27597,
+          "credit": {
+            "by": "ermell",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Nizza-Matisse-Museum-4060732.jpg"
+          }
         },
         {
           "id": "cours-saleya",
@@ -4165,9 +4585,14 @@ window.WQ_DATA = {
           "subtitle": "Flower and food market",
           "category": "Market",
           "type": "food",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/March%C3%A9_au_fleurs,_cours_Saleya.jpg/960px-March%C3%A9_au_fleurs,_cours_Saleya.jpg",
           "lat": 43.69561,
-          "lng": 7.2751
+          "lng": 7.2751,
+          "credit": {
+            "by": "Rosanna Delpiano",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:March%C3%A9_au_fleurs,_cours_Saleya.jpg"
+          }
         },
         {
           "id": "waynes-bar",
@@ -4248,9 +4673,14 @@ window.WQ_DATA = {
           "subtitle": "Big park with a lake and greenhouses",
           "category": "Park",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Lac_du_Parc_de_la_t%C3%AAte_d'or,_Lyon.jpg/960px-Lac_du_Parc_de_la_t%C3%AAte_d'or,_Lyon.jpg",
           "lat": 45.77858,
-          "lng": 4.8521
+          "lng": 4.8521,
+          "credit": {
+            "by": "Matt Neale",
+            "lic": "CC BY-SA 2.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Lac_du_Parc_de_la_t%C3%AAte_d'or,_Lyon.jpg"
+          }
         },
         {
           "id": "halles-paul-bocuse",
@@ -4258,9 +4688,14 @@ window.WQ_DATA = {
           "subtitle": "Food hall of Lyon's best produce",
           "category": "Food Market",
           "type": "food",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Les_Halles_Paul_Bocuse_-_Stand_1.jpg/960px-Les_Halles_Paul_Bocuse_-_Stand_1.jpg",
           "lat": 45.764,
-          "lng": 4.85157
+          "lng": 4.85157,
+          "credit": {
+            "by": "Gossipguy",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Les_Halles_Paul_Bocuse_-_Stand_1.jpg"
+          }
         },
         {
           "id": "rhone-peniches",
@@ -4268,9 +4703,14 @@ window.WQ_DATA = {
           "subtitle": "Bars and clubs on boats along the Rhône",
           "category": "Nightlife",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/P%C3%A9niches_Quai_de_Serbie_(Lyon)_en_avril_2019.jpg/960px-P%C3%A9niches_Quai_de_Serbie_(Lyon)_en_avril_2019.jpg",
           "lat": 45.75698,
-          "lng": 4.84072
+          "lng": 4.84072,
+          "credit": {
+            "by": "Benoît Prieur",
+            "lic": "CC0",
+            "page": "https://commons.wikimedia.org/wiki/File:P%C3%A9niches_Quai_de_Serbie_(Lyon)_en_avril_2019.jpg"
+          }
         }
       ]
     },
@@ -4351,9 +4791,14 @@ window.WQ_DATA = {
           "subtitle": "Noailles market with spices and street food",
           "category": "Market",
           "type": "food",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Place_du_March%C3%A9_des_Capucins,_Marseille_6.jpg/960px-Place_du_March%C3%A9_des_Capucins,_Marseille_6.jpg",
           "lat": 43.29637,
-          "lng": 5.38012
+          "lng": 5.38012,
+          "credit": {
+            "by": "Carl Ha",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Place_du_March%C3%A9_des_Capucins,_Marseille_6.jpg"
+          }
         },
         {
           "id": "cours-julien",
@@ -4361,9 +4806,14 @@ window.WQ_DATA = {
           "subtitle": "Graffiti square with bars and live music",
           "category": "Nightlife",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Cours_Julien_%C3%A0_Marseille_(France).jpg/960px-Cours_Julien_%C3%A0_Marseille_(France).jpg",
           "lat": 43.29576,
-          "lng": 5.38221
+          "lng": 5.38221,
+          "credit": {
+            "by": "DC",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Cours_Julien_%C3%A0_Marseille_(France).jpg"
+          }
         },
         {
           "id": "orange-velodrome",
@@ -4444,9 +4894,14 @@ window.WQ_DATA = {
           "subtitle": "Museum of wine by the river",
           "category": "Museum",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Bordeaux_Cit%C3%A9_du_Vin_Vue_panoramique_1.jpg/960px-Bordeaux_Cit%C3%A9_du_Vin_Vue_panoramique_1.jpg",
           "lat": 44.86072,
-          "lng": -0.5532
+          "lng": -0.5532,
+          "credit": {
+            "by": "Zairon",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Bordeaux_Cit%C3%A9_du_Vin_Vue_panoramique_1.jpg"
+          }
         },
         {
           "id": "marche-des-capucins-bordeaux",
@@ -4454,9 +4909,14 @@ window.WQ_DATA = {
           "subtitle": "Covered market with oyster bars",
           "category": "Food Market",
           "type": "food",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Oysters_March%C3%A9_des_Capucins_Bordeaux_(1).jpg/960px-Oysters_March%C3%A9_des_Capucins_Bordeaux_(1).jpg",
           "lat": 44.83044,
-          "lng": -0.56779
+          "lng": -0.56779,
+          "credit": {
+            "by": "Benreis",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Oysters_March%C3%A9_des_Capucins_Bordeaux_(1).jpg"
+          }
         },
         {
           "id": "place-de-la-victoire",
@@ -4464,9 +4924,14 @@ window.WQ_DATA = {
           "subtitle": "Student square full of bars",
           "category": "Nightlife",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/B%C3%A2timent_Universit%C3%A9_Bordeaux_place_Victoire_Bordeaux_1.jpg/960px-B%C3%A2timent_Universit%C3%A9_Bordeaux_place_Victoire_Bordeaux_1.jpg",
           "lat": 44.83099,
-          "lng": -0.57233
+          "lng": -0.57233,
+          "credit": {
+            "by": "Chabe01",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:B%C3%A2timent_Universit%C3%A9_Bordeaux_place_Victoire_Bordeaux_1.jpg"
+          }
         }
       ]
     },
@@ -4537,9 +5002,14 @@ window.WQ_DATA = {
           "subtitle": "Hill walk with views over the city",
           "category": "Viewpoint",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Edinburgh_Arthur's_Seat-20110904-RM-121450.jpg/960px-Edinburgh_Arthur's_Seat-20110904-RM-121450.jpg",
           "lat": 55.94407,
-          "lng": -3.1616
+          "lng": -3.1616,
+          "credit": {
+            "by": "Ermell",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Edinburgh_Arthur's_Seat-20110904-RM-121450.jpg"
+          }
         },
         {
           "id": "holyrood-palace",
@@ -4557,9 +5027,14 @@ window.WQ_DATA = {
           "subtitle": "Pubs below the castle",
           "category": "Nightlife",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Edinburgh_Grassmarkt_Pubs-20110902-RM-133553.jpg/960px-Edinburgh_Grassmarkt_Pubs-20110902-RM-133553.jpg",
           "lat": 55.94749,
-          "lng": -3.19624
+          "lng": -3.19624,
+          "credit": {
+            "by": "Ermell",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Edinburgh_Grassmarkt_Pubs-20110902-RM-133553.jpg"
+          }
         },
         {
           "id": "sandy-bells",
@@ -4567,9 +5042,14 @@ window.WQ_DATA = {
           "subtitle": "Pub famous for folk music sessions",
           "category": "Famous Bar",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Sandy_Bell's,_Forrest_Road,_Edinburgh_-_geograph.org.uk_-_5453102.jpg/960px-Sandy_Bell's,_Forrest_Road,_Edinburgh_-_geograph.org.uk_-_5453102.jpg",
           "lat": 55.94608,
-          "lng": -3.19129
+          "lng": -3.19129,
+          "credit": {
+            "by": "Mike Pennington",
+            "lic": "CC BY-SA 2.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Sandy_Bell's,_Forrest_Road,_Edinburgh_-_geograph.org.uk_-_5453102.jpg"
+          }
         },
         {
           "id": "murrayfield",
@@ -4577,9 +5057,14 @@ window.WQ_DATA = {
           "subtitle": "Home of Scottish rugby",
           "category": "Stadium",
           "type": "sports",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Murrayfield_Stadium_2005-05-13.jpg/960px-Murrayfield_Stadium_2005-05-13.jpg",
           "lat": 55.94231,
-          "lng": -3.2409
+          "lng": -3.2409,
+          "credit": {
+            "by": "Vclaw",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Murrayfield_Stadium_2005-05-13.jpg"
+          }
         }
       ]
     },
@@ -4640,9 +5125,14 @@ window.WQ_DATA = {
           "subtitle": "Where the industrial city began",
           "category": "Museum",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/The_Museum_of_Science_and_Industry_(MOSI)_in_Manchester,_England_-_geograph.org.uk_-_2014474.jpg/960px-The_Museum_of_Science_and_Industry_(MOSI)_in_Manchester,_England_-_geograph.org.uk_-_2014474.jpg",
           "lat": 53.47726,
-          "lng": -2.2547
+          "lng": -2.2547,
+          "credit": {
+            "by": "Robert Wade",
+            "lic": "CC BY-SA 2.0",
+            "page": "https://commons.wikimedia.org/wiki/File:The_Museum_of_Science_and_Industry_(MOSI)_in_Manchester,_England_-_geograph.org.uk_-_2014474.jpg"
+          }
         },
         {
           "id": "old-trafford",
@@ -4670,9 +5160,14 @@ window.WQ_DATA = {
           "subtitle": "Indie bars, music and street art",
           "category": "Nightlife District",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Manchester_Northern_Quarter,_Oak_Street_-_geograph.org.uk_-_4697374.jpg",
           "lat": 53.48354,
-          "lng": -2.23511
+          "lng": -2.23511,
+          "credit": {
+            "by": "David Dixon",
+            "lic": "CC BY-SA 2.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Manchester_Northern_Quarter,_Oak_Street_-_geograph.org.uk_-_4697374.jpg"
+          }
         },
         {
           "id": "canal-street",
@@ -4680,9 +5175,14 @@ window.WQ_DATA = {
           "subtitle": "Heart of the Gay Village",
           "category": "Nightlife",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Canal_Street_Sign_Manchester_-_50140145208.jpg/960px-Canal_Street_Sign_Manchester_-_50140145208.jpg",
           "lat": 53.47723,
-          "lng": -2.23658
+          "lng": -2.23658,
+          "credit": {
+            "by": "citysuitesimages",
+            "lic": "CC BY 2.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Canal_Street_Sign_Manchester_-_50140145208.jpg"
+          }
         },
         {
           "id": "mackie-mayor",
@@ -4690,9 +5190,14 @@ window.WQ_DATA = {
           "subtitle": "Food hall in a Victorian market",
           "category": "Food Hall",
           "type": "food",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Inside_Mackie_Mayor_Smithfield_Market_Hall.jpg/960px-Inside_Mackie_Mayor_Smithfield_Market_Hall.jpg",
           "lat": 53.48549,
-          "lng": -2.23486
+          "lng": -2.23486,
+          "credit": {
+            "by": "Duncan.Hull",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Inside_Mackie_Mayor_Smithfield_Market_Hall.jpg"
+          }
         }
       ]
     },
@@ -4763,9 +5268,14 @@ window.WQ_DATA = {
           "subtitle": "Neoclassical hall by Lime Street",
           "category": "Historic Building",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/St_George's_Hall,_Liverpool_-_geograph.org.uk_-_7898338.jpg/960px-St_George's_Hall,_Liverpool_-_geograph.org.uk_-_7898338.jpg",
           "lat": 53.40866,
-          "lng": -2.98016
+          "lng": -2.98016,
+          "credit": {
+            "by": "David Dixon",
+            "lic": "CC BY-SA 2.0",
+            "page": "https://commons.wikimedia.org/wiki/File:St_George's_Hall,_Liverpool_-_geograph.org.uk_-_7898338.jpg"
+          }
         },
         {
           "id": "cavern-club",
@@ -4793,9 +5303,14 @@ window.WQ_DATA = {
           "subtitle": "Street food in an old warehouse",
           "category": "Food Hall",
           "type": "food",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Guinness_mural_in_Mann_Street,_Baltic_Market,_Liverpool_-_geograph.org.uk_-_8266981.jpg/960px-Guinness_mural_in_Mann_Street,_Baltic_Market,_Liverpool_-_geograph.org.uk_-_8266981.jpg",
           "lat": 53.39316,
-          "lng": -2.97794
+          "lng": -2.97794,
+          "credit": {
+            "by": "John S Turner",
+            "lic": "CC BY-SA 2.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Guinness_mural_in_Mann_Street,_Baltic_Market,_Liverpool_-_geograph.org.uk_-_8266981.jpg"
+          }
         }
       ]
     },
@@ -4896,9 +5411,14 @@ window.WQ_DATA = {
           "subtitle": "Old pub hidden down an alley",
           "category": "Famous Bar",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/9/98/Oxford,_The_Turf_Tavern_-_geograph.org.uk_-_2916062.jpg",
           "lat": 51.75469,
-          "lng": -1.25286
+          "lng": -1.25286,
+          "credit": {
+            "by": "Mr Eugene Birchall",
+            "lic": "CC BY-SA 2.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Oxford,_The_Turf_Tavern_-_geograph.org.uk_-_2916062.jpg"
+          }
         }
       ]
     },
@@ -4999,9 +5519,14 @@ window.WQ_DATA = {
           "subtitle": "Daily food market with a beer garden",
           "category": "Food Market",
           "type": "food",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/M%C3%BCnchen,_Viktualienmarkt,_Ladenzeile_--_2011_--_1.jpg/960px-M%C3%BCnchen,_Viktualienmarkt,_Ladenzeile_--_2011_--_1.jpg",
           "lat": 48.13552,
-          "lng": 11.57618
+          "lng": 11.57618,
+          "credit": {
+            "by": "Dietmar Rabich",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:M%C3%BCnchen,_Viktualienmarkt,_Ladenzeile_--_2011_--_1.jpg"
+          }
         },
         {
           "id": "hofbrauhaus",
@@ -5009,9 +5534,14 @@ window.WQ_DATA = {
           "subtitle": "Famous beer hall since 1589",
           "category": "Beer Hall",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Munich,_Hofbr%C3%A4uhaus_5.jpg/960px-Munich,_Hofbr%C3%A4uhaus_5.jpg",
           "lat": 48.1376,
-          "lng": 11.5799
+          "lng": 11.5799,
+          "credit": {
+            "by": "LBM1948",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Munich,_Hofbr%C3%A4uhaus_5.jpg"
+          }
         }
       ]
     },
@@ -5102,9 +5632,14 @@ window.WQ_DATA = {
           "subtitle": "Hamburg's famous nightlife mile",
           "category": "Nightlife District",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/12893_Reeperbahn_96.JPG/960px-12893_Reeperbahn_96.JPG",
           "lat": 53.54964,
-          "lng": 9.95745
+          "lng": 9.95745,
+          "credit": {
+            "by": "Hinnerk11",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:12893_Reeperbahn_96.JPG"
+          }
         },
         {
           "id": "fischmarkt",
@@ -5185,9 +5720,14 @@ window.WQ_DATA = {
           "subtitle": "Chocolate history with a tasting fountain",
           "category": "Museum",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Cologne_Germany_Chocolate-Museum-02.jpg/960px-Cologne_Germany_Chocolate-Museum-02.jpg",
           "lat": 50.93198,
-          "lng": 6.96444
+          "lng": 6.96444,
+          "credit": {
+            "by": "CEphoto, Uwe Aranas",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Cologne_Germany_Chocolate-Museum-02.jpg"
+          }
         },
         {
           "id": "fruh-am-dom",
@@ -5195,9 +5735,14 @@ window.WQ_DATA = {
           "subtitle": "Classic Kölsch brewery tavern",
           "category": "Beer Hall",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Fr%C3%BCh_Brauhaus_K%C3%B6ln_-_Gesamtansicht_(4602-04).jpg/960px-Fr%C3%BCh_Brauhaus_K%C3%B6ln_-_Gesamtansicht_(4602-04).jpg",
           "lat": 50.93977,
-          "lng": 6.95696
+          "lng": 6.95696,
+          "credit": {
+            "by": "Raimond Spekking",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Fr%C3%BCh_Brauhaus_K%C3%B6ln_-_Gesamtansicht_(4602-04).jpg"
+          }
         },
         {
           "id": "zulpicher-strasse",
@@ -5205,9 +5750,14 @@ window.WQ_DATA = {
           "subtitle": "Student bar street",
           "category": "Nightlife",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Z%C3%BClpicher-Platz-Hohenstaufenring-K%C3%B6ln-040.JPG/960px-Z%C3%BClpicher-Platz-Hohenstaufenring-K%C3%B6ln-040.JPG",
           "lat": 50.92866,
-          "lng": 6.93643
+          "lng": 6.93643,
+          "credit": {
+            "by": "Willy Horsch",
+            "lic": "CC BY 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Z%C3%BClpicher-Platz-Hohenstaufenring-K%C3%B6ln-040.JPG"
+          }
         }
       ]
     },
@@ -5278,9 +5828,14 @@ window.WQ_DATA = {
           "subtitle": "Skyscraper with an open-air deck",
           "category": "Viewpoint",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Maintower_Frankfurt.jpg/960px-Maintower_Frankfurt.jpg",
           "lat": 50.11254,
-          "lng": 8.6722
+          "lng": 8.6722,
+          "credit": {
+            "by": "Thomas Wolf",
+            "lic": "CC BY-SA 3.0 de",
+            "page": "https://commons.wikimedia.org/wiki/File:Maintower_Frankfurt.jpg"
+          }
         },
         {
           "id": "stadel-museum",
@@ -5288,9 +5843,14 @@ window.WQ_DATA = {
           "subtitle": "Seven centuries of European art",
           "category": "Museum",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/St%C3%A4del_Museum,_Frankfurt_am_Main,_Au%C3%9Fenansicht_(cropped).jpg/960px-St%C3%A4del_Museum,_Frankfurt_am_Main,_Au%C3%9Fenansicht_(cropped).jpg",
           "lat": 50.10329,
-          "lng": 8.67386
+          "lng": 8.67386,
+          "credit": {
+            "by": "Städel Museum",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:St%C3%A4del_Museum,_Frankfurt_am_Main,_Au%C3%9Fenansicht_(cropped).jpg"
+          }
         },
         {
           "id": "kleinmarkthalle",
@@ -5298,9 +5858,14 @@ window.WQ_DATA = {
           "subtitle": "Indoor food market",
           "category": "Food Market",
           "type": "food",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Kleinmarkthalle,_Frankfurt,_Interior_view_20190914_1.jpg/960px-Kleinmarkthalle,_Frankfurt,_Interior_view_20190914_1.jpg",
           "lat": 50.11272,
-          "lng": 8.68304
+          "lng": 8.68304,
+          "credit": {
+            "by": "DXR",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Kleinmarkthalle,_Frankfurt,_Interior_view_20190914_1.jpg"
+          }
         },
         {
           "id": "alt-sachsenhausen",
@@ -5308,9 +5873,14 @@ window.WQ_DATA = {
           "subtitle": "Apple-wine taverns and bars",
           "category": "Nightlife District",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Frankfurt_a_Main,_Paradiesgasse.jpg/960px-Frankfurt_a_Main,_Paradiesgasse.jpg",
           "lat": 50.10571,
-          "lng": 8.69095
+          "lng": 8.69095,
+          "credit": {
+            "by": "Dr. Thomas Liptak",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Frankfurt_a_Main,_Paradiesgasse.jpg"
+          }
         }
       ]
     },
@@ -5504,9 +6074,14 @@ window.WQ_DATA = {
           "subtitle": "Fish and produce market",
           "category": "Market",
           "type": "food",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Pescaria_Rialto_Venice.jpg/960px-Pescaria_Rialto_Venice.jpg",
           "lat": 45.43964,
-          "lng": 12.33452
+          "lng": 12.33452,
+          "credit": {
+            "by": "Wolfgang Moroder",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Pescaria_Rialto_Venice.jpg"
+          }
         },
         {
           "id": "campo-santa-margherita",
@@ -5514,9 +6089,14 @@ window.WQ_DATA = {
           "subtitle": "Student square full of bars",
           "category": "Nightlife",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Campo_Santa_Margherita_(Venice).jpg/960px-Campo_Santa_Margherita_(Venice).jpg",
           "lat": 45.43429,
-          "lng": 12.32371
+          "lng": 12.32371,
+          "credit": {
+            "by": "Didier Descouens",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Campo_Santa_Margherita_(Venice).jpg"
+          }
         },
         {
           "id": "cantina-do-mori",
@@ -5607,9 +6187,14 @@ window.WQ_DATA = {
           "subtitle": "Cathedral of San Gennaro",
           "category": "Cathedral",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Naples_Cathedral_-_Duomo_di_Napoli,_Fa%C3%A7ade_(5315-Pan).jpg/960px-Naples_Cathedral_-_Duomo_di_Napoli,_Fa%C3%A7ade_(5315-Pan).jpg",
           "lat": 40.85265,
-          "lng": 14.25987
+          "lng": 14.25987,
+          "credit": {
+            "by": "Marco Ober",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Naples_Cathedral_-_Duomo_di_Napoli,_Fa%C3%A7ade_(5315-Pan).jpg"
+          }
         },
         {
           "id": "da-michele",
@@ -5627,9 +6212,14 @@ window.WQ_DATA = {
           "subtitle": "Student square with bars",
           "category": "Nightlife",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Piazza_Bellini,_Naples_20230622_04.jpg/960px-Piazza_Bellini,_Naples_20230622_04.jpg",
           "lat": 40.84994,
-          "lng": 14.25218
+          "lng": 14.25218,
+          "credit": {
+            "by": "Argo Navis",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Piazza_Bellini,_Naples_20230622_04.jpg"
+          }
         },
         {
           "id": "stadio-maradona",
@@ -5637,9 +6227,14 @@ window.WQ_DATA = {
           "subtitle": "Home of SSC Napoli",
           "category": "Stadium",
           "type": "sports",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Stadio_Maradona_Serie_A.jpg/960px-Stadio_Maradona_Serie_A.jpg",
           "lat": 40.82798,
-          "lng": 14.19289
+          "lng": 14.19289,
+          "credit": {
+            "by": "Gaetano Capaldo",
+            "lic": "CC BY 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Stadio_Maradona_Serie_A.jpg"
+          }
         }
       ]
     },
@@ -5710,9 +6305,14 @@ window.WQ_DATA = {
           "subtitle": "The world's oldest university",
           "category": "University",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Palazzo_Poggi_Bologna.jpg/960px-Palazzo_Poggi_Bologna.jpg",
           "lat": 44.49678,
-          "lng": 11.35234
+          "lng": 11.35234,
+          "credit": {
+            "by": "Vlach Pavel",
+            "lic": "CC0",
+            "page": "https://commons.wikimedia.org/wiki/File:Palazzo_Poggi_Bologna.jpg"
+          }
         },
         {
           "id": "quadrilatero",
@@ -5720,9 +6320,14 @@ window.WQ_DATA = {
           "subtitle": "Old market streets of food shops",
           "category": "Market",
           "type": "food",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Quadrilatero,_Bologna,_Italy_-_panoramio_(4).jpg/960px-Quadrilatero,_Bologna,_Italy_-_panoramio_(4).jpg",
           "lat": 44.49316,
-          "lng": 11.3451
+          "lng": 11.3451,
+          "credit": {
+            "by": "karel291",
+            "lic": "CC BY 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Quadrilatero,_Bologna,_Italy_-_panoramio_(4).jpg"
+          }
         },
         {
           "id": "via-del-pratello",
@@ -5730,9 +6335,14 @@ window.WQ_DATA = {
           "subtitle": "Street of student bars",
           "category": "Nightlife",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Bologna_Pratello_inizio.jpg/960px-Bologna_Pratello_inizio.jpg",
           "lat": 44.49543,
-          "lng": 11.33039
+          "lng": 11.33039,
+          "credit": {
+            "by": "Velthur",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Bologna_Pratello_inizio.jpg"
+          }
         }
       ]
     },
@@ -5823,9 +6433,14 @@ window.WQ_DATA = {
           "subtitle": "Port tastings across the river",
           "category": "Wine Cellars",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Portugal_(Porto)_Rabelo_boat-One_of_the_popular_symbols_of_Porto_(35321525294).jpg/960px-Portugal_(Porto)_Rabelo_boat-One_of_the_popular_symbols_of_Porto_(35321525294).jpg",
           "lat": 41.1375,
-          "lng": -8.614
+          "lng": -8.614,
+          "credit": {
+            "by": "Güldem Üstün",
+            "lic": "CC BY 2.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Portugal_(Porto)_Rabelo_boat-One_of_the_popular_symbols_of_Porto_(35321525294).jpg"
+          }
         },
         {
           "id": "mercado-do-bolhao",
@@ -5843,9 +6458,14 @@ window.WQ_DATA = {
           "subtitle": "Bar street at the heart of the nightlife",
           "category": "Nightlife",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/d/db/Rua_Galeria_Paris_(Porto).JPG",
           "lat": 41.14711,
-          "lng": -8.61431
+          "lng": -8.61431,
+          "credit": {
+            "by": "Manuel de Sousa",
+            "lic": "Public domain",
+            "page": "https://commons.wikimedia.org/wiki/File:Rua_Galeria_Paris_(Porto).JPG"
+          }
         },
         {
           "id": "estadio-do-dragao",
@@ -5853,9 +6473,14 @@ window.WQ_DATA = {
           "subtitle": "Home of FC Porto",
           "category": "Stadium",
           "type": "sports",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Est%C3%A1dio_do_Drag%C3%A3o-01.jpg/960px-Est%C3%A1dio_do_Drag%C3%A3o-01.jpg",
           "lat": 41.16182,
-          "lng": -8.58375
+          "lng": -8.58375,
+          "credit": {
+            "by": "Reservas de Coches",
+            "lic": "CC BY 2.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Est%C3%A1dio_do_Drag%C3%A3o-01.jpg"
+          }
         }
       ]
     },
@@ -5946,9 +6571,14 @@ window.WQ_DATA = {
           "subtitle": "Street of bars, galleries and food",
           "category": "Nightlife",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/View_of_Witte_De_Withstraat,_Rotterdam,_The_Netherlands.jpg/960px-View_of_Witte_De_Withstraat,_Rotterdam,_The_Netherlands.jpg",
           "lat": 51.91552,
-          "lng": 4.47678
+          "lng": 4.47678,
+          "credit": {
+            "by": "ChristofferItzakah",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:View_of_Witte_De_Withstraat,_Rotterdam,_The_Netherlands.jpg"
+          }
         },
         {
           "id": "de-kuip",
@@ -6039,9 +6669,14 @@ window.WQ_DATA = {
           "subtitle": "The 1944 uprising, told day by day",
           "category": "Museum",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Warsaw_Rising_Museum.JPG",
           "lat": 52.232102,
-          "lng": 20.981378
+          "lng": 20.981378,
+          "credit": {
+            "by": "Halibutt",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Warsaw_Rising_Museum.JPG"
+          }
         },
         {
           "id": "polin-museum",
@@ -6049,9 +6684,14 @@ window.WQ_DATA = {
           "subtitle": "A thousand years of Polish Jews",
           "category": "Museum",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Museum_of_the_History_of_Polish_Jews_in_Warsaw_building_0010.jpg/960px-Museum_of_the_History_of_Polish_Jews_in_Warsaw_building_0010.jpg",
           "lat": 52.249372,
-          "lng": 20.993161
+          "lng": 20.993161,
+          "credit": {
+            "by": "Wojciech Kryński",
+            "lic": "CC BY-SA 3.0 pl",
+            "page": "https://commons.wikimedia.org/wiki/File:Museum_of_the_History_of_Polish_Jews_in_Warsaw_building_0010.jpg"
+          }
         },
         {
           "id": "pge-narodowy",
@@ -6069,9 +6709,14 @@ window.WQ_DATA = {
           "subtitle": "Food hall in a restored market",
           "category": "Food Hall",
           "type": "food",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Front_facade_of_Hala_Koszyki,_Warsaw,_Poland.jpg/960px-Front_facade_of_Hala_Koszyki,_Warsaw,_Poland.jpg",
           "lat": 52.222224,
-          "lng": 21.011017
+          "lng": 21.011017,
+          "credit": {
+            "by": "Chris Olszewski",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Front_facade_of_Hala_Koszyki,_Warsaw,_Poland.jpg"
+          }
         },
         {
           "id": "pawilony-nowy-swiat",
@@ -6079,9 +6724,14 @@ window.WQ_DATA = {
           "subtitle": "Maze of tiny bars behind Nowy Świat",
           "category": "Bars",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Nowy_%C5%9Awiat_22-28,_Warsaw.jpg/960px-Nowy_%C5%9Awiat_22-28,_Warsaw.jpg",
           "lat": 52.233047,
-          "lng": 21.020384
+          "lng": 21.020384,
+          "credit": {
+            "by": "Wistula",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Nowy_%C5%9Awiat_22-28,_Warsaw.jpg"
+          }
         }
       ]
     },
@@ -6162,9 +6812,14 @@ window.WQ_DATA = {
           "subtitle": "Polar exploration ship on Bygdøy",
           "category": "Museum",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Frammuseet,_Bygd%C3%B8ynesveien_36,_0286_Oslo..JPG/960px-Frammuseet,_Bygd%C3%B8ynesveien_36,_0286_Oslo..JPG",
           "lat": 59.903362,
-          "lng": 10.699552
+          "lng": 10.699552,
+          "credit": {
+            "by": "Omar hoftun",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Frammuseet,_Bygd%C3%B8ynesveien_36,_0286_Oslo..JPG"
+          }
         },
         {
           "id": "holmenkollen",
@@ -6192,9 +6847,14 @@ window.WQ_DATA = {
           "subtitle": "Bars and cafés in the old mill district",
           "category": "Nightlife District",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Oslo_-_Gr%C3%BCnerl%C3%B8kka.jpg/960px-Oslo_-_Gr%C3%BCnerl%C3%B8kka.jpg",
           "lat": 59.923,
-          "lng": 10.759
+          "lng": 10.759,
+          "credit": {
+            "by": "Jorge Franganillo",
+            "lic": "CC BY 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Oslo_-_Gr%C3%BCnerl%C3%B8kka.jpg"
+          }
         }
       ],
       "sosNote": "Police. Ambulance 113, fire 110."
@@ -6256,9 +6916,14 @@ window.WQ_DATA = {
           "subtitle": "Cable car to the highest of the seven hills",
           "category": "Viewpoint",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Aerial_view_of_cable_car_and_Bergen_from_Mount_Ulriken_02.jpg/960px-Aerial_view_of_cable_car_and_Bergen_from_Mount_Ulriken_02.jpg",
           "lat": 60.377503,
-          "lng": 5.386923
+          "lng": 5.386923,
+          "credit": {
+            "by": "Ciara Ní Riain",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_cable_car_and_Bergen_from_Mount_Ulriken_02.jpg"
+          }
         },
         {
           "id": "bergen-fish-market",
@@ -6350,9 +7015,14 @@ window.WQ_DATA = {
           "subtitle": "Main street for bars on weekend nights",
           "category": "Nightlife District",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Reykjav%C3%ADk_Laugavegur_11.jpg/960px-Reykjav%C3%ADk_Laugavegur_11.jpg",
           "lat": 64.145536,
-          "lng": -21.928335
+          "lng": -21.928335,
+          "credit": {
+            "by": "Akigka",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Reykjav%C3%ADk_Laugavegur_11.jpg"
+          }
         },
         {
           "id": "baejarins-beztu",
@@ -6360,9 +7030,14 @@ window.WQ_DATA = {
           "subtitle": "Hot dog stand open since 1937",
           "category": "Street Food",
           "type": "food",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/B%C3%A6jarins_bestu.jpg/960px-B%C3%A6jarins_bestu.jpg",
           "lat": 64.1484,
-          "lng": -21.9399
+          "lng": -21.9399,
+          "credit": {
+            "by": "Jóhann Heiðar Árnason",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:B%C3%A6jarins_bestu.jpg"
+          }
         }
       ]
     },
@@ -6433,9 +7108,14 @@ window.WQ_DATA = {
           "subtitle": "Bern's bears beside the river Aare",
           "category": "Park",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Bern_B%C3%A4renpark_B%C3%A4r-20120807-RM-190637.jpg/960px-Bern_B%C3%A4renpark_B%C3%A4r-20120807-RM-190637.jpg",
           "lat": 46.948398,
-          "lng": 7.459469
+          "lng": 7.459469,
+          "credit": {
+            "by": "Ermell",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Bern_B%C3%A4renpark_B%C3%A4r-20120807-RM-190637.jpg"
+          }
         },
         {
           "id": "einstein-house",
@@ -6443,9 +7123,14 @@ window.WQ_DATA = {
           "subtitle": "The flat where Einstein worked out relativity",
           "category": "Museum",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Switzerland_2019_-_Bern,_Einsteinhaus.jpg/960px-Switzerland_2019_-_Bern,_Einsteinhaus.jpg",
           "lat": 46.947674,
-          "lng": 7.449971
+          "lng": 7.449971,
+          "credit": {
+            "by": "Jan Beránek",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Switzerland_2019_-_Bern,_Einsteinhaus.jpg"
+          }
         },
         {
           "id": "rose-garden-bern",
@@ -6453,9 +7138,14 @@ window.WQ_DATA = {
           "subtitle": "Old-town view from the hill",
           "category": "Viewpoint",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Blick_vom_Rosengarten_auf_Nydeggkirche_&_Altstadt_Bern_(2022).jpg/960px-Blick_vom_Rosengarten_auf_Nydeggkirche_&_Altstadt_Bern_(2022).jpg",
           "lat": 46.951968,
-          "lng": 7.460298
+          "lng": 7.460298,
+          "credit": {
+            "by": "JoachimKohler-HB",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Blick_vom_Rosengarten_auf_Nydeggkirche_&_Altstadt_Bern_(2022).jpg"
+          }
         }
       ],
       "sosNote": "Police 117, ambulance 144, fire 118 also work."
@@ -6527,9 +7217,14 @@ window.WQ_DATA = {
           "subtitle": "Shady hill with old-town views",
           "category": "Viewpoint",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/View_from_the_Lindenhof_Hill_in_Zurich,_20250330_1226_7912.jpg/960px-View_from_the_Lindenhof_Hill_in_Zurich,_20250330_1226_7912.jpg",
           "lat": 47.372916,
-          "lng": 8.540176
+          "lng": 8.540176,
+          "credit": {
+            "by": "Jakub Hałun",
+            "lic": "CC BY 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:View_from_the_Lindenhof_Hill_in_Zurich,_20250330_1226_7912.jpg"
+          }
         },
         {
           "id": "uetliberg",
@@ -6537,9 +7232,14 @@ window.WQ_DATA = {
           "subtitle": "Zurich's own mountain, 30 min by train",
           "category": "Viewpoint",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Z%C3%BCrich_view_from_%C3%9Cetliberg.jpg/960px-Z%C3%BCrich_view_from_%C3%9Cetliberg.jpg",
           "lat": 47.3496,
-          "lng": 8.4918
+          "lng": 8.4918,
+          "credit": {
+            "by": "Fdrc.Mtll",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Z%C3%BCrich_view_from_%C3%9Cetliberg.jpg"
+          }
         },
         {
           "id": "bahnhofstrasse",
@@ -6547,9 +7247,14 @@ window.WQ_DATA = {
           "subtitle": "Shopping street from the station to the lake",
           "category": "Street",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Z%C3%BCrich_Bahnhofstrasse_04.jpg/960px-Z%C3%BCrich_Bahnhofstrasse_04.jpg",
           "lat": 47.371953,
-          "lng": 8.538453
+          "lng": 8.538453,
+          "credit": {
+            "by": "Balise42",
+            "lic": "CC BY 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Z%C3%BCrich_Bahnhofstrasse_04.jpg"
+          }
         },
         {
           "id": "langstrasse",
@@ -6557,9 +7262,14 @@ window.WQ_DATA = {
           "subtitle": "Zurich's bar and club street",
           "category": "Nightlife District",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/LangstrasseZH.jpg/960px-LangstrasseZH.jpg",
           "lat": 47.379058,
-          "lng": 8.52736
+          "lng": 8.52736,
+          "credit": {
+            "by": "TomZH3030",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:LangstrasseZH.jpg"
+          }
         },
         {
           "id": "frau-gerolds-garten",
@@ -6567,9 +7277,14 @@ window.WQ_DATA = {
           "subtitle": "Container garden with food and drinks",
           "category": "Food & Drink",
           "type": "food",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Z%C3%BCrich_-_Frau_Gerolds_Garten_(48677206963).jpg/960px-Z%C3%BCrich_-_Frau_Gerolds_Garten_(48677206963).jpg",
           "lat": 47.385302,
-          "lng": 8.519136
+          "lng": 8.519136,
+          "credit": {
+            "by": "Fred Romero",
+            "lic": "CC BY 2.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Z%C3%BCrich_-_Frau_Gerolds_Garten_(48677206963).jpg"
+          }
         }
       ],
       "sosNote": "Police 117, ambulance 144, fire 118 also work."
@@ -6671,9 +7386,14 @@ window.WQ_DATA = {
           "subtitle": "Working clock made of flowers",
           "category": "Park",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Geneva_flower_clock_2012.jpg/960px-Geneva_flower_clock_2012.jpg",
           "lat": 46.204185,
-          "lng": 6.150981
+          "lng": 6.150981,
+          "credit": {
+            "by": "Cayambe",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Geneva_flower_clock_2012.jpg"
+          }
         },
         {
           "id": "bains-des-paquis",
@@ -6681,9 +7401,14 @@ window.WQ_DATA = {
           "subtitle": "Lake baths with a cheap café",
           "category": "Food & Drink",
           "type": "food",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Bains_des_paquis_Gen%C3%A8ve.jpg/960px-Bains_des_paquis_Gen%C3%A8ve.jpg",
           "lat": 46.211448,
-          "lng": 6.152766
+          "lng": 6.152766,
+          "credit": {
+            "by": "Betchphoto",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Bains_des_paquis_Gen%C3%A8ve.jpg"
+          }
         }
       ],
       "sosNote": "Police 117, ambulance 144, fire 118 also work."
@@ -6838,9 +7563,14 @@ window.WQ_DATA = {
           "subtitle": "Cold War bunker museum",
           "category": "Museum",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Tirana_BunkArt_ClockTower_(WPWTR16).JPG/960px-Tirana_BunkArt_ClockTower_(WPWTR16).JPG",
           "lat": 41.327022,
-          "lng": 19.819551
+          "lng": 19.819551,
+          "credit": {
+            "by": "Albinfo",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Tirana_BunkArt_ClockTower_(WPWTR16).JPG"
+          }
         },
         {
           "id": "dajti-ekspres",
@@ -6848,9 +7578,14 @@ window.WQ_DATA = {
           "subtitle": "Cable car up Mount Dajti",
           "category": "Viewpoint",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Dajt_Tirana_cable_car.jpg/960px-Dajt_Tirana_cable_car.jpg",
           "lat": 41.368393,
-          "lng": 19.905629
+          "lng": 19.905629,
+          "credit": {
+            "by": "Tobias Michaelsen",
+            "lic": "CC BY 2.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Dajt_Tirana_cable_car.jpg"
+          }
         },
         {
           "id": "blloku",
@@ -6858,9 +7593,14 @@ window.WQ_DATA = {
           "subtitle": "Old leaders' quarter, now full of bars",
           "category": "Nightlife District",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Ish-Blloku_neighborhood_in_Tirana,_Albania.jpg/960px-Ish-Blloku_neighborhood_in_Tirana,_Albania.jpg",
           "lat": 41.321333,
-          "lng": 19.816066
+          "lng": 19.816066,
+          "credit": {
+            "by": "Leeturtle",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Ish-Blloku_neighborhood_in_Tirana,_Albania.jpg"
+          }
         },
         {
           "id": "pazari-i-ri",
@@ -6868,9 +7608,14 @@ window.WQ_DATA = {
           "subtitle": "Market hall and street food",
           "category": "Market",
           "type": "food",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/New_Bazaar_(Pazari_i_Ri),_Tirana,_Albania.jpg/960px-New_Bazaar_(Pazari_i_Ri),_Tirana,_Albania.jpg",
           "lat": 41.330246,
-          "lng": 19.82435
+          "lng": 19.82435,
+          "credit": {
+            "by": "Ridiculopathy",
+            "lic": "CC0",
+            "page": "https://commons.wikimedia.org/wiki/File:New_Bazaar_(Pazari_i_Ri),_Tirana,_Albania.jpg"
+          }
         }
       ],
       "sosNote": "Works in Tirana. Police 129, ambulance 127, fire 128."
@@ -6952,9 +7697,14 @@ window.WQ_DATA = {
           "subtitle": "Near where Franz Ferdinand was shot in 1914",
           "category": "Landmark",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Latijnse_Brug_in_Sarajevo.jpg/960px-Latijnse_Brug_in_Sarajevo.jpg",
           "lat": 43.857627,
-          "lng": 18.428934
+          "lng": 18.428934,
+          "credit": {
+            "by": "Rkoster",
+            "lic": "CC BY 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Latijnse_Brug_in_Sarajevo.jpg"
+          }
         },
         {
           "id": "tunnel-of-hope",
@@ -6962,9 +7712,14 @@ window.WQ_DATA = {
           "subtitle": "Siege-era tunnel museum by the airport",
           "category": "Museum",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Tunel_Spasa_Sarajevo.jpg/960px-Tunel_Spasa_Sarajevo.jpg",
           "lat": 43.820374,
-          "lng": 18.337942
+          "lng": 18.337942,
+          "credit": {
+            "by": "Somebody.gr",
+            "lic": "CC0",
+            "page": "https://commons.wikimedia.org/wiki/File:Tunel_Spasa_Sarajevo.jpg"
+          }
         },
         {
           "id": "yellow-fortress",
@@ -7026,9 +7781,14 @@ window.WQ_DATA = {
           "subtitle": "Cobbled bazaar street",
           "category": "Old Town",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Traditional_Ottoman_shop_in_Kujund%C5%BEiluk,_Mostar_-_Bosnia_and_Herzegovina_(2026)-bs.jpg/960px-Traditional_Ottoman_shop_in_Kujund%C5%BEiluk,_Mostar_-_Bosnia_and_Herzegovina_(2026)-bs.jpg",
           "lat": 43.337818,
-          "lng": 17.815461
+          "lng": 17.815461,
+          "credit": {
+            "by": "Minja Klarić",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Traditional_Ottoman_shop_in_Kujund%C5%BEiluk,_Mostar_-_Bosnia_and_Herzegovina_(2026)-bs.jpg"
+          }
         },
         {
           "id": "koski-mehmed-pasha-mosque",
@@ -7046,9 +7806,14 @@ window.WQ_DATA = {
           "subtitle": "The Old Bridge's little twin",
           "category": "Landmark",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Kriva_%C4%87uprija_i_Radobolja_no%C4%87u,_Mostar_(2026)-bs.jpg/960px-Kriva_%C4%87uprija_i_Radobolja_no%C4%87u,_Mostar_(2026)-bs.jpg",
           "lat": 43.336956,
-          "lng": 17.813136
+          "lng": 17.813136,
+          "credit": {
+            "by": "Minja Klarić",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Kriva_%C4%87uprija_i_Radobolja_no%C4%87u,_Mostar_(2026)-bs.jpg"
+          }
         }
       ],
       "sosNote": "Police. Ambulance 124, fire 123."
@@ -7100,9 +7865,14 @@ window.WQ_DATA = {
           "subtitle": "Gilded Orthodox cathedral",
           "category": "Cathedral",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/SaborniHram.JPG/960px-SaborniHram.JPG",
           "lat": 42.445713,
-          "lng": 19.248243
+          "lng": 19.248243,
+          "credit": {
+            "by": "Rasho992",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:SaborniHram.JPG"
+          }
         },
         {
           "id": "stara-varos",
@@ -7110,9 +7880,14 @@ window.WQ_DATA = {
           "subtitle": "Ottoman quarter with a clock tower",
           "category": "Old Town",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Stara_varo%C5%A1_(Podgorica)_(2).jpg/960px-Stara_varo%C5%A1_(Podgorica)_(2).jpg",
           "lat": 42.436124,
-          "lng": 19.259753
+          "lng": 19.259753,
+          "credit": {
+            "by": "Radosław Botev",
+            "lic": "CC BY 3.0 pl",
+            "page": "https://commons.wikimedia.org/wiki/File:Stara_varo%C5%A1_(Podgorica)_(2).jpg"
+          }
         },
         {
           "id": "gorica-hill",
@@ -7120,9 +7895,14 @@ window.WQ_DATA = {
           "subtitle": "Forest park above the city",
           "category": "Park",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Brdo_Gorica_-_panoramio.jpg/960px-Brdo_Gorica_-_panoramio.jpg",
           "lat": 42.452,
-          "lng": 19.257
+          "lng": 19.257,
+          "credit": {
+            "by": "Milos58",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Brdo_Gorica_-_panoramio.jpg"
+          }
         }
       ]
     },
@@ -7296,9 +8076,14 @@ window.WQ_DATA = {
           "subtitle": "Museum near her birthplace",
           "category": "Museum",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Memorial_de_la_Madre_Teresa,_Skopie,_Macedonia,_2014-04-16,_DD_12.JPG/960px-Memorial_de_la_Madre_Teresa,_Skopie,_Macedonia,_2014-04-16,_DD_12.JPG",
           "lat": 41.993845,
-          "lng": 21.430864
+          "lng": 21.430864,
+          "credit": {
+            "by": "Diego Delso",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Memorial_de_la_Madre_Teresa,_Skopie,_Macedonia,_2014-04-16,_DD_12.JPG"
+          }
         },
         {
           "id": "debar-maalo",
@@ -7306,9 +8091,14 @@ window.WQ_DATA = {
           "subtitle": "Taverns and bars in old houses",
           "category": "Nightlife District",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Starogradska_arhitektura_vo_Debar_Maalo,_Skopje_na_Ilindenska.jpg/960px-Starogradska_arhitektura_vo_Debar_Maalo,_Skopje_na_Ilindenska.jpg",
           "lat": 42.00159,
-          "lng": 21.420484
+          "lng": 21.420484,
+          "credit": {
+            "by": "Hip.Hop_MKD",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Starogradska_arhitektura_vo_Debar_Maalo,_Skopje_na_Ilindenska.jpg"
+          }
         }
       ]
     },
@@ -7379,9 +8169,14 @@ window.WQ_DATA = {
           "subtitle": "Walls on Ohrid's hilltop",
           "category": "Castle",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Samuil's_Fortress_and_Ohrid_Lake.JPG/960px-Samuil's_Fortress_and_Ohrid_Lake.JPG",
           "lat": 41.1153,
-          "lng": 20.7939
+          "lng": 20.7939,
+          "credit": {
+            "by": "Pudelek (Marcin Szala)",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Samuil's_Fortress_and_Ohrid_Lake.JPG"
+          }
         },
         {
           "id": "ohrid-ancient-theatre",
@@ -7389,9 +8184,14 @@ window.WQ_DATA = {
           "subtitle": "Hellenistic theatre in the old town",
           "category": "Landmark",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Ancient_Macedonian_Theatre_of_Ohrid_3.jpg/960px-Ancient_Macedonian_Theatre_of_Ohrid_3.jpg",
           "lat": 41.114648,
-          "lng": 20.793712
+          "lng": 20.793712,
+          "credit": {
+            "by": "kallerna",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Ancient_Macedonian_Theatre_of_Ohrid_3.jpg"
+          }
         },
         {
           "id": "plaosnik",
@@ -7399,9 +8199,14 @@ window.WQ_DATA = {
           "subtitle": "St Clement's church and mosaics",
           "category": "Church",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/7/77/Catedral_de_Plaoshnik_(Ohrid).jpg",
           "lat": 41.112755,
-          "lng": 20.79064
+          "lng": 20.79064,
+          "credit": {
+            "by": "elchicodelostrucos",
+            "lic": "CC BY-SA 2.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Catedral_de_Plaoshnik_(Ohrid).jpg"
+          }
         }
       ]
     },
@@ -7482,9 +8287,14 @@ window.WQ_DATA = {
           "subtitle": "Pedestrian main street",
           "category": "Street",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Beograd_-_Knez_Mihailova_7_-_2025-03_-_p21.jpg/960px-Beograd_-_Knez_Mihailova_7_-_2025-03_-_p21.jpg",
           "lat": 44.817,
-          "lng": 20.457
+          "lng": 20.457,
+          "credit": {
+            "by": "Aleksandr Sigachyov",
+            "lic": "CC0",
+            "page": "https://commons.wikimedia.org/wiki/File:Beograd_-_Knez_Mihailova_7_-_2025-03_-_p21.jpg"
+          }
         },
         {
           "id": "nikola-tesla-museum",
@@ -7492,9 +8302,14 @@ window.WQ_DATA = {
           "subtitle": "Tesla's notes, inventions and ashes",
           "category": "Museum",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Museum_of_Nikola_Tesla,_Belgrade,_Serbia-cropped.JPG/960px-Museum_of_Nikola_Tesla,_Belgrade,_Serbia-cropped.JPG",
           "lat": 44.805105,
-          "lng": 20.4707
+          "lng": 20.4707,
+          "credit": {
+            "by": "Rburg87, cropped by Begoon",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Museum_of_Nikola_Tesla,_Belgrade,_Serbia-cropped.JPG"
+          }
         },
         {
           "id": "skadarlija",
@@ -7502,9 +8317,14 @@ window.WQ_DATA = {
           "subtitle": "Cobbled street of old taverns",
           "category": "Food & Drink",
           "type": "food",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Belgrade_Skadarlija_(55647206641).jpg/960px-Belgrade_Skadarlija_(55647206641).jpg",
           "lat": 44.817854,
-          "lng": 20.464545
+          "lng": 20.464545,
+          "credit": {
+            "by": "Jorge Franganillo",
+            "lic": "CC BY 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Belgrade_Skadarlija_(55647206641).jpg"
+          }
         },
         {
           "id": "savamala",
@@ -7512,9 +8332,14 @@ window.WQ_DATA = {
           "subtitle": "Clubs and bars by the Sava",
           "category": "Nightlife District",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Ink,_Dylan_Dog,_Savamala,_Svetozara_Radi%C4%87a,_2019.jpg/960px-Ink,_Dylan_Dog,_Savamala,_Svetozara_Radi%C4%87a,_2019.jpg",
           "lat": 44.812814,
-          "lng": 20.452443
+          "lng": 20.452443,
+          "credit": {
+            "by": "Tunic Youth",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Ink,_Dylan_Dog,_Savamala,_Svetozara_Radi%C4%87a,_2019.jpg"
+          }
         },
         {
           "id": "rajko-mitic-stadium",
@@ -7522,9 +8347,14 @@ window.WQ_DATA = {
           "subtitle": "Red Star's 'Marakana'",
           "category": "Stadium",
           "type": "sports",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Red_Star_Belgrade_stadium_Marakana_(24.06.2012).jpg/960px-Red_Star_Belgrade_stadium_Marakana_(24.06.2012).jpg",
           "lat": 44.78322,
-          "lng": 20.464675
+          "lng": 20.464675,
+          "credit": {
+            "by": "Veliki Delija",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Red_Star_Belgrade_stadium_Marakana_(24.06.2012).jpg"
+          }
         }
       ],
       "sosNote": "Police. Ambulance 194, fire 193."
@@ -7586,9 +8416,14 @@ window.WQ_DATA = {
           "subtitle": "Old-town street down to the Danube park",
           "category": "Street",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Dunavska_1_in_Novi_Sad_(1).jpg/960px-Dunavska_1_in_Novi_Sad_(1).jpg",
           "lat": 45.256,
-          "lng": 19.849
+          "lng": 19.849,
+          "credit": {
+            "by": "Tournasol7",
+            "lic": "CC BY 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Dunavska_1_in_Novi_Sad_(1).jpg"
+          }
         },
         {
           "id": "strand-novi-sad",
@@ -7596,9 +8431,14 @@ window.WQ_DATA = {
           "subtitle": "Sandy Danube beach",
           "category": "Beach",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Beach_in_Novi_Sad_-_%C5%A0trand_01.jpg/960px-Beach_in_Novi_Sad_-_%C5%A0trand_01.jpg",
           "lat": 45.236311,
-          "lng": 19.846541
+          "lng": 19.846541,
+          "credit": {
+            "by": "Milica Buha",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Beach_in_Novi_Sad_-_%C5%A0trand_01.jpg"
+          }
         },
         {
           "id": "laze-teleckog",
@@ -7606,9 +8446,14 @@ window.WQ_DATA = {
           "subtitle": "Street of bars",
           "category": "Nightlife District",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Laze_Tele%C4%8Dkog_-_panoramio.jpg/960px-Laze_Tele%C4%8Dkog_-_panoramio.jpg",
           "lat": 45.256618,
-          "lng": 19.845642
+          "lng": 19.845642,
+          "credit": {
+            "by": "Mister No",
+            "lic": "CC BY 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Laze_Tele%C4%8Dkog_-_panoramio.jpg"
+          }
         }
       ],
       "sosNote": "Police. Ambulance 194, fire 193."
@@ -7670,9 +8515,14 @@ window.WQ_DATA = {
           "subtitle": "Domed 1980s library",
           "category": "Landmark",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Biblioteca_Nacional,_Pristina,_Kosovo,_2014-04-15,_DD_03.JPG/960px-Biblioteca_Nacional,_Pristina,_Kosovo,_2014-04-15,_DD_03.JPG",
           "lat": 42.657518,
-          "lng": 21.16234
+          "lng": 21.16234,
+          "credit": {
+            "by": "Diego Delso",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Biblioteca_Nacional,_Pristina,_Kosovo,_2014-04-15,_DD_03.JPG"
+          }
         },
         {
           "id": "mother-teresa-boulevard",
@@ -7680,9 +8530,14 @@ window.WQ_DATA = {
           "subtitle": "Pedestrian boulevard of cafés",
           "category": "Street",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Mother_Teresa_Boulevard_10th_anniversary.jpg/960px-Mother_Teresa_Boulevard_10th_anniversary.jpg",
           "lat": 42.661,
-          "lng": 21.161
+          "lng": 21.161,
+          "credit": {
+            "by": "Albinfo",
+            "lic": "CC0",
+            "page": "https://commons.wikimedia.org/wiki/File:Mother_Teresa_Boulevard_10th_anniversary.jpg"
+          }
         },
         {
           "id": "mother-teresa-cathedral",
@@ -7690,9 +8545,14 @@ window.WQ_DATA = {
           "subtitle": "Bell tower with a city view",
           "category": "Cathedral",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Kisha_e_Sh%C3%ABn_N%C3%ABn%C3%AB_Terez%C3%ABs.jpg/960px-Kisha_e_Sh%C3%ABn_N%C3%ABn%C3%AB_Terez%C3%ABs.jpg",
           "lat": 42.656474,
-          "lng": 21.159437
+          "lng": 21.159437,
+          "credit": {
+            "by": "JonaSali29",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Kisha_e_Sh%C3%ABn_N%C3%ABn%C3%AB_Terez%C3%ABs.jpg"
+          }
         }
       ]
     },
@@ -7753,9 +8613,14 @@ window.WQ_DATA = {
           "subtitle": "1840 arch in Cathedral Park",
           "category": "Landmark",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Arch_of_Triumph,_Chisinau,_Republic_of_Moldova_(51160304626_cropped).jpg/960px-Arch_of_Triumph,_Chisinau,_Republic_of_Moldova_(51160304626_cropped).jpg",
           "lat": 47.024731,
-          "lng": 28.832597
+          "lng": 28.832597,
+          "credit": {
+            "by": "Photobank MD",
+            "lic": "CC0",
+            "page": "https://commons.wikimedia.org/wiki/File:Arch_of_Triumph,_Chisinau,_Republic_of_Moldova_(51160304626_cropped).jpg"
+          }
         },
         {
           "id": "valea-morilor",
@@ -7763,9 +8628,14 @@ window.WQ_DATA = {
           "subtitle": "Lake park with a long stone stair",
           "category": "Park",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Parque_Valea_Morilor,_Chisin%C3%A1u,_Moldavia,_2023-11-03,_DD_60.jpg/960px-Parque_Valea_Morilor,_Chisin%C3%A1u,_Moldavia,_2023-11-03,_DD_60.jpg",
           "lat": 47.014074,
-          "lng": 28.810711
+          "lng": 28.810711,
+          "credit": {
+            "by": "Diego Delso",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Parque_Valea_Morilor,_Chisin%C3%A1u,_Moldavia,_2023-11-03,_DD_60.jpg"
+          }
         },
         {
           "id": "cricova",
@@ -7773,9 +8643,14 @@ window.WQ_DATA = {
           "subtitle": "Underground wine city (book a tour)",
           "category": "Winery",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Cricova_Winery_-_Moldova_(by_David_Stanley).jpg/960px-Cricova_Winery_-_Moldova_(by_David_Stanley).jpg",
           "lat": 47.136946,
-          "lng": 28.861805
+          "lng": 28.861805,
+          "credit": {
+            "by": "David Stanley",
+            "lic": "CC BY 2.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Cricova_Winery_-_Moldova_(by_David_Stanley).jpg"
+          }
         },
         {
           "id": "central-market-chisinau",
@@ -7783,9 +8658,14 @@ window.WQ_DATA = {
           "subtitle": "Big open-air city market",
           "category": "Market",
           "type": "food",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Central_market_of_Chisinau.JPG/960px-Central_market_of_Chisinau.JPG",
           "lat": 47.019517,
-          "lng": 28.842825
+          "lng": 28.842825,
+          "credit": {
+            "by": "Bagriton",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Central_market_of_Chisinau.JPG"
+          }
         }
       ]
     },
@@ -7856,9 +8736,14 @@ window.WQ_DATA = {
           "subtitle": "Hittite and Stone Age finds",
           "category": "Museum",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Museum_of_Anatolian_Civilizations_Roman_Period_Objects_from_excavations_at_the_Roman_theatre_in_Ankara_in_2014_01.jpg/960px-Museum_of_Anatolian_Civilizations_Roman_Period_Objects_from_excavations_at_the_Roman_theatre_in_Ankara_in_2014_01.jpg",
           "lat": 39.937948,
-          "lng": 32.861762
+          "lng": 32.861762,
+          "credit": {
+            "by": "Dosseman",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Museum_of_Anatolian_Civilizations_Roman_Period_Objects_from_excavations_at_the_Roman_theatre_in_Ankara_in_2014_01.jpg"
+          }
         },
         {
           "id": "hamamonu",
@@ -7866,9 +8751,14 @@ window.WQ_DATA = {
           "subtitle": "Restored Ottoman houses and cafés",
           "category": "Food & Drink",
           "type": "food",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Tarihi_Hamam%C3%B6n%C3%BC_Evleri,_Ankara.jpg/960px-Tarihi_Hamam%C3%B6n%C3%BC_Evleri,_Ankara.jpg",
           "lat": 39.933469,
-          "lng": 32.866078
+          "lng": 32.866078,
+          "credit": {
+            "by": "BIG-K006",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Tarihi_Hamam%C3%B6n%C3%BC_Evleri,_Ankara.jpg"
+          }
         },
         {
           "id": "tunali-hilmi",
@@ -7876,9 +8766,14 @@ window.WQ_DATA = {
           "subtitle": "Bars and cafés in Kavaklıdere",
           "category": "Nightlife District",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Tunal%C4%B1_hilmi_ankara_turkey_2012_-_panoramio_(1).jpg/960px-Tunal%C4%B1_hilmi_ankara_turkey_2012_-_panoramio_(1).jpg",
           "lat": 39.906311,
-          "lng": 32.860928
+          "lng": 32.860928,
+          "credit": {
+            "by": "bynyalcin",
+            "lic": "CC BY 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Tunal%C4%B1_hilmi_ankara_turkey_2012_-_panoramio_(1).jpg"
+          }
         }
       ]
     },
@@ -8009,9 +8904,14 @@ window.WQ_DATA = {
           "subtitle": "Food streets on the Asian side",
           "category": "Market",
           "type": "food",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Shopping_the_Kad%C4%B1k%C3%B6y_Market_(6418910915).jpg/960px-Shopping_the_Kad%C4%B1k%C3%B6y_Market_(6418910915).jpg",
           "lat": 40.991205,
-          "lng": 29.025854
+          "lng": 29.025854,
+          "credit": {
+            "by": "William Neuheisel",
+            "lic": "CC BY 2.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Shopping_the_Kad%C4%B1k%C3%B6y_Market_(6418910915).jpg"
+          }
         },
         {
           "id": "kadife-sokak",
@@ -8029,9 +8929,14 @@ window.WQ_DATA = {
           "subtitle": "Beşiktaş by the Bosphorus",
           "category": "Stadium",
           "type": "sports",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Vodafone_Park.jpg/960px-Vodafone_Park.jpg",
           "lat": 41.039498,
-          "lng": 28.994338
+          "lng": 28.994338,
+          "credit": {
+            "by": "Matt Growcoot",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Vodafone_Park.jpg"
+          }
         },
         {
           "id": "sukru-saracoglu",
@@ -8112,9 +9017,14 @@ window.WQ_DATA = {
           "subtitle": "Roman and Marinid ruins with storks",
           "category": "Ruins",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Main_Gate_Chellah_Rabat_Nov25_A7CR_08921.jpg/960px-Main_Gate_Chellah_Rabat_Nov25_A7CR_08921.jpg",
           "lat": 34.006374,
-          "lng": -6.820782
+          "lng": -6.820782,
+          "credit": {
+            "by": "Timothy A. Gonsalves",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Main_Gate_Chellah_Rabat_Nov25_A7CR_08921.jpg"
+          }
         },
         {
           "id": "rabat-medina",
@@ -8122,9 +9032,14 @@ window.WQ_DATA = {
           "subtitle": "Everyday souks, calmer than Marrakech",
           "category": "Old Town",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Rabat_Medina,_Rabat,_Morocco_-_panoramio.jpg/960px-Rabat_Medina,_Rabat,_Morocco_-_panoramio.jpg",
           "lat": 34.025912,
-          "lng": -6.836772
+          "lng": -6.836772,
+          "credit": {
+            "by": "Ben Bender",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Rabat_Medina,_Rabat,_Morocco_-_panoramio.jpg"
+          }
         }
       ],
       "sosNote": "Police. Ambulance and fire 150."
@@ -8176,9 +9091,14 @@ window.WQ_DATA = {
           "subtitle": "Small walled old town by the port",
           "category": "Old Town",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Medina_of_Casablanca_2.jpg/960px-Medina_of_Casablanca_2.jpg",
           "lat": 33.600722,
-          "lng": -7.620333
+          "lng": -7.620333,
+          "credit": {
+            "by": "Ideophagous",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Medina_of_Casablanca_2.jpg"
+          }
         },
         {
           "id": "quartier-habous",
@@ -8186,9 +9106,14 @@ window.WQ_DATA = {
           "subtitle": "1930s 'new medina' of shops",
           "category": "Market",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Quartier_Habous_Casablanca.jpg/960px-Quartier_Habous_Casablanca.jpg",
           "lat": 33.5786,
-          "lng": -7.6068
+          "lng": -7.6068,
+          "credit": {
+            "by": "Photo2023",
+            "lic": "CC BY 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Quartier_Habous_Casablanca.jpg"
+          }
         },
         {
           "id": "ricks-cafe",
@@ -8196,9 +9121,14 @@ window.WQ_DATA = {
           "subtitle": "Bar and restaurant styled on the film",
           "category": "Bar",
           "type": "food",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Rick's_Cafe_(of_movie_fame)_in_Casablanca,_Morocco_-_panoramio.jpg/960px-Rick's_Cafe_(of_movie_fame)_in_Casablanca,_Morocco_-_panoramio.jpg",
           "lat": 33.604995,
-          "lng": -7.620406
+          "lng": -7.620406,
+          "credit": {
+            "by": "David Broad",
+            "lic": "CC BY 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Rick's_Cafe_(of_movie_fame)_in_Casablanca,_Morocco_-_panoramio.jpg"
+          }
         },
         {
           "id": "casablanca-central-market",
@@ -8206,9 +9136,14 @@ window.WQ_DATA = {
           "subtitle": "Fish and produce market",
           "category": "Market",
           "type": "food",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/%D8%A7%D9%84%D8%B3%D9%88%D9%82_%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A_%D9%81%D9%88%D8%A7%D9%83%D9%87_%D8%A7%D9%84%D8%A8%D8%AD%D8%B1_04.jpg/960px-%D8%A7%D9%84%D8%B3%D9%88%D9%82_%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A_%D9%81%D9%88%D8%A7%D9%83%D9%87_%D8%A7%D9%84%D8%A8%D8%AD%D8%B1_04.jpg",
           "lat": 33.594885,
-          "lng": -7.611996
+          "lng": -7.611996,
+          "credit": {
+            "by": "Sambasoccer27",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%B3%D9%88%D9%82_%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A_%D9%81%D9%88%D8%A7%D9%83%D9%87_%D8%A7%D9%84%D8%A8%D8%AD%D8%B1_04.jpg"
+          }
         },
         {
           "id": "ain-diab-corniche",
@@ -8216,9 +9151,14 @@ window.WQ_DATA = {
           "subtitle": "Beach clubs along the ocean",
           "category": "Nightlife District",
           "type": "nightlife",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Promenade_sur_la_Corniche_Ain_Diab_%C3%A0_Casablanca_-_photo_Bertrand_SOUBEYRAND.jpg/960px-Promenade_sur_la_Corniche_Ain_Diab_%C3%A0_Casablanca_-_photo_Bertrand_SOUBEYRAND.jpg",
           "lat": 33.572789,
-          "lng": -7.686831
+          "lng": -7.686831,
+          "credit": {
+            "by": "Bertrand Soubeyrand",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Promenade_sur_la_Corniche_Ain_Diab_%C3%A0_Casablanca_-_photo_Bertrand_SOUBEYRAND.jpg"
+          }
         },
         {
           "id": "mohammed-v-stadium",
@@ -8226,9 +9166,14 @@ window.WQ_DATA = {
           "subtitle": "Home of Raja and Wydad",
           "category": "Stadium",
           "type": "sports",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Stade_Mohamed_V,_Casablanca.jpg/960px-Stade_Mohamed_V,_Casablanca.jpg",
           "lat": 33.582825,
-          "lng": -7.646833
+          "lng": -7.646833,
+          "credit": {
+            "by": "KSKB1935",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Stade_Mohamed_V,_Casablanca.jpg"
+          }
         }
       ],
       "sosNote": "Police. Ambulance and fire 150."
@@ -8320,9 +9265,14 @@ window.WQ_DATA = {
           "subtitle": "16th-century royal tombs",
           "category": "Landmark",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Stucco_of_Saadian_Tombs,_Morocco_(1).jpg/960px-Stucco_of_Saadian_Tombs,_Morocco_(1).jpg",
           "lat": 31.617259,
-          "lng": -7.988555
+          "lng": -7.988555,
+          "credit": {
+            "by": "M0tty",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Stucco_of_Saadian_Tombs,_Morocco_(1).jpg"
+          }
         },
         {
           "id": "le-jardin-secret",
@@ -8330,9 +9280,14 @@ window.WQ_DATA = {
           "subtitle": "Quiet garden in the medina",
           "category": "Garden",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Le_Jardin_Secret_Marrakech_Morocco.jpg/960px-Le_Jardin_Secret_Marrakech_Morocco.jpg",
           "lat": 31.630875,
-          "lng": -7.990053
+          "lng": -7.990053,
+          "credit": {
+            "by": "Bernhard Holub",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Le_Jardin_Secret_Marrakech_Morocco.jpg"
+          }
         },
         {
           "id": "souk-semmarine",
@@ -8340,9 +9295,14 @@ window.WQ_DATA = {
           "subtitle": "Lanes of stalls north of the square",
           "category": "Market",
           "type": "food",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Walking_through_the_souks_in_Marrakesh_(2357050259).jpg/960px-Walking_through_the_souks_in_Marrakesh_(2357050259).jpg",
           "lat": 31.627915,
-          "lng": -7.988092
+          "lng": -7.988092,
+          "credit": {
+            "by": "Michal Osmenda",
+            "lic": "CC BY-SA 2.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Walking_through_the_souks_in_Marrakesh_(2357050259).jpg"
+          }
         }
       ],
       "sosNote": "Police. Ambulance and fire 150."
@@ -8394,9 +9354,14 @@ window.WQ_DATA = {
           "subtitle": "The Blue Gate into Fes el-Bali",
           "category": "Landmark",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Bab_Bou_Jeloud_(Fes,_Marocco).jpg/960px-Bab_Bou_Jeloud_(Fes,_Marocco).jpg",
           "lat": 34.061702,
-          "lng": -4.984021
+          "lng": -4.984021,
+          "credit": {
+            "by": "Petar Milošević",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Bab_Bou_Jeloud_(Fes,_Marocco).jpg"
+          }
         },
         {
           "id": "al-qarawiyyin",
@@ -8404,9 +9369,14 @@ window.WQ_DATA = {
           "subtitle": "Founded 859, one of the oldest universities",
           "category": "Mosque",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/University_karaouiyine_fes.jpg/960px-University_karaouiyine_fes.jpg",
           "lat": 34.064823,
-          "lng": -4.973297
+          "lng": -4.973297,
+          "credit": {
+            "by": "Momed.salhi",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:University_karaouiyine_fes.jpg"
+          }
         },
         {
           "id": "bou-inania-madrasa",
@@ -8414,9 +9384,14 @@ window.WQ_DATA = {
           "subtitle": "14th-century school you can visit",
           "category": "Landmark",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Prayer_Hall_Bou_Inania_Fez_Nov25_A7CR_09148-52_HDR0.jpg/960px-Prayer_Hall_Bou_Inania_Fez_Nov25_A7CR_09148-52_HDR0.jpg",
           "lat": 34.062251,
-          "lng": -4.982693
+          "lng": -4.982693,
+          "credit": {
+            "by": "Timothy A. Gonsalves",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Prayer_Hall_Bou_Inania_Fez_Nov25_A7CR_09148-52_HDR0.jpg"
+          }
         },
         {
           "id": "royal-palace-fes",
@@ -8434,9 +9409,14 @@ window.WQ_DATA = {
           "subtitle": "Sunset view over the medina",
           "category": "Viewpoint",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Marinid_Tombs_in_April_2016_1.jpg/960px-Marinid_Tombs_in_April_2016_1.jpg",
           "lat": 34.069813,
-          "lng": -4.979405
+          "lng": -4.979405,
+          "credit": {
+            "by": "Mx. Granger",
+            "lic": "CC0",
+            "page": "https://commons.wikimedia.org/wiki/File:Marinid_Tombs_in_April_2016_1.jpg"
+          }
         }
       ],
       "sosNote": "Police. Ambulance and fire 150."
@@ -8508,9 +9488,14 @@ window.WQ_DATA = {
           "subtitle": "Walled old town (UNESCO)",
           "category": "World Heritage",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Medina_old_Town_of_Tunis.jpeg/960px-Medina_old_Town_of_Tunis.jpeg",
           "lat": 36.798659,
-          "lng": 10.172113
+          "lng": 10.172113,
+          "credit": {
+            "by": "IssamBarhoumi",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Medina_old_Town_of_Tunis.jpeg"
+          }
         },
         {
           "id": "zitouna-mosque",
@@ -8528,9 +9513,14 @@ window.WQ_DATA = {
           "subtitle": "Great collection of Roman mosaics",
           "category": "Museum",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/01996_032_Carthage_Hall_(Bardo_National_Museum).jpg/960px-01996_032_Carthage_Hall_(Bardo_National_Museum).jpg",
           "lat": 36.809265,
-          "lng": 10.134251
+          "lng": 10.134251,
+          "credit": {
+            "by": "Silar",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:01996_032_Carthage_Hall_(Bardo_National_Museum).jpg"
+          }
         },
         {
           "id": "cafe-des-delices",
@@ -8538,9 +9528,14 @@ window.WQ_DATA = {
           "subtitle": "Terrace café over the bay",
           "category": "Café",
           "type": "food",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Caf%C3%A9_des_d%C3%A9lices_-_Tunisie_-_sidi_bou_said.jpg/960px-Caf%C3%A9_des_d%C3%A9lices_-_Tunisie_-_sidi_bou_said.jpg",
           "lat": 36.8696,
-          "lng": 10.3508
+          "lng": 10.3508,
+          "credit": {
+            "by": "SirineEvangeline",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_des_d%C3%A9lices_-_Tunisie_-_sidi_bou_said.jpg"
+          }
         }
       ],
       "sosNote": "Police. Ambulance 190, fire 198."
@@ -8652,9 +9647,14 @@ window.WQ_DATA = {
           "subtitle": "Medieval bazaar and El Fishawy café",
           "category": "Market",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Cairo_-_Khan_al-Khalili_spice_market_1994.jpg/960px-Cairo_-_Khan_al-Khalili_spice_market_1994.jpg",
           "lat": 30.048938,
-          "lng": 31.261338
+          "lng": 31.261338,
+          "credit": {
+            "by": "Jon Gudorf Photography",
+            "lic": "CC BY-SA 2.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Cairo_-_Khan_al-Khalili_spice_market_1994.jpg"
+          }
         },
         {
           "id": "koshary-abou-tarek",
@@ -8662,9 +9662,14 @@ window.WQ_DATA = {
           "subtitle": "Famous koshari restaurant",
           "category": "Restaurant",
           "type": "food",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Flickr_-_Gaspa_-_Cairo,_Abou_Tarek_restourant.jpg/960px-Flickr_-_Gaspa_-_Cairo,_Abou_Tarek_restourant.jpg",
           "lat": 30.0503,
-          "lng": 31.2391
+          "lng": 31.2391,
+          "credit": {
+            "by": "Francesco Gasparetti",
+            "lic": "CC BY 2.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_Gaspa_-_Cairo,_Abou_Tarek_restourant.jpg"
+          }
         },
         {
           "id": "cairo-stadium",
@@ -8672,9 +9677,14 @@ window.WQ_DATA = {
           "subtitle": "Al Ahly and Zamalek derbies",
           "category": "Stadium",
           "type": "sports",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Cairo_International_Stadium.jpg/960px-Cairo_International_Stadium.jpg",
           "lat": 30.069031,
-          "lng": 31.31221
+          "lng": 31.31221,
+          "credit": {
+            "by": "Realman208",
+            "lic": "CC BY-SA 3.0",
+            "page": "https://commons.wikimedia.org/wiki/File:Cairo_International_Stadium.jpg"
+          }
         }
       ],
       "sosNote": "Police. Ambulance 123, tourist police 126."
@@ -8766,9 +9776,14 @@ window.WQ_DATA = {
           "subtitle": "Small, well-lit museum on the Nile",
           "category": "Museum",
           "type": "sight",
-          "image": "",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/1975_wurde_das_Luxor-Museum_er%C3%B6ffnet._11.jpg/960px-1975_wurde_das_Luxor-Museum_er%C3%B6ffnet._11.jpg",
           "lat": 25.707663,
-          "lng": 32.644489
+          "lng": 32.644489,
+          "credit": {
+            "by": "Holger Uwe Schmitt",
+            "lic": "CC BY-SA 4.0",
+            "page": "https://commons.wikimedia.org/wiki/File:1975_wurde_das_Luxor-Museum_er%C3%B6ffnet._11.jpg"
+          }
         }
       ],
       "sosNote": "Police. Ambulance 123, tourist police 126."

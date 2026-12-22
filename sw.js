@@ -1,5 +1,5 @@
 // Keeps the app working with a weak or missing connection.
-const CACHE = "wanderquest-v3-17";
+const CACHE = "wanderquest-v3-18";
 const SHELL = ["./", "index.html", "styles.css", "app.js", "data.js", "vendor/supabase.js", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css", "countries.geo.json", "catalog.js", "manifest.json", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", e => {
@@ -20,7 +20,7 @@ self.addEventListener("fetch", e => {
       caches.open(CACHE).then(c => c.put(req, copy));
       return res;
     }).catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match("index.html"))));
-  } else if (/images\.unsplash\.com|fonts\.(googleapis|gstatic)\.com/.test(url.host)) {
+  } else if (/images\.unsplash\.com|upload\.wikimedia\.org|fonts\.(googleapis|gstatic)\.com/.test(url.host)) {
     // Landmark photos and fonts: cache after first view.
     e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {
       const copy = res.clone();

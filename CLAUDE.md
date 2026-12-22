@@ -108,7 +108,8 @@ photo "rails" that scroll across the screen.
   country's colour with "2/9 places"; and as a stamp-green ring around the city's map pin.
 - Passport (the opening page, Dec 2026): banner with the **home city's photo behind it** (city name,
   "Spain · Studying abroad", "N of M places in X visited" bar, like My city) over a dark gradient, the
-  initials in a round button (opens Settings), stats (stamps, countries, places), "Share my
+  initials in a round button (opens Settings; its colour is the user's choice in Settings, `profile.color`,
+  from `ME_COLORS`, also used on My city), stats (stamps, countries, places), "Share my
   passport" → Next up → **Favorites**: photos
   you've hearted drift slowly across the screen (CSS belt animation, pauses on hover/focus; with
   reduced motion it's a still, swipeable row); fewer than 4 favorites are topped up with your latest
@@ -117,7 +118,7 @@ photo "rails" that scroll across the screen.
   in its country's colour: header (flag, name, "2/5"; tap = country sheet) and that country's city stamps (an
   empty "Add a city" circle for a country ticked without any city) → **Places visited** (`placesVisitedHTML()`):
   round photo badges like the stamps (your own photo if you added one, else the place photo/tile; green tick =
-  verified; "N in M cities"; tap = place sheet) →
+  verified; "N in M cities"; tap = place sheet; places with a photo come first, as in Saved places) →
   Your wishlist → Saved places (or Start your list) → Where next → Good to know → account reminder →
   Trip catalogs rail → Journal collage ("Photos" adds many, "Note").
 - **My city stays its own tab** (`viewHome()`, `#/home`); don't remove or merge it. **It follows the
@@ -262,10 +263,15 @@ Data lives on the device and, when logged in, in the user's Supabase account:
   cards; the current tab has a dark pill. City colors (`accent` in `data.js`) are jewel tones;
   no browns, oranges or mustard. Stamps use the city's accent. Travel is two city "postcards";
   Passport has a dark cover.
-- **Photos:** Unsplash only (free licence, no credit needed). Every landmark photo was
-  checked by eye to show the right place. If you change one, look at it first. A place with
-  no photo that clearly shows it (most bars, clubs, many stadiums) has `image: ""` and shows a
-  colored tile with its type icon; never use a look-alike stock photo. Each city needs at least
+- **Photos:** Unsplash first (free licence, no credit needed); where Unsplash has no real photo of the
+  place, Wikimedia Commons (Dec 22 2026, 203 places): `image` is a 960px Commons thumbnail (or the original
+  when smaller) and `credit: { by, lic, page }` is required (CC BY / BY-SA / CC0 / public domain / FAL only;
+  never NC or ND). The credit shows under the photo in the place sheet (`creditLine()`) and in Settings →
+  Photo credits (`openCredits()`); `tools/commons-photos.txt` is the source list. City heroes prefer Unsplash
+  photos (`cityPhoto()`). Every photo was checked by eye to show the right place (Commons file names and
+  categories name the place). If you change one, look at it first. Five places still have no real photo
+  anywhere (Wayne's Bar, Mercato Centrale Milano, Cantina Do Mori, Kotor Green Market, Kadife Sokak):
+  `image: ""` shows a coloured tile with the type icon; never use a look-alike stock photo. Each city needs at least
   one sight with a photo (used for its hero). Place coordinates were checked against
   OpenStreetMap (Photon/Nominatim) because "I'm here" needs you within 300 m.
 

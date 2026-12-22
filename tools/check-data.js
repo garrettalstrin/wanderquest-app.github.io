@@ -51,7 +51,11 @@ for (const [id, c] of Object.entries(D.cities)) {
     if (!TYPES.has(s.type)) err(`${where}: ${s.name} has type ${s.type}`);
     if (typeof s.lat !== "number" || typeof s.lng !== "number") { err(`${where}: ${s.name} has no coordinates`); continue; }
     const d = km(c, s); if (d > 40) err(`${where}: ${s.name} is ${Math.round(d)} km from the city centre`);
-    if (s.image && !/^https:\/\/images\.unsplash\.com\/photo-/.test(s.image)) err(`${where}: ${s.name} photo is not from Unsplash`);
+    // Photos: Unsplash, or Wikimedia Commons with the photographer, licence and file page (shown in the app).
+    const commons = s.image && /^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\//.test(s.image);
+    if (s.image && !commons && !/^https:\/\/images\.unsplash\.com\/photo-/.test(s.image)) err(`${where}: ${s.name} photo is not from Unsplash or Wikimedia Commons`);
+    if (commons && !(s.credit && s.credit.by && s.credit.lic && /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(s.credit.page || ""))) err(`${where}: ${s.name} Commons photo needs credit { by, lic, page }`);
+    if (commons && s.credit && /NC|ND/.test(s.credit.lic)) err(`${where}: ${s.name} photo licence ${s.credit.lic} isn't free enough`);
   }
 }
 const nCities = Object.keys(D.cities).length, nSpots = spotIds.size;

@@ -862,6 +862,7 @@
     draft = p ? { ...p, over13: true, pw: "", editing: !!editing, wishCities: [...state.wishCities], places: [...state.plan] }
               : { first: meta.first || "", last: meta.last || "", email: user ? user.email : "", pw: "", over13: false, mode: null, city: null, tripFrom: "", tripTo: "", editing: false, wishCities: [], places: [], query: "" };
     draft.query = "";
+    ["first", "last", "email", "tripFrom", "tripTo"].forEach(k => { draft[k] = String(draft[k] || ""); }); // older or edited profiles may lack these
     if (!HOME_CUR[draft.from]) draft.from = guessHomeCountry(); // home country: a best guess from the phone's language, which they confirm
     if (draft.city && !CITIES[draft.city]) { draft.city = null; draft.country = null; } // city no longer in the app
     draft.wishCities = draft.wishCities.filter(id => CITIES[id]);
@@ -1142,7 +1143,8 @@
       from: d.from,
       mode: d.mode, city: d.city,
       tripFrom: d.mode === "travel" ? d.tripFrom : "", tripTo: d.mode === "travel" ? d.tripTo : "",
-      createdAt: prev.createdAt || Date.now()
+      createdAt: prev.createdAt || Date.now(),
+      ...(prev.color ? { color: prev.color } : {})
     };
     state.wishCities = d.wishCities;
     // places picked here join the plan; keep anything planned elsewhere
@@ -1169,8 +1171,17 @@
     food:      { label: "Food & markets", one: "Food", icon: '<path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M17 3c-2 0-3 2-3 5v5h3v8"/>' }
   };
   Object.values(SPOTS).forEach(sp => { if (!TYPES[sp.type]) sp.type = "sight"; });
-  const cityPhoto = (c, nth = 0) => { const withPhoto = c.spots.filter(sp => sp.image); return (withPhoto[nth] || withPhoto[0] || {}).image || ""; };
+  const cityPhoto = (c, nth = 0) => { const withPhoto = c.spots.filter(sp => sp.image).sort((a, b) => !!a.credit - !!b.credit); return (withPhoto[nth] || withPhoto[0] || {}).image || ""; };
   // A photo when we have a checked one; otherwise a clean tile with the place's type icon.
+  // Wikimedia Commons photos need their photographer and licence shown (Unsplash ones don't).
+  const creditLine = sp => sp.credit ? `<p class="photo-credit">Photo: ${esc(sp.credit.by || "Wikimedia Commons")}, <a href="${esc(sp.credit.page)}" target="_blank" rel="noopener">${esc(sp.credit.lic || "Wikimedia Commons")}</a></p>` : "";
+  function openCredits() {
+    const list = Object.values(SPOTS).filter(sp => sp.credit && sp.image).sort((a, b) => a.name.localeCompare(b.name));
+    openSheet(`
+      <h2 id="sheet-title" tabindex="-1">Photo credits</h2>
+      <p class="lede">Most place photos are from Unsplash. These ${list.length} are from Wikimedia Commons, shared by their photographers under free licences.</p>
+      <ul class="credit-list">${list.map(sp => `<li><b>${esc(sp.name)}</b>, ${esc(CITIES[sp.cityId].name)}<br><span>${esc(sp.credit.by || "Unknown")}, <a href="${esc(sp.credit.page)}" target="_blank" rel="noopener">${esc(sp.credit.lic)}</a></span></li>`).join("")}</ul>`);
+  }
   const spotImg = sp => sp.image
     ? `<img src="${esc(sp.image)}" alt="" loading="lazy">`
     : `<span class="noimg" aria-hidden="true"><svg viewBox="0 0 24 24">${TYPES[sp.type].icon}</svg></span>`;
@@ -1460,7 +1471,7 @@
       const own = mems.filter(m => m.photoId).sort((a, b) => b.ts - a.ts)[0]; // your own photo first
       const proved = provenPlaces().has(id);
       return { s: SPOTS[id], ts, own, proved, n: mems.filter(m => m.photoId || m.videoId || m.caption).length };
-    }).sort((a, b) => b.ts - a.ts);
+    }).sort((a, b) => (!!(b.own || b.s.image) - !!(a.own || a.s.image)) || b.ts - a.ts); // places with a photo come first
     if (!list.length) return "";
     const cities = new Set(list.map(x => x.s.cityId)).size;
     return `
@@ -1589,7 +1600,7 @@
       <div class="v2" style="--acc:${c.accent}">
         <header class="hero">
           <img class="hero-img" src="${esc(bigPhoto(cityPhoto(c)))}" alt="">
-          <button class="hero-me" id="open-settings" aria-label="Your account and settings">${esc(initials)}</button>
+          <button class="hero-me" id="open-settings" ${meStyle()} aria-label="Your account and settings">${esc(initials)}</button>
           <div class="hero-text">
             <p class="hero-kicker">${away ? "You're in" : `Hi ${esc(p.first)}`}</p>
             <h1>${esc(c.name)}</h1>
@@ -1663,7 +1674,7 @@
 
   // The My city sections, shared by My city and the Passport.
   function homeSections(c) {
-    const saved = state.plan.map(id => SPOTS[id]).filter(Boolean);
+    const saved = state.plan.map(id => SPOTS[id]).filter(Boolean).sort((a, b) => !!b.image - !!a.image); // places with a photo first
     // Saved places grouped by city: your city first, then the cities with the most saved places.
     const savedCities = [...new Set(saved.map(x => x.cityId))].map(id => ({ city: CITIES[id], list: saved.filter(x => x.cityId === id) }))
       .sort((x, y) => (y.city.id === c.id) - (x.city.id === c.id) || y.list.length - x.list.length);
@@ -2308,7 +2319,7 @@
         <header class="pcover has-home">
           <img class="pcover-photo" src="${esc(bigPhoto(cityPhoto(home)))}" alt="">
           <div class="pcover-who">
-            <button class="pcover-av" id="open-settings" aria-label="Your account and settings">${esc(initials)}</button>
+            <button class="pcover-av" id="open-settings" ${meStyle()} aria-label="Your account and settings">${esc(initials)}</button>
             <div><span>Passport of</span><h1>${esc([p.first, p.last].filter(Boolean).join(" ") || "Traveler")}</h1>
 </div>
           </div>
@@ -2412,12 +2423,25 @@
   }
 
   /* ---------- Settings sheet: profile, account, backup ---------- */
+  // The colour behind your initials (Passport and My city). Chosen in Settings; none = the see-through default.
+  const ME_COLORS = [["Blue", "#1f5fd6"], ["Teal", "#0b7f86"], ["Purple", "#6b3fc7"], ["Fuchsia", "#b0207a"], ["Red", "#c0263b"], ["Pink", "#d6457f"], ["Navy", "#172033"]];
+  const meStyle = () => { const c = state.profile && state.profile.color; return ME_COLORS.some(x => x[1] === c) ? `style="--me:${c}" data-me` : ""; };
+  function colorPickerHTML() {
+    const cur = (state.profile && state.profile.color) || "";
+    return `<div class="me-colors" role="group" aria-label="Colour behind your initials">
+      <button class="me-sw me-none" data-mecolor="" aria-pressed="${!cur}" aria-label="No colour"></button>
+      ${ME_COLORS.map(([n, c]) => `<button class="me-sw" data-mecolor="${c}" style="--sw:${c}" aria-pressed="${cur === c}" aria-label="${n}"></button>`).join("")}
+    </div>`;
+  }
+
   function openSettings() {
     const p = state.profile || {};
     openSheet(`
       <h2 id="sheet-title" tabindex="-1">${esc([p.first, p.last].filter(Boolean).join(" ") || "Settings")}</h2>
       <p class="lede">${user ? `Logged in as ${esc(user.email)}` : "Saved on this phone only"}</p>
       ${user ? `<p class="fineprint sync-line" id="sync-line" style="padding:0 0 10px">${syncText()}</p>` : ""}
+      <p class="set-h">Colour behind your initials</p>
+      ${colorPickerHTML()}
       <div class="set-list">
         <a class="set-row" href="#/welcome/edit"><b>Edit your setup</b><small>Name, home country, city, studying or traveling</small></a>
         ${user ? `
@@ -2426,6 +2450,7 @@
         : `
           <button class="set-row" id="s-make"><b>Create an account</b><small>Keep your journal safe and use it on another phone</small></button>
           <a class="set-row" href="#/login"><b>Log in</b></a>`}
+        <button class="set-row" id="s-credits"><b>Photo credits</b><small>Who took the place photos</small></button>
         <button class="set-row" id="s-export"><b>Save a backup file</b><small>Your journal, photos and videos in one file</small></button>
         <label class="set-row"><b>Restore from a backup file</b><input type="file" accept="application/json,.json" id="s-import" class="visually-hidden"></label>
       </div>`, body => {
@@ -2434,6 +2459,14 @@
       on("s-out", logOut);
       on("s-make", openCreateAccount);
       on("s-export", exportBackup);
+      on("s-credits", openCredits);
+      body.querySelectorAll("[data-mecolor]").forEach(b => b.addEventListener("click", () => {
+        if (!state.profile) return;
+        state.profile.color = b.dataset.mecolor || undefined;
+        if (!state.profile.color) delete state.profile.color;
+        body.querySelectorAll("[data-mecolor]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+        save(); rerender();
+      }));
       $("#s-import", body).onchange = e => { if (e.target.files[0]) { closeSheet(); importBackup(e.target.files[0]); } };
     });
   }
@@ -2474,7 +2507,7 @@
       ? `<div class="result ${v.verified ? "ok" : "far"}"><strong>${v.verified ? "Visited · verified by your location" : "Visited"}</strong>${fmtDate(v.ts)}</div>`
       : "";
     openSheet(`
-      ${s.image ? `<img class="sheet-photo" src="${esc(s.image)}" alt="">` : ""}
+      ${s.image ? `<img class="sheet-photo" src="${esc(s.image)}" alt="">${creditLine(s)}` : ""}
       <h2 id="sheet-title" tabindex="-1">${esc(s.name)}</h2>
       <p class="lede">${esc(s.subtitle)} — ${esc(c.name)}</p>
       <div class="facts"><span>${esc(s.category)}</span></div>

@@ -1792,3 +1792,14 @@ i.play svg { width: 20px; height: 20px; fill: #fff; margin-left: 3px; }
 .ocheck input { width: 26px; height: 26px; margin: 0; accent-color: var(--stamp); flex: none; cursor: pointer; }
 .ocheck:has(input:checked) { border-color: var(--stamp); background: #eef8f2; }
 .ocheck:focus-within { outline: 3px solid var(--route); outline-offset: 2px; }
+.pcover-av[data-me], .pcover.has-home .pcover-av[data-me], .v2 .hero-me[data-me], .hero-me[data-me] { background: var(--me); border-color: rgba(255,255,255,.9); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.set-h { margin: 6px 0 10px; font-weight: 800; }
+.me-colors { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.me-sw { width: 48px; height: 48px; border-radius: 50%; border: 3px solid #fff; background: var(--sw); box-shadow: 0 0 0 2px #d5dbe6; cursor: pointer; padding: 0; }
+.me-sw.me-none { background: repeating-linear-gradient(135deg, #fff 0 6px, #e3e7ee 6px 12px); }
+.me-sw[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--ink); }
+.me-sw:focus-visible { outline: 3px solid var(--route); outline-offset: 3px; }
+.photo-credit { margin: 6px 0 0; font-size: 0.875rem; color: #5a6478; }
+.photo-credit a, .credit-list a { color: var(--route); }
+.credit-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.credit-list span { font-size: 0.9375rem; color: #5a6478; }
