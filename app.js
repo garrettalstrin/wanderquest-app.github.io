@@ -514,7 +514,7 @@
           <li style="--acc:${c.accent}">
             <a class="t-row" href="#/travel/${c.id}">
               <span class="t-row-img"><img src="${esc(cityPhoto(c))}" alt="" loading="lazy"></span>
-              <span class="t-row-t"><b>${esc(c.name)}</b><small>${kmBetween(base, c)} km${c.id === toC.id ? " · showing now" : ""}</small></span>
+              <span class="t-row-t"><b>${esc(c.name)}</b><small>${kmBetween(base, c)} km${c.id === toC.id ? " · shown above" : ""}</small></span>
             </a>
             <a class="t-price" href="${travelLinks(base, c, dateIn.value)[0].href}" target="_blank" rel="noopener">Check price<span class="visually-hidden"> from ${esc(base.name)} to ${esc(c.name)} on Google Flights (opens in a new tab)</span></a>
           </li>`).join("")}
@@ -1483,8 +1483,14 @@
     if (!list.length) return "";
     const cities = new Set(list.map(x => x.s.cityId)).size;
     const withPhoto = list.filter(x => x.own);
-    const tiles = withPhoto.slice(0, 5);
-    const more = withPhoto.length > 5 ? withPhoto.length - 4 : 0;
+    const placeIds = new Set(list.map(x => x.s.id));
+    const photos = state.memories.filter(m => m.photoId && placeIds.has(m.spotId)).sort((a, b) => b.ts - a.ts);
+    const firsts = new Set(withPhoto.map(x => x.own.id));
+    const byId = new Map(list.map(x => [x.s.id, x]));
+    // One photo per place first (newest place first), then your other photos from those places.
+    const order = [...withPhoto.map(x => x.own), ...photos.filter(m => !firsts.has(m.id))];
+    const tiles = order.slice(0, 5).map(m => Object.assign({}, byId.get(m.spotId), { own: m }));
+    const more = order.length > 5 ? order.length - 4 : 0;
     const actions = `<div class="pv-actions">
         <button class="btn line pv-more">See all ${list.length} ${list.length === 1 ? "place" : "places"}</button>
         ${withPhoto.length ? `<a class="btn line" href="#/catalog">${ICON.book || ""}Make a catalog</a>` : ""}
@@ -1493,7 +1499,7 @@
       <section class="row">
         <div class="row-h"><h2>Places visited</h2><span>${list.length} in ${cities} ${cities === 1 ? "city" : "cities"}</span></div>
         ${tiles.length ? `<div class="pvm" data-n="${tiles.length}">${tiles.map((x, i) => more && i === 4
-          ? `<button class="pvm-t pv-more" aria-label="See all ${list.length} places visited">${pvImg(x)}<span class="pvm-more">+${more}<small>See all</small></span></button>`
+          ? `<button class="pvm-t pv-more" aria-label="See all ${list.length} places visited (${order.length} photos)">${pvImg(x)}<span class="pvm-more">+${more}<small>See all</small></span></button>`
           : `<button class="pvm-t${i === 0 ? " big" : ""}" data-spot="${x.s.id}" style="--acc:${CITIES[x.s.cityId].accent}" aria-label="${esc(x.s.name)}, ${esc(CITIES[x.s.cityId].name)}${x.proved ? ", verified" : ""}">
               ${pvImg(x)}${x.proved ? `<i class="pv-ok">${ICON.check}</i>` : ""}
               <span class="pvm-cap"><b>${esc(x.s.name)}</b>${i === 0 ? `<small>${esc(CITIES[x.s.cityId].name)}</small>` : ""}</span>
@@ -2570,7 +2576,7 @@
     const planned = state.plan.includes(spotId);
     const v = state.visits[spotId];
     const visitLine = v
-      ? `<div class="result ${v.verified ? "ok" : "far"}"><strong>${v.verified ? "Visited · verified by your location" : "Visited"}</strong>${fmtDate(v.ts)}</div>`
+      ? `<div class="result ok"><strong>${v.verified ? "Visited · verified by your location" : "Visited"}</strong>${fmtDate(v.ts)}</div>`
       : "";
     openSheet(`
       ${s.image ? `<div class="sheet-photo-wrap"><img class="sheet-photo" src="${esc(s.image)}" alt="">${creditLine(s)}</div>` : ""}

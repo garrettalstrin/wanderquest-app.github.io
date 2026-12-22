@@ -122,8 +122,9 @@ photo "rails" that scroll across the screen.
   the newest stamp sits on top with up to two more peeking out behind it; flag, name, "2 of 6 cities". Tapping a
   pile (`openStack()`) fans its stamps out in a sheet (each links to its city, with "N/M places") plus "See all
   of X" (country sheet). A country ticked without any city stamp shows a dashed "Add a city" pile → country sheet.
-  → **Places visited** (`placesVisitedHTML()`): a mosaic of the user's OWN photos from their visits only (one big
-  tile + four small, "+N See all" past five; no stock place photos), or an "Add your photos from these places"
+  → **Places visited** (`placesVisitedHTML()`): a mosaic of the user's OWN photos from their visits only (one photo
+  per place first, then more photos from those places; one big tile + four small, "+N See all" past five; full
+  width on desktop; no stock place photos), or an "Add your photos from these places"
   card when there are none; under it "See all N places" (sheet listing every place by city,
   `openPlacesVisited()`) and "Make a catalog" (→ `#/catalog`, shown once there's a photo) →
   Your wishlist → Saved places (or Start your list) → Where next → Good to know → account reminder (only when
@@ -294,7 +295,13 @@ Fixed: setup's wishlist step sent people back to the intro when they tapped a ci
 now ignores taps inside `.onb`); the unvisited "Visited" button looked already done (now an outline with an
 empty circle, solid green once visited); a new Passport showed two "add photos" boxes (Favorites hides until
 there's a photo); the account reminder card has a visible "Create a free account ›"; the log-in page says
-password reset by email isn't available yet. Accounts weren't tested end to end by Claude (it may not type
+password reset by email isn't available yet. Second review (Dec 22 2026, same day): full walkthrough again on 390px and 1366px with no console errors;
+fixed the catalog page's "Add more photos" button running off the right edge on desktop, the Passport banner's
+progress bar squeezed beside wrapped text (now text, then a full bar), the Places visited mosaic being half width
+on desktop and showing one photo per place, the "Visited" box for a visit without location looking like a
+warning (amber), and Travel's "showing now" wording ("shown above"). Live read-only checks: public key can't read
+journals, photo list is empty, no public photo links. Write/delete probes were not run (auto mode blocks them).
+Accounts weren't tested end to end by Claude (it may not type
 passwords on the live site); the owner runs the two-phone check. Friends' guide: the Claude doc
 "WanderQuest: getting started".
 
