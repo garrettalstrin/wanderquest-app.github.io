@@ -689,6 +689,8 @@
     try { session = (await sbc.auth.getSession()).data.session; } catch (e) { /* offline */ }
     if (!session) return;
     user = session.user;
+    // The page was drawn before we knew you're logged in: drop the "only on this phone" reminder.
+    const nudgeCard = $("#nudge-acct"); if (nudgeCard) nudgeCard.remove();
     try {
       if (syncMeta.uid !== user.id) {
         const next = await adoptAccount();

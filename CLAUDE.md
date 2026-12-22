@@ -121,7 +121,8 @@ photo "rails" that scroll across the screen.
   empty "Add a city" circle for a country ticked without any city) → **Places visited** (`placesVisitedHTML()`):
   round photo badges like the stamps (your own photo if you added one, else the place photo/tile; green tick =
   verified; "N in M cities"; tap = place sheet; places with a photo come first, as in Saved places) →
-  Your wishlist → Saved places (or Start your list) → Where next → Good to know → account reminder →
+  Your wishlist → Saved places (or Start your list) → Where next → Good to know → account reminder (only when
+  not logged in; `startCloud()` removes it once a saved login is found, since the page is drawn before that) →
   Trip catalogs rail → Journal collage ("Photos" adds many, "Note"; only entries with a photo, video or note,
   photos first, newest first; empty visit entries are left out and still show under Places visited).
 - **My city stays its own tab** (`viewHome()`, `#/home`); don't remove or merge it. **It follows the
