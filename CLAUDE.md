@@ -20,7 +20,7 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no backend.
   (one JPEG per page, so every script prints) and the photo ZIP by hand; no libraries
 - `data.js` – `window.WQ_DATA`: 43 countries (all of the EU, the UK, the rest of Europe except Ukraine,
   Russia, Belarus and the microstates, plus Morocco, Tunisia and Egypt), 80 cities, 569 places
-  (coords, points, photo, `type`: sight / nightlife / sports / food).
+  (coords, photo, `type`: sight / nightlife / sports / food).
   Each city also has `code`, `accent`, `tz`, `lang`, `phrases`, `money`, `plugs`, `sos`, and `sosNote` where
   112 isn't the one number for everything (e.g. Serbia, Bosnia, Morocco, Egypt; shown on the emergency card).
   Each country's capital is listed first in its `cities`.
@@ -74,7 +74,7 @@ photo "rails" that scroll across the screen.
   a photo preview card with "Open X" and a heart. A region chip flies the map there and shows
   only that region below. Below the map: one rail of country photo cards per region (green
   "Visited" badge and ring when visited); tapping a country opens a sheet with a big tick-off
-  button ("I've been to X"; stored in `state.visitedCountries`, no points or stamps) and its
+  button ("I've been to X"; stored in `state.visitedCountries`, no stamps) and its
   cities (photo, visited check, places, heart). A country also counts as visited when you've
   visited one of its cities (`visitedCountries()` in app.js); then the sheet says so instead of
   showing the button. Passport's country list uses the same set.
@@ -83,7 +83,7 @@ photo "rails" that scroll across the screen.
   button (= saved places, `plan`). Tap a card for the sheet
   ("I'm here", Save place, Directions). Under the hero (not for the home city): "I've been to X"
   (`state.visitedCities`, a hand tick like countries: counts the city and its country as visited, no
-  stamp, no tier; shown as "Visited" instead when you've logged places/photos there). The country sheet
+  stamp; shown as "Visited" instead when you've logged places/photos there). The country sheet
   has the same tick per city (round check button). After the places: "Good to know" rail (`goodToKnow()`),
   in this order: one phrases card ("Say it in X", tap → sheet with the city's `phrases`), local time
   (other cities only, from `tz`), money (tap → sheet), emergency number last (tap to call). No plugs card.
@@ -108,8 +108,7 @@ photo "rails" that scroll across the screen.
   country's colour with "2/9 places"; and as a stamp-green ring around the city's map pin.
 - Passport (the opening page, Dec 2026): banner with the **home city's photo behind it** (city name,
   "Spain · Studying abroad", "N of M places in X visited" bar, like My city) over a dark gradient, the
-  initials inside a **tier ring** (`tierRing()`; tapping it opens Settings), the tier line ("Silver
-  traveler · 12 places visited · 13 more to Gold"), stats (stamps, countries, places), "Share my
+  initials in a round button (opens Settings), stats (stamps, countries, places), "Share my
   passport" → Next up → **Favorites**: photos
   you've hearted drift slowly across the screen (CSS belt animation, pauses on hover/focus; with
   reduced motion it's a still, swipeable row); fewer than 4 favorites are topped up with your latest
@@ -158,8 +157,10 @@ photo "rails" that scroll across the screen.
 - **Sports places**: only internationally known venues are kept (Camp Nou, Bernabéu, San Siro, Wembley,
   Anfield, Croke Park, the Marakana…); club stadiums in smaller cities and small national stadiums were
   removed (Dec 2026). Don't add more unless they're famous.
-- **No points in the app** (Dec 2026): exploration, not point-chasing. Nothing shows points; the data
-  still has `points` on places and visits (unused). Progress is shown as places visited and tiers.
+- **No points and no tiers, ever** (the owner has said this firmly, Dec 22 2026): exploration, not
+  point-chasing. No points, scores, levels or Bronze/Silver/Gold/Diamond ranks anywhere: not on screen, not in
+  share text, not in the data (`points` was removed from places in `data.js`, and `normalize()` strips it from
+  old saved visits). Progress is shown only as places visited, cities, countries and stamps.
 - Favorites: `memory.fav`; the heart button is in the photo's sheet ("Add to favorites").
 - **Stamps** (`stampedCities()`): a city's stamp unlocks by being there, shown by the phone's
   location: arriving in the city (`checkArrival()` runs on start-up and when the app comes back on
@@ -171,12 +172,7 @@ photo "rails" that scroll across the screen.
   "I've been to X" (`state.tickedAt[cityId]` keeps when), a place logged without location, or a photo/note
   there. These show the country instead of a date (aria "added by you"); proven ones show the date.
   `stampedCities()` stays proof-only (so arriving later still shows "Welcome to X!"). The Passport's
-  stamps, chips and "places" stat (`visitedPlaces()`: every logged place) use these; the tier ring still
-  counts only places verified by location ("N places verified by location").
-- **Tiers** (`TIERS`, `tierFor()`): count of places visited with proof (`provenPlaces()`: verified
-  "I'm here" or a photo located there by its GPS). Bronze from 1, Silver 10, Gold 25, Diamond 50.
-  "Logged without location" doesn't count. The bronze/silver/gold/diamond colours are only used for the
-  ring and tier badge.
+  stamps, chips and "places" stat (`visitedPlaces()`: every logged place) use these;.
 - Photos are placed where they were taken (`readPhotoMeta()` reads EXIF GPS + time before the photo is
   shrunk, `locatePhoto()` matches it): within 300 m of a place → that place; within 40 km of a city →
   "Around <city>"; elsewhere → a name from OpenStreetMap (Photon reverse) or "Near <lat>, <lng>".
@@ -185,7 +181,7 @@ photo "rails" that scroll across the screen.
   it only with Options → Location on in the picker; camera shots from a web page and Android's picker
   lose it), which is why the fallbacks exist. "Add photos from your trip" (`openAddPhotos()`) reviews
   every photo with a place picker before saving. A photo at a place you haven't logged logs it as
-  visited (no points; `fromPhoto: true`). Memories now may carry `lat`, `lng`, `located`
+  visited (`fromPhoto: true`). Memories now may carry `lat`, `lng`, `located`
   (gps / time / now / you).
 - Trip catalogs (`#/catalog`): trips are found from the journal (entries away from the home city with
   ≤2.5 days between them; home-city entries are "Life in <city>"; plus "Everything so far"). The page
@@ -255,7 +251,7 @@ Data lives on the device and, when logged in, in the user's Supabase account:
   step of setup instead of crashing.
 - **Nothing fake.** The old Antigravity version faked landmark recognition, weather and
   ticket prices. Don't reintroduce made-up data. Visits ("I'm here") are verified by real GPS
-  (within 300 m, see `CHECKIN_RADIUS_M`); unverified visits are logged with no points.
+  (within 300 m, see `CHECKIN_RADIUS_M`); unverified visits are logged but not marked verified.
 - **No in-app prices.** We decided against scraping booking sites or using paid price
   APIs. The Travel page links out to Google Flights, Skyscanner, Omio, Trainline and
   Rome2Rio with the route (and the date, where the site supports it) filled in.

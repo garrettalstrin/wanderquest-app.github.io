@@ -12,7 +12,7 @@
   const cityInk = id => (CITIES[id] && CITIES[id].accent) || "#172033"; // stamps use each city's own color
 
   /* ---------------- State ---------------- */
-  // plan: [spotId], visits: { spotId: { ts, verified, distance, points, memoryId } },
+  // plan: [spotId], visits: { spotId: { ts, verified, distance, memoryId } },
   // memories: [{ id, ts, title, place, cityId, spotId, caption, photoId, verified }]
   // savedAt: when this copy last changed, used to decide which copy is newer when syncing.
   // stamps: { cityId: { ts, how: "arrived" } } – a city's stamp unlocks when the phone's location shows you've arrived.
@@ -24,7 +24,9 @@
     const profile = s.profile ? Object.assign({}, s.profile) : null;
     if (profile) delete profile.pass; // old on-device password hash: accounts now live in Supabase
     if (profile) { profile.first = String(profile.first || ""); profile.last = String(profile.last || ""); } // edited or partial data
-    return { plan: s.plan || [], visits: s.visits || {}, memories: s.memories || [], travelFrom: s.travelFrom || "", profile, wishCities: s.wishCities || [], visitedCountries: s.visitedCountries || [], visitedCities: (s.visitedCities || []).filter(id => CITIES[id]), tickedAt: (s.tickedAt && typeof s.tickedAt === "object") ? s.tickedAt : {}, stamps: (s.stamps && typeof s.stamps === "object") ? s.stamps : {}, todo: s.todo || {}, savedAt: s.savedAt || 0 };
+    const visits = s.visits || {};
+    Object.values(visits).forEach(v => { if (v && typeof v === "object") delete v.points; }); // the app keeps no points
+    return { plan: s.plan || [], visits, memories: s.memories || [], travelFrom: s.travelFrom || "", profile, wishCities: s.wishCities || [], visitedCountries: s.visitedCountries || [], visitedCities: (s.visitedCities || []).filter(id => CITIES[id]), tickedAt: (s.tickedAt && typeof s.tickedAt === "object") ? s.tickedAt : {}, stamps: (s.stamps && typeof s.stamps === "object") ? s.stamps : {}, todo: s.todo || {}, savedAt: s.savedAt || 0 };
   }
   function load() {
     try {
@@ -175,16 +177,15 @@
     // Only count visits and memories that point at places and cities that exist (old or edited
     // backups can hold ids we no longer have).
     const visits = Object.keys(state.visits).filter(id => SPOTS[id]).map(id => state.visits[id]);
-    const points = visits.reduce((n, v) => n + (v.points || 0), 0);
     const verified = visits.filter(v => v.verified).length;
     const cities = new Set();
     Object.keys(state.visits).forEach(id => SPOTS[id] && cities.add(SPOTS[id].cityId));
     state.memories.forEach(m => m.cityId && CITIES[m.cityId] && cities.add(m.cityId));
     (state.visitedCities || []).forEach(id => CITIES[id] && cities.add(id)); // ticked off by hand ("I've been to X")
-    return { points, verified, cities };
+    return { verified, cities };
   }
   // Countries count as visited when you tick them off yourself (state.visitedCountries) or when
-  // you've visited a city in them. Ticking a country gives no points or stamps.
+  // you've visited a city in them. Ticking a country gives no stamps.
   function visitedCountries() {
     const set = new Set(state.visitedCountries);
     totals().cities.forEach(cid => { const co = DATA.countries.find(c => c.cities.includes(cid)); if (co) set.add(co.id); });
@@ -222,7 +223,7 @@
     return `<button class="co-tick" data-ctick="${c.id}" aria-pressed="${on}">${ICON.check}<span>${on ? `<b>Visited</b> Tap to undo` : `<b>I've been to ${esc(c.name)}</b> Tick it off your map`}</span></button>`;
   }
 
-  /* ---------------- Stamps and tiers ----------------
+  /* ---------------- Stamps ----------------
      A city's stamp is unlocked by being there, shown by the phone's location: arriving in the city
      (checked whenever the app is open), a verified "I'm here", or a photo whose stored location is in
      the city. → Map cityId → time it was unlocked. */
@@ -275,38 +276,6 @@
     state.memories.forEach(m => { if (m.spotId && SPOTS[m.spotId] && m.located === "gps") set.add(m.spotId); });
     return set;
   }
-  const TIERS = [
-    { id: "start", name: "New traveler", at: 0 },
-    { id: "bronze", name: "Bronze", at: 1 },
-    { id: "silver", name: "Silver", at: 10 },
-    { id: "gold", name: "Gold", at: 25 },
-    { id: "diamond", name: "Diamond", at: 50 }
-  ];
-  function tierFor(n) {
-    let i = 0; while (i + 1 < TIERS.length && n >= TIERS[i + 1].at) i++;
-    const cur = TIERS[i], next = TIERS[i + 1] || null;
-    const progress = next ? (n - cur.at) / (next.at - cur.at) : 1;
-    return { cur, next, n, progress: Math.max(0, Math.min(1, progress)), left: next ? next.at - n : 0 };
-  }
-  // The ring around your initials: its colour is your tier, the bright arc is progress to the next.
-  function tierRing(t, initials) {
-    const R = 52, C = 2 * Math.PI * R;
-    const grads = {
-      start: ["#c6ccd8", "#9aa3b5"], bronze: ["#e8b38a", "#9c5a2e"], silver: ["#f4f6fa", "#9ea7b8"],
-      gold: ["#ffe08a", "#c18a12"], diamond: ["#e9fbff", "#7fd3f0"]
-    }[t.cur.id];
-    const nextG = t.next ? { bronze: "#c47a45", silver: "#b9c1cf", gold: "#e0ac2b", diamond: "#5cc8ee" }[t.next.id] : grads[1];
-    const gid = "tg" + (++stampSeq);
-    return `
-      <svg class="tier-ring tier-${t.cur.id}" viewBox="0 0 120 120" aria-hidden="true">
-        <defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${grads[0]}"/><stop offset="1" stop-color="${grads[1]}"/></linearGradient></defs>
-        <circle cx="60" cy="60" r="${R}" fill="none" stroke="url(#${gid})" stroke-width="9"/>
-        ${t.next ? `<circle class="tier-arc" cx="60" cy="60" r="${R}" fill="none" stroke="${nextG}" stroke-width="9" stroke-linecap="round"
-          stroke-dasharray="${(C * t.progress).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 60 60)" opacity="${t.progress ? 1 : 0}"/>` : ""}
-        ${t.cur.id === "diamond" ? `<path class="tier-spark" d="M60 2l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="#ffffff"/>` : ""}
-      </svg>
-      <span class="tier-initials">${esc(initials)}</span>`;
-  }
 
   // How far from a city's centre still counts as being in it: its places, plus a margin.
   const cityRadiusM = c => Math.min(30000, Math.max(8000, Math.max(...c.spots.map(s => distanceM(c.lat, c.lng, s.lat, s.lng))) + 2000));
@@ -351,7 +320,7 @@
       <div class="done-text">
         <h2 id="sheet-title" tabindex="-1">Welcome to ${esc(c.name)}!</h2>
         <p>Your ${esc(c.name)} stamp is unlocked.</p>
-        <p class="done-progress">Tap “Visited” at its ${c.spots.length} places (with location on) to move your ring toward ${esc((tierFor(provenPlaces().size).next || TIERS[4]).name)}.</p>
+        <p class="done-progress">${c.spots.length} places to explore here. Tap “Visited” as you see them.</p>
       </div>
       <div class="stack" style="margin-top:20px">
         <a class="btn primary block" href="#/home">Explore ${esc(c.name)}</a>
@@ -2295,7 +2264,6 @@
     const stamped = new Map([...stampInfo].map(([cid, v]) => [cid, v.ts]));
     const proven = provenPlaces();
     const placesN = visitedPlaces().size;
-    const tier = tierFor(proven.size);
     const beenCo = visitedCountries();
     const initials = (((p.first || "?")[0] || "") + ((p.last || "")[0] || "")).toUpperCase();
     const mems = [...state.memories].sort((a, b) => b.ts - a.ts);
@@ -2342,7 +2310,7 @@
         <header class="pcover has-home">
           <img class="pcover-photo" src="${esc(bigPhoto(cityPhoto(home)))}" alt="">
           <div class="pcover-who">
-            <button class="pcover-av tier-av" id="open-settings" aria-label="Your account and settings. ${esc(tier.cur.name)} tier.">${tierRing(tier, initials)}</button>
+            <button class="pcover-av" id="open-settings" aria-label="Your account and settings">${esc(initials)}</button>
             <div><span>Passport of</span><h1>${esc([p.first, p.last].filter(Boolean).join(" ") || "Traveler")}</h1>
               ${profileAge(p) != null ? `<span class="pcover-age">Age ${profileAge(p)}${p.birthday && p.birthday.slice(5) === new Date().toISOString().slice(5, 10) ? " · Happy birthday!" : ""}</span>` : ""}</div>
           </div>
@@ -2354,10 +2322,7 @@
               <span>${seenHere} of ${home.spots.length} places in ${esc(home.name)} visited</span>
             </div>
           </div>
-          <div class="tier-line tier-${tier.cur.id}">
-            <b>${tier.cur.id === "start" ? "No tier yet" : esc(tier.cur.name) + " traveler"}</b>
-            <span>${tier.n} ${tier.n === 1 ? "place" : "places"} verified by location${tier.next ? ` · ${tier.left} more to ${esc(tier.next.name)}` : " · the top tier"}</span>
-          </div>
+
           <div class="pcover-stats">
             <div><b>${stamped.size}</b><span>${stamped.size === 1 ? "stamp" : "stamps"}</span></div>
             <div><b>${beenCo.size}</b><span>${beenCo.size === 1 ? "country" : "countries"}</span></div>
@@ -2409,7 +2374,7 @@
     if (share) share.onclick = async () => {
       const nCo = beenCo.size;
       const text = `My WanderQuest passport: ${stamped.size} ${stamped.size === 1 ? "stamp" : "stamps"} in ${nCo} ${nCo === 1 ? "country" : "countries"}` +
-        (tier.cur.id !== "start" ? `, ${tier.cur.name} tier (${tier.n} places)` : "") + ". " +
+        ". " +
         countries.map(({ co, got }) => `${co.flag} ${got.length ? got.map(id => CITIES[id].name).join(", ") : co.name}`).join("  ");
       const url = location.origin + location.pathname;
       try {
@@ -2554,7 +2519,7 @@
     const hadStamp = allStamps().has(s.cityId);
     const { mem } = recordVisit(spotId, false, null);
     if (sheet.hidden) openSheet("", () => {});
-    showStampMoment(CITIES[s.cityId], s, false, 0, mem.id, !hadStamp);
+    showStampMoment(CITIES[s.cityId], s, false, mem.id, !hadStamp);
     geoPermission().then(st => { if (st === "granted") verifyVisit(spotId, false); });
   }
   // Checks the phone's location against the place; upgrades the visit to verified when close enough.
@@ -2570,7 +2535,7 @@
       const v = state.visits[spotId];
       if (!v) return;
       if (d - slack <= CHECKIN_RADIUS_M) {
-        v.verified = true; v.distance = Math.round(d); v.points = s.points;
+        v.verified = true; v.distance = Math.round(d);
         const m = state.memories.find(x => x.id === v.memoryId); if (m) m.verified = true;
         save();
         say("Verified by your location ✓");
@@ -2633,21 +2598,20 @@
     const s = SPOTS[spotId];
     const memoryId = uid();
     const prev = state.visits[spotId];
-    const points = verified ? s.points : 0;
     const best = prev && prev.verified && !verified ? prev : null;
-    state.visits[spotId] = best || { ts: Date.now(), verified, distance: distance != null ? Math.round(distance) : null, points, memoryId };
+    state.visits[spotId] = best || { ts: Date.now(), verified, distance: distance != null ? Math.round(distance) : null, memoryId };
     const mem = { id: memoryId, ts: Date.now(), title: s.name, place: "", cityId: s.cityId, spotId, caption: "", photoId: null, verified };
     state.memories.push(mem);
     save(); rerender();
-    return { mem, points };
+    return { mem };
   }
 
   function checkinResult(spotId, r) {
     const s = SPOTS[spotId];
     if (r.verified) { // saved straight away
       const hadStamp = stampedCities().has(s.cityId);
-      const { mem, points } = recordVisit(spotId, true, r.distance);
-      return showStampMoment(CITIES[s.cityId], s, true, points, mem.id, !hadStamp);
+      const { mem } = recordVisit(spotId, true, r.distance);
+      return showStampMoment(CITIES[s.cityId], s, true, mem.id, !hadStamp);
     }
     const banner = r.error
       ? `<div class="result far"><strong>Location not available</strong>${esc(r.error)} You can still log this visit; it just won't be verified.</div>`
@@ -2663,13 +2627,12 @@
     $("#log-anyway", sheetBody).onclick = () => {
       const hadStamp = allStamps().has(s.cityId);
       const { mem } = recordVisit(spotId, false, r.distance);
-      showStampMoment(CITIES[s.cityId], s, false, 0, mem.id, !hadStamp);
+      showStampMoment(CITIES[s.cityId], s, false, mem.id, !hadStamp);
     };
   }
 
-  function showStampMoment(city, spot, verified, points, memoryId, newStamp) {
+  function showStampMoment(city, spot, verified, memoryId, newStamp) {
     const firstInCity = verified && newStamp;
-    const tier = tierFor(provenPlaces().size);
     const seen = cityProgress(city).n;
     sheetBody.innerHTML = `
       ${verified ? `<div class="stamp-land">${stampSVG(city, true, { date: new Date().toLocaleDateString(undefined, { day: "2-digit", month: "short", year: "numeric" }).toUpperCase(), rotate: -8 })}</div>`
@@ -2680,7 +2643,6 @@
         ${cityBar(city)}
         ${verified ? "" : `<button class="btn line verify-btn" id="verify-btn">${ICON.pin} Verify with my location</button>`}
         <p class="fineprint" id="verify-out" aria-live="polite"></p>
-        ${verified ? `<p class="done-progress">${tier.cur.id === "start" ? "" : esc(tier.cur.name) + " tier · "}${tier.next ? `${tier.left} more ${tier.left === 1 ? "place" : "places"} to ${esc(tier.next.name)}` : "Diamond: the top tier"}</p>` : ""}
       </div>
       <div class="stack" style="margin-top:20px">
         <p class="add-media-h">Add to this visit</p>
@@ -2733,7 +2695,7 @@
     if (!m) {
       m = { id: uid(), ts: v ? v.ts : Date.now(), title: s.name, place: "", cityId: s.cityId, spotId, caption: "", photoId: null, verified: !!(v && v.verified) };
       state.memories.push(m);
-      if (v) v.memoryId = m.id; else state.visits[spotId] = { ts: m.ts, verified: false, distance: null, points: 0, memoryId: m.id };
+      if (v) v.memoryId = m.id; else state.visits[spotId] = { ts: m.ts, verified: false, distance: null, memoryId: m.id };
       save();
     }
     return m;
@@ -2888,7 +2850,7 @@
           rec.located = loc.how;
           if (!rec.spotId && loc.spotId && rec.cityId === SPOTS[loc.spotId].cityId) rec.spotId = loc.spotId;
         }
-        if (!m && rec.spotId && !state.visits[rec.spotId]) state.visits[rec.spotId] = { ts: rec.ts, verified: false, distance: null, points: 0, memoryId: id, fromPhoto: true };
+        if (!m && rec.spotId && !state.visits[rec.spotId]) state.visits[rec.spotId] = { ts: rec.ts, verified: false, distance: null, memoryId: id, fromPhoto: true };
         if (m) state.memories = state.memories.map(x => x.id === id ? rec : x);
         else state.memories.push(rec);
         save(); closeSheet(); rerender();
@@ -3091,7 +3053,7 @@
   }[loc.how] || "");
 
   // Save one photo as a journal entry attached to its place. A photo at a place you haven't
-  // logged yet also logs that visit (no points: only "I'm here" earns points and stamps).
+  // logged yet also logs that visit.
   async function savePhotoMemory(file, meta, loc, caption = "") {
     const blob = await shrinkPhoto(file);
     const id = uid(), photoId = "p_" + id + "_" + Date.now().toString(36);
@@ -3106,7 +3068,7 @@
       located: loc.how
     };
     state.memories.push(mem);
-    if (spot && !state.visits[spot.id]) state.visits[spot.id] = { ts, verified: false, distance: null, points: 0, memoryId: id, fromPhoto: true };
+    if (spot && !state.visits[spot.id]) state.visits[spot.id] = { ts, verified: false, distance: null, memoryId: id, fromPhoto: true };
     return mem;
   }
 
