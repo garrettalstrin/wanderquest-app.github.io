@@ -270,6 +270,19 @@ Data lives on the device and, when logged in, in the user's Supabase account:
   one sight with a photo (used for its hero). Place coordinates were checked against
   OpenStreetMap (Photon/Nominatim) because "I'm here" needs you within 300 m.
 
+## Launch review (Dec 22, 2026)
+
+Checked before sharing with friends: live database rules (the public key can't read or write any journal,
+list photos or open photo links; bucket `photos` is private), every main flow on phone (390px) and desktop
+(1366px), persistence after reload, catalogs, the service worker (network-first, so updates reach everyone).
+Fixed: setup's wishlist step sent people back to the intro when they tapped a city (the app-wide click handler
+now ignores taps inside `.onb`); the unvisited "Visited" button looked already done (now an outline with an
+empty circle, solid green once visited); a new Passport showed two "add photos" boxes (Favorites hides until
+there's a photo); the account reminder card has a visible "Create a free account ›"; the log-in page says
+password reset by email isn't available yet. Accounts weren't tested end to end by Claude (it may not type
+passwords on the live site); the owner runs the two-phone check. Friends' guide: the Claude doc
+"WanderQuest: getting started".
+
 ## Shipping a change
 
 1. Edit the files. If you touched `data.js`, run `node tools/check-data.js`: it fails on a missing capital,
