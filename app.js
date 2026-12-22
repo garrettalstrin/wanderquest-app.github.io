@@ -1174,7 +1174,7 @@
   const cityPhoto = (c, nth = 0) => { const withPhoto = c.spots.filter(sp => sp.image).sort((a, b) => !!a.credit - !!b.credit); return (withPhoto[nth] || withPhoto[0] || {}).image || ""; };
   // A photo when we have a checked one; otherwise a clean tile with the place's type icon.
   // Wikimedia Commons photos need their photographer and licence shown (Unsplash ones don't).
-  const creditLine = sp => sp.credit ? `<p class="photo-credit">Photo: ${esc(sp.credit.by || "Wikimedia Commons")}, <a href="${esc(sp.credit.page)}" target="_blank" rel="noopener">${esc(sp.credit.lic || "Wikimedia Commons")}</a></p>` : "";
+  const creditLine = sp => sp.credit ? `<details class="photo-cr"><summary aria-label="Photo credit">©</summary><span>Photo: ${esc(sp.credit.by || "Wikimedia Commons")}, <a href="${esc(sp.credit.page)}" target="_blank" rel="noopener">${esc(sp.credit.lic || "Wikimedia Commons")}</a></span></details>` : "";
   function openCredits() {
     const list = Object.values(SPOTS).filter(sp => sp.credit && sp.image).sort((a, b) => a.name.localeCompare(b.name));
     openSheet(`
@@ -1689,7 +1689,7 @@
       if (!opts.length) return null;
       const near = opts.reduce((a, b) => kmBetween(c, a) <= kmBetween(c, b) ? a : b);
       return { co, near, km: kmBetween(c, near), n: opts.length };
-    }).filter(Boolean).sort((a, b) => a.km - b.km).slice(0, 10);
+    }).filter(Boolean).sort((a, b) => beenCo.has(a.co.id) - beenCo.has(b.co.id) || a.km - b.km).slice(0, 10); // ones you've been to go last
     return {
       nextUp: nextUp ? `
         <section class="row">
@@ -1794,13 +1794,16 @@
   }
   const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  const wishCo = id => COUNTRY[id].cities.some(c => state.wishCities.includes(c)); // a city in it is on your wishlist
   function countryCard(co) {
     const cities = co.cities.map(id => CITIES[id]);
+    const wished = wishCo(co.id);
     const lead = cities[0];
     const been = visitedCountries().has(co.id);
-    return `<button class="co-card${been ? " is-been" : ""}" data-country="${co.id}" style="--acc:${lead.accent}" aria-label="${esc(co.name)}${been ? ", visited" : ""}">
+    return `<button class="co-card${been ? " is-been" : ""}" data-country="${co.id}" style="--acc:${lead.accent}" aria-label="${esc(co.name)}${wished ? ", on your wishlist" : ""}${been ? ", visited" : ""}">
         <img src="${esc(cityPhoto(lead))}" alt="" loading="lazy">
         <span class="co-flag" aria-hidden="true">${co.flag}</span>
+        <span class="co-wish" aria-hidden="true"${wished ? "" : " hidden"}>${ICON.heart}</span>
         ${been ? `<span class="co-been" aria-hidden="true">${ICON.check} Visited</span>` : ""}
         <span class="co-text"><b>${esc(co.name)}</b>
           <small>${cities.length === 1 ? esc(lead.name) : `${cities.length} cities · ${cities.slice(0, 3).map(c => esc(c.name)).join(", ")}${cities.length > 3 ? "…" : ""}`}</small></span>
@@ -1909,7 +1912,7 @@
         </section>
 
         <div id="x-regions">${REGIONS.map(r => {
-          const cos = r.countries.map(id => COUNTRY[id]).filter(Boolean);
+          const cos = r.countries.map(id => COUNTRY[id]).filter(Boolean).sort((a, b) => wishCo(b.id) - wishCo(a.id)); // wishlist first
           const nc = cos.reduce((n, co) => n + co.cities.length, 0);
           return `<section class="row xreg" data-region="${r.id}"${exploreRegion !== "all" && exploreRegion !== r.id ? " hidden" : ""}>
             <div class="row-h"><h2>${esc(r.name)}</h2><span>${cos.length} ${cos.length === 1 ? "country" : "countries"} · ${nc} ${nc === 1 ? "city" : "cities"}</span></div>
@@ -1945,7 +1948,15 @@
         const tag = card.querySelector(".co-been");
         if (on && !tag) card.querySelector(".co-flag").insertAdjacentHTML("afterend", `<span class="co-been" aria-hidden="true">${ICON.check} Visited</span>`);
         if (!on && tag) tag.remove();
-        card.setAttribute("aria-label", COUNTRY[card.dataset.country].name + (on ? ", visited" : ""));
+        const wished = wishCo(card.dataset.country);
+        const heart = card.querySelector(".co-wish"); if (heart) heart.hidden = !wished;
+        card.setAttribute("aria-label", COUNTRY[card.dataset.country].name + (wished ? ", on your wishlist" : "") + (on ? ", visited" : ""));
+      });
+      // keep wishlisted countries at the front of each region (moving the cards keeps their tap handlers)
+      main.querySelectorAll(".xreg .rail").forEach(rail => {
+        const cards = [...rail.children];
+        cards.slice().sort((a, b) => wishCo(b.dataset.country) - wishCo(a.dataset.country) || cards.indexOf(a) - cards.indexOf(b))
+          .forEach(card => rail.appendChild(card));
       });
     };
 
@@ -2507,7 +2518,7 @@
       ? `<div class="result ${v.verified ? "ok" : "far"}"><strong>${v.verified ? "Visited · verified by your location" : "Visited"}</strong>${fmtDate(v.ts)}</div>`
       : "";
     openSheet(`
-      ${s.image ? `<img class="sheet-photo" src="${esc(s.image)}" alt="">${creditLine(s)}` : ""}
+      ${s.image ? `<div class="sheet-photo-wrap"><img class="sheet-photo" src="${esc(s.image)}" alt="">${creditLine(s)}</div>` : ""}
       <h2 id="sheet-title" tabindex="-1">${esc(s.name)}</h2>
       <p class="lede">${esc(s.subtitle)} — ${esc(c.name)}</p>
       <div class="facts"><span>${esc(s.category)}</span></div>

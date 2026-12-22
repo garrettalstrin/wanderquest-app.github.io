@@ -42,7 +42,8 @@ photo "rails" that scroll across the screen.
   city not yet visited, with "I'm here" + Directions; hidden when none) → Your wishlist (rail of hearted cities, same tall city cards as Where next,
   "Plan a trip" link to Travel; hidden when empty) → Saved places: one rail of compact city cards (city's best-known photo on top = its first
   sight with a photo, then up to 4 saved places as rows, "N more · See all"), home city first → Where next rail: **countries**, closest
-  first by their nearest city (photo of that city, "303 km · 5 cities, from Valencia"); tapping one opens the country sheet with its
+  first by their nearest city (photo of that city, "303 km · 5 cities, from Valencia"; countries you've
+  visited go to the end); tapping one opens the country sheet with its
   cities sorted by distance and "N km away", to pick the city, with "Good to know" (see City) before it. Hearting or un-hearting a city on Home redraws it so the city
   moves between the two rows. Home has no journey/stamps section; that lives only in Passport.
 - Explore: search box with type-ahead suggestions (countries, cities and places; prefix and
@@ -73,7 +74,8 @@ photo "rails" that scroll across the screen.
   tapped; other names show from zoom 6. Tapping a pin shows
   a photo preview card with "Open X" and a heart. A region chip flies the map there and shows
   only that region below. Below the map: one rail of country photo cards per region (green
-  "Visited" badge and ring when visited); tapping a country opens a sheet with a big tick-off
+  "Visited" badge and ring when visited; a country with a hearted city gets a red heart badge and moves to
+  the front of its region, `wishCo()`, re-sorted live after hearting); tapping a country opens a sheet with a big tick-off
   button ("I've been to X"; stored in `state.visitedCountries`, no stamps) and its
   cities (photo, visited check, places, heart). A country also counts as visited when you've
   visited one of its cities (`visitedCountries()` in app.js); then the sheet says so instead of
@@ -266,7 +268,8 @@ Data lives on the device and, when logged in, in the user's Supabase account:
 - **Photos:** Unsplash first (free licence, no credit needed); where Unsplash has no real photo of the
   place, Wikimedia Commons (Dec 22 2026, 203 places): `image` is a 960px Commons thumbnail (or the original
   when smaller) and `credit: { by, lic, page }` is required (CC BY / BY-SA / CC0 / public domain / FAL only;
-  never NC or ND). The credit shows under the photo in the place sheet (`creditLine()`) and in Settings →
+  never NC or ND). The credit sits behind a small "©" button on the place sheet's photo (`creditLine()`, a `<details>`; tap
+  to show) and in Settings →
   Photo credits (`openCredits()`); `tools/commons-photos.txt` is the source list. City heroes prefer Unsplash
   photos (`cityPhoto()`). Every photo was checked by eye to show the right place (Commons file names and
   categories name the place). If you change one, look at it first. Five places still have no real photo
