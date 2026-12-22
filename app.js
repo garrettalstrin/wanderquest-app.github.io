@@ -822,6 +822,7 @@
             <div class="ofield"><label for="l-pw">Password</label>${passwordField("l-pw", "current-password")}</div>
             <p class="form-err" id="l-err" role="alert"></p>
             <p class="onb-note">New to WanderQuest? <a href="#/welcome">Create your passport</a></p>
+        <p class="fineprint login-forgot">Forgot your password? Resetting it by email isn't available yet. Ask the person who shared WanderQuest with you.</p>
           </div>
           <div class="onb-foot"><button class="btn primary block" id="l-go" type="submit">Log in</button></div>
         </form>
@@ -2318,11 +2319,7 @@
           <div class="fav-track" style="--dur:${Math.max(24, beltSet.length * 5)}s">
             <div class="fav-belt">${beltSet.map(m => beltTile(m, false)).join("")}<span class="fav-dup">${beltSet.map(m => beltTile(m, true)).join("")}</span></div>
           </div>
-        </section>` : `
-        <section class="row">
-          <div class="row-h"><h2>Favorites</h2></div>
-          <button class="first-mem" id="fav-empty"><span class="first-mem-ic">${ICON.camera}</span><b>Add photos from your trips</b><span>Each one is placed where it was taken. Heart your best ones and they'll drift across here.</span></button>
-        </section>`;
+        </section>` : ""; // no photos yet: the Journal's "Add your first photos" card is the one place to start
 
     // Countries you've been to, each with the stamps of the cities you've unlocked there.
     const countries = DATA.countries.filter(co => beenCo.has(co.id) || co.cities.some(id => stamped.has(id)))
