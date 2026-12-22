@@ -1,0 +1,12 @@
+# Never commit secrets or local junk
+.env
+.env.*
+*.pem
+*.key
+*.p12
+secrets*
+*secret*.json
+service-account*.json
+.DS_Store
+node_modules/
+*.log
