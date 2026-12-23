@@ -50,7 +50,8 @@ photo "rails" that scroll across the screen.
   word-start matches, mid-word only from 3 letters; accents ignored; arrow keys + Enter work;
   a city opens its page, a place opens its sheet, a country opens its sheet) → region chips
   (Everywhere, British Isles, Western, Southern, Central, Nordic & Baltic, Balkans & Turkey, North
-  Africa; `REGIONS` in app.js; every country must be in one) → interactive map (Leaflet 1.9.4 in `vendor/leaflet/`, loaded only on Explore). **No map tiles** (Dec 2026):
+  Africa; `REGIONS` in app.js; every country must be in one; **the first time Explore opens it selects the home
+  city's region** (map + list), `exploreRegionSet`, and scrolls that chip into view; "Everywhere" is one tap away) → interactive map (Leaflet 1.9.4 in `vendor/leaflet/`, loaded only on Explore). **No map tiles** (Dec 2026):
   the whole map is drawn on a canvas from `countries.geo.json` (Natural Earth 1:50m via world-atlas,
   public domain, ~196 KB, ~63 KB gzipped): **the whole world** (Dec 2026, so new regions need no map work):
   our 43 countries (`id`, white, tappable, stamp green when visited) plus every other country (`name`,
@@ -109,7 +110,9 @@ photo "rails" that scroll across the screen.
   everywhere (city hero, My city, country sheet, map preview, visit sheet). Shown as a bar (`cityBar()`) in
   the visit sheet, country sheet rows and map preview; as a ring around each Passport stamp in the
   country's colour with "2/9 places"; and as a stamp-green ring around the city's map pin.
-- Passport (the opening page, Dec 2026): banner with the **home city's photo behind it** (city name,
+- Passport (the opening page, Dec 2026): banner whose background **fades through six cities** (Dec 23 2026, owner's
+  pick: Budapest, Barcelona, Paris, London, Rome, Cairo; `COVER_CITIES`, `.pcover-slide` CSS crossfade, ~6 s each,
+  36 s loop, still with reduced motion) so it doesn't look like My city's home photo; over it the home city's name,
   "Spain · Studying abroad", "N of M places in X visited" bar, like My city) over a dark gradient, the
   initials in a round button (opens Settings; its colour is the user's choice in Settings, `profile.color`,
   from `ME_COLORS`, also used on My city), stats (stamps, countries, places), "Share my

@@ -1848,7 +1848,7 @@
   const COUNTRY = Object.fromEntries(DATA.countries.map(co => [co.id, co]));
   const regionCities = r => r.countries.flatMap(id => (COUNTRY[id] ? COUNTRY[id].cities : []).map(cid => CITIES[cid]));
 
-  let leafletP = null, xmap = null, exploreRegion = "all";
+  let leafletP = null, xmap = null, exploreRegion = "all", exploreRegionSet = false;
   function loadLeaflet() {
     if (window.L) return Promise.resolve(window.L);
     return leafletP || (leafletP = new Promise((res, rej) => {
@@ -1944,6 +1944,13 @@
     setTab("explore");
     document.title = "Explore · WanderQuest";
     const h = homeCity();
+    // The first time Explore opens, show just your home city's region (the whole world at once is a lot);
+    // "Everywhere" is one tap away, and whatever you pick stays while the app is open.
+    if (!exploreRegionSet) {
+      exploreRegionSet = true;
+      const homeRegion = h && REGIONS.find(r => r.countries.includes(coIdOf(h)));
+      if (homeRegion) exploreRegion = homeRegion.id;
+    }
     const visited = totals().cities;
     const nCities = Object.keys(CITIES).length;
     main.innerHTML = `
@@ -1996,6 +2003,10 @@
       main.querySelectorAll(".xreg").forEach(sec => { sec.hidden = exploreRegion !== "all" && sec.dataset.region !== exploreRegion; });
       showRegion(true);
     }));
+    { // keep the chosen chip in view in the sideways chip row
+      const on = main.querySelector('.xchip[aria-pressed="true"]'), row = on && on.parentElement;
+      if (on && row && on.dataset.region !== "all") row.scrollLeft = Math.max(0, on.offsetLeft - row.offsetLeft - 16);
+    }
     main.querySelectorAll("[data-country]").forEach(b => b.addEventListener("click", () => openCountry(b.dataset.country)));
 
     // --- visited counter (also refreshed after ticking a country) ---
@@ -2334,6 +2345,8 @@
   }
 
   /* ---------- Passport ---------- */
+  // The Passport banner fades through these cities (the owner's pick, Dec 2026), whatever your home city.
+  const COVER_CITIES = ["budapest", "barcelona", "paris", "london", "rome", "cairo"];
   function viewJournal() {
     const p = state.profile || {};
     if (!CITIES[p.city]) { // saved city isn't in the app (old backup): ask for it again, keep everything else
@@ -2419,7 +2432,7 @@
     main.innerHTML = `
       <div class="v2 ppage" style="--acc:${home.accent}">
         <header class="pcover has-home">
-          <img class="pcover-photo" src="${esc(bigPhoto(cityPhoto(home)))}" alt="">
+          <div class="pcover-show" aria-hidden="true">${COVER_CITIES.filter(id => CITIES[id]).map((id, i) => `<img class="pcover-slide" style="--i:${i}" src="${esc(bigPhoto(cityPhoto(CITIES[id])))}" alt=""${i ? ' loading="lazy"' : ""}>`).join("")}</div>
           <div class="pcover-who">
             <button class="pcover-av" id="open-settings" ${meStyle()} aria-label="Your account and settings">${esc(initials)}</button>
             <div><span>Passport of</span><h1>${esc([p.first, p.last].filter(Boolean).join(" ") || "Traveler")}</h1>
