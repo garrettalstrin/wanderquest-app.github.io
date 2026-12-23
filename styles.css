@@ -1599,7 +1599,7 @@ body.sheet-open .toast { bottom: auto; top: calc(16px + env(safe-area-inset-top)
 .pcover-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .pcover.has-home::before { content: ""; position: absolute; inset: 0; z-index: 0;
   background: linear-gradient(180deg, rgba(14,20,34,.72) 0%, rgba(14,20,34,.25) 30%, rgba(14,20,34,.2) 42%, rgba(14,20,34,.82) 70%, rgba(14,20,34,.96) 100%); }
-.pcover.has-home > *:not(.pcover-photo) { position: relative; z-index: 1; }
+.pcover.has-home > *:not(.pcover-photo):not(.pcover-show) { position: relative; z-index: 2; }
 .pcover-home { margin-top: auto; padding-top: 70px; }
 .pcover-home h2 { font-size: clamp(2.9rem, 13vw, 4.4rem); font-weight: 800; letter-spacing: -0.05em; line-height: .92; text-shadow: 0 2px 18px rgba(0,0,0,.3); overflow-wrap: anywhere; }
 .pcover-home p { font-weight: 650; margin-top: 6px; opacity: .95; }
@@ -1925,7 +1925,7 @@ i.play svg { width: 20px; height: 20px; fill: #fff; margin-left: 3px; }
 .t-dates-row input[type="date"]::-webkit-datetime-edit { padding: 0; }
 @media (max-width: 340px) { .t-dates-row { grid-template-columns: 1fr; } }
 /* Passport banner: six city photos, each shown ~6s with a 1.5s crossfade (36s loop). Still with reduced motion. */
-.pcover-show { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: var(--ink); }
+.pcover-show, .pcover.has-home > .pcover-show { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: var(--ink); }
 .pcover-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0;
   animation: pcoverFade 36s linear infinite; animation-delay: calc(var(--i) * 6s - 1.5s); }
 .pcover-slide:first-child { opacity: 1; }
