@@ -1917,3 +1917,10 @@ i.play svg { width: 20px; height: 20px; fill: #fff; margin-left: 3px; }
 .t-dates-row input { width: 100%; min-width: 0; min-height: 48px; border: 1.5px solid var(--line); border-radius: 12px; padding: 0 10px; font: inherit; font-size: 1rem; color: var(--ink); background: #fff; }
 .t-dates-note { margin: 0; color: var(--route); font-weight: 600; font-size: var(--step--1); }
 .t-dates-note:empty { display: none; }
+/* Travel dates: iPhone Safari gives date boxes a built-in minimum width, which made the two boxes overlap.
+   Drop Safari's own styling and keep each box inside its half of the bar. */
+.t-dates-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.t-dates-row input[type="date"] { -webkit-appearance: none; appearance: none; display: block; box-sizing: border-box; width: 100%; min-width: 0; max-width: 100%; line-height: 46px; }
+.t-dates-row input[type="date"]::-webkit-date-and-time-value { text-align: left; margin: 0; }
+.t-dates-row input[type="date"]::-webkit-datetime-edit { padding: 0; }
+@media (max-width: 340px) { .t-dates-row { grid-template-columns: 1fr; } }

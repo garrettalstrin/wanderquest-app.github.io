@@ -227,7 +227,8 @@ photo "rails" that scroll across the screen.
   Flights search) and a Skyscanner "Everywhere" link from the home airport
   (`/transport/flights-from/<iata>/`, cheapest destinations first). Then optional "Travel dates" in **one bar**: "Leaving" and "Coming back" side by side (owner's ask: not two
   bars; Dec 22 2026; `travelDate`/`travelBack`; both → Google Flights "on D through R" and Skyscanner
-  `/D/R/?rtn=1`, checked to open as a round trip; a return date alone or before leaving shows a note), "Ways to get to X"
+  `/D/R/?rtn=1`, checked to open as a round trip; a return date alone or before leaving shows a note; the date boxes drop Safari's
+  own styling (`appearance: none`, `min-width: 0`) because iPhone Safari made them overlap; stacked under 340px), "Ways to get to X"
   tiles (one per booking site, labelled by mode: flights, trains and buses, trains, every way),
   the price-alert tip, and a "More trips from X" rail.
 - No empty sections: Home with nothing saved shows "Start your list" (home city landmarks with
