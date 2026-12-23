@@ -127,7 +127,8 @@ photo "rails" that scroll across the screen.
   width on desktop; no stock place photos), or an "Add your photos from these places"
   card when there are none; under it "See all N places" (sheet listing every place by city,
   `openPlacesVisited()`; no checkmarks on Places visited, the owner asked, Dec 22 2026) and "Make a catalog" (→ `#/catalog`, shown once there's a photo) →
-  Your wishlist → Saved places (or Start your list) → Where next → Good to know → account reminder (only when
+  Your wishlist → Saved places (or Start your list) → account reminder (Where next and Good to know were removed
+  from the Passport on Dec 23 2026 because My city already has them; keep them only on My city) (only when
   not logged in; `startCloud()` removes it once a saved login is found, since the page is drawn before that) →
   Trip catalogs rail → Journal collage ("Photos" adds many, "Note"; only entries with a photo, video or note,
   photos first, newest first; empty visit entries are left out and still show under Places visited).

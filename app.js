@@ -2452,8 +2452,6 @@
         ${hs.wishlist}
         ${hs.saved}
         ${hs.startList}
-        ${hs.whereNext}
-        ${hs.goodToKnow}
         ${!user && (Object.keys(state.visits).length || state.memories.length) ? `
         <button class="safe-nudge" id="nudge-acct">
           <b>Your passport is only on this phone</b>
